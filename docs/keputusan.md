@@ -36,6 +36,19 @@ Soal memakai data **DUMMY** sampai soal asli dari Julfikar tersedia.
 - Membuka atau menutup bantuan **tidak** mengacak ulang.
 - Urutan soal **tidak pernah** diacak.
 
+## 4. Arsitektur: Model-View-Presenter (MVP)
+
+Diputuskan Bunga, 1 Desember 2026. MVP menjadi arsitektur resmi proyek, dengan rujukan Unity.
+MVP adalah **pola desain yang diakui**, bukan standar formal seperti ISO.
+
+| Lapisan MVP | Perannya menurut Unity | Bagian di Tense Quest |
+|---|---|---|
+| **Model** | Menyimpan data, tanpa menjalankan logika gameplay | Data dunia dan soal, progres, isi file save, log belajar |
+| **View** | Menampilkan data di layar dan menangani input pemain | Layar dunia, dialog, panel soal, panggung pidato |
+| **Presenter** | Perantara: mengambil data untuk View dan mengubah Model sesuai input | Mesin aturan: jawaban, nyawa, ulang, menang, kalah |
+
+Aturan penerapannya ada di [arsitektur.md](arsitektur.md).
+
 ## Catatan lain
 
 - **Format konten:** soal diisi di spreadsheet, lalu disimpan sebagai CSV untuk dibaca game.

@@ -17,6 +17,7 @@ Tim masih setingkat junior: jelaskan dengan bahasa Indonesia sederhana.
 - `docs/02_GDD_Tense_Quest.pdf`: aturan game
 - `docs/03_Pembagian_Tugas_Tim.pdf`: PIC dan tanggal
 - `docs/keputusan.md`: keputusan tim, mengalahkan dokumen lain untuk hal yang dibahas di sana
+- `docs/arsitektur.md`: aturan arsitektur MVP
 
 Jika dokumen bertentangan atau tidak jelas, tanyakan ke Bunga. Jangan menebak.
 
