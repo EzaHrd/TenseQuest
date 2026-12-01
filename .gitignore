@@ -1,0 +1,48 @@
+# Folder buatan Unity (tidak ikut repo)
+/UnityProject/[Ll]ibrary/
+/UnityProject/[Tt]emp/
+/UnityProject/[Ll]ogs/
+/UnityProject/[Oo]bj/
+/UnityProject/[Bb]uild/
+/UnityProject/[Bb]uilds/
+/UnityProject/[Uu]ser[Ss]ettings/
+/UnityProject/[Mm]emoryCaptures/
+/UnityProject/[Rr]ecordings/
+
+# File editor kode (dibuat otomatis)
+.vs/
+.vscode/
+.idea/
+*.csproj
+*.sln
+*.slnx
+*.user
+*.suo
+*.pidb
+*.booproj
+
+# Hasil build
+*.apk
+*.aab
+*.unitypackage
+*.exe
+*.pdb
+*.mdb
+sysinfo.txt
+crashlytics-build.properties
+
+# Sistem dan file sementara
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+
+# Rahasia dan pengaturan lokal
+.env
+*.keystore
+.claude/settings.local.json
+.claude/worktrees/
+*.local.md
+
+# Salinan asli dokumen (yang dipublikasikan ada di docs/)
+/TenseQuest_Dokumen/
