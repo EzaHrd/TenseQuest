@@ -46,7 +46,7 @@ Format: **Tujuan singkat** · pendekatan · *(menunggu · branch · PIC · jam)*
 - **T08 Build Windows** — Build `.exe` yang membaca CSV di luar Unity; tulis cara build. *(T05 · `t08-build-awal` · Bunga · 2j)*
 - **T09 Nyawa dan penjelasan** — 5 nyawa di Model, salah mengurangi 1 dan membuka penjelasan; ada tes. *(T06 · `t09-nyawa-penjelasan` · Bunga · 3j)*
 - **T10 Kalah dan ulang** — Salah kelima memunculkan "Coba lagi", ulang dari soal 1 dengan 5 nyawa; ada tes. *(T09 · `t10-kalah-ulang` · Bunga · 2j)*
-- **T11 Acak pilihan** — Presenter mengacak urutan 3 pilihan tiap soal dan tiap percobaan, acak lagi setelah penjelasan ditutup; ada tes. *(T10 · `t11-acak-pilihan` · Bunga · 1j)*
+- **T11 Acak pilihan** — Presenter mengacak urutan 3 pilihan tiap soal dan tiap percobaan, acak lagi setelah penjelasan ditutup. *(T10 · `t11-acak-pilihan` · Bunga · 1j)*
 - **T12 Bantuan** — Tombol bantuan menampilkan teks tanpa mengurangi nyawa dan tanpa mengacak ulang. *(T11 · `t12-bantuan` · Julfikar · 2j)*
 - **T13 Kartu tense** — Kartu kapan tense dipakai muncul sebelum soal 1, isinya dari CSV. *(T06 · `t13-kartu-tense` · Julfikar · 2j)*
 - **T14 Dunia berubah dan menang** — Soal 6 benar menukar objek dunia, lalu layar menang ("Main lagi"/"Keluar"). *(T06 · `t14-menang` · Julfikar · 3j)*
