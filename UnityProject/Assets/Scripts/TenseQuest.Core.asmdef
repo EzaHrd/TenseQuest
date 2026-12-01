@@ -1,0 +1,6 @@
+{
+    "name": "TenseQuest.Core",
+    "rootNamespace": "TenseQuest",
+    "references": [],
+    "autoReferenced": true
+}

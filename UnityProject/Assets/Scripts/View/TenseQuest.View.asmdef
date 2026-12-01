@@ -1,0 +1,8 @@
+{
+    "name": "TenseQuest.View",
+    "rootNamespace": "TenseQuest.View",
+    "references": [
+        "TenseQuest.Core"
+    ],
+    "autoReferenced": true
+}
