@@ -48,7 +48,9 @@ Salin persis (huruf kecil dengan garis bawah `_`):
 - `tipe_soal`:
   - `pilihan_ganda`: `opsi_atau_token` berisi 3–4 pilihan dipisah tanda pipa `|` (contoh: `opens|is opening|opened`). `jawaban_benar` harus sama persis dengan salah satu pilihan (`opens`).
   - `susun_kata` (*Word-Crystal Slots*): `opsi_atau_token` berisi kepingan kata acak dipisah `|` (contoh: `Does|Do|Is|the bell|ring|ringing`). `jawaban_benar` berisi rangkaian kepingan benar dipisah spasi (`Does the bell ring`).
+- `tense` tiap soal **sama dengan** `tense` misinya di `misi.csv` (cocokkan lewat `id_misi`).
 - **Aturan kualitas pengecoh:** Pastikan kalimat memiliki **penanda waktu yang mengunci tepat 1 jawaban benar**, dan gunakan pengecoh lintas-*tense* yang wajar (hindari opsi `-ing` berdiri sendiri tanpa `am/is/are/was/were`).
+- **Hanya satu pilihan yang boleh cocok.** Masukkan tiap pilihan salah ke kalimatnya dan baca ulang. Hati-hati dengan bentuk lampau: pada *Every morning, I ___ fish at the river*, jawaban `caught` **juga benar** (kebiasaan di masa lalu), jadi `caught` tidak boleh dijadikan pengecoh kecuali kalimatnya memberi tanda jelas bahwa kebiasaan itu masih berlaku sekarang.
 
 ### D. `wizard_boss.csv` (Duel Time Wizard "Move & Change")
 `id_langkah,id_dunia,urutan,nama_boss,kalimat_awal,label_awal,jenis_perintah,instruksi_target,kumpulan_rune,jawaban_token,tips_oliver_id`
@@ -71,3 +73,45 @@ Salin persis (huruf kecil dengan garis bawah `_`):
 2. Untuk mengunduh tiap tab: buka tab tersebut → pilih **File > Download > Comma-separated values (.csv)**.
 3. Ubah nama file sesuai tabel di atas (`dunia.csv`, `misi.csv`, `soal.csv`, `wizard_boss.csv`, `kalibrasi_tes.csv`) lalu salin ke `UnityProject/Assets/StreamingAssets/`.
 4. **Peringatan Excel:** Jangan membuka lalu menyimpan CSV lewat Microsoft Excel pengaturan regional Indonesia karena pemisah koma `,` akan berubah menjadi titik koma `;`.
+
+---
+
+## 5. Mengganti Contoh `[DUMMY]` dengan Konten Asli
+
+- Teks contoh diawali label `[DUMMY]` supaya ketahuan saat tampil di layar. Konten asli **tidak** memakai label ini.
+- Konten asli **menimpa** baris `[DUMMY]`, **bukan ditambahkan di bawahnya**. Contoh: untuk `PRESENT_M1`, ganti isi baris `PRESENT_M1_Q1` sampai `PRESENT_M1_Q3`. Kalau ditambahkan, misi itu berisi lebih dari 3 soal dengan `id_soal` ganda.
+- Konten baru (misi lain) memakai kode baru, misalnya `PRESENT_M2`.
+
+---
+
+## 6. Daftar Periksa Sebelum Menyerahkan
+
+**Semua file**
+- [ ] Ada 5 file dengan nama tepat: `dunia.csv`, `misi.csv`, `soal.csv`, `wizard_boss.csv`, `kalibrasi_tes.csv`
+- [ ] Baris pertama (nama kolom) tidak diubah, urutannya pun tidak
+- [ ] Tidak ada sel kosong (pengecualian: `pesan_terkunci` pada dunia `playable`)
+- [ ] Tidak ada kode (`id_...`) yang sama dua kali dalam satu file
+- [ ] `tense` disalin persis dari daftar di bagian 2
+- [ ] Tidak ada `[DUMMY]` tersisa pada konten yang sudah asli
+
+**Misi dan soal**
+- [ ] Tiap misi punya 1 baris di `misi.csv` berisi **2 petunjuk**, `dialog_en`, dan `dialog_id`
+- [ ] Tiap misi punya tepat **3 soal** di `soal.csv` (`urutan` 1 sampai 3)
+- [ ] `tense` soal sama dengan `tense` misinya
+- [ ] Hanya satu jawaban yang cocok di tiap kalimat (sudah dicoba satu per satu)
+- [ ] `pilihan_ganda`: `jawaban_benar` sama persis dengan salah satu pilihan
+- [ ] `susun_kata`: `jawaban_benar` bisa disusun dari kepingan yang tersedia
+
+**Boss dan kalibrasi**
+- [ ] Tiap langkah boss punya 7–9 *Word Runes*, dan semua `jawaban_token` ada di `kumpulan_rune`
+- [ ] Kalimat boss hanya memakai kata kerja aksi
+- [ ] `kalibrasi_tes.csv`: `jawaban_benar` berupa angka 1–4, dan soal `PRE` serta `POST` setara tetapi kalimatnya berbeda
+
+---
+
+## 7. Catatan untuk Developer
+
+- File disimpan sebagai UTF-8 dengan pemisah koma.
+- Pembaca CSV harus menerima akhir baris **CRLF maupun LF**, serta file dengan atau tanpa **BOM** UTF-8.
+- Teks bisa memuat koma dan tanda kutip (dibungkus `"..."`, tanda kutip di dalamnya ditulis dua kali).
+- Pada `susun_kata`, satu kepingan bisa berisi beberapa kata (`the town bell`). Cocokkan jawaban berdasarkan kepingan, jangan memecah per spasi.
