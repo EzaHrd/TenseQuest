@@ -3,10 +3,11 @@ using TenseQuest.Model;
 
 namespace TenseQuest.Presenter
 {
-    // Aturan awal misi: 2 petunjuk harus diperiksa sebelum dialog NPC.
+    // Aturan awal misi: 2 petunjuk, lalu dialog NPC, lalu kartu Chronos Tuner, lalu soal.
     public class MissionPresenter
     {
         public const string PesanPetunjukBelumLengkap = "Periksa 2 petunjuk dulu.";
+        public const int JumlahSoal = 3;
 
         private readonly IMissionView view;
         private readonly MissionModel model;
@@ -85,6 +86,29 @@ namespace TenseQuest.Presenter
 
             model.BahasaIndonesia = !model.BahasaIndonesia;
             TampilkanDialog();
+        }
+
+        public void LanjutDariDialog()
+        {
+            if (model.PanelAktif != PanelMisi.Dialog)
+            {
+                return;
+            }
+
+            // Gerak tetap terkunci selama kartu terbuka.
+            model.PanelAktif = PanelMisi.Kartu;
+            view.TampilkanKartu(model.Misi);
+        }
+
+        public void MulaiStabilisasi()
+        {
+            if (model.PanelAktif != PanelMisi.Kartu)
+            {
+                return;
+            }
+
+            model.PanelAktif = PanelMisi.Soal;
+            view.TampilkanSoalSementara(1, JumlahSoal);
         }
 
         public void Tutup()

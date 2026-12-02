@@ -5,7 +5,9 @@ namespace TenseQuest.Model
         TidakAda,
         Petunjuk,
         Pesan,
-        Dialog
+        Dialog,
+        Kartu,
+        Soal
     }
 
     // Keadaan satu misi yang sedang dimainkan. Hanya menyimpan data.

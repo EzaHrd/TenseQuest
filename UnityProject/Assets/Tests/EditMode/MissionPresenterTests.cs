@@ -33,6 +33,23 @@ namespace TenseQuest.Tests
                 JumlahDialog++;
             }
 
+            public MisiData Kartu;
+            public int JumlahKartu;
+            public int NomorSoal;
+            public int TotalSoal;
+
+            public void TampilkanKartu(MisiData misi)
+            {
+                Kartu = misi;
+                JumlahKartu++;
+            }
+
+            public void TampilkanSoalSementara(int nomor, int total)
+            {
+                NomorSoal = nomor;
+                TotalSoal = total;
+            }
+
             public void TutupPanel() => JumlahTutup++;
 
             public void KunciGerak(bool terkunci) => Terkunci = terkunci;
@@ -158,6 +175,73 @@ namespace TenseQuest.Tests
             Assert.IsFalse(view.Terkunci);
             Assert.AreEqual(1, view.JumlahTutup);
             Assert.IsFalse(presenter.PanelTerbuka);
+        }
+
+        private void BukaDialog()
+        {
+            KumpulkanDuaPetunjuk();
+            presenter.BicaraDenganNpc();
+        }
+
+        [Test]
+        public void LanjutDariDialog_MenampilkanKartuDanTetapTerkunci()
+        {
+            BukaDialog();
+            presenter.LanjutDariDialog();
+
+            Assert.AreEqual("PRESENT_M1", view.Kartu.IdMisi);
+            Assert.IsTrue(view.Terkunci);
+            Assert.IsTrue(presenter.PanelTerbuka);
+        }
+
+        [Test]
+        public void LanjutDariDialog_DiabaikanBilaBukanDialog()
+        {
+            presenter.LanjutDariDialog();
+            presenter.PeriksaPetunjuk(0);
+            presenter.LanjutDariDialog();
+
+            Assert.AreEqual(0, view.JumlahKartu);
+        }
+
+        [Test]
+        public void MulaiStabilisasi_MasukSoalSatuDariTiga()
+        {
+            BukaDialog();
+            presenter.LanjutDariDialog();
+            presenter.MulaiStabilisasi();
+
+            Assert.AreEqual(1, view.NomorSoal);
+            Assert.AreEqual(3, view.TotalSoal);
+            Assert.IsTrue(view.Terkunci);
+
+            presenter.Tutup();
+            Assert.IsFalse(view.Terkunci);
+        }
+
+        [Test]
+        public void MulaiStabilisasi_TanpaKartu_Diabaikan()
+        {
+            presenter.MulaiStabilisasi();
+            BukaDialog();
+            presenter.MulaiStabilisasi();
+
+            Assert.AreEqual(0, view.NomorSoal);
+        }
+
+        [Test]
+        public void SaatKartuTerbuka_InteraksiDanGantiBahasaDiabaikan()
+        {
+            BukaDialog();
+            presenter.LanjutDariDialog();
+            int dialog = view.JumlahDialog;
+
+            presenter.BicaraDenganNpc();
+            presenter.PeriksaPetunjuk(0);
+            presenter.GantiBahasa();
+
+            Assert.AreEqual(dialog, view.JumlahDialog);
+            Assert.AreEqual(1, view.JumlahKartu);
         }
 
         [Test]
