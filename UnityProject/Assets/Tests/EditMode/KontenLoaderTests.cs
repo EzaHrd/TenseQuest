@@ -187,6 +187,38 @@ namespace TenseQuest.Tests
         }
 
         [Test]
+        public void KodeDuniaTidakResmi_Ditolak()
+        {
+            Ubah("dunia.csv", "LOST,4", "HILANG,4");
+            HarusDitolak("dunia.csv baris 5", "PRESENT, PAST, FUTURE, atau LOST");
+        }
+
+        [Test]
+        public void BerkasUtf16_Ditolak()
+        {
+            string path = Path.Combine(folder, "dunia.csv");
+            File.WriteAllText(path, File.ReadAllText(path), Encoding.Unicode);
+
+            HarusDitolak("dunia.csv", "bukan UTF-8");
+        }
+
+        [Test]
+        public void TeksSetelahKutipPenutup_Ditolak()
+        {
+            Ubah("dunia.csv", "Present Crystal", "\"Present\" Crystal");
+            HarusDitolak("dunia.csv baris 2", "setelah tanda kutip penutup");
+        }
+
+        [Test]
+        public void SpasiSetelahKutipPenutup_TetapDiterima()
+        {
+            var baris = PembacaCsv.Urai("a,b\n\"x\"  ,\"y\"\r\n");
+
+            Assert.AreEqual("x", baris[1].Sel[0]);
+            Assert.AreEqual("y", baris[1].Sel[1]);
+        }
+
+        [Test]
         public void KutipTidakDitutup_Ditolak()
         {
             File.AppendAllText(Path.Combine(folder, "misi.csv"), "\n\"belum ditutup");

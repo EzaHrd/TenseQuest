@@ -28,6 +28,7 @@ namespace TenseQuest.Data
             var sel = new List<string>();
             var isi = new StringBuilder();
             bool dalamKutip = false;
+            bool setelahKutip = false; // sel berkutip sudah ditutup
 
             for (; i < teks.Length; i++)
             {
@@ -45,6 +46,7 @@ namespace TenseQuest.Data
                         else
                         {
                             dalamKutip = false;
+                            setelahKutip = true;
                         }
                     }
                     else
@@ -63,6 +65,11 @@ namespace TenseQuest.Data
                     continue;
                 }
 
+                if (setelahKutip && c != ',' && c != '\n' && !char.IsWhiteSpace(c))
+                {
+                    throw new FormatException($"baris {barisAwal}: ada teks setelah tanda kutip penutup");
+                }
+
                 if (c == '"' && isi.ToString().Trim().Length == 0)
                 {
                     isi.Length = 0;
@@ -70,11 +77,13 @@ namespace TenseQuest.Data
                 }
                 else if (c == ',')
                 {
+                    setelahKutip = false;
                     sel.Add(isi.ToString().Trim());
                     isi.Length = 0;
                 }
                 else if (c == '\n')
                 {
+                    setelahKutip = false;
                     sel.Add(isi.ToString().Trim());
                     isi.Length = 0;
                     TambahBaris(hasil, sel, barisAwal);
