@@ -1,0 +1,5 @@
+id_dunia,urutan,nama_dunia,status_expo,nama_kristal,pesan_terkunci
+PRESENT,1,Present World,playable,Present Crystal,""
+PAST,2,Past World,playable,Past Crystal,""
+FUTURE,3,Future World,locked,Future Crystal,"This timeline has not been stabilized yet. Restore the Present and Past Crystals in the Expo Edition—your journey continues in a future update!"
+LOST,4,Lost Timeline,locked,Lost Crystal,"This timeline has not been stabilized yet. Your adventure into the Lost Timeline will continue in a future update!"
