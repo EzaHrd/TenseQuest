@@ -1,40 +1,43 @@
-# Tense Quest
+# Tense Quest — Expo Edition
 
-RPG edukasi 2D (Unity, Windows, offline) untuk berlatih 16 tense bahasa Inggris lewat percakapan dan pidato.
-Proyek akhir mata kuliah game development.
+**Tagline:** *Restore Time. Master English.*
 
-**Status:** persiapan. Target pertama: satu misi utuh bisa dimainkan (8 Desember 2026).
+Game petualangan edukasi **2D Top-Down Pixel Art** (Unity `6000.6.7f1`, Windows PC, offline) untuk memulihkan **Chronos Core** yang pecah dengan menguasai penggunaan *tenses* bahasa Inggris lewat investigasi anomali waktu, **Chronos Tuner**, dan duel boss **Time Wizard ("Move & Change")**.
 
-## Tim
+Proyek akhir mata kuliah *Game Development*.
 
-- Bunga Ira Widiastuti: developer, reviewer, pemilik repo
-- La Ode Julfikar: konten, aset, validasi grammar, dan pemrograman
+- **Cakupan Expo Edition:** **2 Dunia dimainkan penuh** (*Present World* & *Past World* = **8 tense**) + **2 Dunia ditampilkan terkunci** di Peta Waktu (*Future World* & *Lost Timeline*) sebagai lanjutan pasca-expo.
+- **Mode Masuk Ganda:** **Expo Showcase Mode** (5–7 menit langsung main untuk pengunjung booth, tombol reset `F5`) & **Full Campaign Mode** (25–35 menit lengkap dengan *Pre-Test*, 8 Misi, 2 Boss Wizard, *Post-Test*, dan *Mastery Report Card*).
+- **Target Sprint 1 (8 Desember 2026):** Satu misi *Simple Present* utuh berjalan dari eksplorasi *top-down*, cek 2 petunjuk anomali, kartu *Chronos Tuner*, 3 soal kontekstual, hingga pemulihan visual zona.
 
-## Isi repository
+## Tim Pengembang
 
-| Folder / file | Isi |
-|---|---|
-| `UnityProject/` | Proyek Unity |
-| `docs/` | PRD, GDD, Pembagian Tugas, Checklist Aset, keputusan tim |
-| `CLAUDE.md` | Aturan kerja |
-| `.github/` | Template issue dan Pull Request |
+- **La Ode Julfikar:** Game Concept & Design Lead, Kurikulum & Validasi Grammar, World/Asset Builder, Gameplay Developer
+- **Bunga Ira Widiastuti:** Systems & Architecture Lead (MVP Core/View, UI, CSV Data, Build), Reviewer
 
-## Cara membuka
+## Isi Repository
 
-1. Pasang Unity **6000.6.7f1** lewat Unity Hub (dengan Windows Build Support).
+| Folder / File | Isi |
+| :--- | :--- |
+| `UnityProject/` | Proyek Unity 6 (`6000.6.7f1`) dengan arsitektur MVP (`TenseQuest.Core` & `TenseQuest.View`) |
+| `UnityProject/Assets/StreamingAssets/` | Data konten CSV (`dunia.csv`, `misi.csv`, `soal.csv`, `wizard_boss.csv`, `kalibrasi_tes.csv`) |
+| `docs/GDD_Tense_Quest_Expo_Edition.md` | **Dokumen Konsep & GDD Utama (v2.0)** — acuan utama desain game |
+| `docs/keputusan.md` | Ringkasan keputusan resmi tim (bahasa Indonesia) |
+| `docs/arsitektur.md` | Aturan arsitektur Model-View-Presenter (MVP) |
+| `docs/format-konten.md` | Panduan pengisian tabel CSV konten misi, soal, dan boss *Move & Change* |
+| `docs/pembagian-tugas.md` | Pembagian peran 2 orang dan jadwal paralel 21 hari |
+| `docs/plan-implementasi.md` | Urutan pengerjaan Sprint 1 (s.d. 8 Des) & Sprint 2 (9–21 Des) |
+| `docs/rencana-issue.md` | Rincian tiap issue GitHub beserta kriteria selesai dan cara tes |
+| `CLAUDE.md` | Aturan kerja Git, Unity, dan kode |
+
+## Cara Membuka Proyek
+
+1. Pasang Unity **6000.6.7f1** melalui Unity Hub (sertakan modul *Windows Build Support*).
 2. Clone repository ini.
-3. Di Unity Hub pilih **Add project from disk**, arahkan ke folder `UnityProject`.
+3. Di Unity Hub klik **Add > Add project from disk**, lalu pilih folder `UnityProject/`.
 
-## Cara kerja
+## Alur Kerja Git
 
-Rencana issue → review → approve → GitHub Issues → dikerjakan → Pull Request → review → merge ke `main`.
+`Rencana issue → GitHub Issue → Branch fitur → Implementasi & Tes → Pull Request → Review rekan tim → Merge ke main`
 
-Satu issue = satu branch = satu Pull Request. Rinciannya ada di [CLAUDE.md](CLAUDE.md).
-
-## Dokumen acuan
-
-- [PRD](docs/01_PRD_Tense_Quest.pdf): kebutuhan produk
-- [GDD](docs/02_GDD_Tense_Quest.pdf): aturan game
-- [Pembagian Tugas](docs/03_Pembagian_Tugas_Tim.pdf): PIC dan tanggal
-- [Checklist Aset](docs/04_Checklist_Aset.xlsx)
-- [Keputusan tim](docs/keputusan.md)
+Satu issue = satu branch = satu Pull Request. Jangan push langsung ke `main`. Rinciannya ada di [CLAUDE.md](CLAUDE.md).

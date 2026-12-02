@@ -2,7 +2,9 @@
     "name": "TenseQuest.View",
     "rootNamespace": "TenseQuest.View",
     "references": [
-        "TenseQuest.Core"
+        "TenseQuest.Core",
+        "Unity.InputSystem",
+        "Unity.TextMeshPro"
     ],
     "autoReferenced": true
 }

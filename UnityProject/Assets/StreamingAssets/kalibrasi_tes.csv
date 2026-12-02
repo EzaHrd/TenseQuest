@@ -1,0 +1,3 @@
+id_tes,jenis_tes,urutan,tense,kalimat_soal,pilihan_1,pilihan_2,pilihan_3,pilihan_4,jawaban_benar,penjelasan_id
+PRE_Q1,PRE,1,simple_present,"[DUMMY] The Clockwork Town train always ___ at 8:00 AM every morning.",departs,is departing,departed,has departed,1,"Jadwal tetap yang berulang setiap pagi memakai Simple Present (departs)."
+POST_Q1,POST,1,simple_present,"[DUMMY] Our school library ___ at 4:00 PM from Monday to Friday.",closes,is closing,closed,has closed,1,"Jadwal rutin harian memakai Simple Present untuk subjek tunggal (closes)."

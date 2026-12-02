@@ -1,56 +1,65 @@
-# Keputusan Tim
+# Keputusan Resmi Tim — Tense Quest (Expo Edition)
 
-Diputuskan Bunga, 1 Desember 2026. Dipakai sebagai acuan issue.
-Jika berbeda dengan PRD, GDD, atau Pembagian Tugas untuk hal yang dibahas di sini, ikuti dokumen ini.
+Diselaraskan bersama berdasarkan konsep utama **Tense Quest — Expo Edition (v2.0)** ([GDD_Tense_Quest_Expo_Edition.md](GDD_Tense_Quest_Expo_Edition.md)). Dokumen ini menggantikan draf PRD/GDD lama yang sempat menyimpang ke konsep 16 tense / *side-view* / panggung pidato.
 
-## 1. Isi "satu misi utuh" (target 8 Desember)
+---
 
-Satu misi Present: **Simple Present**.
+## 1. Cakupan Dunia & Cerita Inti
 
-**Termasuk:**
+1. **Cerita Chronos Core:** Inti waktu (**Chronos Core**) pecah menjadi **4 Time Crystals**. Dipandu **Professor Oliver**, pemain menjelajahi lini waktu yang rusak untuk memulihkan anomali, mengalahkan penjaga **Time Wizard**, dan mengumpulkan kristal waktu.
+2. **Cakupan Expo (2 Dunia Aktif + 2 Dunia Terkunci):**
+   - **Present World (Aktif):** *Simple Present*, *Present Continuous*, *Present Perfect*, *Present Perfect Continuous* → Hadiah: **Present Crystal**.
+   - **Past World (Aktif):** *Simple Past*, *Past Continuous*, *Past Perfect*, *Past Perfect Continuous* → Hadiah: **Past Crystal**.
+   - **Future World & Lost Timeline (Terkunci di Peta Waktu):** Ditampilkan secara sengaja dengan siluet khas, ikon gembok, dan pesan bahwa petualangan berlanjut di pembaruan berikutnya.
 
-- Satu layar dunia, karakter berjalan (WASD/panah), interaksi NPC (E)
-- Kartu singkat kapan tense dipakai
-- Percakapan 6 soal berurutan di panel soal
-- Pilihan jawaban diacak, tombol bantuan, penjelasan saat salah
-- 5 nyawa; kesalahan kelima mengulang dari soal 1 dengan 5 nyawa
-- Jawaban benar keenam menukar gambar di dunia, lalu layar menang
-- Soal dimuat dari data dengan pengecekan otomatis
-- Build dicoba di PC Windows kedua dalam keadaan offline
+---
 
-**Tidak termasuk (dikerjakan 9–18 Desember):** boss, EXP, level, peta dunia, autosave, menu utama lengkap, laporan, log belajar, pengaturan, credits, tutorial, sinopsis.
+## 2. Mode Permainan di Menu Utama
 
-Semua visual memakai placeholder bawaan Unity, tanpa audio.
-Soal memakai data **DUMMY** sampai soal asli dari Julfikar tersedia.
+Agar cocok untuk pengunjung pameran (waktu coba singkat) **sekaligus** memenuhi kebutuhan evaluasi akademik:
 
-## 2. Pilihan jawaban
+- **Expo Showcase Mode (5–7 menit):** Lewati Pre-Test/Post-Test → sinopsis singkat 20 detik → misi pilihan Present & Past → duel *Time Wizard Move & Change* → penutup Chronos Core. Dilengkapi tombol **`F5` Quick Reset** ke menu utama untuk pergantian pengunjung booth.
+- **Full Campaign Mode (25–35 menit):** *Chronos Calibration* (**8 soal Pre-Test**) → 4 Misi Present + Boss Wizard Present → 4 Misi Past + Boss Archmage Past → *Final Calibration* (**8 soal Post-Test**) → **Mastery Report Card** (perbandingan skor awal vs. akhir per tense + log `.csv` lokal anonim).
 
-- 3 pilihan per soal: 1 benar, 2 salah. Berlaku juga untuk boss.
-- Pilihan salah memakai tense atau bentuk yang sering tertukar.
-- Pengecekan konten **menolak** soal yang jumlah pilihannya bukan 3, atau jawaban benarnya bukan tepat 1.
+---
 
-## 3. Pengacakan
+## 3. Kamera, Eksplorasi, dan Alur Satu Misi
 
-- Urutan pilihan diacak setiap kali soal dimunculkan di awal percobaan.
-- Diacak lagi setelah jawaban salah (sesudah penjelasan ditutup).
-- Membuka atau menutup bantuan **tidak** mengacak ulang.
-- Urutan soal **tidak pernah** diacak.
+1. **Kamera 2D Top-Down:** Perspektif atas-bawah (*orthographic top-down*), gerak **WASD / Tombol Panah** ke segala arah (X dan Y) memakai `Rigidbody2D` dan `Collider2D`. Satu dunia terdiri dari 1 scene ringkas (`40 × 30` tile) berisi **4 Zona Mikro Anomali** + **1 Altar Kristal** di tengah.
+2. **Urutan Misi Anomali:**
+   - **Investigasi 2 Petunjuk (`E`):** Pemain memeriksa 2 objek bukti di sekitar NPC (mis. papan jadwal atau jejak kejadian) agar konteks waktu terlihat jelas sebelum menjawab.
+   - **Dialog NPC (`[EN / ID]`):** Dialog cerita berbahasa Inggris sederhana (A2–B1) dengan tombol **terjemahan bahasa Indonesia (`[ID]`)** satu klik agar kosakata cerita tidak menghambat pemahaman grammar.
+   - **Kartu Chronos Tuner:** Satu layar ringkas berisi **Garis Waktu Visual (`PAST ──●──► NOW ──► FUTURE`)**, penjelasan singkat bahasa Indonesia, dan pola `[+]` `[-]` `[?]`.
+   - **3 Soal Kontekstual per Misi:** Menggabungkan **Pilihan Ganda** (pengecoh berupa perbandingan *tense* yang nyata, bukan jebakan `-ing` tanpa *to be*) dan **Susun Kata / Word-Crystal Slots** (klik kepingan kata kerja ke slot kalimat).
+   - **Bantuan & Umpan Balik Ramah Belajar:** Tombol **Bantuan** tersedia kapan saja tanpa penalti. Jawaban salah menampilkan alasan singkat berbahasa Indonesia lalu mengizinkan pemain mencoba lagi soal tersebut **tanpa me-reset misi kembali ke soal 1**.
+   - **Pemulihan Dunia (*Before → After*):** Saat ke-3 soal selesai, efek gangguan (*glitch*/warna pudar) hilang, objek/NPC kembali normal, **Timeline Stability** dunia naik `+25%`, dan kartu referensi **Chronos Codex (`Tab`)** untuk tense tersebut terbuka.
 
-## 4. Arsitektur: Model-View-Presenter (MVP)
+---
 
-Diputuskan Bunga, 1 Desember 2026. MVP menjadi arsitektur resmi proyek, dengan rujukan Unity.
-MVP adalah **pola desain yang diakui**, bukan standar formal seperti ISO.
+## 4. Mekanik Boss Akhir Dunia: Duel Time Wizard "Move & Change"
 
-| Lapisan MVP | Perannya menurut Unity | Bagian di Tense Quest |
-|---|---|---|
-| **Model** | Menyimpan data, tanpa menjalankan logika gameplay | Data dunia dan soal, progres, isi file save, log belajar |
-| **View** | Menampilkan data di layar dan menangani input pemain | Layar dunia, dialog, panel soal, panggung pidato |
-| **Presenter** | Perantara: mengambil data untuk View dan mengubah Model sesuai input | Mesin aturan: jawaban, nyawa, ulang, menang, kalah |
+Saat **Timeline Stability** sebuah dunia mencapai **100%** (4 misi selesai), Altar Kristal memanggil **Time Wizard** penjaga dunia tersebut:
 
-Aturan penerapannya ada di [arsitektur.md](arsitektur.md).
+1. **Aturan "Move & Change" (Adaptasi Metode *English Cafe*):**
+   - Wizard menampilkan **satu kalimat dasar kata kerja aksi (*action verb*)** beserta informasi tense dan polanya (mis. `"I speak English."` — *Simple Present `[+]`*).
+   - Wizard menembakkan perintah berantai pada kalimat yang **sama**:
+     - ⚡ **MOVE:** Pindahkan kalimat ke *tense* lain dengan pola tetap (mis. ke *Present Continuous `[+]`* → `"I am speaking English."`).
+     - 🔄 **CHANGE:** Ubah pola kalimat ke **Positif `[+]`**, **Negatif `[-]`**, atau **Interogatif `[?]`** (mis. ke `[-]` → `"I am not speaking English."`, lalu ke `[?]` → `"Am I speaking English?"`).
+     - 🌟 **MOVE + CHANGE:** Ubah *tense* sekaligus polanya dalam satu giliran (khusus klimaks).
+2. **Input Klik Word Runes (Tanpa Ketik Keyboard):**
+   - Pemain menyusun kalimat balasan dengan mengklik **7–9 kepingan kata (*Word Runes*)** di bagian bawah layar lalu menekan **CAST**. Ini mencegah bug salah ketik, huruf besar/kecil, atau singkatan (`I'm` vs `I am`), sekaligus melatih pembalikan posisi kata bantu pada kalimat tanya `[?]`.
+3. **Anti-Macet (Penyelamatan Professor Oliver) & Spell Combo:**
+   - Pemain mendapat **2 kesempatan** di tiap langkah (dan boleh membuka **Chronos Codex** lewat `Tab`).
+   - Jawaban benar beruntun pada percobaan pertama meningkatkan **Spell Combo (`2x`, `3x`, `4x`, `5x`)**.
+   - Bila pemain keliru **2 kali** di satu langkah, **Professor Oliver menstabilkan mantra**, menampilkan kalimat yang benar beserta alasan 1 baris bahasa Indonesia, **mengunci kalimat benar tersebut ke papan**, dan duel berlanjut ke langkah berikutnya sehingga rantai soal tidak pernah macet.
+4. **Dua Pertarungan Boss di Expo Edition:**
+   - **Akhir Present World — Lyra, Wizard of the Present (5 Langkah):** Menguji 4 *Present Tenses* + pola `[+]/[-]/[?]` → Hadiah: **Present Crystal**.
+   - **Akhir Past World — Malakor, The Chronos Archmage (8 Langkah, 2 Fase):** Fase 1 (4 langkah *Past Tenses*), Fase 2 (4 langkah *Cross-Timeline* lintas *Present ↔ Past*) → Hadiah: **Past Crystal** & penutup Expo Edition.
 
-## Catatan lain
+---
 
-- **Format konten:** soal diisi di spreadsheet, lalu disimpan sebagai CSV untuk dibaca game.
-- **Tim pengerjaan:** issue dikerjakan Julfikar dan Bunga, keduanya setingkat junior. Hanya Bunga yang me-review dan merge.
-- **Akun GitHub:** repository berada di akun `EzaHrd`.
+## 5. Arsitektur Kode & Data Konten
+
+1. **Arsitektur MVP (`TenseQuest.Core` & `TenseQuest.View`):** Dipertahankan! Semua aturan misi, skor, dan validasi token *Move & Change* berada di C# murni (`Model` + `Presenter` di dalam `TenseQuest.Core`) sehingga mudah dites otomatis lewat EditMode Test Runner. Komponen Unity (`MonoBehaviour`, gerak *top-down*, panel UI, animasi) berada di `TenseQuest.View`.
+2. **Data Berbasis CSV di `StreamingAssets/`:** Semua teks dunia, petunjuk anomali, kartu *Chronos Tuner*, soal misi, rantai *Wizard Move & Change*, serta soal Pre/Post-Test dibaca dari file CSV UTF-8 yang ditulis di Google Sheets (lihat [format-konten.md](format-konten.md)).
+3. **Target Sprint 1 (8 Desember 2026):** Satu misi **Simple Present (`PRESENT_M1`)** berjalan utuh secara *top-down* dari jalan ke zona anomali → periksa 2 petunjuk → dialog NPC `[EN/ID]` → kartu *Chronos Tuner* → 3 soal → dunia berubah (*Before → After*) → build `.exe` diuji offline.
