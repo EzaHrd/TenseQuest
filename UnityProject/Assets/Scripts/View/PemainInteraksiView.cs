@@ -1,0 +1,83 @@
+using System;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace TenseQuest.View
+{
+    // Mencari objek terdekat, menampilkan "Tekan E", dan meneruskan tombol E.
+    [RequireComponent(typeof(TopDownPlayerView))]
+    public class PemainInteraksiView : MonoBehaviour
+    {
+        [SerializeField] private InteractableView[] objek;
+        [SerializeField] private float jarakMaksimum = 1.2f;
+
+        private TopDownPlayerView gerak;
+        private InputAction aksi;
+        private InteractableView terdekat;
+
+        public event Action<InteractableView> Dipilih;
+
+        private void Awake()
+        {
+            gerak = GetComponent<TopDownPlayerView>();
+            aksi = InputSystem.actions.FindAction("Player/Interact", true);
+        }
+
+        private void OnEnable()
+        {
+            aksi.Enable();
+        }
+
+        private void OnDisable()
+        {
+            Pilih(null);
+        }
+
+        private void Update()
+        {
+            // Saat panel terbuka gerak terkunci: tidak ada tanda dan E diabaikan.
+            Pilih(gerak.GerakTerkunci ? null : CariTerdekat());
+
+            if (terdekat != null && aksi.WasPressedThisFrame())
+            {
+                Dipilih?.Invoke(terdekat);
+            }
+        }
+
+        private InteractableView CariTerdekat()
+        {
+            InteractableView hasil = null;
+            float jarakTerbaik = jarakMaksimum;
+            foreach (InteractableView o in objek)
+            {
+                float jarak = o.JarakDari(transform.position);
+                if (jarak <= jarakTerbaik)
+                {
+                    jarakTerbaik = jarak;
+                    hasil = o;
+                }
+            }
+
+            return hasil;
+        }
+
+        private void Pilih(InteractableView baru)
+        {
+            if (baru == terdekat)
+            {
+                return;
+            }
+
+            if (terdekat != null)
+            {
+                terdekat.TampilkanTanda(false);
+            }
+
+            terdekat = baru;
+            if (terdekat != null)
+            {
+                terdekat.TampilkanTanda(true);
+            }
+        }
+    }
+}
