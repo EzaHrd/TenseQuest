@@ -25,6 +25,8 @@ namespace TenseQuest.Data
             "simple_past_future", "past_future_continuous", "past_future_perfect", "past_future_perfect_continuous"
         };
 
+        private static readonly HashSet<string> KodeDunia = new HashSet<string> { "PRESENT", "PAST", "FUTURE", "LOST" };
+
         private const string HeaderDunia = "id_dunia,urutan,nama_dunia,status_expo,nama_kristal,pesan_terkunci";
         private const string HeaderMisi = "id_misi,id_dunia,urutan,tense,zona,npc,dialog_en,dialog_id,petunjuk_1,petunjuk_2,judul_kartu,garis_waktu,penjelasan_id,rumus_positif,rumus_negatif,rumus_tanya";
         private const string HeaderSoal = "id_soal,id_misi,urutan,tipe_soal,tense,kalimat_soal,opsi_atau_token,jawaban_benar,bantuan_id,penjelasan_id";
@@ -65,6 +67,11 @@ namespace TenseQuest.Data
             foreach (Baris b in t.Baris)
             {
                 b.Unik("id_dunia", ids);
+                if (b["id_dunia"].Length > 0 && !KodeDunia.Contains(b["id_dunia"]))
+                {
+                    b.Galat("id_dunia harus PRESENT, PAST, FUTURE, atau LOST");
+                }
+
                 string status = b["status_expo"];
                 if (status != "playable" && status != "locked")
                 {
@@ -349,7 +356,8 @@ namespace TenseQuest.Data
 
                 // FileShare.ReadWrite: tetap terbaca walau file sedang dibuka program lain.
                 using (var aliran = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
-                using (var pembaca = new StreamReader(aliran, new UTF8Encoding(false, true)))
+                // false: jangan menebak encoding dari BOM, supaya UTF-16 ditolak.
+                using (var pembaca = new StreamReader(aliran, new UTF8Encoding(false, true), false))
                 {
                     baris = PembacaCsv.Urai(pembaca.ReadToEnd());
                 }
