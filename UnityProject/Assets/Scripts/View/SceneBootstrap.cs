@@ -3,6 +3,8 @@ using TenseQuest.Data;
 using TenseQuest.Model;
 using TenseQuest.Presenter;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 namespace TenseQuest.View
 {
@@ -12,6 +14,8 @@ namespace TenseQuest.View
         [SerializeField] private string idMisi = "PRESENT_M1";
         [SerializeField] private AnomalyZoneView tampilan;
         [SerializeField] private PemainInteraksiView interaksi;
+
+        private MissionPresenter presenter;
 
         private void Start()
         {
@@ -30,7 +34,7 @@ namespace TenseQuest.View
 
             List<SoalData> daftarSoal = hasil.Konten.SoalUntukMisi(idMisi);
             var progresDunia = new WorldProgressModel();
-            var presenter = new MissionPresenter(tampilan, new MissionModel(misi, daftarSoal), progres: progresDunia);
+            presenter = new MissionPresenter(tampilan, new MissionModel(misi, daftarSoal), progres: progresDunia);
 
             tampilan.TombolTutupDitekan += presenter.Tutup;
             tampilan.TombolBahasaDitekan += presenter.GantiBahasa;
@@ -58,6 +62,43 @@ namespace TenseQuest.View
 
             presenter.SinkronkanAwal();
             Debug.Log("Misi dimuat: " + misi.IdMisi);
+        }
+
+        private void Update()
+        {
+            Keyboard papanKetik = Keyboard.current;
+            if (papanKetik == null)
+            {
+                return;
+            }
+
+            if (papanKetik.escapeKey.wasPressedThisFrame)
+            {
+                if (presenter != null && presenter.PanelTerbuka)
+                {
+                    presenter.Tutup();
+                }
+                else
+                {
+                    Application.Quit();
+                }
+            }
+            else if (papanKetik.f5Key.wasPressedThisFrame)
+            {
+                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            }
+            else if (papanKetik.f11Key.wasPressedThisFrame)
+            {
+                if (Screen.fullScreen)
+                {
+                    Screen.SetResolution(1366, 768, FullScreenMode.Windowed);
+                }
+                else
+                {
+                    Resolution asli = Screen.currentResolution;
+                    Screen.SetResolution(asli.width, asli.height, FullScreenMode.FullScreenWindow);
+                }
+            }
         }
     }
 }
