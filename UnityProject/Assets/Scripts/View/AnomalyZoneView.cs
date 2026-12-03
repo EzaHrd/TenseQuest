@@ -1,34 +1,77 @@
 using System;
+using System.Collections.Generic;
 using TenseQuest.Model;
 using TenseQuest.Presenter;
 using UnityEngine;
 
 namespace TenseQuest.View
 {
-    // Menampilkan panel petunjuk, dialog, dan kartu. Tidak berisi aturan game.
+    // Menampilkan panel petunjuk, dialog, kartu Chronos Tuner, dan 3 soal misi. Tidak berisi aturan game.
     public class AnomalyZoneView : MonoBehaviour, IMissionView
     {
         [SerializeField] private PanelTeksView panelPesan;
         [SerializeField] private PanelTeksView panelDialog;
         [SerializeField] private ChronosTunerView kartu;
+        [SerializeField] private PanelSoalView panelSoal;
         [SerializeField] private TopDownPlayerView pemain;
 
         public event Action TombolTutupDitekan;
         public event Action TombolBahasaDitekan;
         public event Action TombolLanjutDitekan;
         public event Action TombolMulaiDitekan;
+        public event Action TombolBantuanDitekan;
+        public event Action<int> OpsiSoalDipilih;
+        public event Action<int> KepinganKataDiklik;
+        public event Action<int> SlotKataDiklik;
+        public event Action TombolResetSusunDitekan;
+        public event Action TombolKirimSusunDitekan;
 
         public PanelTeksView PanelPesan => panelPesan;
         public PanelTeksView PanelDialog => panelDialog;
         public ChronosTunerView Kartu => kartu;
+        public PanelSoalView PanelSoal => panelSoal;
 
         private void Awake()
         {
-            panelPesan.TombolUtama.onClick.AddListener(() => TombolTutupDitekan?.Invoke());
-            panelDialog.TombolUtama.onClick.AddListener(() => TombolTutupDitekan?.Invoke());
-            panelDialog.TombolKedua.onClick.AddListener(() => TombolBahasaDitekan?.Invoke());
-            panelDialog.TombolLanjut.onClick.AddListener(() => TombolLanjutDitekan?.Invoke());
-            kartu.TombolMulai.onClick.AddListener(() => TombolMulaiDitekan?.Invoke());
+            if (panelPesan != null && panelPesan.TombolUtama != null)
+            {
+                panelPesan.TombolUtama.onClick.AddListener(() => TombolTutupDitekan?.Invoke());
+            }
+
+            if (panelDialog != null)
+            {
+                if (panelDialog.TombolUtama != null)
+                {
+                    panelDialog.TombolUtama.onClick.AddListener(() => TombolTutupDitekan?.Invoke());
+                }
+
+                if (panelDialog.TombolKedua != null)
+                {
+                    panelDialog.TombolKedua.onClick.AddListener(() => TombolBahasaDitekan?.Invoke());
+                }
+
+                if (panelDialog.TombolLanjut != null)
+                {
+                    panelDialog.TombolLanjut.onClick.AddListener(() => TombolLanjutDitekan?.Invoke());
+                }
+            }
+
+            if (kartu != null && kartu.TombolMulai != null)
+            {
+                kartu.TombolMulai.onClick.AddListener(() => TombolMulaiDitekan?.Invoke());
+            }
+
+            if (panelSoal != null)
+            {
+                panelSoal.TombolTutupDitekan += () => TombolTutupDitekan?.Invoke();
+                panelSoal.TombolBantuanDitekan += () => TombolBantuanDitekan?.Invoke();
+                panelSoal.OpsiDipilih += indeks => OpsiSoalDipilih?.Invoke(indeks);
+                panelSoal.KepinganKataDiklik += indeks => KepinganKataDiklik?.Invoke(indeks);
+                panelSoal.SlotKataDiklik += indeks => SlotKataDiklik?.Invoke(indeks);
+                panelSoal.TombolResetSusunDitekan += () => TombolResetSusunDitekan?.Invoke();
+                panelSoal.TombolKirimSusunDitekan += () => TombolKirimSusunDitekan?.Invoke();
+            }
+
             TutupPanel();
         }
 
@@ -50,21 +93,82 @@ namespace TenseQuest.View
         public void TampilkanKartu(MisiData misi)
         {
             panelDialog.Sembunyikan();
+            if (panelSoal != null)
+            {
+                panelSoal.Sembunyikan();
+            }
+
             kartu.Tampilkan(misi);
         }
 
-        // Pengganti sementara sampai soal dibuat di T06.
-        public void TampilkanSoalSementara(int nomor, int total)
+        public void TampilkanSoal(SoalData soal, int nomor, int total, IReadOnlyList<string> opsiTampil)
         {
             kartu.Sembunyikan();
-            panelPesan.Tampilkan($"Soal {nomor} dari {total}", "Soal belum tersedia (menunggu T06).");
+            panelPesan.Sembunyikan();
+            if (panelSoal != null)
+            {
+                panelSoal.TampilkanSoal(soal, nomor, total, opsiTampil);
+            }
+        }
+
+        public void PerbaruiSusunKata(IReadOnlyList<string> opsiTampil, IReadOnlyList<int> indeksTerpilih)
+        {
+            if (panelSoal != null)
+            {
+                panelSoal.PerbaruiSusunKata(opsiTampil, indeksTerpilih);
+            }
+        }
+
+        public void TampilkanBantuan(string teksBantuan)
+        {
+            if (panelSoal != null)
+            {
+                panelSoal.TampilkanBantuan(teksBantuan);
+            }
+        }
+
+        public void TampilkanUmpanBalikSalah(string penjelasanId)
+        {
+            if (panelSoal != null)
+            {
+                panelSoal.TampilkanUmpanBalikSalah(penjelasanId);
+            }
+        }
+
+        public void TampilkanMisiSelesai(MisiData misi)
+        {
+            if (panelSoal != null)
+            {
+                panelSoal.Sembunyikan();
+            }
+
+            kartu.Sembunyikan();
+            panelPesan.Tampilkan(
+                "Anomali Berhasil Distabilkan!",
+                $"Ketiga soal di {misi.Zona} berhasil diselesaikan! Zona waktu ini kini stabil.");
         }
 
         public void TutupPanel()
         {
-            panelPesan.Sembunyikan();
-            panelDialog.Sembunyikan();
-            kartu.Sembunyikan();
+            if (panelPesan != null)
+            {
+                panelPesan.Sembunyikan();
+            }
+
+            if (panelDialog != null)
+            {
+                panelDialog.Sembunyikan();
+            }
+
+            if (kartu != null)
+            {
+                kartu.Sembunyikan();
+            }
+
+            if (panelSoal != null)
+            {
+                panelSoal.Sembunyikan();
+            }
         }
 
         public void KunciGerak(bool terkunci)

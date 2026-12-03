@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using NUnit.Framework;
 using TenseQuest.Model;
 using TenseQuest.Presenter;
@@ -18,6 +20,20 @@ namespace TenseQuest.Tests
             public int JumlahDialog;
             public int JumlahTutup;
 
+            public MisiData Kartu;
+            public int JumlahKartu;
+
+            public SoalData SoalTampil;
+            public int NomorSoal;
+            public int TotalSoal;
+            public List<string> OpsiTampil = new List<string>();
+            public List<int> IndeksTerpilih = new List<int>();
+            public string BantuanTampil;
+            public string UmpanBalikSalah;
+            public int JumlahUmpanBalikSalah;
+            public MisiData MisiSelesaiData;
+            public int JumlahMisiSelesai;
+
             public void TampilkanPetunjuk(string teks, int terkumpul, int total)
             {
                 Petunjuk = teks;
@@ -33,21 +49,41 @@ namespace TenseQuest.Tests
                 JumlahDialog++;
             }
 
-            public MisiData Kartu;
-            public int JumlahKartu;
-            public int NomorSoal;
-            public int TotalSoal;
-
             public void TampilkanKartu(MisiData misi)
             {
                 Kartu = misi;
                 JumlahKartu++;
             }
 
-            public void TampilkanSoalSementara(int nomor, int total)
+            public void TampilkanSoal(SoalData soal, int nomor, int total, IReadOnlyList<string> opsiTampil)
             {
+                SoalTampil = soal;
                 NomorSoal = nomor;
                 TotalSoal = total;
+                OpsiTampil = new List<string>(opsiTampil);
+                IndeksTerpilih.Clear();
+                BantuanTampil = null;
+                UmpanBalikSalah = null;
+            }
+
+            public void PerbaruiSusunKata(IReadOnlyList<string> opsiTampil, IReadOnlyList<int> indeksTerpilih)
+            {
+                OpsiTampil = new List<string>(opsiTampil);
+                IndeksTerpilih = new List<int>(indeksTerpilih);
+            }
+
+            public void TampilkanBantuan(string teksBantuan) => BantuanTampil = teksBantuan;
+
+            public void TampilkanUmpanBalikSalah(string penjelasanId)
+            {
+                UmpanBalikSalah = penjelasanId;
+                JumlahUmpanBalikSalah++;
+            }
+
+            public void TampilkanMisiSelesai(MisiData misi)
+            {
+                MisiSelesaiData = misi;
+                JumlahMisiSelesai++;
             }
 
             public void TutupPanel() => JumlahTutup++;
@@ -56,22 +92,70 @@ namespace TenseQuest.Tests
         }
 
         private FakeMissionView view;
+        private MisiData misiContoh;
+        private List<SoalData> tigaSoalContoh;
         private MissionPresenter presenter;
 
         [SetUp]
         public void Siapkan()
         {
             view = new FakeMissionView();
-            var misi = new MisiData
+            misiContoh = new MisiData
             {
                 IdMisi = "PRESENT_M1",
+                Zona = "Clockmaker's Workshop",
                 Npc = "Master Hendra",
                 DialogEn = "Hello",
                 DialogId = "Halo",
                 Petunjuk1 = "papan",
                 Petunjuk2 = "lonceng"
             };
-            presenter = new MissionPresenter(view, new MissionModel(misi));
+
+            tigaSoalContoh = new List<SoalData>
+            {
+                new SoalData
+                {
+                    IdSoal = "PRESENT_M1_Q1",
+                    IdMisi = "PRESENT_M1",
+                    Urutan = 1,
+                    Tipe = TipeSoal.PilihanGanda,
+                    Tense = "simple_present",
+                    KalimatSoal = "Master Hendra ___ the workshop at 7:00 AM.",
+                    OpsiAtauToken = new[] { "opens", "is opening", "opened", "has opened" },
+                    JawabanBenar = "opens",
+                    BantuanId = "Perhatikan jadwal rutin harian.",
+                    PenjelasanId = "Jadwal tetap memakai Simple Present (opens)."
+                },
+                new SoalData
+                {
+                    IdSoal = "PRESENT_M1_Q2",
+                    IdMisi = "PRESENT_M1",
+                    Urutan = 2,
+                    Tipe = TipeSoal.PilihanGanda,
+                    Tense = "simple_present",
+                    KalimatSoal = "The workshop ___ on Mondays.",
+                    OpsiAtauToken = new[] { "does not open", "is not opening", "did not open" },
+                    JawabanBenar = "does not open",
+                    BantuanId = "Perhatikan kata on Mondays.",
+                    PenjelasanId = "Kalimat negatif tunggal memakai does not open."
+                },
+                new SoalData
+                {
+                    IdSoal = "PRESENT_M1_Q3",
+                    IdMisi = "PRESENT_M1",
+                    Urutan = 3,
+                    Tipe = TipeSoal.SusunKata,
+                    Tense = "simple_present",
+                    KalimatSoal = "___ every hour?",
+                    OpsiAtauToken = new[] { "Does", "Do", "Is", "the town bell", "ring", "ringing" },
+                    JawabanBenar = "Does the town bell ring",
+                    BantuanId = "Letakkan kata bantu Does di depan subjek.",
+                    PenjelasanId = "Pola tanya tunggal: Does + the town bell + ring."
+                }
+            };
+
+            // Seed tetap agar pengacakan deterministik di unit test.
+            presenter = new MissionPresenter(view, new MissionModel(misiContoh, tigaSoalContoh), new Random(7));
         }
 
         private void KumpulkanDuaPetunjuk()
@@ -80,6 +164,26 @@ namespace TenseQuest.Tests
             presenter.Tutup();
             presenter.PeriksaPetunjuk(1);
             presenter.Tutup();
+        }
+
+        private void BukaDialog()
+        {
+            KumpulkanDuaPetunjuk();
+            presenter.BicaraDenganNpc();
+        }
+
+        private void MasukKeSoalPertama()
+        {
+            BukaDialog();
+            presenter.LanjutDariDialog();
+            presenter.MulaiStabilisasi();
+        }
+
+        private int CariIndeksOpsi(string teks)
+        {
+            int indeks = view.OpsiTampil.IndexOf(teks);
+            Assert.GreaterOrEqual(indeks, 0, $"Opsi '{teks}' tidak ditemukan di OpsiTampil.");
+            return indeks;
         }
 
         [Test]
@@ -177,12 +281,6 @@ namespace TenseQuest.Tests
             Assert.IsFalse(presenter.PanelTerbuka);
         }
 
-        private void BukaDialog()
-        {
-            KumpulkanDuaPetunjuk();
-            presenter.BicaraDenganNpc();
-        }
-
         [Test]
         public void LanjutDariDialog_MenampilkanKartuDanTetapTerkunci()
         {
@@ -205,14 +303,15 @@ namespace TenseQuest.Tests
         }
 
         [Test]
-        public void MulaiStabilisasi_MasukSoalSatuDariTiga()
+        public void MulaiStabilisasi_MasukSoalSatuDariTiga_DanMengacakOpsi()
         {
-            BukaDialog();
-            presenter.LanjutDariDialog();
-            presenter.MulaiStabilisasi();
+            MasukKeSoalPertama();
 
             Assert.AreEqual(1, view.NomorSoal);
             Assert.AreEqual(3, view.TotalSoal);
+            Assert.AreEqual("PRESENT_M1_Q1", view.SoalTampil.IdSoal);
+            CollectionAssert.AreEquivalent(tigaSoalContoh[0].OpsiAtauToken, view.OpsiTampil);
+            CollectionAssert.AreNotEqual(tigaSoalContoh[0].OpsiAtauToken, view.OpsiTampil);
             Assert.IsTrue(view.Terkunci);
 
             presenter.Tutup();
@@ -248,6 +347,106 @@ namespace TenseQuest.Tests
         public void IndeksPetunjukSalah_Melempar()
         {
             Assert.Throws<ArgumentOutOfRangeException>(() => presenter.PeriksaPetunjuk(2));
+        }
+
+        [Test]
+        public void MintaBantuan_MenampilkanBantuanId_TanpaMengacakUlangPilihan()
+        {
+            MasukKeSoalPertama();
+            string[] urutanSebelum = view.OpsiTampil.ToArray();
+
+            presenter.MintaBantuan();
+
+            Assert.AreEqual("Perhatikan jadwal rutin harian.", view.BantuanTampil);
+            CollectionAssert.AreEqual(urutanSebelum, view.OpsiTampil);
+        }
+
+        [Test]
+        public void PilihanGandaSalah_MenampilkanPenjelasanId_TanpaResetKeSoalSatu()
+        {
+            MasukKeSoalPertama();
+            presenter.PilihOpsi(CariIndeksOpsi("opens"));
+
+            // Sekarang berada di Soal 2 dari 3.
+            Assert.AreEqual(2, view.NomorSoal);
+            string[] urutanSoalDua = view.OpsiTampil.ToArray();
+
+            presenter.PilihOpsi(CariIndeksOpsi("did not open"));
+
+            Assert.AreEqual("Kalimat negatif tunggal memakai does not open.", view.UmpanBalikSalah);
+            Assert.AreEqual(2, view.NomorSoal);
+            CollectionAssert.AreEqual(urutanSoalDua, view.OpsiTampil);
+
+            // Coba ulang soal 2 dengan jawaban benar -> lanjut ke soal 3.
+            presenter.PilihOpsi(CariIndeksOpsi("does not open"));
+            Assert.AreEqual(3, view.NomorSoal);
+            Assert.AreEqual(TipeSoal.SusunKata, view.SoalTampil.Tipe);
+        }
+
+        [Test]
+        public void SusunKata_KlikKepinganMasukKeluarSlot_DanMenyelesaikanMisi()
+        {
+            MasukKeSoalPertama();
+            presenter.PilihOpsi(CariIndeksOpsi("opens"));
+            presenter.PilihOpsi(CariIndeksOpsi("does not open"));
+
+            Assert.AreEqual(3, view.NomorSoal);
+            string[] urutanToken = view.OpsiTampil.ToArray();
+
+            int idxDoes = CariIndeksOpsi("Does");
+            int idxDo = CariIndeksOpsi("Do");
+            int idxBell = CariIndeksOpsi("the town bell");
+            int idxRing = CariIndeksOpsi("ring");
+
+            // Klik masuk lalu klik ulang di bank untuk keluar slot.
+            presenter.KlikKepinganKata(idxDo);
+            Assert.AreEqual(1, view.IndeksTerpilih.Count);
+            presenter.KlikKepinganKata(idxDo);
+            Assert.AreEqual(0, view.IndeksTerpilih.Count);
+
+            // Susun urutan salah terlebih dahulu -> tampil penjelasan_id tanpa reset ke soal 1.
+            presenter.KlikKepinganKata(idxBell);
+            presenter.KlikKepinganKata(idxDoes);
+            presenter.KirimSusunKata();
+
+            Assert.AreEqual("Pola tanya tunggal: Does + the town bell + ring.", view.UmpanBalikSalah);
+            Assert.AreEqual(3, view.NomorSoal);
+            CollectionAssert.AreEqual(urutanToken, view.OpsiTampil);
+            Assert.IsFalse(presenter.MisiSelesai);
+
+            // Lepas slot pertama langsung dari tray slot, lalu reset dan susun kalimat yang benar.
+            presenter.LepasSlotKata(0);
+            Assert.AreEqual(1, view.IndeksTerpilih.Count);
+            presenter.ResetSusunKata();
+            Assert.AreEqual(0, view.IndeksTerpilih.Count);
+
+            presenter.KlikKepinganKata(idxDoes);
+            presenter.KlikKepinganKata(idxBell);
+            presenter.KlikKepinganKata(idxRing);
+            presenter.KirimSusunKata();
+
+            Assert.IsTrue(presenter.MisiSelesai);
+            Assert.AreEqual(1, view.JumlahMisiSelesai);
+            Assert.AreEqual("PRESENT_M1", view.MisiSelesaiData.IdMisi);
+            Assert.IsTrue(view.Terkunci);
+
+            presenter.Tutup();
+            Assert.IsFalse(view.Terkunci);
+            Assert.IsFalse(presenter.PanelTerbuka);
+        }
+
+        [Test]
+        public void AksiSoal_DenganTipeAtauIndeksTidakSesuai_AmanDanTerlindungi()
+        {
+            MasukKeSoalPertama();
+
+            // Saat soal PilihanGanda aktif, aksi SusunKata diabaikan.
+            presenter.KlikKepinganKata(0);
+            presenter.KirimSusunKata();
+            Assert.AreEqual(1, view.NomorSoal);
+
+            Assert.Throws<ArgumentOutOfRangeException>(() => presenter.PilihOpsi(-1));
+            Assert.Throws<ArgumentOutOfRangeException>(() => presenter.PilihOpsi(99));
         }
     }
 }

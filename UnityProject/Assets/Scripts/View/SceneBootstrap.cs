@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TenseQuest.Data;
 using TenseQuest.Model;
 using TenseQuest.Presenter;
@@ -27,11 +28,20 @@ namespace TenseQuest.View
                 return;
             }
 
-            var presenter = new MissionPresenter(tampilan, new MissionModel(misi));
+            List<SoalData> daftarSoal = hasil.Konten.SoalUntukMisi(idMisi);
+            var presenter = new MissionPresenter(tampilan, new MissionModel(misi, daftarSoal));
+
             tampilan.TombolTutupDitekan += presenter.Tutup;
             tampilan.TombolBahasaDitekan += presenter.GantiBahasa;
             tampilan.TombolLanjutDitekan += presenter.LanjutDariDialog;
             tampilan.TombolMulaiDitekan += presenter.MulaiStabilisasi;
+            tampilan.TombolBantuanDitekan += presenter.MintaBantuan;
+            tampilan.OpsiSoalDipilih += presenter.PilihOpsi;
+            tampilan.KepinganKataDiklik += presenter.KlikKepinganKata;
+            tampilan.SlotKataDiklik += presenter.LepasSlotKata;
+            tampilan.TombolResetSusunDitekan += presenter.ResetSusunKata;
+            tampilan.TombolKirimSusunDitekan += presenter.KirimSusunKata;
+
             interaksi.Dipilih += objek =>
             {
                 if (objek.Jenis == JenisInteraksi.Petunjuk)

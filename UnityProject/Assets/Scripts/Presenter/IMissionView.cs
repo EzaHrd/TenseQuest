@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TenseQuest.Model;
 
 namespace TenseQuest.Presenter
@@ -8,7 +9,11 @@ namespace TenseQuest.Presenter
         void TampilkanPesan(string pesan);
         void TampilkanDialog(string namaNpc, string teks, bool bahasaIndonesia);
         void TampilkanKartu(MisiData misi);
-        void TampilkanSoalSementara(int nomor, int total);
+        void TampilkanSoal(SoalData soal, int nomor, int total, IReadOnlyList<string> opsiTampil);
+        void PerbaruiSusunKata(IReadOnlyList<string> opsiTampil, IReadOnlyList<int> indeksTerpilih);
+        void TampilkanBantuan(string teksBantuan);
+        void TampilkanUmpanBalikSalah(string penjelasanId);
+        void TampilkanMisiSelesai(MisiData misi);
         void TutupPanel();
         void KunciGerak(bool terkunci);
     }
