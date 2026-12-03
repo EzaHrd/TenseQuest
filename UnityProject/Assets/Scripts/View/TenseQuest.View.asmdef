@@ -4,7 +4,8 @@
     "references": [
         "TenseQuest.Core",
         "Unity.InputSystem",
-        "Unity.TextMeshPro"
+        "Unity.TextMeshPro",
+        "UnityEngine.UI"
     ],
     "autoReferenced": true
 }
