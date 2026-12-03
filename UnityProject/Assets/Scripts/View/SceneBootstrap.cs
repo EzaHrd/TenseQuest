@@ -30,6 +30,8 @@ namespace TenseQuest.View
             var presenter = new MissionPresenter(tampilan, new MissionModel(misi));
             tampilan.TombolTutupDitekan += presenter.Tutup;
             tampilan.TombolBahasaDitekan += presenter.GantiBahasa;
+            tampilan.TombolLanjutDitekan += presenter.LanjutDariDialog;
+            tampilan.TombolMulaiDitekan += presenter.MulaiStabilisasi;
             interaksi.Dipilih += objek =>
             {
                 if (objek.Jenis == JenisInteraksi.Petunjuk)
