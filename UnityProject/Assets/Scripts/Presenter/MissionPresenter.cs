@@ -1,27 +1,42 @@
 using System;
+using System.Collections.Generic;
 using TenseQuest.Model;
 
 namespace TenseQuest.Presenter
 {
-    // Aturan misi: 2 petunjuk -> dialog NPC [EN/ID] -> kartu Chronos Tuner -> 3 soal kontekstual -> selesai.
+    // Aturan misi: 2 petunjuk -> dialog NPC [EN/ID] -> kartu Chronos Tuner -> 3 soal -> pemulihan zona (+25% & Codex).
     public class MissionPresenter
     {
         public const string PesanPetunjukBelumLengkap = "Periksa 2 petunjuk dulu.";
+        public const string PesanCodexBelumTerbuka = "Belum ada kartu Chronos Codex yang terbuka. Pulihkan zona anomali terlebih dahulu.";
         public const int JumlahSoal = 3;
 
         private readonly IMissionView view;
         private readonly MissionModel model;
         private readonly Random acak;
+        private readonly WorldProgressModel progres;
 
-        public MissionPresenter(IMissionView view, MissionModel model, Random acak = null)
+        public MissionPresenter(
+            IMissionView view,
+            MissionModel model,
+            Random acak = null,
+            WorldProgressModel progres = null)
         {
             this.view = view ?? throw new ArgumentNullException(nameof(view));
             this.model = model ?? throw new ArgumentNullException(nameof(model));
             this.acak = acak ?? new Random();
+            this.progres = progres ?? new WorldProgressModel();
+
+            if (this.progres.ApakahMisiPulih(model.Misi.IdMisi))
+            {
+                model.MisiSelesai = true;
+            }
         }
 
         public bool PanelTerbuka => model.PanelAktif != PanelMisi.TidakAda;
-        public bool MisiSelesai => model.MisiSelesai;
+        public bool MisiSelesai => model.MisiSelesai || progres.ApakahMisiPulih(model.Misi.IdMisi);
+        public int StabilitasDunia => progres.AmbilStabilitas(KodeDuniaMisi);
+        public IReadOnlyList<MisiData> KartuCodexTerbuka => progres.KartuCodexTerbuka;
 
         public int PetunjukTerkumpul
         {
@@ -40,7 +55,16 @@ namespace TenseQuest.Presenter
             }
         }
 
+        private string KodeDuniaMisi =>
+            string.IsNullOrEmpty(model.Misi.IdDunia) ? "PRESENT" : model.Misi.IdDunia;
+
         private bool PetunjukLengkap => PetunjukTerkumpul == model.PetunjukDiperiksa.Length;
+
+        public void SinkronkanAwal()
+        {
+            view.AturVisualZonaPulih(MisiSelesai);
+            view.PerbaruiHudProgres(StabilitasDunia, KartuCodexTerbuka.Count);
+        }
 
         // indeks 0 = petunjuk_1, 1 = petunjuk_2
         public void PeriksaPetunjuk(int indeks)
@@ -65,6 +89,14 @@ namespace TenseQuest.Presenter
         {
             if (PanelTerbuka)
             {
+                return;
+            }
+
+            // Misi yang sudah pulih tidak diulang dan tidak menambah Timeline Stability dua kali.
+            if (MisiSelesai)
+            {
+                Buka(PanelMisi.Selesai);
+                view.TampilkanMisiSelesai(model.Misi, StabilitasDunia, baruPulih: false);
                 return;
             }
 
@@ -98,14 +130,13 @@ namespace TenseQuest.Presenter
                 return;
             }
 
-            // Gerak tetap terkunci selama kartu terbuka.
             model.PanelAktif = PanelMisi.Kartu;
             view.TampilkanKartu(model.Misi);
         }
 
         public void MulaiStabilisasi()
         {
-            if (model.PanelAktif != PanelMisi.Kartu || model.DaftarSoal.Count == 0)
+            if (model.PanelAktif != PanelMisi.Kartu || model.DaftarSoal.Count == 0 || MisiSelesai)
             {
                 return;
             }
@@ -215,6 +246,31 @@ namespace TenseQuest.Presenter
             PeriksaJawaban(kalimatJawaban, soal);
         }
 
+        public void ToggleCodex()
+        {
+            if (model.PanelAktif == PanelMisi.Codex)
+            {
+                Tutup();
+                return;
+            }
+
+            if (PanelTerbuka)
+            {
+                return;
+            }
+
+            if (KartuCodexTerbuka.Count == 0)
+            {
+                Buka(PanelMisi.Pesan);
+                view.TampilkanPesan(PesanCodexBelumTerbuka);
+                return;
+            }
+
+            model.IndeksCodexAktif = KartuCodexTerbuka.Count - 1;
+            Buka(PanelMisi.Codex);
+            view.TampilkanCodex(KartuCodexTerbuka, model.IndeksCodexAktif);
+        }
+
         public void Tutup()
         {
             if (!PanelTerbuka)
@@ -251,9 +307,12 @@ namespace TenseQuest.Presenter
                     return;
                 }
 
+                bool baruPulih = progres.TandaiMisiPulih(model.Misi);
                 model.MisiSelesai = true;
                 model.PanelAktif = PanelMisi.Selesai;
-                view.TampilkanMisiSelesai(model.Misi);
+                view.AturVisualZonaPulih(true);
+                view.PerbaruiHudProgres(StabilitasDunia, KartuCodexTerbuka.Count);
+                view.TampilkanMisiSelesai(model.Misi, StabilitasDunia, baruPulih);
                 return;
             }
 

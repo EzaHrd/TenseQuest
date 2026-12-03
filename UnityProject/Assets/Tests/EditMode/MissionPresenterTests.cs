@@ -31,8 +31,17 @@ namespace TenseQuest.Tests
             public string BantuanTampil;
             public string UmpanBalikSalah;
             public int JumlahUmpanBalikSalah;
+
             public MisiData MisiSelesaiData;
             public int JumlahMisiSelesai;
+            public int StabilitasSaatSelesai;
+            public bool BaruPulihSaatSelesai;
+
+            public bool VisualZonaPulih;
+            public int HudStabilitas;
+            public int HudJumlahCodex;
+            public IReadOnlyList<MisiData> KartuCodexTampil;
+            public int IndeksCodexTampil = -1;
 
             public void TampilkanPetunjuk(string teks, int terkumpul, int total)
             {
@@ -80,10 +89,26 @@ namespace TenseQuest.Tests
                 JumlahUmpanBalikSalah++;
             }
 
-            public void TampilkanMisiSelesai(MisiData misi)
+            public void TampilkanMisiSelesai(MisiData misi, int stabilitasDunia, bool baruPulih)
             {
                 MisiSelesaiData = misi;
+                StabilitasSaatSelesai = stabilitasDunia;
+                BaruPulihSaatSelesai = baruPulih;
                 JumlahMisiSelesai++;
+            }
+
+            public void AturVisualZonaPulih(bool pulih) => VisualZonaPulih = pulih;
+
+            public void PerbaruiHudProgres(int stabilitasDunia, int jumlahCodexTerbuka)
+            {
+                HudStabilitas = stabilitasDunia;
+                HudJumlahCodex = jumlahCodexTerbuka;
+            }
+
+            public void TampilkanCodex(IReadOnlyList<MisiData> kartuTerbuka, int indeksAktif)
+            {
+                KartuCodexTampil = kartuTerbuka;
+                IndeksCodexTampil = indeksAktif;
             }
 
             public void TutupPanel() => JumlahTutup++;
@@ -94,6 +119,7 @@ namespace TenseQuest.Tests
         private FakeMissionView view;
         private MisiData misiContoh;
         private List<SoalData> tigaSoalContoh;
+        private WorldProgressModel progresDunia;
         private MissionPresenter presenter;
 
         [SetUp]
@@ -103,12 +129,15 @@ namespace TenseQuest.Tests
             misiContoh = new MisiData
             {
                 IdMisi = "PRESENT_M1",
+                IdDunia = "PRESENT",
+                Tense = "simple_present",
                 Zona = "Clockmaker's Workshop",
                 Npc = "Master Hendra",
                 DialogEn = "Hello",
                 DialogId = "Halo",
                 Petunjuk1 = "papan",
-                Petunjuk2 = "lonceng"
+                Petunjuk2 = "lonceng",
+                JudulKartu = "Simple Present"
             };
 
             tigaSoalContoh = new List<SoalData>
@@ -154,8 +183,9 @@ namespace TenseQuest.Tests
                 }
             };
 
-            // Seed tetap agar pengacakan deterministik di unit test.
-            presenter = new MissionPresenter(view, new MissionModel(misiContoh, tigaSoalContoh), new Random(7));
+            progresDunia = new WorldProgressModel();
+            presenter = new MissionPresenter(view, new MissionModel(misiContoh, tigaSoalContoh), new Random(7), progresDunia);
+            presenter.SinkronkanAwal();
         }
 
         private void KumpulkanDuaPetunjuk()
@@ -184,6 +214,17 @@ namespace TenseQuest.Tests
             int indeks = view.OpsiTampil.IndexOf(teks);
             Assert.GreaterOrEqual(indeks, 0, $"Opsi '{teks}' tidak ditemukan di OpsiTampil.");
             return indeks;
+        }
+
+        private void SelesaikanSemuaSoal()
+        {
+            MasukKeSoalPertama();
+            presenter.PilihOpsi(CariIndeksOpsi("opens"));
+            presenter.PilihOpsi(CariIndeksOpsi("does not open"));
+            presenter.KlikKepinganKata(CariIndeksOpsi("Does"));
+            presenter.KlikKepinganKata(CariIndeksOpsi("the town bell"));
+            presenter.KlikKepinganKata(CariIndeksOpsi("ring"));
+            presenter.KirimSusunKata();
         }
 
         [Test]
@@ -367,7 +408,6 @@ namespace TenseQuest.Tests
             MasukKeSoalPertama();
             presenter.PilihOpsi(CariIndeksOpsi("opens"));
 
-            // Sekarang berada di Soal 2 dari 3.
             Assert.AreEqual(2, view.NomorSoal);
             string[] urutanSoalDua = view.OpsiTampil.ToArray();
 
@@ -377,7 +417,6 @@ namespace TenseQuest.Tests
             Assert.AreEqual(2, view.NomorSoal);
             CollectionAssert.AreEqual(urutanSoalDua, view.OpsiTampil);
 
-            // Coba ulang soal 2 dengan jawaban benar -> lanjut ke soal 3.
             presenter.PilihOpsi(CariIndeksOpsi("does not open"));
             Assert.AreEqual(3, view.NomorSoal);
             Assert.AreEqual(TipeSoal.SusunKata, view.SoalTampil.Tipe);
@@ -398,13 +437,11 @@ namespace TenseQuest.Tests
             int idxBell = CariIndeksOpsi("the town bell");
             int idxRing = CariIndeksOpsi("ring");
 
-            // Klik masuk lalu klik ulang di bank untuk keluar slot.
             presenter.KlikKepinganKata(idxDo);
             Assert.AreEqual(1, view.IndeksTerpilih.Count);
             presenter.KlikKepinganKata(idxDo);
             Assert.AreEqual(0, view.IndeksTerpilih.Count);
 
-            // Susun urutan salah terlebih dahulu -> tampil penjelasan_id tanpa reset ke soal 1.
             presenter.KlikKepinganKata(idxBell);
             presenter.KlikKepinganKata(idxDoes);
             presenter.KirimSusunKata();
@@ -414,7 +451,6 @@ namespace TenseQuest.Tests
             CollectionAssert.AreEqual(urutanToken, view.OpsiTampil);
             Assert.IsFalse(presenter.MisiSelesai);
 
-            // Lepas slot pertama langsung dari tray slot, lalu reset dan susun kalimat yang benar.
             presenter.LepasSlotKata(0);
             Assert.AreEqual(1, view.IndeksTerpilih.Count);
             presenter.ResetSusunKata();
@@ -440,13 +476,60 @@ namespace TenseQuest.Tests
         {
             MasukKeSoalPertama();
 
-            // Saat soal PilihanGanda aktif, aksi SusunKata diabaikan.
             presenter.KlikKepinganKata(0);
             presenter.KirimSusunKata();
             Assert.AreEqual(1, view.NomorSoal);
 
             Assert.Throws<ArgumentOutOfRangeException>(() => presenter.PilihOpsi(-1));
             Assert.Throws<ArgumentOutOfRangeException>(() => presenter.PilihOpsi(99));
+        }
+
+        [Test]
+        public void T07_MisiSelesai_MemulihkanVisualMenambahStabilitas25DanMembukaCodex()
+        {
+            Assert.IsFalse(view.VisualZonaPulih);
+            Assert.AreEqual(0, presenter.StabilitasDunia);
+            Assert.AreEqual(0, presenter.KartuCodexTerbuka.Count);
+
+            SelesaikanSemuaSoal();
+
+            Assert.IsTrue(view.VisualZonaPulih);
+            Assert.IsTrue(view.BaruPulihSaatSelesai);
+            Assert.AreEqual(25, presenter.StabilitasDunia);
+            Assert.AreEqual(25, view.HudStabilitas);
+            Assert.AreEqual(1, view.HudJumlahCodex);
+            Assert.IsTrue(progresDunia.ApakahCodexTerbuka("simple_present"));
+
+            presenter.Tutup();
+            Assert.IsTrue(view.VisualZonaPulih);
+
+            // Tekan Tab / tombol Codex -> membuka kartu Simple Present, lalu tekan lagi untuk menutup.
+            presenter.ToggleCodex();
+            Assert.IsTrue(view.Terkunci);
+            Assert.AreEqual(0, view.IndeksCodexTampil);
+            Assert.AreEqual("Simple Present", view.KartuCodexTampil[0].JudulKartu);
+
+            presenter.ToggleCodex();
+            Assert.IsFalse(view.Terkunci);
+        }
+
+        [Test]
+        public void T07_MisiSudahPulih_TidakMenambahStabilitasDuaKali()
+        {
+            SelesaikanSemuaSoal();
+            presenter.Tutup();
+
+            // Bicara lagi dengan NPC setelah misi pulih -> hanya menampilkan status stabil tanpa mengulang soal / +25% lagi.
+            presenter.BicaraDenganNpc();
+            Assert.IsFalse(view.BaruPulihSaatSelesai);
+            Assert.AreEqual(25, presenter.StabilitasDunia);
+            presenter.Tutup();
+
+            // Bahkan jika TandaiMisiPulih dipanggil ulang pada model progres yang sama, stabilitas tetap 25%.
+            bool keduaKali = progresDunia.TandaiMisiPulih(misiContoh);
+            Assert.IsFalse(keduaKali);
+            Assert.AreEqual(25, progresDunia.AmbilStabilitas("PRESENT"));
+            Assert.AreEqual(1, progresDunia.KartuCodexTerbuka.Count);
         }
     }
 }

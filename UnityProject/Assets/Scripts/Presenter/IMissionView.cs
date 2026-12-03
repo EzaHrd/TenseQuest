@@ -13,7 +13,10 @@ namespace TenseQuest.Presenter
         void PerbaruiSusunKata(IReadOnlyList<string> opsiTampil, IReadOnlyList<int> indeksTerpilih);
         void TampilkanBantuan(string teksBantuan);
         void TampilkanUmpanBalikSalah(string penjelasanId);
-        void TampilkanMisiSelesai(MisiData misi);
+        void TampilkanMisiSelesai(MisiData misi, int stabilitasDunia, bool baruPulih);
+        void AturVisualZonaPulih(bool pulih);
+        void PerbaruiHudProgres(int stabilitasDunia, int jumlahCodexTerbuka);
+        void TampilkanCodex(IReadOnlyList<MisiData> kartuTerbuka, int indeksAktif);
         void TutupPanel();
         void KunciGerak(bool terkunci);
     }

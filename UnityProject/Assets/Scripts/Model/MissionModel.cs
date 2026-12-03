@@ -11,7 +11,8 @@ namespace TenseQuest.Model
         Dialog,
         Kartu,
         Soal,
-        Selesai
+        Selesai,
+        Codex
     }
 
     // Keadaan satu misi yang sedang dimainkan. Hanya menyimpan data.
@@ -28,6 +29,7 @@ namespace TenseQuest.Model
         public bool BantuanTerbuka { get; set; }
         public string UmpanBalikSalah { get; set; }
         public bool MisiSelesai { get; set; }
+        public int IndeksCodexAktif { get; set; }
 
         public SoalData SoalAktif =>
             DaftarSoal != null && IndeksSoalAktif >= 0 && IndeksSoalAktif < DaftarSoal.Count

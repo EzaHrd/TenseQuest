@@ -29,7 +29,8 @@ namespace TenseQuest.View
             }
 
             List<SoalData> daftarSoal = hasil.Konten.SoalUntukMisi(idMisi);
-            var presenter = new MissionPresenter(tampilan, new MissionModel(misi, daftarSoal));
+            var progresDunia = new WorldProgressModel();
+            var presenter = new MissionPresenter(tampilan, new MissionModel(misi, daftarSoal), progres: progresDunia);
 
             tampilan.TombolTutupDitekan += presenter.Tutup;
             tampilan.TombolBahasaDitekan += presenter.GantiBahasa;
@@ -41,6 +42,7 @@ namespace TenseQuest.View
             tampilan.SlotKataDiklik += presenter.LepasSlotKata;
             tampilan.TombolResetSusunDitekan += presenter.ResetSusunKata;
             tampilan.TombolKirimSusunDitekan += presenter.KirimSusunKata;
+            tampilan.TombolCodexDitekan += presenter.ToggleCodex;
 
             interaksi.Dipilih += objek =>
             {
@@ -54,6 +56,7 @@ namespace TenseQuest.View
                 }
             };
 
+            presenter.SinkronkanAwal();
             Debug.Log("Misi dimuat: " + misi.IdMisi);
         }
     }
