@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 namespace TenseQuest.Model
@@ -15,10 +16,13 @@ namespace TenseQuest.Model
         public int JumlahLangkahBenarMandiri { get; set; }
         public int JumlahPenyelamatanOliver { get; set; }
         public bool SudahSelesai { get; set; }
+        public bool KristalDuniaDiraih { get; set; }
+        public string[] RuneAktif { get; set; } = Array.Empty<string>();
+        public List<int> IndeksRuneTerpilih { get; } = new List<int>();
 
         public WizardDuelModel(IReadOnlyList<MoveAndChangeStep> daftarLangkah)
         {
-            DaftarLangkah = daftarLangkah;
+            DaftarLangkah = daftarLangkah ?? Array.Empty<MoveAndChangeStep>();
         }
 
         public MoveAndChangeStep LangkahAktif =>

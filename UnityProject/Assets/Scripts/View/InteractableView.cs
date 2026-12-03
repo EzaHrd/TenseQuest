@@ -5,10 +5,11 @@ namespace TenseQuest.View
     public enum JenisInteraksi
     {
         Petunjuk,
-        Npc
+        Npc,
+        AltarBoss
     }
 
-    // Objek yang bisa diperiksa pemain (petunjuk atau NPC).
+    // Objek yang bisa diperiksa pemain (petunjuk, NPC, atau Altar Kristal Boss).
     [RequireComponent(typeof(Collider2D))]
     public class InteractableView : MonoBehaviour
     {
@@ -20,7 +21,7 @@ namespace TenseQuest.View
 
         public JenisInteraksi Jenis => jenis;
         public int IndeksPetunjuk => indeksPetunjuk;
-        public bool TandaTerlihat => tandaTekanE.activeSelf;
+        public bool TandaTerlihat => tandaTekanE != null && tandaTekanE.activeSelf;
 
         private void Awake()
         {
@@ -30,7 +31,10 @@ namespace TenseQuest.View
 
         public void TampilkanTanda(bool tampil)
         {
-            tandaTekanE.SetActive(tampil);
+            if (tandaTekanE != null)
+            {
+                tandaTekanE.SetActive(tampil);
+            }
         }
 
         public float JarakDari(Vector2 titik)

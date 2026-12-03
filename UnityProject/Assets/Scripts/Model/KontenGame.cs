@@ -24,5 +24,13 @@ namespace TenseQuest.Model
             hasil.Sort((a, b) => a.Urutan.CompareTo(b.Urutan));
             return hasil;
         }
+
+        // Langkah boss Move & Change untuk satu dunia, urut sesuai kolom urutan.
+        public List<MoveAndChangeStep> LangkahBossUntukDunia(string idDunia)
+        {
+            List<MoveAndChangeStep> hasil = LangkahBoss.FindAll(l => l.IdDunia == idDunia);
+            hasil.Sort((a, b) => a.Urutan.CompareTo(b.Urutan));
+            return hasil;
+        }
     }
 }
