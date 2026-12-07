@@ -338,13 +338,14 @@ namespace TenseQuest.Tests
         {
             MasukSoal();
             JawabPilihanGanda("opens");
+            int tutupSebelum = view.JumlahTutup; // MasukSoal menutup panel petunjuk lebih dulu
 
             presenter.Tutup();
 
             Assert.IsTrue(view.Terkunci);
             Assert.IsTrue(presenter.PanelTerbuka);
             Assert.AreEqual(2, view.NomorSoal);
-            Assert.AreEqual(0, view.JumlahTutup);
+            Assert.AreEqual(tutupSebelum, view.JumlahTutup);
         }
 
         [Test]
