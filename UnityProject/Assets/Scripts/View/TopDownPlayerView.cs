@@ -11,6 +11,15 @@ namespace TenseQuest.View
         [SerializeField] private float kecepatanGerak = 5f;
         [SerializeField] private bool batasiKeLayarKamera = true;
 
+        // Animasi 4 arah: tiap arah punya 3 bingkai (diam, langkah 1, langkah 2). Kosong = tanpa animasi.
+        [SerializeField] private Sprite[] spriteBawah;
+        [SerializeField] private Sprite[] spriteAtas;
+        [SerializeField] private Sprite[] spriteKiri;
+        [SerializeField] private Sprite[] spriteKanan;
+        [SerializeField] private float kecepatanAnimasi = 8f;
+
+        private Sprite[] arahSaatIni;
+        private float waktuAnimasi;
         private Rigidbody2D rb;
         private SpriteRenderer spriteRenderer;
         private InputAction aksiGerak;
@@ -42,10 +51,48 @@ namespace TenseQuest.View
             if (gerakTerkunci || aksiGerak == null)
             {
                 inputArah = Vector2.zero;
+                PerbaruiAnimasi();
                 return;
             }
 
             inputArah = Vector2.ClampMagnitude(aksiGerak.ReadValue<Vector2>(), 1f);
+            PerbaruiAnimasi();
+        }
+
+        private void PerbaruiAnimasi()
+        {
+            if (spriteRenderer == null)
+            {
+                return;
+            }
+
+            bool bergerak = inputArah.sqrMagnitude > 0.01f;
+            if (bergerak)
+            {
+                Sprite[] baru = Mathf.Abs(inputArah.x) > Mathf.Abs(inputArah.y)
+                    ? (inputArah.x > 0f ? spriteKanan : spriteKiri)
+                    : (inputArah.y > 0f ? spriteAtas : spriteBawah);
+                if (baru != null && baru.Length > 0)
+                {
+                    arahSaatIni = baru;
+                }
+
+                waktuAnimasi += Time.deltaTime * kecepatanAnimasi;
+            }
+            else
+            {
+                waktuAnimasi = 0f;
+            }
+
+            if (arahSaatIni == null || arahSaatIni.Length == 0)
+            {
+                return;
+            }
+
+            // Urutan langkah: diam, kaki 1, diam, kaki 2.
+            int[] urutan = { 1, 0, 2, 0 };
+            int indeks = bergerak && arahSaatIni.Length >= 3 ? urutan[(int)waktuAnimasi % 4] : 0;
+            spriteRenderer.sprite = arahSaatIni[Mathf.Min(indeks, arahSaatIni.Length - 1)];
         }
 
         private void FixedUpdate()
