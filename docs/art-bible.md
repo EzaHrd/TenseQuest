@@ -55,4 +55,4 @@ Tiga atlas di `Assets/Art/Atlas/`: `Atlas_Present`, `Atlas_Past`, `Atlas_UI`. Ti
 
 ## 7. Font
 
-Font piksel harus berlisensi bebas (mis. SIL OFL), diubah menjadi TMP Font Asset di `Assets/Art/Font/`, dan dicatat di daftar Credits (nama, penulis, lisensi, sumber). Status: **menunggu persetujuan mengunduh font**; sementara dipakai font TMP bawaan.
+Font piksel harus berlisensi bebas (mis. SIL OFL), diubah menjadi TMP Font Asset di `Assets/Art/Font/`, dan dicatat di daftar Credits (nama, penulis, lisensi, sumber). Font yang dipakai: **Silkscreen** (SIL OFL 1.1), TMP Font Asset `Assets/Art/Font/Silkscreen SDF.asset`; tercatat di [credits.md](credits.md).
