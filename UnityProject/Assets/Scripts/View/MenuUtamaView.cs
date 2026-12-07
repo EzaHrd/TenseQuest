@@ -31,7 +31,7 @@ namespace TenseQuest.View
 
             UiKode.BuatTombol(kanvas, "Full Campaign Mode", new Vector2(330, -40), new Vector2(560, 150),
                 () => SesiGame.Alur.PilihMode(ModePermainan.Kampanye), UiKode.Tombol, 38);
-            UiKode.Teks(kanvas, "KetKampanye", "25-35 menit. Pre-Test, 8 misi + 2 boss, Post-Test,\nlalu Mastery Report Card. Kemajuan disimpan.", 26, new Vector2(330, -190), new Vector2(560, 100));
+            UiKode.Teks(kanvas, "KetKampanye", "25-35 menit. Pre-Test, 8 misi + 2 boss,\nPost-Test, lalu Mastery Report Card.\nKemajuan disimpan.", 26, new Vector2(330, -200), new Vector2(560, 130));
         }
     }
 }
