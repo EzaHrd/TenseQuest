@@ -50,6 +50,7 @@ namespace TenseQuest.View
                 }
             };
 
+            presenter.Mulai();
             Debug.Log("Misi dimuat: " + misi.IdMisi);
         }
     }
