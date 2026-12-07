@@ -255,7 +255,7 @@ namespace TenseQuest.View
             return (RectTransform)objek.transform;
         }
 
-        private static Button BuatTombol(RectTransform induk, string label, Vector2 ukuran, Action klik, Color? warna = null)
+        internal static Button BuatTombol(RectTransform induk, string label, Vector2 ukuran, Action klik, Color? warna = null)
         {
             var objek = new GameObject("Tombol_" + label, typeof(RectTransform));
             objek.transform.SetParent(induk, false);
@@ -292,7 +292,7 @@ namespace TenseQuest.View
             return tombol;
         }
 
-        private static void Kosongkan(RectTransform wadah)
+        internal static void Kosongkan(RectTransform wadah)
         {
             for (int i = wadah.childCount - 1; i >= 0; i--)
             {

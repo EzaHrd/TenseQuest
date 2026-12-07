@@ -15,6 +15,14 @@ namespace TenseQuest.Model
 
         public int Stability { get; private set; }
 
+        // true setelah duel boss dunia ini dimenangkan dan kristal diterima.
+        public bool KristalDidapat { get; private set; }
+
+        public void DapatkanKristal()
+        {
+            KristalDidapat = true;
+        }
+
         // Kode tense kartu Codex yang terbuka, urut sesuai waktu terbuka.
         public IReadOnlyList<string> KartuCodex => kartuCodex;
 

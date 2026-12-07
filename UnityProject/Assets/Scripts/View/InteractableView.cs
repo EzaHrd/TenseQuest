@@ -5,7 +5,8 @@ namespace TenseQuest.View
     public enum JenisInteraksi
     {
         Petunjuk,
-        Npc
+        Npc,
+        Altar
     }
 
     // Objek yang bisa diperiksa pemain (petunjuk atau NPC).
@@ -26,6 +27,13 @@ namespace TenseQuest.View
         {
             badan = GetComponent<Collider2D>();
             TampilkanTanda(false);
+        }
+
+        // Untuk objek yang dibuat lewat kode (mis. Altar). Panggil sebelum komponen aktif (Awake).
+        public void Siapkan(JenisInteraksi jenisBaru, GameObject tanda)
+        {
+            jenis = jenisBaru;
+            tandaTekanE = tanda;
         }
 
         public void TampilkanTanda(bool tampil)

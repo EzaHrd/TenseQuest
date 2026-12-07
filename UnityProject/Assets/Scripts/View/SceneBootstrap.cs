@@ -12,6 +12,11 @@ namespace TenseQuest.View
         [SerializeField] private AnomalyZoneView tampilan;
         [SerializeField] private PemainInteraksiView interaksi;
 
+        // Aturan resmi: Altar aktif saat Timeline Stability 100% (4 misi). Prototype baru punya 1 misi
+        // (+25%), jadi ambangnya diturunkan ke 25. Kembalikan ke 100 setelah 4 misi tersedia.
+        [SerializeField] private int ambangAltar = 25;
+        [SerializeField] private Vector2 posisiAltar = new Vector2(-5.5f, 3f);
+
         private void Start()
         {
             HasilMuat hasil = KontenLoader.Muat(Application.streamingAssetsPath);
@@ -38,11 +43,16 @@ namespace TenseQuest.View
             tampilan.TombolBahasaDitekan += presenter.GantiBahasa;
             tampilan.TombolLanjutDitekan += presenter.LanjutDariDialog;
             tampilan.TombolMulaiDitekan += presenter.MulaiStabilisasi;
+            AltarPresenter altar = SiapkanAltar(hasil.Konten, misi, presenter.Progres);
             interaksi.Dipilih += objek =>
             {
                 if (objek.Jenis == JenisInteraksi.Petunjuk)
                 {
                     presenter.PeriksaPetunjuk(objek.IndeksPetunjuk);
+                }
+                else if (objek.Jenis == JenisInteraksi.Altar)
+                {
+                    altar.Interaksi();
                 }
                 else
                 {
@@ -52,6 +62,27 @@ namespace TenseQuest.View
 
             presenter.Mulai();
             Debug.Log("Misi dimuat: " + misi.IdMisi);
+        }
+
+        // Altar dan panel duel dibuat lewat kode (belum ada di scene). Duel boss dunia ini terbuka di Altar.
+        private AltarPresenter SiapkanAltar(KontenGame konten, MisiData misi, ProgresDuniaModel progres)
+        {
+            Transform canvas = tampilan.PanelDialog.GetComponentInParent<Canvas>(true).transform;
+            WizardDuelView panelDuel = WizardDuelView.Buat(canvas, interaksi.GetComponent<TopDownPlayerView>());
+            DuniaData dunia = konten.CariDunia(misi.IdDunia);
+
+            var altar = new AltarPresenter(
+                panelDuel,
+                panelDuel,
+                progres,
+                konten.LangkahBossUntukDunia(misi.IdDunia),
+                dunia != null ? dunia.NamaKristal : "kristal dunia",
+                ambangAltar);
+            panelDuel.CastDitekan += altar.KirimMantra;
+            panelDuel.TutupDitekan += altar.Tutup;
+
+            interaksi.Daftarkan(AltarWorldView.Buat(posisiAltar));
+            return altar;
         }
     }
 }
