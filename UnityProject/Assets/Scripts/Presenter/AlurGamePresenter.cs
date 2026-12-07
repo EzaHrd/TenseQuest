@@ -27,6 +27,9 @@ namespace TenseQuest.Presenter
 
         public AlurGameModel Model => model;
 
+        // Dipanggil sesudah mode dipilih dan sebelum scene berpindah: View menyiapkan progres/save sesuai AturanMode.
+        public event Action<ModePermainan> ModeDipilih;
+
         // Dipanggil sekali oleh scene Boot setelah konten dimuat.
         public void BootSelesai()
         {
@@ -48,7 +51,24 @@ namespace TenseQuest.Presenter
             model.Mode = mode;
             model.DuniaAktif = null;
             model.DuniaSelesai.Clear();
-            Pindah(mode == ModePermainan.Expo ? TujuanScene.Intro : TujuanScene.PetaWaktu);
+            model.PreTestSelesai = false;
+            ModeDipilih?.Invoke(mode);
+
+            // Kampanye: Pre-Test (di scene Intro) dulu, kecuali sudah dikerjakan pada save yang dilanjutkan.
+            bool keIntro = mode == ModePermainan.Expo || (AturanMode.PakaiPreDanPostTest(mode) && !model.PreTestSelesai);
+            Pindah(keIntro ? TujuanScene.Intro : TujuanScene.PetaWaktu);
+        }
+
+        // Pre-Test Kampanye selesai: lanjut ke Peta Waktu.
+        public void KalibrasiSelesai()
+        {
+            if (model.SceneSaatIni != TujuanScene.Intro || !AturanMode.PakaiPreDanPostTest(model.Mode))
+            {
+                return;
+            }
+
+            model.PreTestSelesai = true;
+            Pindah(TujuanScene.PetaWaktu);
         }
 
         // Intro Expo selesai atau dilewati: langsung ke dunia pertama.

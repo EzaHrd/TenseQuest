@@ -159,6 +159,26 @@ namespace TenseQuest.Tests
         }
 
         [Test]
+        public void SimpanLaluMuat_MembawaHasilPreDanPostTest()
+        {
+            var berkas = new FakeBerkas();
+            var kodek = new FakeKodek();
+            var k = new ProgresKampanyeModel();
+            k.Kalibrasi.Catat(false, "simple_past", true);
+            k.Kalibrasi.Catat(false, "past_perfect", false);
+            k.Kalibrasi.PreSelesai = true;
+            new PenyimpananProgres(berkas, kodek).Simpan(k, new ProgresDuniaModel(), new List<string>());
+
+            var baru = new ProgresKampanyeModel();
+            new PenyimpananProgres(berkas, kodek).Muat(baru, out _);
+
+            Assert.IsTrue(baru.Kalibrasi.PreSelesai);
+            Assert.IsFalse(baru.Kalibrasi.PostSelesai);
+            Assert.IsTrue(baru.Kalibrasi.Pre["simple_past"]);
+            Assert.IsFalse(baru.Kalibrasi.Pre["past_perfect"]);
+        }
+
+        [Test]
         public void GagalBacaDanGagalTulis_TidakMelempar()
         {
             var berkas = new FakeBerkas { GagalBaca = true, GagalTulis = true };
