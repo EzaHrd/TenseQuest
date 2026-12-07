@@ -17,7 +17,7 @@ namespace TenseQuest.View
         private float jitterSampai;
         private Vector2 jitter;
 
-        public bool Pulih => pulih;
+        private Sprite sprite;
 
         // Membuat objek efek dalam keadaan rusak.
         public static EfekZonaView Buat()
@@ -32,7 +32,8 @@ namespace TenseQuest.View
         {
             kamera = Camera.main;
             selubung = gameObject.AddComponent<SpriteRenderer>();
-            selubung.sprite = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f), 4f);
+            sprite = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f), 4f);
+            selubung.sprite = sprite;
             selubung.color = WarnaRusak;
             selubung.sortingOrder = 100;
             PasangKeKamera(Vector2.zero);
@@ -82,14 +83,25 @@ namespace TenseQuest.View
         private IEnumerator JalankanPulih()
         {
             selubung.color = WarnaKilat;
-            for (float t = 0f; t < DurasiPulih; t += Time.deltaTime)
+            // Waktu tanpa timeScale agar fade tetap jalan bila game dijeda kelak.
+            for (float t = 0f; t < DurasiPulih; t += Time.unscaledDeltaTime)
             {
                 Color warna = Color.Lerp(WarnaKilat, new Color(1f, 1f, 1f, 0f), t / DurasiPulih);
                 selubung.color = warna;
                 yield return null;
             }
 
-            selubung.enabled = false;
+            // Efek selesai: hapus objek agar LateUpdate berhenti dan tidak tersisa di scene.
+            Destroy(gameObject);
+        }
+
+        private void OnDestroy()
+        {
+            // Sprite hasil Sprite.Create bukan aset, jadi harus dibuang manual.
+            if (sprite != null)
+            {
+                Destroy(sprite);
+            }
         }
 
         private void PasangKeKamera(Vector2 geser)

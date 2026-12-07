@@ -16,10 +16,6 @@ namespace TenseQuest.View
         private TMP_Text toast;
         private Coroutine toastBerjalan;
 
-        public int Persen { get; private set; }
-        public string TeksToast => toast.text;
-        public bool ToastTampil => toast.gameObject.activeSelf;
-
         public static StabilityHudView Buat(Transform canvas)
         {
             var objek = new GameObject("HudStability", typeof(RectTransform));
@@ -29,11 +25,11 @@ namespace TenseQuest.View
             return hud;
         }
 
-        public void Perbarui(int persen)
+        public void Perbarui(int nilai)
         {
-            Persen = Mathf.Clamp(persen, 0, 100);
-            label.text = $"Timeline Stability: {Persen}%";
-            isiBar.rectTransform.anchorMax = new Vector2(Persen / 100f, 1f);
+            int persen = Mathf.Clamp(nilai, 0, 100);
+            label.text = $"Timeline Stability: {persen}%";
+            isiBar.rectTransform.anchorMax = new Vector2(persen / 100f, 1f);
         }
 
         public void TampilkanKartuCodex(string namaKartu)

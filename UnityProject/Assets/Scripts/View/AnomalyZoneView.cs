@@ -29,9 +29,6 @@ namespace TenseQuest.View
         private EfekZonaView efekZona;
         private StabilityHudView hud;
 
-        public EfekZonaView EfekZona => efekZona;
-        public StabilityHudView Hud => hud;
-
         public PanelTeksView PanelPesan => panelPesan;
         public PanelTeksView PanelDialog => panelDialog;
         public ChronosTunerView Kartu => kartu;
@@ -100,7 +97,7 @@ namespace TenseQuest.View
 
         public void SembunyikanBantuan() => soal.SembunyikanBantuan();
 
-        // Pemulihan dunia (efek sebelum -> sesudah) dikerjakan di T07.
+        // Hasil ditampilkan di panel soal; efek pulih baru berjalan lewat PulihkanZona setelah panel ditutup.
         public void TampilkanMisiSelesai(int stabilityBaru, string namaKartuCodex) => soal.TampilkanSelesai(stabilityBaru, namaKartuCodex);
 
         public void PerbaruiStability(int persen) => hud.Perbarui(persen);

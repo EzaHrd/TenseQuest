@@ -94,8 +94,8 @@ namespace TenseQuest.Presenter
                 return;
             }
 
-            // Misi yang sudah dijawab tuntas tidak diulang (T07 menggantinya dengan status zona pulih).
-            if (model.MisiSelesai || progres.MisiSudahSelesai(model.Misi.IdMisi))
+            // Misi yang sudah dijawab tuntas tidak diulang; satu-satunya sumber status adalah ProgresDuniaModel.
+            if (progres.MisiSudahSelesai(model.Misi.IdMisi))
             {
                 Buka(PanelMisi.Pesan);
                 view.TampilkanPesan(PesanMisiSudahSelesai);
@@ -262,7 +262,6 @@ namespace TenseQuest.Presenter
             if (model.IndeksSoal + 1 >= model.Soal.Count)
             {
                 model.PanelAktif = PanelMisi.Selesai;
-                model.MisiSelesai = true;
 
                 // Stability +25% dan kartu Codex hanya dihitung sekali per misi.
                 progres.CatatMisiSelesai(model.Misi);
