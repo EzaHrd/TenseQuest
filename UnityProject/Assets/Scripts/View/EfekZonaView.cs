@@ -1,12 +1,23 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace TenseQuest.View
 {
-    // Efek visual zona: rusak (selubung ungu gelap yang berkedip/glitch) berubah menjadi pulih (cerah).
-    // Dibuat lewat kode di atas kamera supaya tidak perlu mengedit scene; sprite final menyusul bersama aset.
+    // Efek visual zona: rusak (selubung ungu gelap yang berkedip/glitch + retakan waktu di lantai)
+    // berubah menjadi pulih (cerah). Dibuat lewat kode supaya tidak perlu mengedit scene.
+    // Selubung memakai sprite polos; retakan memakai aset Resources/Art/Retakan_Waktu.
     public class EfekZonaView : MonoBehaviour
     {
+        // Posisi dunia retakan: dipilih agar tidak menimpa NPC, papan, lonceng, altar, peti, dan monumen.
+        private static readonly Vector2[] PosisiRetakan =
+        {
+            new Vector2(-3f, 1.8f), new Vector2(2.6f, -1.9f), new Vector2(-1.2f, -2.8f),
+            new Vector2(6.2f, 2.6f), new Vector2(-7.2f, 0.6f)
+        };
+
+        private readonly List<SpriteRenderer> retakan = new List<SpriteRenderer>();
+
         private static readonly Color WarnaRusak = new Color(0.30f, 0.12f, 0.45f, 0.50f);
         private static readonly Color WarnaKilat = new Color(1f, 0.97f, 0.80f, 0.85f);
         private const float DurasiPulih = 1.6f;
@@ -49,19 +60,28 @@ namespace TenseQuest.View
                 return;
             }
 
-            Vector2[] posisi = { new Vector2(-3f, 1.8f), new Vector2(2.6f, -1.9f), new Vector2(-1.2f, -2.8f), new Vector2(5f, 2.6f), new Vector2(-6.5f, -0.9f) };
-            foreach (Vector2 p in posisi)
+            foreach (Vector2 p in PosisiRetakan)
             {
-                var anak = new GameObject("Retakan");
-                anak.transform.position = p;
-                var gambar = anak.AddComponent<SpriteRenderer>();
+                // Sengaja objek root, bukan anak efek: selubung berskala sebesar kamera dan akan melarkan anaknya.
+                var objekRetakan = new GameObject("Retakan");
+                objekRetakan.transform.position = p;
+                var gambar = objekRetakan.AddComponent<SpriteRenderer>();
                 gambar.sprite = aset;
                 gambar.sortingOrder = -4;
                 retakan.Add(gambar);
             }
         }
 
-        private readonly System.Collections.Generic.List<SpriteRenderer> retakan = new System.Collections.Generic.List<SpriteRenderer>();
+        private void AturAlfaRetakan(float alfa)
+        {
+            foreach (SpriteRenderer r in retakan)
+            {
+                if (r != null)
+                {
+                    r.color = new Color(1f, 1f, 1f, alfa);
+                }
+            }
+        }
 
         // Efek pemulihan: kilat terang lalu selubung memudar sampai hilang.
         public void Pulihkan()
@@ -110,16 +130,9 @@ namespace TenseQuest.View
             // Waktu tanpa timeScale agar fade tetap jalan bila game dijeda kelak.
             for (float t = 0f; t < DurasiPulih; t += Time.unscaledDeltaTime)
             {
-                Color warna = Color.Lerp(WarnaKilat, new Color(1f, 1f, 1f, 0f), t / DurasiPulih);
-                selubung.color = warna;
-                foreach (SpriteRenderer r in retakan)
-                {
-                    if (r != null)
-                    {
-                        r.color = new Color(1f, 1f, 1f, 1f - t / DurasiPulih);
-                    }
-                }
-
+                float kemajuan = t / DurasiPulih;
+                selubung.color = Color.Lerp(WarnaKilat, new Color(1f, 1f, 1f, 0f), kemajuan);
+                AturAlfaRetakan(1f - kemajuan);
                 yield return null;
             }
 
