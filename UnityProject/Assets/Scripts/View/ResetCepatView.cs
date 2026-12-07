@@ -10,6 +10,7 @@ namespace TenseQuest.View
         {
             if (Keyboard.current != null && Keyboard.current.f5Key.wasPressedThisFrame && SesiGame.Siap)
             {
+                Suara.Sfx(TenseQuest.Model.JenisSfx.ResetCepat);
                 SesiGame.Alur.ResetCepat();
             }
         }

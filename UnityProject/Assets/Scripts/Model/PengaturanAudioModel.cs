@@ -34,7 +34,17 @@ namespace TenseQuest.Model
         BossHit,
         OliverSelamat,
         NaikRank,
-        Menang
+        Menang,
+        ComboGreat,
+        ComboPerfect,
+        Gembok,
+        GlitchAcak,
+        RetakanMemudar,
+        StabilityNaik,
+        KristalDidapat,
+        ChronosMenyatu,
+        ResetCepat,
+        Mekar
     }
 
     // Musik latar. Nama enum = nama file di Resources/Audio/Musik.
@@ -44,7 +54,12 @@ namespace TenseQuest.Model
         MenuUtama,
         Eksplorasi,
         Duel,
-        Kemenangan
+        Kemenangan,
+        PetaWaktu,
+        EksplorasiPast,
+        DuelMalakor,
+        DuelMalakorFase2,
+        Ending
     }
 
     // Volume per kelompok (0..1). Core murni: tidak tahu soal Unity, bisa diserialisasi ke teks untuk penyimpanan.

@@ -79,23 +79,7 @@ namespace TenseQuest.View
                 return;
             }
 
-            StartCoroutine(Muat(NamaScene(tujuan)));
-        }
-
-        // Musik latar per scene; scene tanpa aturan khusus memakai musik eksplorasi.
-        private static JenisMusik MusikUntuk(string namaScene)
-        {
-            if (namaScene == NamaScene(TujuanScene.MenuUtama) || namaScene == NamaScene(TujuanScene.Intro))
-            {
-                return JenisMusik.MenuUtama;
-            }
-
-            if (namaScene == NamaScene(TujuanScene.Ending))
-            {
-                return JenisMusik.Kemenangan;
-            }
-
-            return JenisMusik.Eksplorasi;
+            StartCoroutine(Muat(NamaScene(tujuan), tujuan));
         }
 
         public void TampilkanPesan(string teks)
@@ -112,11 +96,11 @@ namespace TenseQuest.View
             }
         }
 
-        private IEnumerator Muat(string nama)
+        private IEnumerator Muat(string nama, TujuanScene tujuan)
         {
             sedangMemuat = true;
             yield return Pudar(0f, 1f);
-            SesiGame.Audio?.Musik(MusikUntuk(nama));
+            SesiGame.Audio?.Musik(PemetaanSuara.MusikUntukScene(tujuan));
             AsyncOperation operasi = SceneManager.LoadSceneAsync(nama);
             while (operasi != null && !operasi.isDone)
             {

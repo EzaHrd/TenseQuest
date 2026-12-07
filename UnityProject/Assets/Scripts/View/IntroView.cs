@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TenseQuest.Model;
 using TenseQuest.Presenter;
 using TMPro;
@@ -10,7 +11,12 @@ namespace TenseQuest.View
     public class IntroView : MonoBehaviour
     {
         private float sisaWaktu;
+        private float berjalan;
         private bool sinopsis;
+        private TMP_Text judulSlide;
+        private TMP_Text isiSlide;
+        private RectTransform bilah;
+        private int slideSaatIni = -1;
 
         private void Start()
         {
@@ -45,11 +51,20 @@ namespace TenseQuest.View
 
             sinopsis = true;
             sisaWaktu = AturanMode.DurasiSinopsisExpo;
-            UiKode.Teks(kanvas, "Judul", "CHRONOS CORE RETAK", 70, new Vector2(0, 330), new Vector2(1600, 110), FontStyles.Bold, UiKode.Emas);
-            UiKode.Teks(kanvas, "Sinopsis",
-                "Waktu di Clockwork Town dan Ancient Stone Citadel terpecah.\nProfessor Oliver memanggilmu, Time Traveler.\n\nPulihkan tiap zona anomali dengan tense yang tepat,\nlalu kalahkan Time Wizard di Crystal Altar\nuntuk mengembalikan Chronos Core.",
-                36, new Vector2(0, 80), new Vector2(1500, 400));
-            UiKode.BuatTombol(kanvas, "Mulai Petualangan", new Vector2(0, -330), new Vector2(520, 110), () => SesiGame.Alur.IntroSelesai(), UiKode.Tombol, 38);
+            SerpihanLatar.Buat(kanvas, 22, UiKode.Cyan);
+            judulSlide = UiKode.Teks(kanvas, "JudulSlide", string.Empty, 76, new Vector2(0, 150), new Vector2(1600, 120), FontStyles.Bold, UiKode.Emas);
+            isiSlide = UiKode.Teks(kanvas, "IsiSlide", string.Empty, 40, new Vector2(0, -20), new Vector2(1400, 260));
+            var jalur = UiKode.Gambar(kanvas, "Jalur", new Color(1f, 1f, 1f, 0.12f));
+            jalur.rectTransform.anchoredPosition = new Vector2(0, -400);
+            jalur.rectTransform.sizeDelta = new Vector2(1200, 10);
+            var isiBar = UiKode.Gambar(jalur.transform, "Isi", UiKode.Cyan);
+            isiBar.rectTransform.anchorMin = new Vector2(0, 0);
+            isiBar.rectTransform.anchorMax = new Vector2(0, 1);
+            isiBar.rectTransform.pivot = new Vector2(0, 0.5f);
+            isiBar.rectTransform.offsetMin = isiBar.rectTransform.offsetMax = Vector2.zero;
+            bilah = isiBar.rectTransform;
+            UiKode.BuatTombol(kanvas, "Lewati", new Vector2(780, -460), new Vector2(260, 80), () => SesiGame.Alur.IntroSelesai(), UiKode.Tombol, 32);
+            Suara.Sfx(JenisSfx.Mekar);
         }
 
         private void Update()
@@ -59,12 +74,42 @@ namespace TenseQuest.View
                 return;
             }
 
+            berjalan += Time.unscaledDeltaTime;
+            TampilkanSlide();
             sisaWaktu -= Time.unscaledDeltaTime;
             if (sisaWaktu <= 0f)
             {
                 sinopsis = false;
                 SesiGame.Alur.IntroSelesai();
             }
+        }
+        // Slide berganti menurut naskah Core; teks memudar masuk lalu keluar di ujung slide.
+        private void TampilkanSlide()
+        {
+            IReadOnlyList<SlideCerita> slide = NaskahCerita.Intro;
+            float skala = AturanMode.DurasiSinopsisExpo / NaskahCerita.TotalDurasi(slide);
+            float detik = berjalan / skala;
+            int indeks = NaskahCerita.IndeksPadaWaktu(slide, detik);
+            if (indeks < 0)
+            {
+                return;
+            }
+
+            if (indeks != slideSaatIni)
+            {
+                slideSaatIni = indeks;
+                judulSlide.text = slide[indeks].Judul;
+                isiSlide.text = slide[indeks].Isi;
+                Suara.Sfx(indeks == slide.Count - 1 ? JenisSfx.ZonaPulih : JenisSfx.PanelBuka);
+            }
+
+            float awal = 0f;
+            for (int i = 0; i < indeks; i++) awal += slide[i].Durasi;
+            float dalam = detik - awal;
+            float alfa = Mathf.Clamp01(Mathf.Min(dalam / 0.6f, (slide[indeks].Durasi - dalam) / 0.6f));
+            judulSlide.alpha = alfa;
+            isiSlide.alpha = alfa;
+            bilah.anchorMax = new Vector2(Mathf.Clamp01(berjalan / AturanMode.DurasiSinopsisExpo), 1f);
         }
     }
 }

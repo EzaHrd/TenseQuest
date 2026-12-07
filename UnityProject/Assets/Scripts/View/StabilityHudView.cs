@@ -38,6 +38,7 @@ namespace TenseQuest.View
         public void TampilkanKartuCodex(string namaKartu)
         {
             toast.text = $"Kartu Chronos Codex terbuka: {namaKartu}";
+            Suara.Sfx(TenseQuest.Model.JenisSfx.CodexTerbuka);
             toast.gameObject.SetActive(true);
             if (toastBerjalan != null)
             {

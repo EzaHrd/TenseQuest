@@ -37,6 +37,10 @@ namespace TenseQuest.View
         private bool duelAktif;
         [SerializeField] private bool dibangun;
         private bool tersambung;
+        private int faseSaatIni = 1;
+
+        // Diisi bootstrap agar musik duel mengikuti dunia (Present: Duel, Past: Malakor fase 1/2).
+        public string IdDunia { get; set; } = string.Empty;
 
         public const string PathPrefab = "Prefabs/UI/PanelDuel";
 
@@ -79,10 +83,17 @@ namespace TenseQuest.View
             tombolHapus.gameObject.SetActive(true);
             tombolTutup.gameObject.SetActive(false);
             gameObject.SetActive(true);
+            faseSaatIni = 1;
+            Suara.Musik(PemetaanSuara.MusikDuel(IdDunia, faseSaatIni));
         }
 
         public void TutupPanel()
         {
+            if (duelAktif)
+            {
+                Suara.Musik(PemetaanSuara.MusikEksplorasi(IdDunia));
+            }
+
             duelAktif = false;
             gameObject.SetActive(false);
         }
@@ -119,6 +130,11 @@ namespace TenseQuest.View
         public void TampilkanFaseBaru(int fase, int jumlahFase)
         {
             pesanFase = $"Fase {fase}/{jumlahFase}" + (fase > 1 ? " - sang penyihir makin garang!" : string.Empty);
+            if (fase != faseSaatIni)
+            {
+                faseSaatIni = fase;
+                Suara.Musik(PemetaanSuara.MusikDuel(IdDunia, fase));
+            }
         }
 
         public void TampilkanMantraBenar(string kalimatBaru, int comboSaatIni)
@@ -127,6 +143,10 @@ namespace TenseQuest.View
             string combo = tingkat.Length > 0 ? $"  Combo {tingkat} x{comboSaatIni}!" : string.Empty;
             AturUmpanBalik($"Mantra tepat!  {kalimatBaru}{combo}", new Color(0.6f, 1f, 0.7f));
             Kilat(new Color(0.6f, 1f, 0.7f));
+
+            int tingkatCombo = TingkatCombo.Hitung(comboSaatIni);
+            Suara.Sfx(PemetaanSuara.SfxMantraKena(tingkatCombo));
+            EfekPartikel.Mantra((RectTransform)transform, tingkatCombo);
         }
 
         public void TampilkanCobaLagi(int sisaKesempatan)
@@ -134,12 +154,14 @@ namespace TenseQuest.View
             susunan.Bersihkan();
             GambarUlangRune();
             Kilat(new Color(1f, 0.5f, 0.45f));
+            Suara.Sfx(JenisSfx.JawabanSalah);
             AturUmpanBalik($"Belum tepat. Sisa kesempatan: {sisaKesempatan}. Susun ulang Word Runes.", new Color(1f, 0.6f, 0.5f));
         }
 
         public void TampilkanPenyelamatanOliver(string kalimatStabil, string tipsOliverId)
         {
             AturUmpanBalik($"Professor Oliver menstabilkan mantra: {kalimatStabil}\n{tipsOliverId}", new Color(1f, 0.92f, 0.5f));
+            Suara.Sfx(JenisSfx.OliverSelamat);
         }
 
         public void TampilkanDuelSelesai(int langkahBenarMandiri, int totalLangkah, int maxCombo)
@@ -153,6 +175,8 @@ namespace TenseQuest.View
             tombolCast.gameObject.SetActive(false);
             tombolHapus.gameObject.SetActive(false);
             tombolTutup.gameObject.SetActive(true);
+            Suara.Musik(JenisMusik.Kemenangan);
+            Suara.Sfx(JenisSfx.Menang);
         }
 
         // ---- Tampilan ----
@@ -235,6 +259,7 @@ namespace TenseQuest.View
                 {
                     if (susunan.PilihNomor(i + 1))
                     {
+                        Suara.Sfx(JenisSfx.RuneKlik);
                         GambarUlangRune();
                     }
                 }
@@ -242,6 +267,7 @@ namespace TenseQuest.View
 
             if (kb.backspaceKey.wasPressedThisFrame && susunan.LepasTerakhir())
             {
+                Suara.Sfx(JenisSfx.RuneKlik);
                 GambarUlangRune();
             }
 
@@ -280,6 +306,7 @@ namespace TenseQuest.View
                 return;
             }
 
+            Suara.Sfx(JenisSfx.MantraCast);
             CastDitekan?.Invoke(susunan.Token());
         }
 

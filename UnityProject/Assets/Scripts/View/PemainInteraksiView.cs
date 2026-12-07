@@ -48,6 +48,7 @@ namespace TenseQuest.View
 
             if (terdekat != null && aksi.WasPressedThisFrame())
             {
+                Suara.Sfx(TenseQuest.Model.JenisSfx.Interaksi);
                 Dipilih?.Invoke(terdekat);
             }
         }

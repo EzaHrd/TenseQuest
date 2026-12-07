@@ -25,6 +25,7 @@ namespace TenseQuest.View
         private InputAction aksiGerak;
         private Vector2 inputArah;
         private bool gerakTerkunci;
+        private float waktuLangkah;
 
         public bool GerakTerkunci => gerakTerkunci;
 
@@ -78,10 +79,18 @@ namespace TenseQuest.View
                 }
 
                 waktuAnimasi += Time.deltaTime * kecepatanAnimasi;
+
+                waktuLangkah -= Time.deltaTime;
+                if (waktuLangkah <= 0f)
+                {
+                    waktuLangkah = 0.36f;
+                    Suara.Sfx(TenseQuest.Model.JenisSfx.Langkah);
+                }
             }
             else
             {
                 waktuAnimasi = 0f;
+                waktuLangkah = 0f;
             }
 
             if (arahSaatIni == null || arahSaatIni.Length == 0)

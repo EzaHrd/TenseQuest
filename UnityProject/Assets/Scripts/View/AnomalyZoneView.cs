@@ -97,9 +97,17 @@ namespace TenseQuest.View
 
         public void PerbaruiSlot(string[] keping, IReadOnlyList<int> kepingDiSlot) => soal.PerbaruiSlot(keping, kepingDiSlot);
 
-        public void TampilkanUmpanBalikSalah(string penjelasan) => soal.TampilkanUmpanBalikSalah(penjelasan);
+        public void TampilkanUmpanBalikSalah(string penjelasan)
+        {
+            Suara.Sfx(JenisSfx.JawabanSalah);
+            soal.TampilkanUmpanBalikSalah(penjelasan);
+        }
 
-        public void TampilkanBantuan(string bantuan) => soal.TampilkanBantuan(bantuan);
+        public void TampilkanBantuan(string bantuan)
+        {
+            Suara.Sfx(JenisSfx.Bantuan);
+            soal.TampilkanBantuan(bantuan);
+        }
 
         public void SembunyikanBantuan() => soal.SembunyikanBantuan();
 
@@ -118,6 +126,8 @@ namespace TenseQuest.View
             {
                 efekZona.Pulihkan();
             }
+            Suara.Sfx(JenisSfx.ZonaPulih);
+            Suara.Sfx(JenisSfx.StabilityNaik);
             hud.TampilkanKartuCodex(namaKartuCodex);
         }
 

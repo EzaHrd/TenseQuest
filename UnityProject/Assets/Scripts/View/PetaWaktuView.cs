@@ -159,7 +159,15 @@ namespace TenseQuest.View
             var tombol = node.gameObject.AddComponent<Button>();
             tombol.targetGraphic = node;
             string id = info.IdDunia;
-            tombol.onClick.AddListener(() => presenter.PilihDunia(id));
+            tombol.onClick.AddListener(() =>
+            {
+                if (terkunci)
+                {
+                    Suara.Sfx(TenseQuest.Model.JenisSfx.Gembok);
+                }
+
+                presenter.PilihDunia(id);
+            });
 
             var pemicu = node.gameObject.AddComponent<EventTrigger>();
             TambahPemicu(pemicu, EventTriggerType.PointerEnter, () => ArahkanKe(id));

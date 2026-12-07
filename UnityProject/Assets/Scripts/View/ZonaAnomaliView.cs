@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TenseQuest.Model;
 using UnityEngine;
 
 namespace TenseQuest.View
@@ -19,6 +20,7 @@ namespace TenseQuest.View
         private SpriteRenderer selubung;
         private Sprite spritePolos;
         private readonly List<SpriteRenderer> retakan = new List<SpriteRenderer>();
+        private float waktuGlitch;
 
         public string IdMisi => idMisi;
         public bool Pulih { get; private set; }
@@ -70,6 +72,17 @@ namespace TenseQuest.View
                 return;
             }
 
+            // Glitch acak sesekali, hanya terdengar bila kamera dekat dengan zona.
+            if (Time.unscaledTime > waktuGlitch)
+            {
+                waktuGlitch = Time.unscaledTime + 7f + (float)(new System.Random(Time.frameCount).NextDouble() * 9.0);
+                Camera kamera = Camera.main;
+                if (kamera != null && Vector2.Distance(kamera.transform.position, transform.position) < Mathf.Max(ukuran.x, ukuran.y))
+                {
+                    Suara.Sfx(JenisSfx.GlitchAcak);
+                }
+            }
+
             // Berkedip pelan agar zona rusak terasa tidak stabil.
             Color c = WarnaRusak;
             c.a = WarnaRusak.a + 0.08f * Mathf.Sin(Time.time * 3f + transform.position.x);
@@ -91,6 +104,9 @@ namespace TenseQuest.View
                 return;
             }
 
+            Suara.Sfx(JenisSfx.RetakanMemudar);
+            Suara.Sfx(JenisSfx.Mekar);
+            EfekPartikel.Mekar(transform.position, ukuran);
             StartCoroutine(JalankanPulih());
         }
 
