@@ -167,6 +167,7 @@ namespace TenseQuest.EditorTools
             Simpan("Pohon", BuatPohon());
             Simpan("Semak", BuatSemak());
             Simpan("Peti", BuatPeti());
+            Simpan("Retakan_Waktu", BuatRetakan());
 
             AssetDatabase.Refresh();
             foreach (string file in Directory.GetFiles(Folder, "*.png"))
@@ -596,6 +597,31 @@ namespace TenseQuest.EditorTools
             k.T(11, 8, H("#e8505b"));
             k.T(6, 11, H("#e8505b"));
             k.Outline(Tepi);
+            return k;
+        }
+
+        // Retakan waktu: garis bergerigi ungu bercahaya, tanda zona anomali.
+        private static Kanvas BuatRetakan()
+        {
+            var k = new Kanvas(32, 32);
+            Color32 inti = H("#f0d8ff"), cahaya = H("#a45cf0"), tepi = H("#4a1f7a");
+            int x = 16;
+            for (int y = 2; y < 30; y++)
+            {
+                float r = Acak(y, 3, 41);
+                x = Mathf.Clamp(x + (r < 0.33f ? -1 : r < 0.66f ? 0 : 1), 4, 27);
+                if (y % 9 == 4)
+                    for (int b = 1; b < 7; b++)
+                    {
+                        k.T(x - b, y + b / 2, tepi);
+                        k.T(x - b, y + b / 2 - 1, cahaya);
+                    }
+
+                k.T(x - 1, y, tepi);
+                k.T(x + 1, y, tepi);
+                k.T(x, y, y % 3 == 0 ? inti : cahaya);
+            }
+
             return k;
         }
 
