@@ -113,6 +113,7 @@ namespace TenseQuest.View
         public void TampilkanDuelSelesai(int langkahBenarMandiri, int totalLangkah, int maxCombo)
         {
             string ringkasan = $"Duel selesai! Mantra benar mandiri: {langkahBenarMandiri}/{totalLangkah}. Combo tertinggi: {maxCombo}x.";
+            judul.text = $"Duel selesai  |  Langkah {totalLangkah}/{totalLangkah}  |  Combo tertinggi {maxCombo}x";
             umpanBalik.text += "\n" + ringkasan;
             wadahJawaban.gameObject.SetActive(false);
             wadahRune.gameObject.SetActive(false);

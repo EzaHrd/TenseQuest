@@ -37,7 +37,31 @@ namespace TenseQuest.View
             selubung.color = WarnaRusak;
             selubung.sortingOrder = 100;
             PasangKeKamera(Vector2.zero);
+            SiapkanRetakan();
         }
+
+        // Retakan waktu di lantai (aset Art/Retakan_Waktu); hilang bersama efek saat zona pulih.
+        private void SiapkanRetakan()
+        {
+            Sprite aset = Resources.Load<Sprite>("Art/Retakan_Waktu");
+            if (aset == null)
+            {
+                return;
+            }
+
+            Vector2[] posisi = { new Vector2(-3f, 1.8f), new Vector2(2.6f, -1.9f), new Vector2(-1.2f, -2.8f), new Vector2(5f, 2.6f), new Vector2(-6.5f, -0.9f) };
+            foreach (Vector2 p in posisi)
+            {
+                var anak = new GameObject("Retakan");
+                anak.transform.position = p;
+                var gambar = anak.AddComponent<SpriteRenderer>();
+                gambar.sprite = aset;
+                gambar.sortingOrder = -4;
+                retakan.Add(gambar);
+            }
+        }
+
+        private readonly System.Collections.Generic.List<SpriteRenderer> retakan = new System.Collections.Generic.List<SpriteRenderer>();
 
         // Efek pemulihan: kilat terang lalu selubung memudar sampai hilang.
         public void Pulihkan()
@@ -88,6 +112,14 @@ namespace TenseQuest.View
             {
                 Color warna = Color.Lerp(WarnaKilat, new Color(1f, 1f, 1f, 0f), t / DurasiPulih);
                 selubung.color = warna;
+                foreach (SpriteRenderer r in retakan)
+                {
+                    if (r != null)
+                    {
+                        r.color = new Color(1f, 1f, 1f, 1f - t / DurasiPulih);
+                    }
+                }
+
                 yield return null;
             }
 
@@ -97,6 +129,14 @@ namespace TenseQuest.View
 
         private void OnDestroy()
         {
+            foreach (SpriteRenderer r in retakan)
+            {
+                if (r != null)
+                {
+                    Destroy(r.gameObject);
+                }
+            }
+
             // Sprite hasil Sprite.Create bukan aset, jadi harus dibuang manual.
             if (sprite != null)
             {
