@@ -74,6 +74,8 @@ namespace TenseQuest.View
                 SesiGame.Simpan(progres);
             };
 
+            altar.DuniaTuntas += () => SesiGame.Alur?.DuniaSelesai();
+
             interaksi.Dipilih += objek =>
             {
                 if (objek.Jenis == JenisInteraksi.Altar)

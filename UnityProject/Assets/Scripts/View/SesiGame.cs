@@ -22,7 +22,9 @@ namespace TenseQuest.View
         // Expo Showcase Mode tidak menyimpan (F12 mengubahnya ke false).
         public static bool SimpanAktif { get; set; } = true;
 
-        public static bool Siap => Konten != null && Alur != null;
+        // Pemuat dicek dengan operator Unity: bila objeknya sudah dihancurkan (mis. Play Mode diulang tanpa domain reload),
+        // sesi dibuat ulang oleh Pastikan().
+        public static bool Siap => Konten != null && Alur != null && Pemuat != null;
 
         // Memuat CSV dan membuat presenter alur bila belum ada. Mengembalikan false bila konten gagal dimuat.
         public static bool Pastikan(TujuanScene sceneSaatIni = TujuanScene.Boot)
@@ -45,6 +47,7 @@ namespace TenseQuest.View
             Pemuat = SceneLoaderView.Buat();
             var model = new AlurGameModel { SceneSaatIni = sceneSaatIni };
             Alur = new AlurGamePresenter(Pemuat, model, Konten.Dunia);
+            Audio = null; // AudioView lama ikut hancur bersama sesi lama
             BuatAudio();
             BuatPenyimpanan();
             return true;

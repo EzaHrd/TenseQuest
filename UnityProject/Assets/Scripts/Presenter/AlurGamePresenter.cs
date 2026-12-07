@@ -71,7 +71,7 @@ namespace TenseQuest.Presenter
             }
 
             DuniaData data = Cari(idDunia);
-            if (data == null || !data.BisaDimainkan)
+            if (data == null || !data.BisaDimainkan || PetaWaktuModel.TerkunciPermanenKah(idDunia))
             {
                 view.TampilkanPesan(data != null && !string.IsNullOrEmpty(data.PesanTerkunci) ? data.PesanTerkunci : PesanDuniaTerkunci);
                 return;
@@ -85,6 +85,23 @@ namespace TenseQuest.Presenter
             }
 
             MasukDunia(idDunia);
+        }
+
+        // Dunia yang kristalnya sudah didapat (mis. dari save) dianggap selesai, sehingga dunia berikutnya terbuka.
+        public void SelaraskanKristal(IEnumerable<string> kristal)
+        {
+            if (kristal == null)
+            {
+                return;
+            }
+
+            foreach (string id in kristal)
+            {
+                if (!string.IsNullOrEmpty(id) && !model.DuniaSelesai.Contains(id))
+                {
+                    model.DuniaSelesai.Add(id);
+                }
+            }
         }
 
         // Boss dunia dikalahkan: Kampanye kembali ke Peta Waktu, Expo lanjut ke dunia berikut atau Ending.
