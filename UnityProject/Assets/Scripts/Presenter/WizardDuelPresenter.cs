@@ -12,6 +12,7 @@ namespace TenseQuest.Presenter
 
         private readonly IWizardDuelView view;
         private readonly WizardDuelModel model;
+        private int faseTerakhir;
 
         public WizardDuelPresenter(IWizardDuelView view, WizardDuelModel model)
         {
@@ -28,6 +29,7 @@ namespace TenseQuest.Presenter
             model.JumlahLangkahBenarMandiri = 0;
             model.JumlahPenyelamatanOliver = 0;
             model.SudahSelesai = false;
+            faseTerakhir = 0;
 
             TampilkanLangkahSaatIni();
         }
@@ -95,6 +97,16 @@ namespace TenseQuest.Presenter
             if (langkah == null)
             {
                 return;
+            }
+
+            int fase = model.FaseAktif;
+            if (fase != faseTerakhir)
+            {
+                faseTerakhir = fase;
+                if (model.JumlahFase > 1)
+                {
+                    view.TampilkanFaseBaru(fase, model.JumlahFase);
+                }
             }
 
             view.TampilkanLangkah(
