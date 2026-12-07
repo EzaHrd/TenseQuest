@@ -14,6 +14,7 @@ namespace TenseQuest.View
         public static AlurGamePresenter Alur { get; private set; }
         public static SceneLoaderView Pemuat { get; private set; }
         public static string GalatMuat { get; private set; }
+        public static AudioPresenter Audio { get; private set; }
 
         public static bool Siap => Konten != null && Alur != null;
 
@@ -38,7 +39,19 @@ namespace TenseQuest.View
             Pemuat = SceneLoaderView.Buat();
             var model = new AlurGameModel { SceneSaatIni = sceneSaatIni };
             Alur = new AlurGamePresenter(Pemuat, model, Konten.Dunia);
+            BuatAudio();
             return true;
+        }
+
+        private static void BuatAudio()
+        {
+            if (Audio != null)
+            {
+                return;
+            }
+
+            Audio = new AudioPresenter(AudioView.Buat(), new PengaturanAudioModel());
+            Audio.Mulai();
         }
 
         // Untuk tes dan reset penuh (mis. keluar ke Boot).
