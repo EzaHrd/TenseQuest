@@ -20,19 +20,23 @@ namespace TenseQuest.View
         public event Action TutupDitekan;
 
         private TopDownPlayerView pemain;
-        private TMP_Text judul;
-        private TMP_Text kalimat;
-        private TMP_Text perintah;
-        private TMP_Text umpanBalik;
-        private RectTransform wadahJawaban;
-        private RectTransform wadahRune;
-        private Button tombolCast;
-        private Button tombolHapus;
-        private Button tombolTutup;
+        [SerializeField] private TMP_Text judul;
+        [SerializeField] private TMP_Text kalimat;
+        [SerializeField] private TMP_Text perintah;
+        [SerializeField] private TMP_Text umpanBalik;
+        [SerializeField] private RectTransform wadahJawaban;
+        [SerializeField] private RectTransform wadahRune;
+        [SerializeField] private Button tombolCast;
+        [SerializeField] private Button tombolHapus;
+        [SerializeField] private Button tombolTutup;
 
         private string[] rune = new string[0];
         private readonly List<int> dipilih = new List<int>();
         private bool duelAktif;
+        [SerializeField] private bool dibangun;
+        private bool tersambung;
+
+        public const string PathPrefab = "Prefabs/UI/PanelDuel";
 
         public static WizardDuelView Buat(Transform canvas, TopDownPlayerView pemain)
         {
@@ -228,6 +232,23 @@ namespace TenseQuest.View
 
         private void Bangun()
         {
+            if (!dibangun)
+            {
+                BangunHierarki();
+                dibangun = true;
+            }
+
+            if (!tersambung)
+            {
+                tersambung = true;
+                tombolCast.onClick.AddListener(Cast);
+                tombolHapus.onClick.AddListener(KosongkanPilihan);
+                tombolTutup.onClick.AddListener(() => TutupDitekan?.Invoke());
+            }
+        }
+
+        private void BangunHierarki()
+        {
             var rect = (RectTransform)transform;
             rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
             rect.sizeDelta = new Vector2(1000, 700);
@@ -262,9 +283,9 @@ namespace TenseQuest.View
             baris.AddComponent<LayoutElement>().preferredHeight = 56;
 
             var barisRect = (RectTransform)baris.transform;
-            tombolCast = SoalView.BuatTombol(barisRect, "CAST", new Vector2(180, 52), Cast);
-            tombolHapus = SoalView.BuatTombol(barisRect, "Hapus", new Vector2(180, 52), KosongkanPilihan);
-            tombolTutup = SoalView.BuatTombol(barisRect, "Tutup", new Vector2(180, 52), () => TutupDitekan?.Invoke());
+            tombolCast = SoalView.BuatTombol(barisRect, "CAST", new Vector2(180, 52), null);
+            tombolHapus = SoalView.BuatTombol(barisRect, "Hapus", new Vector2(180, 52), null);
+            tombolTutup = SoalView.BuatTombol(barisRect, "Tutup", new Vector2(180, 52), null);
         }
 
         private TMP_Text BuatTeks(string nama, float ukuran, FontStyles gaya, float tinggi)

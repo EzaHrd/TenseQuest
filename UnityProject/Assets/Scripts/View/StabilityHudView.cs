@@ -11,10 +11,13 @@ namespace TenseQuest.View
     {
         private const float DurasiToast = 3.5f;
 
-        private TMP_Text label;
-        private Image isiBar;
-        private TMP_Text toast;
+        [SerializeField] private TMP_Text label;
+        [SerializeField] private Image isiBar;
+        [SerializeField] private bool dibangun;
+        [SerializeField] private TMP_Text toast;
         private Coroutine toastBerjalan;
+
+        public const string PathPrefab = "Prefabs/UI/HudStability";
 
         public static StabilityHudView Buat(Transform canvas)
         {
@@ -53,6 +56,12 @@ namespace TenseQuest.View
 
         private void Bangun()
         {
+            if (dibangun)
+            {
+                return;
+            }
+
+            dibangun = true;
             var rect = (RectTransform)transform;
             rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0f, 1f);
             rect.anchoredPosition = new Vector2(24, -24);
