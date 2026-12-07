@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TenseQuest.Data;
 using TenseQuest.Model;
 using TenseQuest.Presenter;
@@ -6,16 +7,23 @@ using UnityEngine;
 namespace TenseQuest.View
 {
     // Satu-satunya tempat yang membuat Model dan Presenter lalu menyambungkannya ke View.
+    // Satu scene dunia berisi beberapa zona: tiap misi punya MissionPresenter sendiri, semuanya memakai
+    // satu ProgresDuniaModel (Stability gabungan) dan satu panel UI. Event panel diteruskan ke zona yang aktif.
     public class SceneBootstrap : MonoBehaviour
     {
+        // Salah satu misi di dunia ini; dunia ditentukan dari data misi tersebut.
         [SerializeField] private string idMisi = "PRESENT_M1";
         [SerializeField] private AnomalyZoneView tampilan;
         [SerializeField] private PemainInteraksiView interaksi;
 
-        // Aturan resmi: Altar aktif saat Timeline Stability 100% (4 misi). Prototype baru punya 1 misi
-        // (+25%), jadi ambangnya diturunkan ke 25. Kembalikan ke 100 setelah 4 misi tersedia.
-        [SerializeField] private int ambangAltar = 25;
+        // Altar aktif saat Timeline Stability mencapai ambang (100% = 4 misi x 25%).
+        // Scene prototype Misi (1 misi) menurunkannya ke 25 lewat inspector.
+        [SerializeField] private int ambangAltar = 100;
         [SerializeField] private Vector2 posisiAltar = new Vector2(-5.5f, 3f);
+
+        private readonly Dictionary<string, MissionPresenter> presenter = new Dictionary<string, MissionPresenter>();
+        private readonly Dictionary<string, ZonaAnomaliView> zona = new Dictionary<string, ZonaAnomaliView>();
+        private MissionPresenter aktif;
 
         private void Start()
         {
@@ -27,8 +35,8 @@ namespace TenseQuest.View
             }
 
             HasilMuat hasil = KontenLoader.Muat(Application.streamingAssetsPath);
-            MisiData misi = hasil.Berhasil ? hasil.Konten.CariMisi(idMisi) : null;
-            if (misi == null)
+            MisiData misiAwal = hasil.Berhasil ? hasil.Konten.CariMisi(idMisi) : null;
+            if (misiAwal == null)
             {
                 string pesan = hasil.Berhasil
                     ? $"Misi '{idMisi}' tidak ada di misi.csv"
@@ -39,87 +47,147 @@ namespace TenseQuest.View
                 return;
             }
 
-            var presenter = new MissionPresenter(tampilan, new MissionModel(misi, hasil.Konten.SoalUntukMisi(idMisi)));
-            tampilan.OpsiDipilih += presenter.PilihOpsi;
-            tampilan.KepingDitaruh += presenter.TaruhKeping;
-            tampilan.SlotDiambil += presenter.AmbilKeping;
-            tampilan.KirimDitekan += presenter.KirimJawaban;
-            tampilan.BantuanDitekan += presenter.BukaBantuan;
-            tampilan.TutupBantuanDitekan += presenter.TutupBantuan;
-            tampilan.TombolTutupDitekan += presenter.Tutup;
-            tampilan.TombolBahasaDitekan += presenter.GantiBahasa;
-            tampilan.TombolLanjutDitekan += presenter.LanjutDariDialog;
-            tampilan.TombolMulaiDitekan += presenter.MulaiStabilisasi;
+            KontenGame konten = hasil.Konten;
+            string idDunia = misiAwal.IdDunia;
             SesiGame.Pastikan(TujuanScene.DuniaPresent);
-            presenter.SoalBenar += SesiGame.Kampanye.CatatSoalMisi;
-            presenter.MisiSelesai += () =>
+            var progres = new ProgresDuniaModel();
+
+            foreach (ZonaAnomaliView z in FindObjectsByType<ZonaAnomaliView>(FindObjectsInactive.Include))
             {
-                SesiGame.MisiSelesai.Add(misi.IdMisi);
-                SesiGame.Simpan(presenter.Progres);
-            };
-            AltarPresenter altar = SiapkanAltar(hasil.Konten, misi, presenter.Progres);
+                zona[z.IdMisi] = z;
+            }
+
+            foreach (MisiData misi in konten.Misi)
+            {
+                if (misi.IdDunia == idDunia)
+                {
+                    BuatPresenter(konten, misi, progres);
+                }
+            }
+
+            SambungkanPanel();
+            AltarPresenter altar = SiapkanAltar(konten, idDunia, progres);
             altar.LangkahDuelBenar += SesiGame.Kampanye.CatatLangkahDuel;
             altar.KristalDiterima += () =>
             {
-                SesiGame.Kampanye.DapatKristal(misi.IdDunia);
-                SesiGame.Simpan(presenter.Progres);
+                SesiGame.Kampanye.DapatKristal(idDunia);
+                SesiGame.Simpan(progres);
             };
+
             interaksi.Dipilih += objek =>
             {
-                if (objek.Jenis == JenisInteraksi.Petunjuk)
-                {
-                    presenter.PeriksaPetunjuk(objek.IndeksPetunjuk);
-                }
-                else if (objek.Jenis == JenisInteraksi.Altar)
+                if (objek.Jenis == JenisInteraksi.Altar)
                 {
                     altar.Interaksi();
+                    return;
+                }
+
+                if (!AktifkanZona(objek.IdMisi))
+                {
+                    return;
+                }
+
+                if (objek.Jenis == JenisInteraksi.Petunjuk)
+                {
+                    aktif.PeriksaPetunjuk(objek.IndeksPetunjuk);
                 }
                 else
                 {
-                    presenter.BicaraDenganNpc();
+                    aktif.BicaraDenganNpc();
                 }
             };
 
-            PulihkanDariSave(presenter.Progres, hasil.Konten, misi);
-            if (presenter.Progres.MisiSudahSelesai(misi.IdMisi))
+            PulihkanDariSave(progres, konten, idDunia);
+            foreach (MissionPresenter p in presenter.Values)
             {
-                tampilan.TandaiZonaPulih();
+                p.Mulai();
+                break;
             }
 
-            presenter.Mulai();
-            Debug.Log("Misi dimuat: " + misi.IdMisi);
+            Debug.Log($"Dunia dimuat: {idDunia} ({presenter.Count} misi)");
         }
 
-        // Memulihkan misi yang sudah selesai dan kristal dari save sebelum presenter dimulai.
-        private static void PulihkanDariSave(ProgresDuniaModel progres, KontenGame konten, MisiData misi)
+        private void BuatPresenter(KontenGame konten, MisiData misi, ProgresDuniaModel progres)
+        {
+            var model = new MissionModel(misi, konten.SoalUntukMisi(misi.IdMisi));
+            var p = new MissionPresenter(tampilan, model, null, progres);
+            p.SoalBenar += SesiGame.Kampanye.CatatSoalMisi;
+            p.MisiSelesai += () =>
+            {
+                SesiGame.MisiSelesai.Add(misi.IdMisi);
+                SesiGame.Simpan(progres);
+            };
+            presenter[misi.IdMisi] = p;
+        }
+
+        // Event panel dari View diteruskan ke presenter zona yang sedang aktif.
+        private void SambungkanPanel()
+        {
+            tampilan.OpsiDipilih += i => aktif?.PilihOpsi(i);
+            tampilan.KepingDitaruh += i => aktif?.TaruhKeping(i);
+            tampilan.SlotDiambil += i => aktif?.AmbilKeping(i);
+            tampilan.KirimDitekan += () => aktif?.KirimJawaban();
+            tampilan.BantuanDitekan += () => aktif?.BukaBantuan();
+            tampilan.TutupBantuanDitekan += () => aktif?.TutupBantuan();
+            tampilan.TombolTutupDitekan += () => aktif?.Tutup();
+            tampilan.TombolBahasaDitekan += () => aktif?.GantiBahasa();
+            tampilan.TombolLanjutDitekan += () => aktif?.LanjutDariDialog();
+            tampilan.TombolMulaiDitekan += () => aktif?.MulaiStabilisasi();
+        }
+
+        // false bila misi tidak dikenal (objek zona yang belum punya data).
+        private bool AktifkanZona(string id)
+        {
+            if (string.IsNullOrEmpty(id) || !presenter.TryGetValue(id, out MissionPresenter p))
+            {
+                return false;
+            }
+
+            aktif = p;
+            if (zona.TryGetValue(id, out ZonaAnomaliView z))
+            {
+                tampilan.ZonaAktif = z;
+            }
+
+            return true;
+        }
+
+        // Memulihkan misi yang sudah selesai dan kristal dari save sebelum pemain bergerak.
+        private void PulihkanDariSave(ProgresDuniaModel progres, KontenGame konten, string idDunia)
         {
             foreach (string id in SesiGame.MisiSelesai)
             {
                 MisiData selesai = konten.CariMisi(id);
-                if (selesai != null && selesai.IdDunia == misi.IdDunia)
+                if (selesai == null || selesai.IdDunia != idDunia)
                 {
-                    progres.CatatMisiSelesai(selesai);
+                    continue;
+                }
+
+                progres.CatatMisiSelesai(selesai);
+                if (zona.TryGetValue(id, out ZonaAnomaliView z))
+                {
+                    tampilan.TandaiZonaPulih(z);
                 }
             }
 
-            if (SesiGame.Kampanye.PunyaKristal(misi.IdDunia))
+            if (SesiGame.Kampanye.PunyaKristal(idDunia))
             {
                 progres.DapatkanKristal();
             }
         }
 
         // Altar dan panel duel dibuat lewat kode (belum ada di scene). Duel boss dunia ini terbuka di Altar.
-        private AltarPresenter SiapkanAltar(KontenGame konten, MisiData misi, ProgresDuniaModel progres)
+        private AltarPresenter SiapkanAltar(KontenGame konten, string idDunia, ProgresDuniaModel progres)
         {
             Transform canvas = tampilan.PanelDialog.GetComponentInParent<Canvas>(true).transform;
             WizardDuelView panelDuel = WizardDuelView.Buat(canvas, interaksi.GetComponent<TopDownPlayerView>());
-            DuniaData dunia = konten.CariDunia(misi.IdDunia);
+            DuniaData dunia = konten.CariDunia(idDunia);
 
             var altar = new AltarPresenter(
                 panelDuel,
                 panelDuel,
                 progres,
-                konten.LangkahBossUntukDunia(misi.IdDunia),
+                konten.LangkahBossUntukDunia(idDunia),
                 dunia != null ? dunia.NamaKristal : "kristal dunia",
                 ambangAltar);
             panelDuel.CastDitekan += altar.KirimMantra;

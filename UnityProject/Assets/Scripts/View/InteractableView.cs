@@ -15,12 +15,14 @@ namespace TenseQuest.View
     {
         [SerializeField] private JenisInteraksi jenis;
         [SerializeField] private int indeksPetunjuk; // 0 = petunjuk_1, 1 = petunjuk_2
+        [SerializeField] private string idMisi = "PRESENT_M1"; // misi pemilik objek (kosong untuk altar)
         [SerializeField] private GameObject tandaTekanE;
 
         private Collider2D badan;
 
         public JenisInteraksi Jenis => jenis;
         public int IndeksPetunjuk => indeksPetunjuk;
+        public string IdMisi => idMisi;
         public bool TandaTerlihat => tandaTekanE.activeSelf;
 
         private void Awake()

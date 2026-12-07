@@ -24,14 +24,23 @@ namespace TenseQuest.View
 
         public void Tulis(string isi)
         {
-            string sementara = path + ".tmp";
-            File.WriteAllText(sementara, isi);
-            if (File.Exists(path))
+            try
             {
-                File.Delete(path);
-            }
+                string sementara = path + ".tmp";
+                File.WriteAllText(sementara, isi);
+                if (File.Exists(path))
+                {
+                    File.Delete(path);
+                }
 
-            File.Move(sementara, path);
+                File.Move(sementara, path);
+            }
+            catch (Exception e)
+            {
+                // Core menelan galat tulis agar game tidak berhenti; di sini galat dicatat agar tidak hilang diam-diam.
+                Debug.LogWarning("Gagal menyimpan progres: " + e.Message);
+                throw;
+            }
         }
 
         public void Hapus()

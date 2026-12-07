@@ -61,6 +61,7 @@ namespace TenseQuest.EditorTools
             var boot = Object.FindFirstObjectByType<SceneBootstrap>();
             var soBoot = new SerializedObject(boot);
             soBoot.FindProperty("posisiAltar").vector2Value = new Vector2(0f, 0.5f);
+            soBoot.FindProperty("ambangAltar").intValue = 100;
             soBoot.ApplyModifiedPropertiesWithoutUndo();
 
             var kamera = Camera.main;
@@ -183,12 +184,43 @@ namespace TenseQuest.EditorTools
                 }
                 else
                 {
-                    // Penanda zona yang misinya dikerjakan di F07: peti dan papan sebagai landmark berkolisi.
-                    Vector2 p = PusatZona[i];
-                    var induk = new GameObject($"Landmark_M{i + 1}");
-                    Dekor(induk, "Papan", "Papan_Pengumuman", p + new Vector2(-2f, 1.5f), new Vector2(0.9f, 0.5f), new Vector2(0f, -0.4f));
-                    Dekor(induk, "Peti", "Peti", p + new Vector2(2f, -1f), new Vector2(0.9f, 0.7f), new Vector2(0f, -0.1f));
+                    PasangObjekMisi(i, PusatZona[i]);
                 }
+            }
+
+            // Semua objek interaksi (kecuali altar, dibuat saat runtime) didaftarkan ke pemain.
+            var semua = Object.FindObjectsByType<InteractableView>(FindObjectsInactive.Include);
+            var pemain = Object.FindFirstObjectByType<PemainInteraksiView>();
+            var soPemain = new SerializedObject(pemain);
+            var daftar = soPemain.FindProperty("objek");
+            daftar.arraySize = semua.Length;
+            for (int k = 0; k < semua.Length; k++)
+                daftar.GetArrayElementAtIndex(k).objectReferenceValue = semua[k];
+            soPemain.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        // Menggandakan objek interaksi zona 1 (2 petunjuk + NPC) ke zona lain, dengan id misi dan warna NPC berbeda.
+        private static void PasangObjekMisi(int indeksZona, Vector2 pusat)
+        {
+            string id = $"PRESENT_M{indeksZona + 1}";
+            Color[] warnaNpc = { Color.white, Color.white, new Color(1f, 0.8f, 0.85f), new Color(0.8f, 0.9f, 1f), new Color(0.85f, 1f, 0.8f) };
+            (string asal, Vector2 geser)[] objek =
+            {
+                ("Petunjuk_Papan", new Vector2(-2.5f, 2f)),
+                ("Petunjuk_Lonceng", new Vector2(2.5f, 2f)),
+                ("NPC_MasterHendra", new Vector2(0f, -1.5f))
+            };
+            foreach (var (asal, geser) in objek)
+            {
+                var sumber = GameObject.Find(asal);
+                var salinan = Object.Instantiate(sumber);
+                salinan.name = asal + "_M" + (indeksZona + 1);
+                salinan.transform.position = pusat + geser;
+                var so = new SerializedObject(salinan.GetComponent<InteractableView>());
+                so.FindProperty("idMisi").stringValue = id;
+                so.ApplyModifiedPropertiesWithoutUndo();
+                if (asal.StartsWith("NPC"))
+                    salinan.transform.Find("Gambar").GetComponent<SpriteRenderer>().color = warnaNpc[indeksZona + 1];
             }
         }
 
