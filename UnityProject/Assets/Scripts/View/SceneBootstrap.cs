@@ -114,6 +114,7 @@ namespace TenseQuest.View
         {
             var model = new MissionModel(misi, konten.SoalUntukMisi(misi.IdMisi));
             var p = new MissionPresenter(tampilan, model, null, progres);
+            p.BahasaBawaanIndonesia = () => SesiGame.Pengaturan.DialogBahasaIndonesia;
             p.SoalBenar += SesiGame.Kampanye.CatatSoalMisi;
             p.SoalBenar += _ => Suara.Sfx(JenisSfx.JawabanBenar);
             p.MisiSelesai += () =>

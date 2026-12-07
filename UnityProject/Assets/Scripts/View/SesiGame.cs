@@ -17,6 +17,50 @@ namespace TenseQuest.View
         public static AudioPresenter Audio { get; private set; }
         public static ProgresKampanyeModel Kampanye { get; private set; } = new ProgresKampanyeModel();
         public static PenyimpananProgres Penyimpanan { get; private set; }
+
+        // Pengaturan non-audio disimpan terpisah dari save kampanye agar tetap berlaku di Expo (yang tidak menyimpan progres).
+        public const string KunciPengaturan = "tq.pengaturan";
+        public static PengaturanGameModel Pengaturan { get; } = new PengaturanGameModel();
+        private static bool pengaturanDimuat;
+
+        public static void MuatPengaturan()
+        {
+            if (pengaturanDimuat)
+            {
+                return;
+            }
+
+            pengaturanDimuat = true;
+            Pengaturan.Muat(PlayerPrefs.GetString(KunciPengaturan, string.Empty));
+            TerapkanTampilan();
+        }
+
+        public static void SimpanPengaturan()
+        {
+            PlayerPrefs.SetString(KunciPengaturan, Pengaturan.Serialisasi());
+            Audio?.SimpanPengaturan();
+            PlayerPrefs.Save();
+        }
+
+        public static void TerapkanTampilan()
+        {
+            Resolusi r = Pengaturan.ResolusiDipilih;
+            Screen.SetResolution(r.Lebar, r.Tinggi, Pengaturan.LayarPenuh ? FullScreenMode.FullScreenWindow : FullScreenMode.Windowed);
+        }
+
+        // Kampanye baru: hapus berkas save dan semua progres di memori. Pengaturan tidak ikut terhapus.
+        public static void HapusProgres()
+        {
+            Berkas?.Hapus();
+            Kampanye = new ProgresKampanyeModel();
+            MisiSelesai.Clear();
+            if (Alur != null)
+            {
+                Alur.Model.PreTestSelesai = false;
+                Alur.Model.DuniaSelesai.Clear();
+                Alur.Model.DuniaAktif = null;
+            }
+        }
         public static BerkasSaveView Berkas { get; private set; }
         public static System.Collections.Generic.HashSet<string> MisiSelesai { get; } = new System.Collections.Generic.HashSet<string>();
         // Expo Showcase Mode tidak menyimpan (F12 mengubahnya ke false).
@@ -43,6 +87,7 @@ namespace TenseQuest.View
             }
 
             GalatMuat = null;
+            MuatPengaturan();
             Konten = hasil.Konten;
             Pemuat = SceneLoaderView.Buat();
             var model = new AlurGameModel { SceneSaatIni = sceneSaatIni };

@@ -7,6 +7,17 @@ namespace TenseQuest.View
     // Menu utama: pilih Expo Showcase Mode atau Full Campaign Mode. Aturan tiap mode ada di Core (AturanMode/AlurGamePresenter).
     public class MenuUtamaView : MonoBehaviour
     {
+        private PanelPengaturanView pengaturan;
+
+        private void Update()
+        {
+            if (pengaturan != null && pengaturan.Terbuka && UnityEngine.InputSystem.Keyboard.current != null &&
+                UnityEngine.InputSystem.Keyboard.current.escapeKey.wasPressedThisFrame)
+            {
+                pengaturan.Tutup();
+            }
+        }
+
         private void Start()
         {
             if (!SesiGame.Pastikan(TujuanScene.MenuUtama))
@@ -31,6 +42,9 @@ namespace TenseQuest.View
 
             UiKode.BuatTombol(kanvas, "Full Campaign Mode", new Vector2(330, -40), new Vector2(560, 150),
                 () => SesiGame.Alur.PilihMode(ModePermainan.Kampanye), UiKode.Tombol, 38);
+            UiKode.BuatTombol(kanvas, "Pengaturan", new Vector2(0, -400), new Vector2(420, 90), () => pengaturan.Tampilkan(), UiKode.Tombol, 34);
+            pengaturan = new PanelPengaturanView(kanvas, true, null);
+
             UiKode.Teks(kanvas, "KetKampanye", "25-35 menit. Pre-Test, 8 misi + 2 boss,\nPost-Test, lalu Mastery Report Card.\nKemajuan disimpan.", 26, new Vector2(330, -200), new Vector2(560, 130));
         }
     }
