@@ -57,7 +57,7 @@ namespace TenseQuest.Tests
 
             Assert.IsTrue(hasil.Berhasil, string.Join("\n", hasil.Galat));
             Assert.AreEqual(4, hasil.Konten.Dunia.Count);
-            Assert.AreEqual(5, hasil.Konten.LangkahBoss.Count);
+            Assert.AreEqual(13, hasil.Konten.LangkahBoss.Count); // 5 Lyra (Present) + 8 Malakor (Past)
             MisiData misi = hasil.Konten.CariMisi("PRESENT_M1");
             Assert.NotNull(misi);
             Assert.AreEqual("Master Hendra", misi.Npc);

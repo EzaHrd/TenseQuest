@@ -13,8 +13,17 @@ namespace TenseQuest.EditorTools
     public static class PembuatSceneDuniaPresent
     {
         public const int Lebar = 40, Tinggi = 30;
-        private const string ScenePath = "Assets/Scenes/DuniaPresent.unity";
-        private const string FolderUbin = "Assets/Art/Present/Tiles";
+        // Konfigurasi dunia yang sedang dibangun (Present atau Past). Builder yang sama dipakai keduanya.
+        private static string ScenePath = "Assets/Scenes/DuniaPresent.unity";
+        private static string FolderUbin = "Assets/Art/Present/Tiles";
+        private static string kodeDunia = "PRESENT";
+        private static int nomorMisiAwal = 1;
+        private static Color warnaLantai = Color.white;
+        private static Color warnaDinding = Color.white;
+        private static Color warnaLatar = Color.white;
+        private static Color[] warnaNpcDunia = { Color.white, new Color(1f, 0.8f, 0.85f), new Color(0.8f, 0.9f, 1f), new Color(0.85f, 1f, 0.8f) };
+
+        private static string IdMisi(int indeks) => $"{kodeDunia}_M{nomorMisiAwal + indeks}";
 
         private static readonly Vector2[] PusatZona =
         {
@@ -27,7 +36,35 @@ namespace TenseQuest.EditorTools
         [MenuItem("TenseQuest/Buat Scene Dunia Present")]
         public static void Buat()
         {
+            ScenePath = "Assets/Scenes/DuniaPresent.unity";
+            FolderUbin = "Assets/Art/Present/Tiles";
+            kodeDunia = "PRESENT";
+            nomorMisiAwal = 1;
+            warnaLantai = warnaDinding = warnaLatar = Color.white;
+            warnaNpcDunia = new[] { Color.white, new Color(1f, 0.8f, 0.85f), new Color(0.8f, 0.9f, 1f), new Color(0.85f, 1f, 0.8f) };
+            Bangun();
+        }
+
+        // Past World (Ancient Stone Citadel): tata letak sama, palet batu pasir dan nama zona/misi PAST_M5..M8.
+        [MenuItem("TenseQuest/Buat Scene Dunia Past")]
+        public static void BuatPast()
+        {
+            ScenePath = "Assets/Scenes/DuniaPast.unity";
+            FolderUbin = "Assets/Art/Past/Tiles";
+            kodeDunia = "PAST";
+            nomorMisiAwal = 5;
+            warnaLantai = new Color(1f, 0.62f, 0.4f);
+            warnaDinding = new Color(0.62f, 0.6f, 0.72f);
+            warnaLatar = new Color(0.45f, 0.38f, 0.32f);
+            warnaNpcDunia = new[] { new Color(0.8f, 0.85f, 1f), new Color(1f, 0.85f, 0.6f), new Color(0.85f, 0.75f, 1f), new Color(0.9f, 0.9f, 0.75f) };
+            Bangun();
+        }
+
+        private static void Bangun()
+        {
             PembuatAsetPiksel.Buat();
+            Directory.CreateDirectory(FolderUbin);
+            AssetDatabase.Refresh();
             // Mulai dari scene Misi dan simpan ke DuniaPresent (menimpa placeholder, GUID .meta tetap).
             var asal = EditorSceneManager.OpenScene("Assets/Scenes/Misi.unity");
             EditorSceneManager.SaveScene(asal, ScenePath, true);
@@ -47,6 +84,8 @@ namespace TenseQuest.EditorTools
             var latar = GameObject.Find("Latar");
             latar.transform.position = Vector3.zero;
             latar.transform.localScale = new Vector3(Lebar + 40f, Tinggi + 40f, 1f);
+            var srLatar = latar.GetComponent<SpriteRenderer>();
+            if (srLatar != null) srLatar.color = warnaLatar;
 
             BuatTilemap(rumput, batu, dinding);
             BuatDekor();
@@ -60,6 +99,7 @@ namespace TenseQuest.EditorTools
 
             var boot = Object.FindFirstObjectByType<SceneBootstrap>();
             var soBoot = new SerializedObject(boot);
+            soBoot.FindProperty("idMisi").stringValue = IdMisi(0);
             soBoot.FindProperty("posisiAltar").vector2Value = new Vector2(0f, 0.5f);
             soBoot.FindProperty("ambangAltar").intValue = 100;
             soBoot.ApplyModifiedPropertiesWithoutUndo();
@@ -78,7 +118,7 @@ namespace TenseQuest.EditorTools
 
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
-            Debug.Log("Scene DuniaPresent dibuat.");
+            Debug.Log($"Scene {kodeDunia} dibuat.");
         }
 
         private static Tile BuatUbin(string nama)
@@ -104,11 +144,13 @@ namespace TenseQuest.EditorTools
             lantai.transform.SetParent(grid.transform, false);
             lantai.GetComponent<TilemapRenderer>().sortingOrder = -5;
             var tmLantai = lantai.GetComponent<Tilemap>();
+            tmLantai.color = warnaLantai;
 
             var tembok = new GameObject("Dinding", typeof(Tilemap), typeof(TilemapRenderer), typeof(TilemapCollider2D));
             tembok.transform.SetParent(grid.transform, false);
             tembok.GetComponent<TilemapRenderer>().sortingOrder = -3;
             var tmDinding = tembok.GetComponent<Tilemap>();
+            tmDinding.color = warnaDinding;
 
             int x0 = -Lebar / 2, y0 = -Tinggi / 2;
             for (int x = x0; x < x0 + Lebar; x++)
@@ -171,13 +213,21 @@ namespace TenseQuest.EditorTools
 
             for (int i = 0; i < 4; i++)
             {
-                var zona = new GameObject($"Zona_PRESENT_M{i + 1}");
+                var zona = new GameObject($"Zona_{IdMisi(i)}");
                 zona.transform.position = PusatZona[i];
                 var view = zona.AddComponent<ZonaAnomaliView>();
-                view.Atur($"PRESENT_M{i + 1}", new Vector2(12f, 9f));
+                view.Atur(IdMisi(i), new Vector2(12f, 9f));
 
                 if (i == 0)
                 {
+                    foreach (string nama in new[] { "Petunjuk_Papan", "Petunjuk_Lonceng", "NPC_MasterHendra" })
+                    {
+                        var go = GameObject.Find(nama);
+                        var soObj = new SerializedObject(go.GetComponent<InteractableView>());
+                        soObj.FindProperty("idMisi").stringValue = IdMisi(0);
+                        soObj.ApplyModifiedPropertiesWithoutUndo();
+                    }
+
                     var so = new SerializedObject(Object.FindFirstObjectByType<AnomalyZoneView>());
                     so.FindProperty("zonaLokal").objectReferenceValue = view;
                     so.ApplyModifiedPropertiesWithoutUndo();
@@ -202,8 +252,8 @@ namespace TenseQuest.EditorTools
         // Menggandakan objek interaksi zona 1 (2 petunjuk + NPC) ke zona lain, dengan id misi dan warna NPC berbeda.
         private static void PasangObjekMisi(int indeksZona, Vector2 pusat)
         {
-            string id = $"PRESENT_M{indeksZona + 1}";
-            Color[] warnaNpc = { Color.white, Color.white, new Color(1f, 0.8f, 0.85f), new Color(0.8f, 0.9f, 1f), new Color(0.85f, 1f, 0.8f) };
+            string id = IdMisi(indeksZona);
+            Color[] warnaNpc = warnaNpcDunia;
             (string asal, Vector2 geser)[] objek =
             {
                 ("Petunjuk_Papan", new Vector2(-2.5f, 2f)),
@@ -220,7 +270,7 @@ namespace TenseQuest.EditorTools
                 so.FindProperty("idMisi").stringValue = id;
                 so.ApplyModifiedPropertiesWithoutUndo();
                 if (asal.StartsWith("NPC"))
-                    salinan.transform.Find("Gambar").GetComponent<SpriteRenderer>().color = warnaNpc[indeksZona + 1];
+                    salinan.transform.Find("Gambar").GetComponent<SpriteRenderer>().color = warnaNpc[indeksZona];
             }
         }
 
