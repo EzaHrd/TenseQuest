@@ -19,13 +19,22 @@ namespace TenseQuest.View
             objek.transform.position = posisi;
 
             var altar = objek.AddComponent<AltarWorldView>();
-            altar.sprite = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f), 4f);
-
             var gambar = objek.AddComponent<SpriteRenderer>();
-            gambar.sprite = altar.sprite;
-            gambar.color = new Color(0.35f, 0.85f, 1f, 1f);
-            gambar.sortingOrder = 5;
-            objek.transform.localScale = new Vector3(0.9f, 1.3f, 1f);
+            Sprite aset = Resources.Load<Sprite>("Art/Altar_Kristal");
+            if (aset != null)
+            {
+                gambar.sprite = aset;
+            }
+            else
+            {
+                // Cadangan bila aset hilang: kristal biru polos.
+                altar.sprite = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f), 4f);
+                gambar.sprite = altar.sprite;
+                gambar.color = new Color(0.35f, 0.85f, 1f, 1f);
+                objek.transform.localScale = new Vector3(0.9f, 1.3f, 1f);
+            }
+
+            gambar.sortingOrder = 0;
 
             var badan = objek.AddComponent<BoxCollider2D>();
             badan.isTrigger = true;
@@ -44,7 +53,7 @@ namespace TenseQuest.View
             tanda.transform.SetParent(induk, false);
             // Skala induk tidak boleh memelarkan teks.
             tanda.transform.localScale = new Vector3(1f / induk.localScale.x, 1f / induk.localScale.y, 1f);
-            tanda.transform.localPosition = new Vector3(0f, 0.9f, 0f);
+            tanda.transform.localPosition = new Vector3(0f, 1.1f, 0f);
 
             var teks = tanda.AddComponent<TextMeshPro>();
             teks.text = "Tekan E: Altar Kristal";

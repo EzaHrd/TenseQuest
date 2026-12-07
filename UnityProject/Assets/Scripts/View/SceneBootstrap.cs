@@ -19,6 +19,13 @@ namespace TenseQuest.View
 
         private void Start()
         {
+            // Objek yang lebih bawah (y kecil) digambar di depan, supaya pemain bisa lewat di belakang pohon/monumen.
+            if (Camera.main != null)
+            {
+                Camera.main.transparencySortMode = TransparencySortMode.CustomAxis;
+                Camera.main.transparencySortAxis = Vector3.up;
+            }
+
             HasilMuat hasil = KontenLoader.Muat(Application.streamingAssetsPath);
             MisiData misi = hasil.Berhasil ? hasil.Konten.CariMisi(idMisi) : null;
             if (misi == null)

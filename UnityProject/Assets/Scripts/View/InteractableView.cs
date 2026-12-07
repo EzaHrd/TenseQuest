@@ -26,6 +26,17 @@ namespace TenseQuest.View
         private void Awake()
         {
             badan = GetComponent<Collider2D>();
+
+            // Tulisan putih berbingkai gelap agar terbaca di atas rumput maupun batu.
+            var teks = tandaTekanE.GetComponent<TMPro.TMP_Text>();
+            if (teks != null)
+            {
+                teks.color = Color.white;
+                teks.outlineColor = new Color32(20, 16, 40, 255);
+                teks.outlineWidth = 0.3f;
+                teks.fontStyle = TMPro.FontStyles.Bold;
+            }
+
             TampilkanTanda(false);
         }
 
