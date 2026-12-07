@@ -129,10 +129,10 @@ namespace TenseQuest.View
             bantuan.gameObject.SetActive(false);
         }
 
-        public void TampilkanSelesai()
+        public void TampilkanSelesai(int stabilityBaru, string namaKartuCodex)
         {
             judul.text = "Semua soal benar!";
-            kalimat.text = "Anomali waktu mulai stabil.";
+            kalimat.text = $"Anomali waktu mulai stabil.\nTimeline Stability: {stabilityBaru}%\nKartu Codex terbuka: {namaKartuCodex}";
             umpanBalik.gameObject.SetActive(false);
             SembunyikanBantuan();
             wadahOpsi.gameObject.SetActive(false);

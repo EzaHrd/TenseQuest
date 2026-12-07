@@ -97,7 +97,26 @@ namespace TenseQuest.Tests
 
             public void SembunyikanBantuan() => BantuanTampil = false;
 
-            public void TampilkanMisiSelesai() => MisiSelesai = true;
+            public int StabilityHasil;
+            public string KartuHasil;
+            public int StabilityHud = -1;
+            public int JumlahPulih;
+            public string KartuPulih;
+
+            public void TampilkanMisiSelesai(int stabilityBaru, string namaKartuCodex)
+            {
+                MisiSelesai = true;
+                StabilityHasil = stabilityBaru;
+                KartuHasil = namaKartuCodex;
+            }
+
+            public void PerbaruiStability(int persen) => StabilityHud = persen;
+
+            public void PulihkanZona(string namaKartuCodex)
+            {
+                JumlahPulih++;
+                KartuPulih = namaKartuCodex;
+            }
 
             public void TutupPanel() => JumlahTutup++;
 
@@ -114,6 +133,8 @@ namespace TenseQuest.Tests
             var misi = new MisiData
             {
                 IdMisi = "PRESENT_M1",
+                Tense = "simple_present",
+                JudulKartu = "Judul Kartu",
                 Npc = "Master Hendra",
                 DialogEn = "Hello",
                 DialogId = "Halo",
@@ -354,6 +375,81 @@ namespace TenseQuest.Tests
             }
 
             Assert.IsTrue(pernahBerubah);
+        }
+
+        private void TamatkanMisi()
+        {
+            MasukSoal();
+            JawabPilihanGanda("opens");
+            JawabPilihanGanda("does not open");
+            SusunJawabanBenarSoalTiga();
+            presenter.KirimJawaban();
+        }
+
+        [Test]
+        public void Mulai_MenampilkanStabilityAwalNol()
+        {
+            presenter.Mulai();
+
+            Assert.AreEqual(0, view.StabilityHud);
+        }
+
+        [Test]
+        public void SoalTerakhirBenar_MenambahStability25DanMembukaCodex()
+        {
+            TamatkanMisi();
+
+            Assert.AreEqual(25, presenter.Progres.Stability);
+            Assert.AreEqual(25, view.StabilityHud);
+            Assert.AreEqual(25, view.StabilityHasil);
+            Assert.AreEqual("Judul Kartu", view.KartuHasil);
+            Assert.IsTrue(presenter.Progres.KartuCodexTerbuka("simple_present"));
+            Assert.IsTrue(presenter.Progres.MisiSudahSelesai("PRESENT_M1"));
+        }
+
+        [Test]
+        public void ZonaBaruPulihSetelahPanelHasilDitutup()
+        {
+            TamatkanMisi();
+            Assert.AreEqual(0, view.JumlahPulih);
+
+            presenter.Tutup();
+
+            Assert.AreEqual(1, view.JumlahPulih);
+            Assert.AreEqual("Judul Kartu", view.KartuPulih);
+            Assert.IsFalse(view.Terkunci);
+        }
+
+        [Test]
+        public void InteraksiUlangDenganZonaPulih_TidakMenambahStabilityLagi()
+        {
+            TamatkanMisi();
+            presenter.Tutup();
+
+            presenter.BicaraDenganNpc();
+            presenter.Tutup();
+            presenter.BicaraDenganNpc();
+
+            Assert.AreEqual(25, presenter.Progres.Stability);
+            Assert.AreEqual(1, view.JumlahPulih);
+            Assert.AreEqual(MissionPresenter.PesanMisiSudahSelesai, view.Pesan);
+        }
+
+        [Test]
+        public void ProgresDipakaiBersama_MisiYangSudahPulihTidakDihitungLagi()
+        {
+            var bersama = new ProgresDuniaModel();
+            bersama.CatatMisiSelesai(new MisiData { IdMisi = "PRESENT_M1", Tense = "simple_present" });
+            var presenterBaru = new MissionPresenter(view, new MissionModel(new MisiData { IdMisi = "PRESENT_M1", Petunjuk1 = "a", Petunjuk2 = "b" }, BuatSoal()), new Random(1), bersama);
+            presenterBaru.PeriksaPetunjuk(0);
+            presenterBaru.Tutup();
+            presenterBaru.PeriksaPetunjuk(1);
+            presenterBaru.Tutup();
+
+            presenterBaru.BicaraDenganNpc();
+
+            Assert.AreEqual(MissionPresenter.PesanMisiSudahSelesai, view.Pesan);
+            Assert.AreEqual(25, bersama.Stability);
         }
 
         [Test]

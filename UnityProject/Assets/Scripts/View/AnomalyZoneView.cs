@@ -26,6 +26,11 @@ namespace TenseQuest.View
         public event Action TutupBantuanDitekan;
 
         private SoalView soal;
+        private EfekZonaView efekZona;
+        private StabilityHudView hud;
+
+        public EfekZonaView EfekZona => efekZona;
+        public StabilityHudView Hud => hud;
 
         public PanelTeksView PanelPesan => panelPesan;
         public PanelTeksView PanelDialog => panelDialog;
@@ -34,7 +39,11 @@ namespace TenseQuest.View
 
         private void Awake()
         {
-            soal = SoalView.Buat(panelDialog.GetComponentInParent<Canvas>(true).transform);
+            Transform canvas = panelDialog.GetComponentInParent<Canvas>(true).transform;
+            efekZona = EfekZonaView.Buat();
+            hud = StabilityHudView.Buat(canvas);
+            hud.transform.SetAsFirstSibling();
+            soal = SoalView.Buat(canvas);
             soal.OpsiDipilih += i => OpsiDipilih?.Invoke(i);
             soal.KepingDitaruh += i => KepingDitaruh?.Invoke(i);
             soal.SlotDiambil += i => SlotDiambil?.Invoke(i);
@@ -92,7 +101,15 @@ namespace TenseQuest.View
         public void SembunyikanBantuan() => soal.SembunyikanBantuan();
 
         // Pemulihan dunia (efek sebelum -> sesudah) dikerjakan di T07.
-        public void TampilkanMisiSelesai() => soal.TampilkanSelesai();
+        public void TampilkanMisiSelesai(int stabilityBaru, string namaKartuCodex) => soal.TampilkanSelesai(stabilityBaru, namaKartuCodex);
+
+        public void PerbaruiStability(int persen) => hud.Perbarui(persen);
+
+        public void PulihkanZona(string namaKartuCodex)
+        {
+            efekZona.Pulihkan();
+            hud.TampilkanKartuCodex(namaKartuCodex);
+        }
 
         public void TutupPanel()
         {

@@ -21,6 +21,13 @@ namespace TenseQuest.Presenter
         void TampilkanUmpanBalikSalah(string penjelasan);
         void TampilkanBantuan(string bantuan);
         void SembunyikanBantuan();
-        void TampilkanMisiSelesai();
+
+        // Soal terakhir benar: tampilkan hasil (Stability baru dan kartu Codex yang terbuka). Zona belum berubah.
+        void TampilkanMisiSelesai(int stabilityBaru, string namaKartuCodex);
+
+        void PerbaruiStability(int persen);
+
+        // Dipanggil setelah panel hasil ditutup: efek rusak -> pulih dan pemberitahuan kartu Codex.
+        void PulihkanZona(string namaKartuCodex);
     }
 }

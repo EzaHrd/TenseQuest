@@ -15,15 +15,25 @@ namespace TenseQuest.Presenter
 
         private readonly MissionModel model;
         private readonly Random acak;
+        private readonly ProgresDuniaModel progres;
 
         // Dipanggil sekali saat soal terakhir dijawab benar.
         public event Action MisiSelesai;
 
-        public MissionPresenter(IMissionView view, MissionModel model, Random acak = null)
+        public MissionPresenter(IMissionView view, MissionModel model, Random acak = null, ProgresDuniaModel progres = null)
         {
             this.view = view ?? throw new ArgumentNullException(nameof(view));
             this.model = model ?? throw new ArgumentNullException(nameof(model));
             this.acak = acak ?? new Random();
+            this.progres = progres ?? new ProgresDuniaModel();
+        }
+
+        public ProgresDuniaModel Progres => progres;
+
+        // Memberi tahu View keadaan awal (mis. HUD Timeline Stability).
+        public void Mulai()
+        {
+            view.PerbaruiStability(progres.Stability);
         }
 
         public int NomorSoalAktif => model.IndeksSoal + 1;
@@ -85,7 +95,7 @@ namespace TenseQuest.Presenter
             }
 
             // Misi yang sudah dijawab tuntas tidak diulang (T07 menggantinya dengan status zona pulih).
-            if (model.MisiSelesai)
+            if (model.MisiSelesai || progres.MisiSudahSelesai(model.Misi.IdMisi))
             {
                 Buka(PanelMisi.Pesan);
                 view.TampilkanPesan(PesanMisiSudahSelesai);
@@ -253,7 +263,11 @@ namespace TenseQuest.Presenter
             {
                 model.PanelAktif = PanelMisi.Selesai;
                 model.MisiSelesai = true;
-                view.TampilkanMisiSelesai();
+
+                // Stability +25% dan kartu Codex hanya dihitung sekali per misi.
+                progres.CatatMisiSelesai(model.Misi);
+                view.PerbaruiStability(progres.Stability);
+                view.TampilkanMisiSelesai(progres.Stability, model.Misi.JudulKartu);
                 MisiSelesai?.Invoke();
                 return;
             }
@@ -301,9 +315,16 @@ namespace TenseQuest.Presenter
                 return;
             }
 
+            bool barusanSelesai = model.PanelAktif == PanelMisi.Selesai;
             model.PanelAktif = PanelMisi.TidakAda;
             view.TutupPanel();
             view.KunciGerak(false);
+
+            // Perubahan rusak -> pulih baru terlihat setelah panel ditutup.
+            if (barusanSelesai)
+            {
+                view.PulihkanZona(model.Misi.JudulKartu);
+            }
         }
 
         private void Buka(PanelMisi panel)
