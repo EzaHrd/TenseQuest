@@ -50,7 +50,20 @@ namespace TenseQuest.View
             tampilan.TombolBahasaDitekan += presenter.GantiBahasa;
             tampilan.TombolLanjutDitekan += presenter.LanjutDariDialog;
             tampilan.TombolMulaiDitekan += presenter.MulaiStabilisasi;
+            SesiGame.Pastikan(TujuanScene.DuniaPresent);
+            presenter.SoalBenar += SesiGame.Kampanye.CatatSoalMisi;
+            presenter.MisiSelesai += () =>
+            {
+                SesiGame.MisiSelesai.Add(misi.IdMisi);
+                SesiGame.Simpan(presenter.Progres);
+            };
             AltarPresenter altar = SiapkanAltar(hasil.Konten, misi, presenter.Progres);
+            altar.LangkahDuelBenar += SesiGame.Kampanye.CatatLangkahDuel;
+            altar.KristalDiterima += () =>
+            {
+                SesiGame.Kampanye.DapatKristal(misi.IdDunia);
+                SesiGame.Simpan(presenter.Progres);
+            };
             interaksi.Dipilih += objek =>
             {
                 if (objek.Jenis == JenisInteraksi.Petunjuk)
@@ -66,6 +79,12 @@ namespace TenseQuest.View
                     presenter.BicaraDenganNpc();
                 }
             };
+
+            PulihkanDariSave(presenter.Progres, hasil.Konten, misi);
+            if (presenter.Progres.MisiSudahSelesai(misi.IdMisi))
+            {
+                tampilan.TandaiZonaPulih();
+            }
 
             presenter.Mulai();
             Debug.Log("Misi dimuat: " + misi.IdMisi);

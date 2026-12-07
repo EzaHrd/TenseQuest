@@ -27,6 +27,8 @@ namespace TenseQuest.View
 
         private SoalView soal;
         private EfekZonaView efekZona;
+        // Di peta dunia, efek rusak dan pulih dipasang per zona (bukan selubung layar penuh).
+        [SerializeField] private ZonaAnomaliView zonaLokal;
         private StabilityHudView hud;
 
         public PanelTeksView PanelPesan => panelPesan;
@@ -37,7 +39,11 @@ namespace TenseQuest.View
         private void Awake()
         {
             Transform canvas = panelDialog.GetComponentInParent<Canvas>(true).transform;
-            efekZona = EfekZonaView.Buat();
+            if (zonaLokal == null)
+            {
+                efekZona = EfekZonaView.Buat();
+            }
+
             hud = StabilityHudView.Buat(canvas);
             hud.transform.SetAsFirstSibling();
             soal = SoalView.Buat(canvas);
@@ -104,8 +110,21 @@ namespace TenseQuest.View
 
         public void PulihkanZona(string namaKartuCodex)
         {
-            efekZona.Pulihkan();
+            if (zonaLokal != null)
+            {
+                zonaLokal.Pulihkan();
+            }
+            else
+            {
+                efekZona.Pulihkan();
+            }
             hud.TampilkanKartuCodex(namaKartuCodex);
+        }
+
+        // Dipakai saat memuat save: zona yang sudah pulih langsung tampil pulih.
+        public void TandaiZonaPulih()
+        {
+            zonaLokal?.Pulihkan(false);
         }
 
         public void TutupPanel()

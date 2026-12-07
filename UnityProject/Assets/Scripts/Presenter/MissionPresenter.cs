@@ -20,6 +20,10 @@ namespace TenseQuest.Presenter
         // Dipanggil sekali saat soal terakhir dijawab benar.
         public event Action MisiSelesai;
 
+        // Dipicu tiap soal terjawab benar; argumen = benar pada percobaan pertama (untuk XP dan rank).
+        public event Action<bool> SoalBenar;
+        private bool salahDiSoalIni;
+
         public MissionPresenter(IMissionView view, MissionModel model, Random acak = null, ProgresDuniaModel progres = null)
         {
             this.view = view ?? throw new ArgumentNullException(nameof(view));
@@ -248,6 +252,7 @@ namespace TenseQuest.Presenter
         {
             if (!benar)
             {
+                salahDiSoalIni = true;
                 // Soal yang sama diulang: opsi tidak diacak ulang, tidak ada nyawa, tidak kembali ke soal 1.
                 model.KepingDiSlot.Clear();
                 view.TampilkanUmpanBalikSalah(SoalAktif.PenjelasanId);
@@ -258,6 +263,8 @@ namespace TenseQuest.Presenter
 
                 return;
             }
+
+            SoalBenar?.Invoke(!salahDiSoalIni);
 
             if (model.IndeksSoal + 1 >= model.Soal.Count)
             {
@@ -280,6 +287,7 @@ namespace TenseQuest.Presenter
             SoalData soal = SoalAktif;
             model.KepingDiSlot.Clear();
             model.BantuanTerbuka = false;
+            salahDiSoalIni = false;
             model.OpsiTampil = Acak(soal.OpsiAtauToken);
 
             int total = model.Soal.Count;

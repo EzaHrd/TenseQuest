@@ -478,6 +478,20 @@ namespace TenseQuest.Tests
         }
 
         [Test]
+        public void SoalBenar_MelaporkanPercobaanPertamaDanPercobaanUlang()
+        {
+            var hasil = new List<bool>();
+            presenter.SoalBenar += hasil.Add;
+            MasukSoal();
+
+            JawabPilihanGanda("opens");
+            JawabPilihanGanda("is not opening");
+            JawabPilihanGanda("does not open");
+
+            CollectionAssert.AreEqual(new[] { true, false }, hasil);
+        }
+
+        [Test]
         public void JawabanBenarSemua_MajuSoalSampaiSelesai()
         {
             int selesai = 0;

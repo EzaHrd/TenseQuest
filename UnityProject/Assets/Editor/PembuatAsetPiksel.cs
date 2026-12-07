@@ -169,6 +169,12 @@ namespace TenseQuest.EditorTools
             Simpan("Peti", BuatPeti());
             Simpan("Retakan_Waktu", BuatRetakan());
 
+            // Ubin 16x16 untuk Tilemap dunia (rumput 3 variasi, batu, dinding).
+            for (int v = 0; v < 3; v++)
+                Simpan("Tile_Rumput_" + (char)('A' + v), BuatTileRumput(v));
+            Simpan("Tile_Batu", BuatTileBatu());
+            Simpan("Tile_Dinding", BuatBata(16, 16));
+
             AssetDatabase.Refresh();
             foreach (string file in Directory.GetFiles(Folder, "*.png"))
                 AturImpor(file.Replace('\\', '/'));
@@ -387,6 +393,39 @@ namespace TenseQuest.EditorTools
                     if (f < 1f) k.T(x, y, Skala(k.Ambil(x, y), f));
                 }
 
+            return k;
+        }
+
+        private static Kanvas BuatTileRumput(int variasi)
+        {
+            var k = new Kanvas(16, 16);
+            for (int y = 0; y < 16; y++)
+                for (int x = 0; x < 16; x++)
+                {
+                    float r = Acak(x, y, 40 + variasi);
+                    k.T(x, y, r < 0.78f ? Rumput1 : r < 0.90f ? Rumput2 : r < 0.97f ? Rumput3 : Rumput1);
+                }
+
+            // Jambul rumput; variasi menentukan jumlah dan posisinya agar ubin tidak terlihat berulang.
+            for (int i = 0; i < 3 + variasi; i++)
+            {
+                int x = (int)(Acak(i, variasi, 41) * 13) + 1, y = (int)(Acak(i, variasi, 42) * 13) + 1;
+                k.T(x, y, RumputGelap);
+                k.T(x - 1, y - 1, RumputGelap);
+                k.T(x + 1, y - 1, RumputGelap);
+            }
+
+            return k;
+        }
+
+        private static Kanvas BuatTileBatu()
+        {
+            var k = new Kanvas(16, 16);
+            Jalan(k, 0, 0, 16, 16);
+            // Ubin batu harus menyambung tanpa celah: isi piksel tepi yang dilewati oleh Jalan().
+            for (int y = 0; y < 16; y++)
+                for (int x = 0; x < 16; x++)
+                    if (!k.Padat(x, y)) k.T(x, y, Batu);
             return k;
         }
 
