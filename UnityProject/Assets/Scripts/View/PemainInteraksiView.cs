@@ -23,6 +23,14 @@ namespace TenseQuest.View
             aksi = InputSystem.actions.FindAction("Player/Interact", true);
         }
 
+        // Menambah objek yang dibuat lewat kode ke daftar yang bisa diperiksa.
+        public void Daftarkan(InteractableView baru)
+        {
+            int panjang = objek == null ? 0 : objek.Length;
+            Array.Resize(ref objek, panjang + 1);
+            objek[panjang] = baru;
+        }
+
         private void OnEnable()
         {
             aksi.Enable();
