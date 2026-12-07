@@ -170,7 +170,7 @@ namespace TenseQuest.View
             dibangun = true;
             var rect = (RectTransform)transform;
             rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
-            rect.sizeDelta = new Vector2(900, 620);
+            rect.sizeDelta = new Vector2(900, 700);
             rect.anchoredPosition = Vector2.zero;
 
             var latar = gameObject.AddComponent<Image>();
@@ -251,7 +251,7 @@ namespace TenseQuest.View
             grup.childControlHeight = false;
             grup.childForceExpandWidth = false;
             grup.childForceExpandHeight = false;
-            objek.AddComponent<LayoutElement>().minHeight = vertikal ? 190 : 64;
+            objek.AddComponent<LayoutElement>().minHeight = vertikal ? 260 : 64;
             return (RectTransform)objek.transform;
         }
 

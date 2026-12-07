@@ -8,9 +8,10 @@ namespace TenseQuest.Presenter
     public class MissionPresenter
     {
         public const string PesanPetunjukBelumLengkap = "Periksa 2 petunjuk dulu.";
+        public const string PesanSoalKosong = "Soal belum tersedia.";
+        public const string PesanMisiSudahSelesai = "Anomali di zona ini sudah distabilkan.";
 
         private readonly IMissionView view;
-        public const string PesanSoalKosong = "Soal belum tersedia.";
 
         private readonly MissionModel model;
         private readonly Random acak;
@@ -83,6 +84,14 @@ namespace TenseQuest.Presenter
                 return;
             }
 
+            // Misi yang sudah dijawab tuntas tidak diulang (T07 menggantinya dengan status zona pulih).
+            if (model.MisiSelesai)
+            {
+                Buka(PanelMisi.Pesan);
+                view.TampilkanPesan(PesanMisiSudahSelesai);
+                return;
+            }
+
             Buka(PanelMisi.Dialog);
             model.BahasaIndonesia = false;
             TampilkanDialog();
@@ -143,7 +152,7 @@ namespace TenseQuest.Presenter
                 throw new ArgumentOutOfRangeException(nameof(indeks));
             }
 
-            Nilai(model.OpsiTampil[indeks] == SoalAktif.JawabanBenar);
+            NilaiJawaban(model.OpsiTampil[indeks] == SoalAktif.JawabanBenar);
         }
 
         // Susun kata: memindahkan kepingan (indeks di daftar acak) ke slot berikutnya.
@@ -199,7 +208,7 @@ namespace TenseQuest.Presenter
                 susunan.Add(model.OpsiTampil[indeks]);
             }
 
-            Nilai(string.Join(" ", susunan) == SoalAktif.JawabanBenar);
+            NilaiJawaban(string.Join(" ", susunan) == SoalAktif.JawabanBenar);
         }
 
         // Bantuan tanpa penalti dan tidak mengubah susunan opsi.
@@ -225,7 +234,7 @@ namespace TenseQuest.Presenter
             view.SembunyikanBantuan();
         }
 
-        private void Nilai(bool benar)
+        private void NilaiJawaban(bool benar)
         {
             if (!benar)
             {
@@ -243,6 +252,7 @@ namespace TenseQuest.Presenter
             if (model.IndeksSoal + 1 >= model.Soal.Count)
             {
                 model.PanelAktif = PanelMisi.Selesai;
+                model.MisiSelesai = true;
                 view.TampilkanMisiSelesai();
                 MisiSelesai?.Invoke();
                 return;
@@ -285,7 +295,8 @@ namespace TenseQuest.Presenter
 
         public void Tutup()
         {
-            if (!PanelTerbuka)
+            // Selama soal berjalan panel tidak boleh ditutup: menutup lalu membuka lagi akan mengulang dari soal 1.
+            if (!PanelTerbuka || SedangMenjawab)
             {
                 return;
             }

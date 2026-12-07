@@ -310,9 +310,20 @@ namespace TenseQuest.Tests
             Assert.AreEqual(3, view.TotalSoal);
             Assert.AreEqual("Soal satu ___", view.KalimatSoal);
             Assert.IsTrue(view.Terkunci);
+        }
+
+        [Test]
+        public void Tutup_SaatSoalBerjalan_Diabaikan_AgarTidakMengulangDariSoalSatu()
+        {
+            MasukSoal();
+            JawabPilihanGanda("opens");
 
             presenter.Tutup();
-            Assert.IsFalse(view.Terkunci);
+
+            Assert.IsTrue(view.Terkunci);
+            Assert.IsTrue(presenter.PanelTerbuka);
+            Assert.AreEqual(2, view.NomorSoal);
+            Assert.AreEqual(0, view.JumlahTutup);
         }
 
         [Test]
@@ -321,6 +332,52 @@ namespace TenseQuest.Tests
             MasukSoal();
 
             CollectionAssert.AreEquivalent(new[] { "opens", "is opening", "opened" }, view.Opsi);
+        }
+
+        [Test]
+        public void Opsi_BenarBenarDiacak_UrutanBerubahUntukSebagianSeed()
+        {
+            string[] asli = { "opens", "is opening", "opened" };
+            bool pernahBerubah = false;
+            for (int seed = 0; seed < 20 && !pernahBerubah; seed++)
+            {
+                var tampilan = new FakeMissionView();
+                var p = new MissionPresenter(tampilan, new MissionModel(new MisiData { Petunjuk1 = "a", Petunjuk2 = "b" }, BuatSoal()), new Random(seed));
+                p.PeriksaPetunjuk(0);
+                p.Tutup();
+                p.PeriksaPetunjuk(1);
+                p.Tutup();
+                p.BicaraDenganNpc();
+                p.LanjutDariDialog();
+                p.MulaiStabilisasi();
+                pernahBerubah = string.Join("|", tampilan.Opsi) != string.Join("|", asli);
+            }
+
+            Assert.IsTrue(pernahBerubah);
+        }
+
+        [Test]
+        public void MisiSudahSelesai_TidakBisaDimainkanLagiDanEventTidakDuaKali()
+        {
+            int selesai = 0;
+            presenter.MisiSelesai += () => selesai++;
+            MasukSoal();
+            JawabPilihanGanda("opens");
+            JawabPilihanGanda("does not open");
+            SusunJawabanBenarSoalTiga();
+            presenter.KirimJawaban();
+            presenter.Tutup();
+            int soalTampil = view.JumlahSoalTampil;
+
+            presenter.BicaraDenganNpc();
+
+            Assert.AreEqual(MissionPresenter.PesanMisiSudahSelesai, view.Pesan);
+            presenter.Tutup();
+            presenter.BicaraDenganNpc();
+            presenter.LanjutDariDialog();
+            presenter.MulaiStabilisasi();
+            Assert.AreEqual(soalTampil, view.JumlahSoalTampil);
+            Assert.AreEqual(1, selesai);
         }
 
         [Test]

@@ -30,6 +30,9 @@ namespace TenseQuest.Model
         public List<int> KepingDiSlot { get; } = new List<int>();
         public bool BantuanTerbuka { get; set; }
 
+        // true setelah soal terakhir dijawab benar; mencegah misi dimainkan dan diselesaikan dua kali.
+        public bool MisiSelesai { get; set; }
+
         public MissionModel(MisiData misi, IReadOnlyList<SoalData> soal = null)
         {
             Misi = misi;
