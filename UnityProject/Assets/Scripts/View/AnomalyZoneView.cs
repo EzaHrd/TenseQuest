@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using TenseQuest.Model;
 using TenseQuest.Presenter;
 using UnityEngine;
@@ -17,13 +18,30 @@ namespace TenseQuest.View
         public event Action TombolBahasaDitekan;
         public event Action TombolLanjutDitekan;
         public event Action TombolMulaiDitekan;
+        public event Action<int> OpsiDipilih;
+        public event Action<int> KepingDitaruh;
+        public event Action<int> SlotDiambil;
+        public event Action KirimDitekan;
+        public event Action BantuanDitekan;
+        public event Action TutupBantuanDitekan;
+
+        private SoalView soal;
 
         public PanelTeksView PanelPesan => panelPesan;
         public PanelTeksView PanelDialog => panelDialog;
         public ChronosTunerView Kartu => kartu;
+        public SoalView Soal => soal;
 
         private void Awake()
         {
+            soal = SoalView.Buat(panelDialog.GetComponentInParent<Canvas>(true).transform);
+            soal.OpsiDipilih += i => OpsiDipilih?.Invoke(i);
+            soal.KepingDitaruh += i => KepingDitaruh?.Invoke(i);
+            soal.SlotDiambil += i => SlotDiambil?.Invoke(i);
+            soal.KirimDitekan += () => KirimDitekan?.Invoke();
+            soal.BantuanDitekan += () => BantuanDitekan?.Invoke();
+            soal.TutupBantuanDitekan += () => TutupBantuanDitekan?.Invoke();
+            soal.TutupDitekan += () => TombolTutupDitekan?.Invoke();
             panelPesan.TombolUtama.onClick.AddListener(() => TombolTutupDitekan?.Invoke());
             panelDialog.TombolUtama.onClick.AddListener(() => TombolTutupDitekan?.Invoke());
             panelDialog.TombolKedua.onClick.AddListener(() => TombolBahasaDitekan?.Invoke());
@@ -53,18 +71,35 @@ namespace TenseQuest.View
             kartu.Tampilkan(misi);
         }
 
-        // Pengganti sementara sampai soal dibuat di T06.
-        public void TampilkanSoalSementara(int nomor, int total)
+        public void TampilkanSoalPilihanGanda(int nomor, int total, string kalimat, string[] opsi)
         {
             kartu.Sembunyikan();
-            panelPesan.Tampilkan($"Soal {nomor} dari {total}", "Soal belum tersedia (menunggu T06).");
+            soal.TampilkanPilihanGanda(nomor, total, kalimat, opsi);
         }
+
+        public void TampilkanSoalSusunKata(int nomor, int total, string kalimat, string[] keping)
+        {
+            kartu.Sembunyikan();
+            soal.TampilkanSusunKata(nomor, total, kalimat, keping);
+        }
+
+        public void PerbaruiSlot(string[] keping, IReadOnlyList<int> kepingDiSlot) => soal.PerbaruiSlot(keping, kepingDiSlot);
+
+        public void TampilkanUmpanBalikSalah(string penjelasan) => soal.TampilkanUmpanBalikSalah(penjelasan);
+
+        public void TampilkanBantuan(string bantuan) => soal.TampilkanBantuan(bantuan);
+
+        public void SembunyikanBantuan() => soal.SembunyikanBantuan();
+
+        // Pemulihan dunia (efek sebelum -> sesudah) dikerjakan di T07.
+        public void TampilkanMisiSelesai() => soal.TampilkanSelesai();
 
         public void TutupPanel()
         {
             panelPesan.Sembunyikan();
             panelDialog.Sembunyikan();
             kartu.Sembunyikan();
+            soal.Sembunyikan();
         }
 
         public void KunciGerak(bool terkunci)

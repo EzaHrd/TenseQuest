@@ -27,7 +27,13 @@ namespace TenseQuest.View
                 return;
             }
 
-            var presenter = new MissionPresenter(tampilan, new MissionModel(misi));
+            var presenter = new MissionPresenter(tampilan, new MissionModel(misi, hasil.Konten.SoalUntukMisi(idMisi)));
+            tampilan.OpsiDipilih += presenter.PilihOpsi;
+            tampilan.KepingDitaruh += presenter.TaruhKeping;
+            tampilan.SlotDiambil += presenter.AmbilKeping;
+            tampilan.KirimDitekan += presenter.KirimJawaban;
+            tampilan.BantuanDitekan += presenter.BukaBantuan;
+            tampilan.TutupBantuanDitekan += presenter.TutupBantuan;
             tampilan.TombolTutupDitekan += presenter.Tutup;
             tampilan.TombolBahasaDitekan += presenter.GantiBahasa;
             tampilan.TombolLanjutDitekan += presenter.LanjutDariDialog;
