@@ -35,16 +35,19 @@ namespace TenseQuest.Data
 
         private const int SoalPerMisi = 3;
 
-        public static HasilMuat Muat(string folder)
+        public const string LabelDummy = "[DUMMY]";
+
+        // tolakDummy=true dipakai build rilis: konten sementara berlabel [DUMMY] ditolak agar tidak ikut terbit.
+        public static HasilMuat Muat(string folder, bool tolakDummy = false)
         {
             var hasil = new HasilMuat();
             var konten = new KontenGame();
 
-            Tabel dunia = Baca(folder, "dunia.csv", HeaderDunia, hasil, "pesan_terkunci");
-            Tabel misi = Baca(folder, "misi.csv", HeaderMisi, hasil);
-            Tabel soal = Baca(folder, "soal.csv", HeaderSoal, hasil);
-            Tabel boss = Baca(folder, "wizard_boss.csv", HeaderBoss, hasil);
-            Tabel kalibrasi = Baca(folder, "kalibrasi_tes.csv", HeaderKalibrasi, hasil);
+            Tabel dunia = Baca(folder, "dunia.csv", HeaderDunia, hasil, tolakDummy, "pesan_terkunci");
+            Tabel misi = Baca(folder, "misi.csv", HeaderMisi, hasil, tolakDummy);
+            Tabel soal = Baca(folder, "soal.csv", HeaderSoal, hasil, tolakDummy);
+            Tabel boss = Baca(folder, "wizard_boss.csv", HeaderBoss, hasil, tolakDummy);
+            Tabel kalibrasi = Baca(folder, "kalibrasi_tes.csv", HeaderKalibrasi, hasil, tolakDummy);
 
             MuatDunia(dunia, konten);
             MuatMisi(misi, konten, dunia.Terbaca);
@@ -341,7 +344,7 @@ namespace TenseQuest.Data
             return false;
         }
 
-        private static Tabel Baca(string folder, string nama, string header, HasilMuat hasil, params string[] bolehKosong)
+        private static Tabel Baca(string folder, string nama, string header, HasilMuat hasil, bool tolakDummy, params string[] bolehKosong)
         {
             var tabel = new Tabel();
             string path = Path.Combine(folder, nama);
@@ -414,6 +417,11 @@ namespace TenseQuest.Data
                     {
                         b.Galat($"kolom '{k}' wajib diisi");
                     }
+                }
+
+                if (tolakDummy && Array.Exists(baris[i].Sel, sel => sel.IndexOf(LabelDummy, StringComparison.OrdinalIgnoreCase) >= 0))
+                {
+                    b.Galat("masih berlabel [DUMMY]; ganti dengan konten final sebelum rilis");
                 }
 
                 tabel.Baris.Add(b);

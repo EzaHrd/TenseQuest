@@ -10,6 +10,9 @@ namespace TenseQuest.View
     // sehingga scene tetap bisa diuji tanpa lewat Boot.
     public static class SesiGame
     {
+        // Build rilis (bukan Editor, bukan Development Build) menolak konten berlabel [DUMMY].
+        public static bool TolakDummy => !Application.isEditor && !Debug.isDebugBuild;
+
         public static KontenGame Konten { get; private set; }
         public static AlurGamePresenter Alur { get; private set; }
         public static SceneLoaderView Pemuat { get; private set; }
@@ -78,7 +81,7 @@ namespace TenseQuest.View
                 return true;
             }
 
-            HasilMuat hasil = KontenLoader.Muat(Application.streamingAssetsPath);
+            HasilMuat hasil = KontenLoader.Muat(Application.streamingAssetsPath, TolakDummy);
             if (!hasil.Berhasil)
             {
                 GalatMuat = string.Join("\n", hasil.Galat);

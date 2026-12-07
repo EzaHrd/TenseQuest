@@ -93,6 +93,7 @@ Salin persis (huruf kecil dengan garis bawah `_`):
 - [ ] Tidak ada kode (`id_...`) yang sama dua kali dalam satu file
 - [ ] `tense` disalin persis dari daftar di bagian 2
 - [ ] Tidak ada `[DUMMY]` tersisa pada konten yang sudah asli
+- Build rilis menolak `[DUMMY]` otomatis (`KontenLoader.Muat(folder, true)`); lihat `docs/review-konten.md`.
 
 **Misi dan soal**
 - [ ] Tiap misi punya 1 baris di `misi.csv` berisi **2 petunjuk**, `dialog_en`, dan `dialog_id`

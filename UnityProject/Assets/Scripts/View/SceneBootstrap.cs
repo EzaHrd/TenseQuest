@@ -34,7 +34,7 @@ namespace TenseQuest.View
                 Camera.main.transparencySortAxis = Vector3.up;
             }
 
-            HasilMuat hasil = KontenLoader.Muat(Application.streamingAssetsPath);
+            HasilMuat hasil = KontenLoader.Muat(Application.streamingAssetsPath, SesiGame.TolakDummy);
             MisiData misiAwal = hasil.Berhasil ? hasil.Konten.CariMisi(idMisi) : null;
             if (misiAwal == null)
             {
