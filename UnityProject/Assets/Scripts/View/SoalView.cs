@@ -22,18 +22,19 @@ namespace TenseQuest.View
         public event Action TutupBantuanDitekan;
         public event Action TutupDitekan;
 
-        private TMP_Text judul;
-        private TMP_Text kalimat;
-        private TMP_Text umpanBalik;
-        private TMP_Text bantuan;
-        private RectTransform wadahOpsi;
-        private RectTransform wadahSlot;
-        private RectTransform wadahKeping;
-        private Button tombolKirim;
-        private Button tombolBantuan;
-        private Button tombolTutup;
+        [SerializeField] private TMP_Text judul;
+        [SerializeField] private TMP_Text kalimat;
+        [SerializeField] private TMP_Text umpanBalik;
+        [SerializeField] private TMP_Text bantuan;
+        [SerializeField] private RectTransform wadahOpsi;
+        [SerializeField] private RectTransform wadahSlot;
+        [SerializeField] private RectTransform wadahKeping;
+        [SerializeField] private Button tombolKirim;
+        [SerializeField] private Button tombolBantuan;
+        [SerializeField] private Button tombolTutup;
         private bool bantuanTampil;
-        private bool dibangun;
+        [SerializeField] private bool dibangun;
+        private bool tersambung;
 
         public bool Terbuka => gameObject.activeSelf;
         public string Judul => judul.text;
@@ -162,12 +163,23 @@ namespace TenseQuest.View
 
         private void Bangun()
         {
-            if (dibangun)
+            if (!dibangun)
             {
-                return;
+                BangunHierarki();
+                dibangun = true;
             }
 
-            dibangun = true;
+            if (!tersambung)
+            {
+                tersambung = true;
+                tombolBantuan.onClick.AddListener(AlihkanBantuan);
+                tombolKirim.onClick.AddListener(() => KirimDitekan?.Invoke());
+                tombolTutup.onClick.AddListener(() => TutupDitekan?.Invoke());
+            }
+        }
+
+        private void BangunHierarki()
+        {
             var rect = (RectTransform)transform;
             rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
             rect.sizeDelta = new Vector2(900, 700);
@@ -204,9 +216,9 @@ namespace TenseQuest.View
             tataBaris.childControlHeight = false;
             baris.AddComponent<LayoutElement>().preferredHeight = 56;
 
-            tombolBantuan = BuatTombol((RectTransform)baris.transform, "Bantuan", new Vector2(180, 52), AlihkanBantuan);
-            tombolKirim = BuatTombol((RectTransform)baris.transform, "Kirim", new Vector2(180, 52), () => KirimDitekan?.Invoke());
-            tombolTutup = BuatTombol((RectTransform)baris.transform, "Tutup", new Vector2(180, 52), () => TutupDitekan?.Invoke());
+            tombolBantuan = BuatTombol((RectTransform)baris.transform, "Bantuan", new Vector2(180, 52), null);
+            tombolKirim = BuatTombol((RectTransform)baris.transform, "Kirim", new Vector2(180, 52), null);
+            tombolTutup = BuatTombol((RectTransform)baris.transform, "Tutup", new Vector2(180, 52), null);
 
             umpanBalik.gameObject.SetActive(false);
             bantuan.gameObject.SetActive(false);
@@ -263,7 +275,11 @@ namespace TenseQuest.View
             gambar.color = warna ?? WarnaTombol;
             var tombol = objek.AddComponent<Button>();
             tombol.targetGraphic = gambar;
-            tombol.onClick.AddListener(() => klik());
+            if (klik != null)
+            {
+                tombol.onClick.AddListener(() => klik());
+            }
+
 
             var teks = new GameObject("Teks", typeof(RectTransform)).AddComponent<TextMeshProUGUI>();
             teks.transform.SetParent(objek.transform, false);
