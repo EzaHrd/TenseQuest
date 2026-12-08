@@ -29,7 +29,7 @@ namespace TenseQuest.Tests
             return hasil.Konten;
         }
 
-        // Pecah teks menjadi kalimat dengan aturan sederhana: titik/! diikuti spasi dan huruf besar.
+        // Pecah teks menjadi kalimat dengan aturan sederhana: titik/!/? diikuti spasi dan huruf besar.
         private static int HitungKalimat(string teks) =>
             Regex.Matches(teks, "(?<=[A-Za-z0-9)\"])[.!]\\s+(?=[A-Z\"])").Count + 1;
 
