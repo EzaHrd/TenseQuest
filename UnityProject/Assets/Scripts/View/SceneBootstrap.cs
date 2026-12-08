@@ -98,6 +98,7 @@ namespace TenseQuest.View
             };
 
             PulihkanDariSave(progres, konten, idDunia);
+            SiapkanCodex(konten, altar);
             // Mulai() hanya menyegarkan HUD Stability dari progres dunia yang dipakai bersama,
             // jadi cukup memanggil satu presenter mana pun.
             foreach (MissionPresenter p in presenter.Values)
@@ -176,6 +177,30 @@ namespace TenseQuest.View
             {
                 progres.DapatkanKristal();
             }
+        }
+
+        // Codex: kartu terbuka dari misi yang selesai (lintas dunia, dari sesi); Tab membuka kapan saja termasuk saat duel.
+        private void SiapkanCodex(KontenGame konten, AltarPresenter altar)
+        {
+            Transform canvas = tampilan.PanelDialog.GetComponentInParent<Canvas>(true).transform;
+            var pemain = interaksi.GetComponent<TopDownPlayerView>();
+            var view = CodexView.Buat(canvas, pemain);
+            var codex = new CodexPresenter(
+                view,
+                new CodexModel(),
+                konten.Misi,
+                konten.Soal,
+                () => altar.PanelTerbuka || (aktif != null && aktif.PanelTerbuka));
+            view.AlihkanDitekan += codex.Alihkan;
+            view.BerikutDitekan += codex.Berikut;
+            view.SebelumDitekan += codex.Sebelum;
+            view.KartuDipilih += codex.Pilih;
+            foreach (MissionPresenter p in presenter.Values)
+            {
+                p.MisiSelesai += () => codex.Segarkan(SesiGame.MisiSelesai);
+            }
+
+            codex.Segarkan(SesiGame.MisiSelesai);
         }
 
         // Altar dan panel duel dibuat lewat kode (belum ada di scene). Duel boss dunia ini terbuka di Altar.
