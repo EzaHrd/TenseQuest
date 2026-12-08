@@ -71,6 +71,7 @@ namespace TenseQuest.View
             altar.KristalDiterima += () =>
             {
                 SesiGame.Kampanye.DapatKristal(idDunia);
+                Suara.Sfx(JenisSfx.KristalDidapat);
                 SesiGame.Simpan(progres);
             };
 
