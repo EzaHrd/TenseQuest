@@ -15,6 +15,8 @@ namespace TenseQuest.View
         private const string PathMixer = "Audio/TenseQuestMixer";
         private const int UkuranKolamSfx = 8;
         private const float VolumeDucking = 0.35f;
+        private const float KecepatanDucking = 3f;
+        private const int UkuranKolamUi = 4;
 
         private static readonly Dictionary<KelompokAudio, string> ParamMixer = new Dictionary<KelompokAudio, string>
         {
@@ -33,6 +35,8 @@ namespace TenseQuest.View
         private int musikAktif;
         private AudioSource[] kolamSfx;
         private int kolamBerikut;
+        private AudioSource[] kolamUi;
+        private int kolamUiBerikut;
         private float pengaliDucking = 1f;
         private float pengaliDuckingTarget = 1f;
         private Coroutine crossfade;
@@ -70,12 +74,19 @@ namespace TenseQuest.View
             {
                 kolamSfx[i] = BuatSumber("Sfx" + i, grupSfx, false);
             }
+
+            // Kolam UI terpisah: group mixer sumber tidak pernah diganti saat klip masih berbunyi.
+            kolamUi = new AudioSource[UkuranKolamUi];
+            for (int i = 0; i < UkuranKolamUi; i++)
+            {
+                kolamUi[i] = BuatSumber("Ui" + i, grupUi != null ? grupUi : grupSfx, false);
+            }
         }
 
         private void Update()
         {
             // Ducking dihaluskan supaya perpindahan volume tidak terdengar patah.
-            pengaliDucking = Mathf.MoveTowards(pengaliDucking, pengaliDuckingTarget, Time.unscaledDeltaTime * 3f);
+            pengaliDucking = Mathf.MoveTowards(pengaliDucking, pengaliDuckingTarget, Time.unscaledDeltaTime * KecepatanDucking);
             if (crossfade == null)
             {
                 musik[musikAktif].volume = pengaliDucking;
@@ -90,11 +101,20 @@ namespace TenseQuest.View
                 return;
             }
 
-            AudioSource sumber = kolamSfx[kolamBerikut];
-            kolamBerikut = (kolamBerikut + 1) % kolamSfx.Length;
-            // Klik tombol dan panel lewat group UI, sisanya lewat SFX.
+            // Klik tombol dan panel lewat kolam UI, sisanya lewat kolam SFX.
             bool ui = sfx == JenisSfx.KlikTombol || sfx == JenisSfx.PanelBuka || sfx == JenisSfx.PanelTutup;
-            sumber.outputAudioMixerGroup = ui && grupUi != null ? grupUi : grupSfx;
+            AudioSource sumber;
+            if (ui)
+            {
+                sumber = kolamUi[kolamUiBerikut];
+                kolamUiBerikut = (kolamUiBerikut + 1) % kolamUi.Length;
+            }
+            else
+            {
+                sumber = kolamSfx[kolamBerikut];
+                kolamBerikut = (kolamBerikut + 1) % kolamSfx.Length;
+            }
+
             sumber.pitch = 1f;
             sumber.PlayOneShot(klip);
         }
