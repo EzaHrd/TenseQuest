@@ -7,6 +7,9 @@ namespace TenseQuest.Presenter
     // Mesin aturan C# murni untuk duel Time Wizard ("Move & Change").
     public class WizardDuelPresenter
     {
+        // Dipicu tiap langkah duel benar: (percobaan pertama, combo saat ini).
+        public event System.Action<bool, int> LangkahBenar;
+
         private readonly IWizardDuelView view;
         private readonly WizardDuelModel model;
 
@@ -47,6 +50,7 @@ namespace TenseQuest.Presenter
                 }
 
                 model.JumlahLangkahBenarMandiri++;
+                LangkahBenar?.Invoke(berhasilPercobaanPertama, model.SpellCombo);
                 view.TampilkanMantraBenar(langkah.GabungkanKalimatBenar(), model.SpellCombo);
                 LanjutKeLangkahBerikutnya();
                 return;

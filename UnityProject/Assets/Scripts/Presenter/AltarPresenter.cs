@@ -48,6 +48,7 @@ namespace TenseQuest.Presenter
         public event System.Action<bool, int> LangkahDuelBenar;
         public event System.Action KristalDiterima;
 
+
         public bool PanelTerbuka => panel != Panel.TidakAda;
         public bool DuelBerjalan => panel == Panel.Duel;
 
@@ -91,6 +92,7 @@ namespace TenseQuest.Presenter
             view.BukaPanelDuel();
             modelDuel = new WizardDuelModel(langkah);
             duel = new WizardDuelPresenter(tampilanDuel, modelDuel);
+            duel.LangkahBenar += (pertama, combo) => LangkahDuelBenar?.Invoke(pertama, combo);
             duel.MulaiDuel();
         }
 
@@ -117,6 +119,7 @@ namespace TenseQuest.Presenter
             if (panel == Panel.Duel && modelDuel.SudahSelesai)
             {
                 progres.DapatkanKristal();
+                KristalDiterima?.Invoke();
                 BukaPesan(PesanKristalDidapat(namaKristal));
             }
         }
