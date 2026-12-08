@@ -12,6 +12,21 @@ namespace TenseQuest.View
         private static readonly Color WarnaKilat = new Color(1f, 0.97f, 0.80f, 0.70f);
         private const float DurasiPulih = 1.6f;
 
+        // string.GetHashCode() berbeda tiap proses; hash sederhana ini menjaga retakan tetap sama.
+        private static int HashStabil(string teks)
+        {
+            unchecked
+            {
+                int h = 17;
+                foreach (char c in teks)
+                {
+                    h = h * 31 + c;
+                }
+
+                return h;
+            }
+        }
+
         [SerializeField] private string idMisi = "PRESENT_M1";
         [SerializeField] private Vector2 ukuran = new Vector2(12f, 9f);
         [SerializeField] private int jumlahRetakan = 4;
@@ -47,7 +62,7 @@ namespace TenseQuest.View
             }
 
             // Posisi retakan deterministik (berdasarkan id) agar tampak sama tiap dimuat.
-            var acak = new System.Random(idMisi.GetHashCode());
+            var acak = new System.Random(HashStabil(idMisi));
             for (int i = 0; i < jumlahRetakan; i++)
             {
                 var go = new GameObject("Retakan");
