@@ -98,6 +98,8 @@ namespace TenseQuest.View
             };
 
             PulihkanDariSave(progres, konten, idDunia);
+            // Mulai() hanya menyegarkan HUD Stability dari progres dunia yang dipakai bersama,
+            // jadi cukup memanggil satu presenter mana pun.
             foreach (MissionPresenter p in presenter.Values)
             {
                 p.Mulai();
