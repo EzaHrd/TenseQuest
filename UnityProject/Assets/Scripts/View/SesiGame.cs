@@ -50,7 +50,26 @@ namespace TenseQuest.View
             Audio = null; // AudioView lama ikut hancur bersama sesi lama
             BuatAudio();
             BuatPenyimpanan();
+            Alur.ModeDipilih += MulaiMode;
             return true;
+        }
+
+        // Aturan per mode ada di AturanMode (Core): Expo mulai kosong dan tidak menyimpan; Kampanye melanjutkan save.
+        private static void MulaiMode(ModePermainan mode)
+        {
+            Kampanye = new ProgresKampanyeModel();
+            MisiSelesai.Clear();
+            SimpanAktif = AturanMode.SimpanKemajuan(mode);
+            if (!AturanMode.MulaiDariKosong(mode) && SimpanAktif && Penyimpanan != null &&
+                Penyimpanan.Muat(Kampanye, out SaveData data) == HasilMuatSave.Berhasil)
+            {
+                foreach (string id in data.misiSelesai)
+                {
+                    MisiSelesai.Add(id);
+                }
+            }
+
+            Alur.Model.PreTestSelesai = Kampanye.Kalibrasi.PreSelesai;
         }
 
         private static void BuatPenyimpanan()

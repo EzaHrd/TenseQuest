@@ -55,6 +55,7 @@ namespace TenseQuest.Tests
             alur = new AlurGamePresenter(alurView, model, Dunia());
             alur.BootSelesai();
             alur.PilihMode(ModePermainan.Kampanye);
+            alur.KalibrasiSelesai();
             view = new ViewPalsu();
             kristal = new HashSet<string>();
             presenter = new PetaWaktuPresenter(view, alur, Dunia(), () => kristal);

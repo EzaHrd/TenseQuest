@@ -128,27 +128,14 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 74346033}
-  - component: {fileID: 74346032}
+  - component: {fileID: 74346034}
   m_Layer: 0
-  m_Name: Layar
+  m_Name: MenuUtama
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &74346032
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 74346031}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bc3700e4fd2369045ad9fc922fafebd0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: TenseQuest.View::TenseQuest.View.LayarSementaraView
-  scene: 1
 --- !u!4 &74346033
 Transform:
   m_ObjectHideFlags: 0
@@ -164,6 +151,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &74346034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 74346031}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b14bb8cc5060889469a18fe53054e6cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: TenseQuest.View::TenseQuest.View.MenuUtamaView
 --- !u!1 &1352981585
 GameObject:
   m_ObjectHideFlags: 0

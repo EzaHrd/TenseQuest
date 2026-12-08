@@ -38,6 +38,13 @@ namespace TenseQuest.Tests
 
         private void KeMenu() => presenter.BootSelesai();
 
+        // Kampanye baru: Pre-Test di scene Intro dulu, lalu Peta Waktu.
+        private void MulaiKampanye()
+        {
+            presenter.PilihMode(ModePermainan.Kampanye);
+            presenter.KalibrasiSelesai();
+        }
+
         [Test]
         public void BootSelesai_MenujuMenuUtama_HanyaSekali()
         {
@@ -59,7 +66,7 @@ namespace TenseQuest.Tests
         public void Kampanye_MenujuPetaWaktu_LaluMasukPresent()
         {
             KeMenu();
-            presenter.PilihMode(ModePermainan.Kampanye);
+            MulaiKampanye();
             presenter.PilihDunia("PRESENT");
 
             Assert.AreEqual(TujuanScene.DuniaPresent, view.Terakhir);
@@ -70,7 +77,7 @@ namespace TenseQuest.Tests
         public void Kampanye_DuniaTerkunci_HanyaMemberiPesan()
         {
             KeMenu();
-            presenter.PilihMode(ModePermainan.Kampanye);
+            MulaiKampanye();
             presenter.PilihDunia("FUTURE");
 
             Assert.AreEqual(TujuanScene.PetaWaktu, view.Terakhir);
@@ -81,7 +88,7 @@ namespace TenseQuest.Tests
         public void Kampanye_DuniaTerkunciTanpaPesan_MemakaiPesanBawaan()
         {
             KeMenu();
-            presenter.PilihMode(ModePermainan.Kampanye);
+            MulaiKampanye();
             presenter.PilihDunia("LOST");
 
             Assert.AreEqual(AlurGamePresenter.PesanDuniaTerkunci, view.Pesan);
@@ -91,7 +98,7 @@ namespace TenseQuest.Tests
         public void Kampanye_PastSebelumPresentSelesai_Ditolak()
         {
             KeMenu();
-            presenter.PilihMode(ModePermainan.Kampanye);
+            MulaiKampanye();
             presenter.PilihDunia("PAST");
 
             Assert.AreEqual(TujuanScene.PetaWaktu, view.Terakhir);
@@ -102,7 +109,7 @@ namespace TenseQuest.Tests
         public void Kampanye_PresentLaluPast_LaluEnding()
         {
             KeMenu();
-            presenter.PilihMode(ModePermainan.Kampanye);
+            MulaiKampanye();
             presenter.PilihDunia("PRESENT");
             presenter.DuniaSelesai();
             Assert.AreEqual(TujuanScene.PetaWaktu, view.Terakhir);
@@ -154,7 +161,7 @@ namespace TenseQuest.Tests
         public void KembaliKePeta_DariDuniaKampanye_MenujuPeta()
         {
             KeMenu();
-            presenter.PilihMode(ModePermainan.Kampanye);
+            MulaiKampanye();
             presenter.PilihDunia("PRESENT");
             presenter.KembaliKePeta();
 
@@ -166,7 +173,7 @@ namespace TenseQuest.Tests
         public void ResetCepat_MembersihkanStateDariMana_Pun()
         {
             KeMenu();
-            presenter.PilihMode(ModePermainan.Kampanye);
+            MulaiKampanye();
             presenter.PilihDunia("PRESENT");
             presenter.DuniaSelesai();
             presenter.ResetCepat();

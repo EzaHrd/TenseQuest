@@ -28,6 +28,9 @@ namespace TenseQuest.Model
         public TujuanScene SceneSaatIni { get; set; } = TujuanScene.Boot;
         public string DuniaAktif { get; set; }
 
+        // Pre-Test Kampanye sudah dikerjakan (juga dipulihkan dari save): bila ya, Kampanye langsung ke Peta Waktu.
+        public bool PreTestSelesai { get; set; }
+
         // Riwayat dunia yang sudah diselesaikan (id dunia), dipakai Expo untuk lanjut Present -> Past.
         public List<string> DuniaSelesai { get; } = new List<string>();
     }

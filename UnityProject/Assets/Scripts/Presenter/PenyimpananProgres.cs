@@ -53,6 +53,10 @@ namespace TenseQuest.Presenter
                 jawabanBenar = kampanye.JawabanBenar,
                 benarPertama = kampanye.BenarPercobaanPertama,
                 kristal = new List<string>(kampanye.Kristal),
+                hasilPre = kampanye.Kalibrasi.Serialisasi(false),
+                hasilPost = kampanye.Kalibrasi.Serialisasi(true),
+                preSelesai = kampanye.Kalibrasi.PreSelesai,
+                postSelesai = kampanye.Kalibrasi.PostSelesai,
                 kartuCodex = new List<string>(dunia.KartuCodex),
                 misiSelesai = new List<string>(misiSelesai),
                 pengaturanAudio = PengaturanAudio ?? string.Empty,
@@ -112,6 +116,8 @@ namespace TenseQuest.Presenter
             baca.kartuCodex = baca.kartuCodex ?? new List<string>();
             baca.kristal = baca.kristal ?? new List<string>();
             kampanye.Pulihkan(baca.xp, baca.jawabanBenar, baca.benarPertama, baca.kristal);
+            kampanye.Kalibrasi.Pulihkan(false, baca.hasilPre, baca.preSelesai);
+            kampanye.Kalibrasi.Pulihkan(true, baca.hasilPost, baca.postSelesai);
             PengaturanAudio = baca.pengaturanAudio ?? string.Empty;
             Bahasa = string.IsNullOrEmpty(baca.bahasa) ? "ID" : baca.bahasa;
             data = baca;

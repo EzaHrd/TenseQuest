@@ -33,6 +33,8 @@ namespace TenseQuest.Model
 
         public IReadOnlyCollection<string> Kristal => kristal;
 
+        public HasilKalibrasi Kalibrasi { get; } = new HasilKalibrasi();
+
         public void CatatSoalMisi(bool percobaanPertama)
         {
             JawabanBenar++;
