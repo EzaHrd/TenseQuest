@@ -24,16 +24,25 @@ namespace TenseQuest.View
 
         public void Tulis(string isi)
         {
-            string sementara = path + ".tmp";
-            File.WriteAllText(sementara, isi);
-            if (File.Exists(path))
+            try
             {
-                // Replace atomik: file lama tidak hilang bila proses terhenti di tengah jalan.
-                File.Replace(sementara, path, null);
+                string sementara = path + ".tmp";
+                File.WriteAllText(sementara, isi);
+                if (File.Exists(path))
+                {
+                    // Replace atomik: file lama tidak hilang bila proses terhenti di tengah jalan.
+                    File.Replace(sementara, path, null);
+                }
+                else
+                {
+                    File.Move(sementara, path);
+                }
             }
-            else
+            catch (Exception e)
             {
-                File.Move(sementara, path);
+                // Core menelan galat tulis agar game tidak berhenti; di sini galat dicatat agar tidak hilang diam-diam.
+                Debug.LogWarning("Gagal menyimpan progres: " + e.Message);
+                throw;
             }
         }
 

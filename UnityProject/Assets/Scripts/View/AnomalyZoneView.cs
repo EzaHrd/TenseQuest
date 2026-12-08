@@ -121,10 +121,17 @@ namespace TenseQuest.View
             hud.TampilkanKartuCodex(namaKartuCodex);
         }
 
-        // Dipakai saat memuat save: zona yang sudah pulih langsung tampil pulih.
-        public void TandaiZonaPulih()
+        // Zona yang sedang dikerjakan: efek pulih dijalankan pada zona ini.
+        public ZonaAnomaliView ZonaAktif
         {
-            zonaLokal?.Pulihkan(false);
+            get => zonaLokal;
+            set => zonaLokal = value;
+        }
+
+        // Dipakai saat memuat save: zona yang sudah pulih langsung tampil pulih.
+        public void TandaiZonaPulih(ZonaAnomaliView zona)
+        {
+            zona?.Pulihkan(false);
         }
 
         public void TutupPanel()
