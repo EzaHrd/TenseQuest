@@ -28,10 +28,13 @@ namespace TenseQuest.View
             File.WriteAllText(sementara, isi);
             if (File.Exists(path))
             {
-                File.Delete(path);
+                // Replace atomik: file lama tidak hilang bila proses terhenti di tengah jalan.
+                File.Replace(sementara, path, null);
             }
-
-            File.Move(sementara, path);
+            else
+            {
+                File.Move(sementara, path);
+            }
         }
 
         public void Hapus()
