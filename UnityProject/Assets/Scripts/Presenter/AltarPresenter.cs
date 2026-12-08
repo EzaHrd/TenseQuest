@@ -48,6 +48,11 @@ namespace TenseQuest.Presenter
         public event System.Action<bool, int> LangkahDuelBenar;
         public event System.Action KristalDiterima;
 
+        // Dipanggil setelah pemain menutup pesan 'kristal didapat': dunia dianggap tuntas (alur lanjut).
+        public event System.Action DuniaTuntas;
+
+        private bool kristalBaru;
+
 
         public bool PanelTerbuka => panel != Panel.TidakAda;
         public bool DuelBerjalan => panel == Panel.Duel;
@@ -119,6 +124,7 @@ namespace TenseQuest.Presenter
             if (panel == Panel.Duel && modelDuel.SudahSelesai)
             {
                 progres.DapatkanKristal();
+                kristalBaru = true;
                 KristalDiterima?.Invoke();
                 BukaPesan(PesanKristalDidapat(namaKristal));
             }
@@ -136,6 +142,11 @@ namespace TenseQuest.Presenter
             panel = Panel.TidakAda;
             view.TutupPanel();
             view.KunciGerak(false);
+            if (kristalBaru)
+            {
+                kristalBaru = false;
+                DuniaTuntas?.Invoke();
+            }
         }
     }
 }

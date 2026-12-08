@@ -239,6 +239,35 @@ namespace TenseQuest.Tests
         }
 
         [Test]
+        public void DuniaTuntas_HanyaSetelahPesanKristalDitutup_DanSekali()
+        {
+            int tuntas = 0;
+            presenter.DuniaTuntas += () => tuntas++;
+            AktifkanAltar();
+            SelesaikanDuel();
+            presenter.Tutup(); // duel selesai -> pesan kristal tampil
+            Assert.AreEqual(0, tuntas);
+
+            presenter.Tutup(); // pesan ditutup
+            Assert.AreEqual(1, tuntas);
+
+            presenter.Interaksi(); // pesan 'sudah dimiliki'
+            presenter.Tutup();
+            Assert.AreEqual(1, tuntas);
+        }
+
+        [Test]
+        public void DuniaTuntas_TidakTerpicuOlehPesanBiasa()
+        {
+            int tuntas = 0;
+            presenter.DuniaTuntas += () => tuntas++;
+            presenter.Interaksi(); // stability belum cukup
+            presenter.Tutup();
+
+            Assert.AreEqual(0, tuntas);
+        }
+
+        [Test]
         public void KontenGame_LangkahBossUntukDunia_DisaringDanDiurutkan()
         {
             var konten = new KontenGame();
