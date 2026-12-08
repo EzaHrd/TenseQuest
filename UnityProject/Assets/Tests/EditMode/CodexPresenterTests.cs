@@ -49,7 +49,7 @@ namespace TenseQuest.Tests
                 new SoalData
                 {
                     IdMisi = "PRESENT_M1", Urutan = 1, Tipe = TipeSoal.PilihanGanda,
-                    KalimatSoal = "[DUMMY] Hendra ___ the workshop at 7.", JawabanBenar = "opens"
+                    KalimatSoal = "Hendra ___ the workshop at 7.", JawabanBenar = "opens"
                 }
             };
             presenter = new CodexPresenter(view, new CodexModel(), misi, soal, () => panelLain);

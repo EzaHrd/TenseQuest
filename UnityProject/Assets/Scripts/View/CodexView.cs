@@ -79,7 +79,7 @@ namespace TenseQuest.View
             for (int i = 0; i < kartu.Count; i++)
             {
                 int indeks = i;
-                string label = kartu[i].Terbuka ? kartu[i].Judul.Replace("[DUMMY] ", string.Empty) : $"{i + 1}. ???";
+                string label = kartu[i].Terbuka ? kartu[i].Judul : $"{i + 1}. ???";
                 Color warna = i == indeksAktif ? WarnaKartuAktif : kartu[i].Terbuka ? WarnaKartu : WarnaTerkunci;
                 SoalView.BuatTombol(daftar, label, new Vector2(290, 52), () => KartuDipilih?.Invoke(indeks), warna);
             }

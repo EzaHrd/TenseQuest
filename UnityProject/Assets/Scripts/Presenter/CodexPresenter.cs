@@ -123,7 +123,7 @@ namespace TenseQuest.Presenter
             return hasil;
         }
 
-        // Contoh = kalimat soal pertama dengan blank diisi jawaban benar; tanpa label [DUMMY].
+        // Contoh = kalimat soal pertama dengan blank diisi jawaban benar.
         private string BuatContoh(string idMisi)
         {
             // Utamakan soal urutan 1; bila bukan pilihan ganda, pakai soal pilihan ganda mana pun
@@ -149,7 +149,7 @@ namespace TenseQuest.Presenter
 
         private static string IsiContoh(SoalData s)
         {
-            string kalimat = (s.KalimatSoal ?? string.Empty).Replace("[DUMMY]", string.Empty).Trim();
+            string kalimat = (s.KalimatSoal ?? string.Empty).Trim();
             return kalimat.Replace("___", s.JawabanBenar);
         }
 
