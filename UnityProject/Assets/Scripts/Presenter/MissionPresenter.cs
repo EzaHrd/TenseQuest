@@ -24,6 +24,8 @@ namespace TenseQuest.Presenter
         public event Action<bool> SoalBenar;
         private bool salahDiSoalIni;
 
+        public Func<bool> BahasaBawaanIndonesia { get; set; }
+
         public MissionPresenter(IMissionView view, MissionModel model, Random acak = null, ProgresDuniaModel progres = null)
         {
             this.view = view ?? throw new ArgumentNullException(nameof(view));
@@ -107,7 +109,8 @@ namespace TenseQuest.Presenter
             }
 
             Buka(PanelMisi.Dialog);
-            model.BahasaIndonesia = false;
+            // Bahasa dialog awal mengikuti pengaturan pemain (bawaan: Inggris bila tidak ada pengaturan).
+            model.BahasaIndonesia = BahasaBawaanIndonesia != null && BahasaBawaanIndonesia();
             TampilkanDialog();
         }
 

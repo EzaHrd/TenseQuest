@@ -300,6 +300,26 @@ namespace TenseQuest.Tests
         }
 
         [Test]
+        public void Dialog_TanpaPengaturan_MulaiDalamBahasaInggris()
+        {
+            BukaDialog();
+            Assert.IsFalse(view.Indonesia);
+            Assert.AreEqual("Hello", view.Dialog);
+        }
+
+        [Test]
+        public void Dialog_PengaturanIndonesia_MulaiDalamBahasaIndonesia_DanTombolMasihBisaMenggantiBahasa()
+        {
+            presenter.BahasaBawaanIndonesia = () => true;
+            BukaDialog();
+            Assert.IsTrue(view.Indonesia);
+            Assert.AreEqual("Halo", view.Dialog);
+
+            presenter.GantiBahasa();
+            Assert.AreEqual("Hello", view.Dialog);
+        }
+
+        [Test]
         public void LanjutDariDialog_MenampilkanKartuDanTetapTerkunci()
         {
             BukaDialog();

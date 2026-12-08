@@ -77,6 +77,41 @@ namespace TenseQuest.View
             return b;
         }
 
+        // Slider uGUI lewat kode (dapat digerakkan panah kiri/kanan saat terpilih). Nilai 0..1.
+        public static Slider BuatSlider(Transform induk, Vector2 posisi, Vector2 ukuran, float nilai, System.Action<float> berubah)
+        {
+            var akar = Gambar(induk, "Slider", new Color(0.12f, 0.14f, 0.24f));
+            akar.rectTransform.anchoredPosition = posisi;
+            akar.rectTransform.sizeDelta = ukuran;
+
+            var isi = Gambar(akar.transform, "Isi", Cyan);
+            isi.rectTransform.anchorMin = Vector2.zero;
+            isi.rectTransform.anchorMax = Vector2.one;
+            isi.rectTransform.offsetMin = isi.rectTransform.offsetMax = Vector2.zero;
+
+            var pegangan = Gambar(akar.transform, "Pegangan", Color.white);
+            pegangan.rectTransform.sizeDelta = new Vector2(24, ukuran.y + 18);
+
+            var slider = akar.gameObject.AddComponent<Slider>();
+            slider.fillRect = isi.rectTransform;
+            slider.handleRect = pegangan.rectTransform;
+            slider.targetGraphic = pegangan;
+            slider.direction = Slider.Direction.LeftToRight;
+            slider.minValue = 0f;
+            slider.maxValue = 1f;
+            slider.wholeNumbers = false;
+            slider.value = nilai;
+            slider.navigation = new Navigation { mode = Navigation.Mode.Automatic };
+            if (berubah != null) slider.onValueChanged.AddListener(v => berubah(v));
+            return slider;
+        }
+
+        public static void UbahLabel(Button tombol, string teks)
+        {
+            TMP_Text label = tombol.GetComponentInChildren<TMP_Text>();
+            if (label != null) label.text = teks;
+        }
+
         public static void Kosongkan(Transform wadah)
         {
             for (int i = wadah.childCount - 1; i >= 0; i--)

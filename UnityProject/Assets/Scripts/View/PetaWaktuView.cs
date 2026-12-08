@@ -185,11 +185,11 @@ namespace TenseQuest.View
             }
 
             BuatTeks(node.rectTransform, "Nama", info.NamaDunia, 34, FontStyles.Bold, new Vector2(0, 135), new Vector2(280, 60))
-                .color = terkunci ? new Color(0.5f, 0.52f, 0.62f) : new Color(0.12f, 0.1f, 0.12f);
+                .color = terkunci ? new Color(0.5f, 0.52f, 0.62f) : menunggu ? new Color(0.93f, 0.93f, 0.96f) : new Color(0.12f, 0.1f, 0.12f);
 
             string status = terkunci ? "TERKUNCI" : menunggu ? "BELUM TERBUKA" : info.Status == StatusDunia.Selesai ? "SELESAI" : "TERBUKA";
             BuatTeks(node.rectTransform, "Status", status, 28, FontStyles.Bold, new Vector2(0, -145), new Vector2(280, 50))
-                .color = terkunci ? new Color(0.6f, 0.4f, 0.4f) : new Color(0.12f, 0.1f, 0.12f);
+                .color = terkunci ? new Color(0.85f, 0.55f, 0.55f) : menunggu ? new Color(0.93f, 0.93f, 0.96f) : new Color(0.12f, 0.1f, 0.12f);
 
             if (info.PunyaKristal && !terkunci)
             {

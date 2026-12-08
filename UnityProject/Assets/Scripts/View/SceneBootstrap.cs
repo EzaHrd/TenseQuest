@@ -117,6 +117,7 @@ namespace TenseQuest.View
         {
             var model = new MissionModel(misi, konten.SoalUntukMisi(misi.IdMisi));
             var p = new MissionPresenter(tampilan, model, null, progres);
+            p.BahasaBawaanIndonesia = () => SesiGame.Pengaturan.DialogBahasaIndonesia;
             p.SoalBenar += SesiGame.Kampanye.CatatSoalMisi;
             p.SoalBenar += _ => Suara.Sfx(JenisSfx.JawabanBenar);
             p.MisiSelesai += () =>
@@ -195,7 +196,7 @@ namespace TenseQuest.View
                 new CodexModel(),
                 konten.Misi,
                 konten.Soal,
-                () => altar.PanelTerbuka || (aktif != null && aktif.PanelTerbuka));
+                () => KeluarDuniaView.JedaAktif || altar.PanelTerbuka || (aktif != null && aktif.PanelTerbuka));
             view.AlihkanDitekan += codex.Alihkan;
             view.BerikutDitekan += codex.Berikut;
             view.SebelumDitekan += codex.Sebelum;
