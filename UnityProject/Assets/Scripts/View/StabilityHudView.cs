@@ -17,8 +17,6 @@ namespace TenseQuest.View
         [SerializeField] private TMP_Text toast;
         private Coroutine toastBerjalan;
 
-        public const string PathPrefab = "Prefabs/UI/HudStability";
-
         public static StabilityHudView Buat(Transform canvas)
         {
             var objek = new GameObject("HudStability", typeof(RectTransform));

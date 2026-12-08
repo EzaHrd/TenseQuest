@@ -126,16 +126,31 @@ namespace TenseQuest.Presenter
         // Contoh = kalimat soal pertama dengan blank diisi jawaban benar; tanpa label [DUMMY].
         private string BuatContoh(string idMisi)
         {
+            // Utamakan soal urutan 1; bila bukan pilihan ganda, pakai soal pilihan ganda mana pun
+            // dari misi itu agar kartu tidak kosong.
+            SoalData cadangan = null;
             foreach (SoalData s in soal)
             {
-                if (s.IdMisi == idMisi && s.Urutan == 1 && s.Tipe == TipeSoal.PilihanGanda)
+                if (s.IdMisi != idMisi || s.Tipe != TipeSoal.PilihanGanda)
                 {
-                    string kalimat = (s.KalimatSoal ?? string.Empty).Replace("[DUMMY]", string.Empty).Trim();
-                    return kalimat.Replace("___", s.JawabanBenar);
+                    continue;
                 }
+
+                if (s.Urutan == 1)
+                {
+                    return IsiContoh(s);
+                }
+
+                cadangan = cadangan ?? s;
             }
 
-            return string.Empty;
+            return cadangan != null ? IsiContoh(cadangan) : string.Empty;
+        }
+
+        private static string IsiContoh(SoalData s)
+        {
+            string kalimat = (s.KalimatSoal ?? string.Empty).Replace("[DUMMY]", string.Empty).Trim();
+            return kalimat.Replace("___", s.JawabanBenar);
         }
 
         private MisiData CariMisi(string id)
