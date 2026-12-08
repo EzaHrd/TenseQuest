@@ -59,6 +59,11 @@ namespace TenseQuest.View
         {
             Konten = null;
             Alur = null;
+            if (Pemuat != null)
+            {
+                Object.Destroy(Pemuat.gameObject); // objek DontDestroyOnLoad lama jangan bocor saat Boot dimuat ulang
+            }
+
             Pemuat = null;
             GalatMuat = null;
         }
