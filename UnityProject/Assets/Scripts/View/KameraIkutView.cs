@@ -23,7 +23,6 @@ namespace TenseQuest.View
             pusatPeta = pusat;
         }
 
-        // Posisi kamera yang sah untuk sebuah titik fokus: tidak memperlihatkan area di luar peta.
         private void Awake()
         {
             kamera = GetComponent<Camera>();
