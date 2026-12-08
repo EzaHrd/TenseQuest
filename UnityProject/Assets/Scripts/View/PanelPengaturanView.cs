@@ -52,7 +52,7 @@ namespace TenseQuest.View
             }
 
             tombolLayar = Baris(rt, "Tampilan", ref y, () => { SesiGame.Pengaturan.LayarPenuh = !SesiGame.Pengaturan.LayarPenuh; Terapkan(); });
-            tombolResolusi = Baris(rt, "Resolusi (mode jendela)", ref y, () => { SesiGame.Pengaturan.ResolusiBerikut(1); Terapkan(); });
+            tombolResolusi = Baris(rt, "Resolusi", ref y, () => { SesiGame.Pengaturan.ResolusiBerikut(1); Terapkan(); });
             tombolTeks = Baris(rt, "Kecepatan teks dialog", ref y, () => { SesiGame.Pengaturan.KecepatanBerikut(); Terapkan(); });
             tombolBahasa = Baris(rt, "Bahasa dialog bawaan", ref y, () => { SesiGame.Pengaturan.GantiBahasa(); Terapkan(); });
 

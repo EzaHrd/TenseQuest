@@ -111,6 +111,10 @@ namespace TenseQuest.Presenter
                 return HasilMuatSave.VersiBaru;
             }
 
+            // JSON yang diedit tangan bisa menghasilkan daftar null; normalkan agar pemanggil aman.
+            baca.misiSelesai = baca.misiSelesai ?? new List<string>();
+            baca.kartuCodex = baca.kartuCodex ?? new List<string>();
+            baca.kristal = baca.kristal ?? new List<string>();
             kampanye.Pulihkan(baca.xp, baca.jawabanBenar, baca.benarPertama, baca.kristal);
             kampanye.Kalibrasi.Pulihkan(false, baca.hasilPre, baca.preSelesai);
             kampanye.Kalibrasi.Pulihkan(true, baca.hasilPost, baca.postSelesai);

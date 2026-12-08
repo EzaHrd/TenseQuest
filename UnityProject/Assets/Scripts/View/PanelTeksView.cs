@@ -63,6 +63,13 @@ namespace TenseQuest.View
 
         public void Sembunyikan()
         {
+            if (mengetik != null)
+            {
+                StopCoroutine(mengetik);
+                mengetik = null;
+            }
+
+            isi.maxVisibleCharacters = int.MaxValue;
             gameObject.SetActive(false);
         }
     }

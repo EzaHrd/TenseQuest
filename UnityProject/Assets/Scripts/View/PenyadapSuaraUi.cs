@@ -32,16 +32,29 @@ namespace TenseQuest.View
                 if (panelTerbuka) SesiGame.Audio.PanelDibuka(); else SesiGame.Audio.PanelDitutup();
             }
 
-            // Klik dikenali saat tombol mouse dilepas di atas tombol yang terpilih (Button memilih dirinya saat ditekan).
-            if (Mouse.current != null && Mouse.current.leftButton.wasReleasedThisFrame && EventSystem.current != null)
+            // Klik dikenali saat tombol mouse dilepas DI ATAS tombol yang terpilih (Button memilih dirinya saat
+            // ditekan dan tetap terpilih), atau saat Enter/Spasi menekan tombol terpilih.
+            if (EventSystem.current != null)
             {
+                bool lepasMouse = Mouse.current != null && Mouse.current.leftButton.wasReleasedThisFrame;
+                bool tekanKeyboard = Keyboard.current != null
+                    && (Keyboard.current.enterKey.wasPressedThisFrame || Keyboard.current.numpadEnterKey.wasPressedThisFrame
+                        || Keyboard.current.spaceKey.wasPressedThisFrame);
                 GameObject terpilih = EventSystem.current.currentSelectedGameObject;
-                if (terpilih != null && terpilih.TryGetComponent(out Button tombol) && tombol.interactable)
+                if ((lepasMouse || tekanKeyboard) && terpilih != null && terpilih.TryGetComponent(out Button tombol) && tombol.interactable
+                    && (!lepasMouse || DiAtas((RectTransform)terpilih.transform, Mouse.current.position.ReadValue())))
                 {
                     bool rune = terpilih.transform.parent != null && (terpilih.transform.parent.name == "Rune" || terpilih.transform.parent.name == "Jawaban");
                     Suara.Sfx(rune ? JenisSfx.RuneKlik : JenisSfx.KlikTombol);
                 }
             }
+        }
+
+        private static bool DiAtas(RectTransform rect, Vector2 posisiLayar)
+        {
+            Canvas kanvas = rect.GetComponentInParent<Canvas>();
+            Camera kamera = kanvas != null && kanvas.renderMode != RenderMode.ScreenSpaceOverlay ? kanvas.worldCamera : null;
+            return RectTransformUtility.RectangleContainsScreenPoint(rect, posisiLayar, kamera);
         }
 
         private void OnDestroy()

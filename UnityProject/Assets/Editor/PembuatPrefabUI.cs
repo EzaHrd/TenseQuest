@@ -7,7 +7,8 @@ using UnityEngine.UI;
 namespace TenseQuest.EditorTools
 {
     // Memanggang UI yang dibangun lewat kode menjadi prefab di Assets/Resources/Prefabs/UI.
-    // View memuat prefab itu bila ada, dan kembali membangun lewat kode bila tidak ada (aman untuk tes).
+    // Prefab ini adalah hasil bake yang bisa diperiksa/disunting di Editor; saat runtime View masih
+    // membangun UI lewat kode (aman untuk tes), belum memuat prefab dari Resources.
     // Panel dialog dan kartu Chronos Tuner sudah berupa prefab di Assets/Prefabs/UI.
     public static class PembuatPrefabUI
     {

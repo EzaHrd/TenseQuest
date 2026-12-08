@@ -14,8 +14,6 @@ namespace TenseQuest.View
         private static readonly Color WarnaTombol = new Color(0.22f, 0.32f, 0.55f, 1f);
         private static readonly Color WarnaSlot = new Color(0.14f, 0.16f, 0.26f, 1f);
 
-        public const string PathPrefab = "Prefabs/UI/PanelSoal";
-
         public event Action<int> OpsiDipilih;
         public event Action<int> KepingDitaruh;
         public event Action<int> SlotDiambil;

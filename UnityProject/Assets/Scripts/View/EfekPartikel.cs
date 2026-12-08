@@ -133,9 +133,22 @@ namespace TenseQuest.View
             {
                 e.Guncang = true;
                 e.Wadah = wadah;
-                e.PosisiAsal = wadah.anchoredPosition;
+                // Efek yang tumpang tindih memakai posisi asal yang sama (bukan posisi tengah guncangan).
+                if (asalGuncang.TryGetValue(wadah, out var catatan))
+                {
+                    e.PosisiAsal = catatan.asal;
+                    asalGuncang[wadah] = (catatan.asal, catatan.jumlah + 1);
+                }
+                else
+                {
+                    e.PosisiAsal = wadah.anchoredPosition;
+                    asalGuncang[wadah] = (e.PosisiAsal, 1);
+                }
             }
         }
+
+        private static readonly System.Collections.Generic.Dictionary<RectTransform, (Vector2 asal, int jumlah)> asalGuncang
+            = new System.Collections.Generic.Dictionary<RectTransform, (Vector2 asal, int jumlah)>();
 
         private bool Guncang;
         private RectTransform Wadah;
@@ -225,9 +238,23 @@ namespace TenseQuest.View
 
         private void OnDestroy()
         {
-            if (Guncang && Wadah != null)
+            if (!Guncang || Wadah == null)
             {
-                Wadah.anchoredPosition = PosisiAsal;
+                return;
+            }
+
+            Guncang = false;
+            if (asalGuncang.TryGetValue(Wadah, out var catatan))
+            {
+                if (catatan.jumlah <= 1)
+                {
+                    asalGuncang.Remove(Wadah);
+                    Wadah.anchoredPosition = catatan.asal;
+                }
+                else
+                {
+                    asalGuncang[Wadah] = (catatan.asal, catatan.jumlah - 1);
+                }
             }
         }
     }
