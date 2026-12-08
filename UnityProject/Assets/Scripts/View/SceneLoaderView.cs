@@ -85,6 +85,22 @@ namespace TenseQuest.View
             StartCoroutine(Muat(NamaScene(tujuan)));
         }
 
+        // Musik latar per scene; scene tanpa aturan khusus memakai musik eksplorasi.
+        private static JenisMusik MusikUntuk(string namaScene)
+        {
+            if (namaScene == NamaScene(TujuanScene.MenuUtama) || namaScene == NamaScene(TujuanScene.Intro))
+            {
+                return JenisMusik.MenuUtama;
+            }
+
+            if (namaScene == NamaScene(TujuanScene.Ending))
+            {
+                return JenisMusik.Kemenangan;
+            }
+
+            return JenisMusik.Eksplorasi;
+        }
+
         public void TampilkanPesan(string teks)
         {
             pesan.text = teks;
@@ -103,6 +119,7 @@ namespace TenseQuest.View
         {
             sedangMemuat = true;
             yield return Pudar(0f, 1f);
+            SesiGame.Audio?.Musik(MusikUntuk(nama));
             AsyncOperation operasi = SceneManager.LoadSceneAsync(nama);
             while (operasi != null && !operasi.isDone)
             {
