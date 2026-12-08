@@ -34,6 +34,7 @@ namespace TenseQuest.View
         private readonly SusunanMantra susunan = new SusunanMantra();
         private string pesanFase = string.Empty;
         private Coroutine kilatBerjalan;
+        private Vector3? asalJudul; // posisi judul sebelum diguncang; diambil sekali agar tidak melenceng
         private bool duelAktif;
         [SerializeField] private bool dibangun;
         private bool tersambung;
@@ -41,8 +42,6 @@ namespace TenseQuest.View
 
         // Diisi bootstrap agar musik duel mengikuti dunia (Present: Duel, Past: Malakor fase 1/2).
         public string IdDunia { get; set; } = string.Empty;
-
-        public const string PathPrefab = "Prefabs/UI/PanelDuel";
 
         public static WizardDuelView Buat(Transform canvas, TopDownPlayerView pemain)
         {
@@ -316,14 +315,48 @@ namespace TenseQuest.View
             if (kilatBerjalan != null)
             {
                 StopCoroutine(kilatBerjalan);
+                PulihkanKilat();
             }
 
             kilatBerjalan = StartCoroutine(JalankanKilat(warna));
         }
 
+        private void PulihkanKilat()
+        {
+            kilatBerjalan = null;
+            if (judul == null)
+            {
+                return;
+            }
+
+            if (asalJudul.HasValue)
+            {
+                judul.rectTransform.localPosition = asalJudul.Value;
+            }
+
+            judul.color = Color.white;
+            if (kalimat != null)
+            {
+                kalimat.color = Color.white;
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (kilatBerjalan != null)
+            {
+                PulihkanKilat();
+            }
+        }
+
         private System.Collections.IEnumerator JalankanKilat(Color warna)
         {
-            Vector3 asal = judul.rectTransform.localPosition;
+            if (!asalJudul.HasValue)
+            {
+                asalJudul = judul.rectTransform.localPosition;
+            }
+
+            Vector3 asal = asalJudul.Value;
             for (float t = 0f; t < 0.35f; t += Time.unscaledDeltaTime)
             {
                 float k = t / 0.35f;
@@ -334,10 +367,7 @@ namespace TenseQuest.View
                 yield return null;
             }
 
-            kalimat.color = Color.white;
-            judul.color = Color.white;
-            judul.rectTransform.localPosition = asal;
-            kilatBerjalan = null;
+            PulihkanKilat();
         }
 
         private void Bangun()

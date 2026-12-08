@@ -201,7 +201,8 @@ namespace TenseQuest.View
             {
                 string path = Path.Combine(Application.persistentDataPath, $"mastery_report_{System.DateTime.Now:yyyyMMdd_HHmmss}.csv");
                 File.WriteAllText(path, laporan.KeCsv(), new System.Text.UTF8Encoding(false));
-                catatan.text = "Laporan disimpan: " + path;
+                // Hanya nama berkas yang ditampilkan: path lengkap memuat nama pengguna Windows.
+                catatan.text = "Laporan disimpan di folder data game: " + Path.GetFileName(path);
             }
             catch (System.Exception e)
             {
@@ -228,6 +229,11 @@ namespace TenseQuest.View
             string[] kata = kode.Split('_');
             for (int i = 0; i < kata.Length; i++)
             {
+                if (kata[i].Length == 0)
+                {
+                    continue;
+                }
+
                 kata[i] = char.ToUpperInvariant(kata[i][0]) + kata[i].Substring(1);
             }
 
