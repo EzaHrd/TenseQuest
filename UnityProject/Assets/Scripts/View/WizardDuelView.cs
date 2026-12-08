@@ -4,6 +4,7 @@ using TenseQuest.Model;
 using TenseQuest.Presenter;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace TenseQuest.View
@@ -30,8 +31,10 @@ namespace TenseQuest.View
         [SerializeField] private Button tombolHapus;
         [SerializeField] private Button tombolTutup;
 
-        private string[] rune = new string[0];
-        private readonly List<int> dipilih = new List<int>();
+        private readonly SusunanMantra susunan = new SusunanMantra();
+        private string pesanFase = string.Empty;
+        private Coroutine kilatBerjalan;
+        private Vector3? asalJudul; // posisi judul sebelum diguncang; diambil sekali agar tidak melenceng
         private bool duelAktif;
         [SerializeField] private bool dibangun;
         private bool tersambung;
@@ -90,20 +93,46 @@ namespace TenseQuest.View
             judul.text = $"{langkah.NamaBoss}  |  Langkah {nomorLangkah}/{totalLangkah}  |  Combo {comboSaatIni}x  |  Kesempatan {sisaKesempatan}";
             kalimat.text = $"\"{langkah.KalimatAwal}\"  [{langkah.LabelAwal}]";
             perintah.text = $"{NamaPerintah(langkah.JenisPerintah)}  >>  {langkah.InstruksiTarget}";
-            rune = langkah.KumpulanRune;
-            dipilih.Clear();
+            susunan.Mulai(langkah.KumpulanRune);
             GambarUlangRune();
+
+            // Langkah MOVE+CHANGE = Overdrive: perintah ditandai emas agar pemain tahu dua perubahan sekaligus.
+            if (langkah.Overdrive)
+            {
+                perintah.text = "OVERDRIVE  " + perintah.text;
+                perintah.color = new Color(1f, 0.85f, 0.3f);
+            }
+            else
+            {
+                perintah.color = new Color(0.8f, 0.7f, 1f);
+            }
+
+            if (pesanFase.Length > 0)
+            {
+                AturUmpanBalik(pesanFase, new Color(1f, 0.75f, 0.4f));
+                pesanFase = string.Empty;
+            }
+        }
+
+        // Duel dua fase: pesan ditampilkan saat langkah pertama fase itu muncul.
+        public void TampilkanFaseBaru(int fase, int jumlahFase)
+        {
+            pesanFase = $"Fase {fase}/{jumlahFase}" + (fase > 1 ? " - sang penyihir makin garang!" : string.Empty);
         }
 
         public void TampilkanMantraBenar(string kalimatBaru, int comboSaatIni)
         {
-            AturUmpanBalik($"Mantra tepat!  {kalimatBaru}  (Combo {comboSaatIni}x)", new Color(0.6f, 1f, 0.7f));
+            string tingkat = TingkatCombo.Nama(TingkatCombo.Hitung(comboSaatIni));
+            string combo = tingkat.Length > 0 ? $"  Combo {tingkat} x{comboSaatIni}!" : string.Empty;
+            AturUmpanBalik($"Mantra tepat!  {kalimatBaru}{combo}", new Color(0.6f, 1f, 0.7f));
+            Kilat(new Color(0.6f, 1f, 0.7f));
         }
 
         public void TampilkanCobaLagi(int sisaKesempatan)
         {
-            dipilih.Clear();
+            susunan.Bersihkan();
             GambarUlangRune();
+            Kilat(new Color(1f, 0.5f, 0.45f));
             AturUmpanBalik($"Belum tepat. Sisa kesempatan: {sisaKesempatan}. Susun ulang Word Runes.", new Color(1f, 0.6f, 0.5f));
         }
 
@@ -158,74 +187,160 @@ namespace TenseQuest.View
             umpanBalik.gameObject.SetActive(true);
         }
 
+
         // Baris atas: runes yang sudah dipilih (klik = lepas). Baris bawah: runes tersisa (klik = pilih).
+        // Tiap rune bawah diberi nomor 1-9 sesuai urutan aslinya, yang sekaligus menjadi hotkey-nya.
         private void GambarUlangRune()
         {
             SoalView.Kosongkan(wadahJawaban);
             SoalView.Kosongkan(wadahRune);
 
-            for (int posisi = 0; posisi < dipilih.Count; posisi++)
+            for (int posisi = 0; posisi < susunan.Dipilih.Count; posisi++)
             {
                 int p = posisi;
-                SoalView.BuatTombol(wadahJawaban, rune[dipilih[posisi]], new Vector2(0, 52), () => Lepas(p), WarnaRuneDipilih);
+                SoalView.BuatTombol(wadahJawaban, susunan.Rune[susunan.Dipilih[posisi]], new Vector2(0, 52), () => Lepas(p), WarnaRuneDipilih);
             }
 
-            for (int i = 0; i < rune.Length; i++)
+            for (int i = 0; i < susunan.Rune.Count; i++)
             {
-                if (dipilih.Contains(i))
+                if (susunan.SudahDipilih(i))
                 {
                     continue;
                 }
 
                 int indeks = i;
-                SoalView.BuatTombol(wadahRune, rune[i], new Vector2(0, 52), () => Pilih(indeks), WarnaRune);
+                string label = i < SusunanMantra.HotkeyMaks ? $"{i + 1} {susunan.Rune[i]}" : susunan.Rune[i];
+                SoalView.BuatTombol(wadahRune, label, new Vector2(0, 52), () => Pilih(indeks), WarnaRune);
             }
 
-            tombolCast.interactable = dipilih.Count > 0;
+            tombolCast.interactable = susunan.Jumlah > 0;
+        }
+
+        private void Update()
+        {
+            if (!duelAktif || !gameObject.activeInHierarchy || Keyboard.current == null)
+            {
+                return;
+            }
+
+            Keyboard kb = Keyboard.current;
+            Key[] angka =
+            {
+                Key.Digit1, Key.Digit2, Key.Digit3, Key.Digit4, Key.Digit5, Key.Digit6, Key.Digit7, Key.Digit8, Key.Digit9
+            };
+            for (int i = 0; i < angka.Length; i++)
+            {
+                if (kb[angka[i]].wasPressedThisFrame)
+                {
+                    if (susunan.PilihNomor(i + 1))
+                    {
+                        GambarUlangRune();
+                    }
+                }
+            }
+
+            if (kb.backspaceKey.wasPressedThisFrame && susunan.LepasTerakhir())
+            {
+                GambarUlangRune();
+            }
+
+            if (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame)
+            {
+                Cast();
+            }
         }
 
         private void Pilih(int indeks)
         {
-            if (!duelAktif || dipilih.Contains(indeks))
+            if (duelAktif && susunan.Pilih(indeks))
             {
-                return;
+                GambarUlangRune();
             }
-
-            dipilih.Add(indeks);
-            GambarUlangRune();
         }
 
         private void Lepas(int posisi)
         {
-            if (!duelAktif || posisi < 0 || posisi >= dipilih.Count)
+            if (duelAktif && susunan.Lepas(posisi))
             {
-                return;
+                GambarUlangRune();
             }
-
-            dipilih.RemoveAt(posisi);
-            GambarUlangRune();
         }
 
         private void KosongkanPilihan()
         {
-            dipilih.Clear();
+            susunan.Bersihkan();
             GambarUlangRune();
         }
 
         private void Cast()
         {
-            if (!duelAktif || dipilih.Count == 0)
+            if (!duelAktif || susunan.Jumlah == 0)
             {
                 return;
             }
 
-            var token = new List<string>();
-            foreach (int indeks in dipilih)
+            CastDitekan?.Invoke(susunan.Token());
+        }
+
+        // Reaksi sesaat: judul (nama boss) dan papan kalimat berkilat dengan warna hasil mantra.
+        private void Kilat(Color warna)
+        {
+            if (kilatBerjalan != null)
             {
-                token.Add(rune[indeks]);
+                StopCoroutine(kilatBerjalan);
+                PulihkanKilat();
             }
 
-            CastDitekan?.Invoke(token);
+            kilatBerjalan = StartCoroutine(JalankanKilat(warna));
+        }
+
+        private void PulihkanKilat()
+        {
+            kilatBerjalan = null;
+            if (judul == null)
+            {
+                return;
+            }
+
+            if (asalJudul.HasValue)
+            {
+                judul.rectTransform.localPosition = asalJudul.Value;
+            }
+
+            judul.color = Color.white;
+            if (kalimat != null)
+            {
+                kalimat.color = Color.white;
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (kilatBerjalan != null)
+            {
+                PulihkanKilat();
+            }
+        }
+
+        private System.Collections.IEnumerator JalankanKilat(Color warna)
+        {
+            if (!asalJudul.HasValue)
+            {
+                asalJudul = judul.rectTransform.localPosition;
+            }
+
+            Vector3 asal = asalJudul.Value;
+            for (float t = 0f; t < 0.35f; t += Time.unscaledDeltaTime)
+            {
+                float k = t / 0.35f;
+                kalimat.color = Color.Lerp(warna, Color.white, k);
+                judul.color = Color.Lerp(warna, Color.white, k);
+                // Boss "terguncang" saat terkena mantra benar.
+                judul.rectTransform.localPosition = asal + new Vector3(Mathf.Sin(t * 60f) * 6f * (1f - k), 0f, 0f);
+                yield return null;
+            }
+
+            PulihkanKilat();
         }
 
         private void Bangun()

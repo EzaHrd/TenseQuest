@@ -22,6 +22,9 @@ namespace TenseQuest.Model
         public string[] JawabanToken { get; }
         public string TipsOliverId { get; }
 
+        // MOVE+CHANGE sekaligus (Overdrive): perubahan tense dan pola dalam satu mantra.
+        public bool Overdrive => JenisPerintah == WizardCommandType.MoveAndChange;
+
         public MoveAndChangeStep(
             string idLangkah,
             string idDunia,

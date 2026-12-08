@@ -9,5 +9,10 @@ namespace TenseQuest.Presenter
         void TampilkanCobaLagi(int sisaKesempatan);
         void TampilkanPenyelamatanOliver(string kalimatStabil, string tipsOliverId);
         void TampilkanDuelSelesai(int langkahBenarMandiri, int totalLangkah, int maxCombo);
+
+        // Opsional (implementasi bawaan kosong): fase baru dimulai pada duel dua fase.
+        void TampilkanFaseBaru(int fase, int jumlahFase)
+        {
+        }
     }
 }
