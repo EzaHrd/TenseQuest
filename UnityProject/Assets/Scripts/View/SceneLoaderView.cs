@@ -14,6 +14,7 @@ namespace TenseQuest.View
 
         private Image tirai;
         private bool sedangMemuat;
+        private string sceneTertunda; // tujuan terakhir yang diminta saat fade/muat masih berjalan
         private Text pesan;
         private float pesanSampai;
 
@@ -74,8 +75,10 @@ namespace TenseQuest.View
 
         public void PindahKe(TujuanScene tujuan)
         {
+            // Presenter sudah memutakhirkan modelnya; tujuan terakhir ditunda (bukan dibuang) agar model dan scene tetap sama.
             if (sedangMemuat)
             {
+                sceneTertunda = NamaScene(tujuan);
                 return;
             }
 
@@ -125,6 +128,13 @@ namespace TenseQuest.View
 
             yield return Pudar(1f, 0f);
             sedangMemuat = false;
+
+            if (sceneTertunda != null)
+            {
+                string berikut = sceneTertunda;
+                sceneTertunda = null;
+                StartCoroutine(Muat(berikut));
+            }
         }
 
         private IEnumerator Pudar(float dari, float ke)
