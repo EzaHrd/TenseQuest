@@ -160,6 +160,11 @@ namespace TenseQuest.View
             Kampanye = new ProgresKampanyeModel();
             MisiSelesai.Clear();
             Alur = null;
+            if (Pemuat != null)
+            {
+                Object.Destroy(Pemuat.gameObject); // objek DontDestroyOnLoad lama jangan bocor saat Boot dimuat ulang
+            }
+
             Pemuat = null;
             GalatMuat = null;
         }

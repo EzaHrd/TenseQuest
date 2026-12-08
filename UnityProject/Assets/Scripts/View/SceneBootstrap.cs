@@ -71,6 +71,7 @@ namespace TenseQuest.View
             altar.KristalDiterima += () =>
             {
                 SesiGame.Kampanye.DapatKristal(idDunia);
+                Suara.Sfx(JenisSfx.KristalDidapat);
                 SesiGame.Simpan(progres);
             };
 
@@ -101,6 +102,8 @@ namespace TenseQuest.View
 
             PulihkanDariSave(progres, konten, idDunia);
             SiapkanCodex(konten, altar);
+            // Mulai() hanya menyegarkan HUD Stability dari progres dunia yang dipakai bersama,
+            // jadi cukup memanggil satu presenter mana pun.
             foreach (MissionPresenter p in presenter.Values)
             {
                 p.Mulai();

@@ -16,7 +16,7 @@ namespace TenseQuest.EditorTools
             "Assets/Resources/Art/"
         };
 
-        public static bool DiFolderSeni(string path)
+        private static bool DiFolderSeni(string path)
         {
             foreach (string f in FolderSeni)
             {
@@ -49,7 +49,7 @@ namespace TenseQuest.EditorTools
             imp.textureCompression = TextureImporterCompression.Uncompressed;
             imp.npotScale = TextureImporterNPOTScale.None;
             imp.alphaIsTransparency = true;
-            imp.isReadable = false;
+            // isReadable sengaja tidak diubah: aset yang perlu dibaca skrip tetap bisa diatur manual.
         }
     }
 }
