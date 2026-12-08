@@ -38,8 +38,6 @@ namespace TenseQuest.View
         [SerializeField] private bool dibangun;
         private bool tersambung;
 
-        public const string PathPrefab = "Prefabs/UI/PanelDuel";
-
         public static WizardDuelView Buat(Transform canvas, TopDownPlayerView pemain)
         {
             var objek = new GameObject("PanelDuel", typeof(RectTransform));
