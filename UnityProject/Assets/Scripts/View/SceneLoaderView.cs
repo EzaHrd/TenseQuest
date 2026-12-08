@@ -14,7 +14,7 @@ namespace TenseQuest.View
 
         private Image tirai;
         private bool sedangMemuat;
-        private string sceneTertunda; // tujuan terakhir yang diminta saat fade/muat masih berjalan
+        private TujuanScene? tujuanTertunda; // tujuan terakhir yang diminta saat fade/muat masih berjalan
         private Text pesan;
         private float pesanSampai;
 
@@ -78,27 +78,11 @@ namespace TenseQuest.View
             // Presenter sudah memutakhirkan modelnya; tujuan terakhir ditunda (bukan dibuang) agar model dan scene tetap sama.
             if (sedangMemuat)
             {
-                sceneTertunda = NamaScene(tujuan);
+                tujuanTertunda = tujuan;
                 return;
             }
 
-            StartCoroutine(Muat(NamaScene(tujuan)));
-        }
-
-        // Musik latar per scene; scene tanpa aturan khusus memakai musik eksplorasi.
-        private static JenisMusik MusikUntuk(string namaScene)
-        {
-            if (namaScene == NamaScene(TujuanScene.MenuUtama) || namaScene == NamaScene(TujuanScene.Intro))
-            {
-                return JenisMusik.MenuUtama;
-            }
-
-            if (namaScene == NamaScene(TujuanScene.Ending))
-            {
-                return JenisMusik.Kemenangan;
-            }
-
-            return JenisMusik.Eksplorasi;
+            StartCoroutine(Muat(NamaScene(tujuan), tujuan));
         }
 
         public void TampilkanPesan(string teks)
@@ -115,11 +99,11 @@ namespace TenseQuest.View
             }
         }
 
-        private IEnumerator Muat(string nama)
+        private IEnumerator Muat(string nama, TujuanScene tujuan)
         {
             sedangMemuat = true;
             yield return Pudar(0f, 1f);
-            SesiGame.Audio?.Musik(MusikUntuk(nama));
+            SesiGame.Audio?.Musik(PemetaanSuara.MusikUntukScene(tujuan));
             AsyncOperation operasi = SceneManager.LoadSceneAsync(nama);
             while (operasi != null && !operasi.isDone)
             {
@@ -129,11 +113,11 @@ namespace TenseQuest.View
             yield return Pudar(1f, 0f);
             sedangMemuat = false;
 
-            if (sceneTertunda != null)
+            if (tujuanTertunda.HasValue)
             {
-                string berikut = sceneTertunda;
-                sceneTertunda = null;
-                StartCoroutine(Muat(berikut));
+                TujuanScene berikut = tujuanTertunda.Value;
+                tujuanTertunda = null;
+                StartCoroutine(Muat(NamaScene(berikut), berikut));
             }
         }
 

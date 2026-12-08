@@ -71,6 +71,7 @@ namespace TenseQuest.View
             altar.KristalDiterima += () =>
             {
                 SesiGame.Kampanye.DapatKristal(idDunia);
+                Suara.Sfx(JenisSfx.KristalDidapat);
                 SesiGame.Simpan(progres);
             };
 
@@ -117,6 +118,7 @@ namespace TenseQuest.View
             var model = new MissionModel(misi, konten.SoalUntukMisi(misi.IdMisi));
             var p = new MissionPresenter(tampilan, model, null, progres);
             p.SoalBenar += SesiGame.Kampanye.CatatSoalMisi;
+            p.SoalBenar += _ => Suara.Sfx(JenisSfx.JawabanBenar);
             p.MisiSelesai += () =>
             {
                 SesiGame.MisiSelesai.Add(misi.IdMisi);
@@ -186,6 +188,7 @@ namespace TenseQuest.View
         {
             Transform canvas = tampilan.PanelDialog.GetComponentInParent<Canvas>(true).transform;
             var pemain = interaksi.GetComponent<TopDownPlayerView>();
+            PenyadapSuaraUi.Pasang(pemain);
             var view = CodexView.Buat(canvas, pemain);
             var codex = new CodexPresenter(
                 view,
@@ -210,6 +213,7 @@ namespace TenseQuest.View
         {
             Transform canvas = tampilan.PanelDialog.GetComponentInParent<Canvas>(true).transform;
             WizardDuelView panelDuel = WizardDuelView.Buat(canvas, interaksi.GetComponent<TopDownPlayerView>());
+            panelDuel.IdDunia = idDunia;
             DuniaData dunia = konten.CariDunia(idDunia);
 
             var altar = new AltarPresenter(

@@ -1,8 +1,10 @@
 using System.IO;
+using TenseQuest.Data;
 using TenseQuest.Model;
 using TenseQuest.Presenter;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace TenseQuest.View
 {
@@ -49,23 +51,99 @@ namespace TenseQuest.View
             }
         }
 
+        // Penutup Expo: dua kristal menyatu jadi Chronos Core, dua dunia terkunci diperlihatkan sebagai teaser, lalu kredit bergulir.
         private void TampilkanPenutup()
         {
             UiKode.Kosongkan(kanvas.parent);
             kanvas = UiKode.BuatKanvas(transform);
-            UiKode.Teks(kanvas, "Judul", "CHRONOS CORE PULIH!", 80, new Vector2(0, 300), new Vector2(1700, 130), FontStyles.Bold, UiKode.Emas);
-            UiKode.Teks(kanvas, "Isi",
-                "Present Crystal dan Past Crystal menyatu di Chronos Core.\nDua lini waktu kembali berdetak.\n\nFuture World dan Lost Timeline menunggu di versi berikutnya...",
-                36, new Vector2(0, 60), new Vector2(1500, 350));
-            for (int i = 0; i < PetaWaktuModel.JumlahSlot; i++)
+            SerpihanLatar.Buat(kanvas, 18, UiKode.Emas);
+            StartCoroutine(JalankanPenutup());
+        }
+
+        private System.Collections.IEnumerator JalankanPenutup()
+        {
+            // Tahap 1: Present Crystal (cyan) dan Past Crystal (emas) bergerak ke tengah dan menyatu.
+            Image kiri = UiKode.Gambar(kanvas, "PresentCrystal", UiKode.Cyan);
+            Image kanan = UiKode.Gambar(kanvas, "PastCrystal", UiKode.Emas);
+            foreach (Image g in new[] { kiri, kanan })
             {
-                var slot = UiKode.Gambar(kanvas, "Slot", i < 2 ? UiKode.Cyan : new Color(0.18f, 0.2f, 0.3f));
-                slot.rectTransform.anchoredPosition = new Vector2(-150 + i * 100, -190);
-                slot.rectTransform.sizeDelta = new Vector2(56, 56);
-                slot.rectTransform.localRotation = Quaternion.Euler(0, 0, 45);
+                g.rectTransform.sizeDelta = new Vector2(90, 90);
+                g.rectTransform.localRotation = Quaternion.Euler(0, 0, 45);
             }
 
-            UiKode.BuatTombol(kanvas, "Kembali ke Menu", new Vector2(0, -340), new Vector2(520, 100), () => SesiGame.Alur.KeMenuDariEnding(), UiKode.Tombol, 36);
+            for (float t = 0f; t < 2.2f; t += Time.unscaledDeltaTime)
+            {
+                float k = Mathf.SmoothStep(0f, 1f, t / 2.2f);
+                kiri.rectTransform.anchoredPosition = new Vector2(Mathf.Lerp(-600f, 0f, k), 250f);
+                kanan.rectTransform.anchoredPosition = new Vector2(Mathf.Lerp(600f, 0f, k), 250f);
+                yield return null;
+            }
+
+            Suara.Sfx(JenisSfx.ChronosMenyatu);
+            Destroy(kiri.gameObject);
+            Destroy(kanan.gameObject);
+            Image inti = UiKode.Gambar(kanvas, "ChronosCore", new Color(1f, 0.95f, 0.7f));
+            inti.rectTransform.anchoredPosition = new Vector2(0, 250);
+            inti.rectTransform.localRotation = Quaternion.Euler(0, 0, 45);
+            Image kilat = UiKode.Gambar(kanvas, "KilatCore", new Color(1f, 1f, 1f, 0.9f));
+            kilat.rectTransform.anchorMin = new Vector2(-5, -5);
+            kilat.rectTransform.anchorMax = new Vector2(6, 6);
+            kilat.rectTransform.offsetMin = kilat.rectTransform.offsetMax = Vector2.zero;
+            kilat.raycastTarget = false;
+            EfekPartikel.Mantra(inti.rectTransform, 3);
+
+            TMP_Text judul = UiKode.Teks(kanvas, "Judul", "CHRONOS CORE PULIH!", 80, new Vector2(0, 90), new Vector2(1700, 130), FontStyles.Bold, UiKode.Emas);
+            TMP_Text isi = UiKode.Teks(kanvas, "Isi",
+                "Present Crystal dan Past Crystal menyatu di Chronos Core.\nSebagian lini waktu kembali berdetak, tetapi dua dunia lain masih terkunci.",
+                34, new Vector2(0, -20), new Vector2(1500, 150));
+            for (float t = 0f; t < 1.2f; t += Time.unscaledDeltaTime)
+            {
+                float k = t / 1.2f;
+                inti.rectTransform.sizeDelta = Vector2.one * Mathf.Lerp(70f, 170f, Mathf.SmoothStep(0f, 1f, k));
+                kilat.color = new Color(1f, 1f, 1f, 0.9f * (1f - k));
+                judul.alpha = k;
+                isi.alpha = k;
+                yield return null;
+            }
+
+            Destroy(kilat.gameObject);
+
+            // Tahap 2: teaser dunia terkunci (rantai + siluet) memakai pesan dari dunia.csv.
+            float xTeaser = -330f;
+            foreach (string id in new[] { "FUTURE", "LOST" })
+            {
+                DuniaData dunia = SesiGame.Konten.CariDunia(id);
+                if (dunia == null)
+                {
+                    continue;
+                }
+
+                Image kartu = UiKode.Gambar(kanvas, "Teaser_" + id, new Color(0.1f, 0.1f, 0.15f, 0.95f));
+                kartu.rectTransform.anchoredPosition = new Vector2(xTeaser, -200);
+                kartu.rectTransform.sizeDelta = new Vector2(600, 250);
+                UiKode.Teks(kartu.transform, "Nama", dunia.NamaDunia + "  [TERKUNCI]", 30, new Vector2(0, 90), new Vector2(560, 50), FontStyles.Bold, new Color(0.7f, 0.72f, 0.85f));
+                UiKode.Teks(kartu.transform, "Siluet", "?", 120, new Vector2(-180, -10), new Vector2(160, 150), FontStyles.Bold, new Color(0.25f, 0.27f, 0.38f));
+                UiKode.Teks(kartu.transform, "Pesan", dunia.PesanTerkunci, 18, new Vector2(60, -20), new Vector2(380, 170), FontStyles.Italic, new Color(0.75f, 0.6f, 0.6f));
+                var rantai = UiKode.Gambar(kartu.transform, "Rantai", new Color(0.55f, 0.55f, 0.62f));
+                rantai.rectTransform.sizeDelta = new Vector2(620, 8);
+                rantai.rectTransform.localRotation = Quaternion.Euler(0, 0, 12);
+                rantai.raycastTarget = false;
+                Suara.Sfx(JenisSfx.Gembok);
+                xTeaser += 660f;
+                yield return new WaitForSecondsRealtime(0.6f);
+            }
+
+            UiKode.BuatTombol(kanvas, "Kembali ke Menu", new Vector2(0, -420), new Vector2(520, 90), () => SesiGame.Alur.KeMenuDariEnding(), UiKode.Tombol, 34);
+
+            // Tahap 3: kredit bergulir pelan di sisi bawah selama layar dibiarkan.
+            TMP_Text kredit = UiKode.Teks(kanvas, "Kredit", string.Join("\n", NaskahCerita.Kredit), 22, new Vector2(790, -700), new Vector2(340, 700), FontStyles.Normal, new Color(0.8f, 0.85f, 1f, 0.9f));
+            kredit.raycastTarget = false;
+            kredit.rectTransform.SetAsFirstSibling();
+            for (float y = -700f; y < 600f; y += 45f * Time.unscaledDeltaTime)
+            {
+                kredit.rectTransform.anchoredPosition = new Vector2(790, y);
+                yield return null;
+            }
         }
 
         private void JalankanPostTest()
