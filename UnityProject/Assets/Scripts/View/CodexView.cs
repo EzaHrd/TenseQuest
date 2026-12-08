@@ -54,7 +54,7 @@ namespace TenseQuest.View
                 return;
             }
 
-            if (kb.tabKey.wasPressedThisFrame)
+            if (kb.tabKey.wasPressedThisFrame && !KeluarDuniaView.JedaAktif)
             {
                 AlihkanDitekan?.Invoke();
             }

@@ -196,7 +196,7 @@ namespace TenseQuest.View
                 new CodexModel(),
                 konten.Misi,
                 konten.Soal,
-                () => altar.PanelTerbuka || (aktif != null && aktif.PanelTerbuka));
+                () => KeluarDuniaView.JedaAktif || altar.PanelTerbuka || (aktif != null && aktif.PanelTerbuka));
             view.AlihkanDitekan += codex.Alihkan;
             view.BerikutDitekan += codex.Berikut;
             view.SebelumDitekan += codex.Sebelum;

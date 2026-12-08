@@ -17,6 +17,14 @@ namespace TenseQuest.View
 
         private bool JedaTerbuka => panelJeda != null && panelJeda.activeSelf;
 
+        // Dipakai panel lain (mis. Codex) agar tidak terbuka/mengubah kunci gerak saat menu Jeda terbuka.
+        public static bool JedaAktif { get; private set; }
+
+        private void OnDestroy()
+        {
+            JedaAktif = false;
+        }
+
         private void Start()
         {
             pemain = FindFirstObjectByType<TopDownPlayerView>();
@@ -52,12 +60,14 @@ namespace TenseQuest.View
 
             pemain.SetMovementLocked(true);
             panelJeda.SetActive(true);
+            JedaAktif = true;
             EventSystem.current?.SetSelectedGameObject(tombolLanjut.gameObject);
         }
 
         private void Lanjutkan()
         {
             panelJeda.SetActive(false);
+            JedaAktif = false;
             pemain.SetMovementLocked(false);
         }
 
