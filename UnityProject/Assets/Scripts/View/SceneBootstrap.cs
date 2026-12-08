@@ -71,6 +71,24 @@ namespace TenseQuest.View
             Debug.Log("Misi dimuat: " + misi.IdMisi);
         }
 
+        // Memulihkan misi yang sudah selesai dan kristal dari save sebelum presenter dimulai.
+        private static void PulihkanDariSave(ProgresDuniaModel progres, KontenGame konten, MisiData misi)
+        {
+            foreach (string id in SesiGame.MisiSelesai)
+            {
+                MisiData selesai = konten.CariMisi(id);
+                if (selesai != null && selesai.IdDunia == misi.IdDunia)
+                {
+                    progres.CatatMisiSelesai(selesai);
+                }
+            }
+
+            if (SesiGame.Kampanye.PunyaKristal(misi.IdDunia))
+            {
+                progres.DapatkanKristal();
+            }
+        }
+
         // Altar dan panel duel dibuat lewat kode (belum ada di scene). Duel boss dunia ini terbuka di Altar.
         private AltarPresenter SiapkanAltar(KontenGame konten, MisiData misi, ProgresDuniaModel progres)
         {

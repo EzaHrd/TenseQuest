@@ -45,6 +45,9 @@ namespace TenseQuest.Presenter
             this.ambangStability = ambangStability;
         }
 
+        public event System.Action<bool, int> LangkahDuelBenar;
+        public event System.Action KristalDiterima;
+
         public bool PanelTerbuka => panel != Panel.TidakAda;
         public bool DuelBerjalan => panel == Panel.Duel;
 

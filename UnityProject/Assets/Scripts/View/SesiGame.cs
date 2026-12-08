@@ -15,6 +15,12 @@ namespace TenseQuest.View
         public static SceneLoaderView Pemuat { get; private set; }
         public static string GalatMuat { get; private set; }
         public static AudioPresenter Audio { get; private set; }
+        public static ProgresKampanyeModel Kampanye { get; private set; } = new ProgresKampanyeModel();
+        public static PenyimpananProgres Penyimpanan { get; private set; }
+        public static BerkasSaveView Berkas { get; private set; }
+        public static System.Collections.Generic.HashSet<string> MisiSelesai { get; } = new System.Collections.Generic.HashSet<string>();
+        // Expo Showcase Mode tidak menyimpan (F12 mengubahnya ke false).
+        public static bool SimpanAktif { get; set; } = true;
 
         public static bool Siap => Konten != null && Alur != null;
 
@@ -40,7 +46,33 @@ namespace TenseQuest.View
             var model = new AlurGameModel { SceneSaatIni = sceneSaatIni };
             Alur = new AlurGamePresenter(Pemuat, model, Konten.Dunia);
             BuatAudio();
+            BuatPenyimpanan();
             return true;
+        }
+
+        private static void BuatPenyimpanan()
+        {
+            Berkas = new BerkasSaveView();
+            Penyimpanan = new PenyimpananProgres(Berkas, new KodekJsonUnity());
+            if (SimpanAktif && Penyimpanan.Muat(Kampanye, out SaveData data) == HasilMuatSave.Berhasil)
+            {
+                foreach (string id in data.misiSelesai)
+                {
+                    MisiSelesai.Add(id);
+                }
+            }
+        }
+
+        // Menyimpan kemajuan saat ini; dipanggil otomatis setelah misi pulih dan kristal didapat.
+        public static void Simpan(ProgresDuniaModel dunia)
+        {
+            if (!SimpanAktif || Penyimpanan == null)
+            {
+                return;
+            }
+
+            Penyimpanan.PengaturanAudio = Audio != null ? Audio.Pengaturan.Serialisasi() : string.Empty;
+            Penyimpanan.Simpan(Kampanye, dunia ?? new ProgresDuniaModel(), MisiSelesai);
         }
 
         private static void BuatAudio()
@@ -58,6 +90,8 @@ namespace TenseQuest.View
         public static void Reset()
         {
             Konten = null;
+            Kampanye = new ProgresKampanyeModel();
+            MisiSelesai.Clear();
             Alur = null;
             if (Pemuat != null)
             {
