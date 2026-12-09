@@ -56,3 +56,17 @@ Tiga atlas di `Assets/Art/Atlas/`: `Atlas_Present`, `Atlas_Past`, `Atlas_UI`. Ti
 ## 7. Font
 
 Font piksel harus berlisensi bebas (mis. SIL OFL), diubah menjadi TMP Font Asset di `Assets/Art/Font/`, dan dicatat di daftar Credits (nama, penulis, lisensi, sumber). Font yang dipakai: **Silkscreen** (SIL OFL 1.1), TMP Font Asset `Assets/Art/Font/Silkscreen SDF.asset`; tercatat di [credits.md](credits.md).
+
+## 8. Paket Visual 2D URP HD-2D Illustrated (Present World — Clockwork Town)
+
+Untuk peningkatan visual *Clockwork Town* (`Assets/Scenes/DuniaPresent.unity`), proyek menyediakan jalur aset **2D URP HD-2D Illustrated** yang tetap mempertahankan arsitektur `2D Top-Down Orthographic` (`Rigidbody2D` + `Collider2D`) tanpa bentrok dengan preset piksel:
+
+- **Lokasi folder terpisah dari preset piksel:**
+  - `Assets/Sprites/ClockworkTownHD/` — Sprite ilustrasi resolusi tinggi (`FilterMode.Bilinear`, `Uncompressed`, outline tinta gelap `#15151E`, pivot kaki bawah untuk Y-sorting): karakter `HD_Traveler`, 4 NPC bernama (`HD_MasterHendra`, `HD_BakerRina` / Madam Selin, `HD_ArchivistBram`, `HD_GardenerMaya`), 4 bangunan zona (`HD_Workshop`, `HD_Fountain`, `HD_ArchiveLibrary`, `HD_GardenGreenhouse`), altar (`HD_AltarBase`, `HD_TimeCrystal`), serta dekorasi (`HD_Streetlamp`, `HD_Tree`, `HD_Planter`, `HD_Bench`).
+  - `Assets/Tiles/ClockworkTownHD/` — Sub-ubin `2x2` seamless (`Tile_HD_Cobble_0..1`, `Tile_HD_Grass_0..1`, `Tile_HD_BorderWall`) + `ClockworkTownHDPalette.prefab`.
+- **Pencahayaan 2D URP & Post-Processing:**
+  - `Global Light 2D` senja hangat-sejuk (`intensity = 0.74`) dipadukan dengan 15 `Light2D` Point (8 lentera jalan kuningan `#FFB347`, lentera saku pemain, `AltarLight2D` cyan `#3CF0FF`, dan 4 `LampuZona` yang berubah dari ungu anomali ke cahaya keemasan saat zona pulih).
+  - `Assets/Settings/ClockworkTownVolumeProfile.asset` (`Bloom`, `Tonemapping: Neutral`, `ColorAdjustments`, `Vignette`) dengan `renderPostProcessing = true` pada `Main Camera`.
+- **Komponen View pendukung (`TenseQuest.View`):**
+  - `YSortOrderView.cs` — Mengurutkan `sortingOrder` otomatis berdasarkan posisi `Y` kaki objek/karakter.
+  - `WorldIdleMotionView.cs` — Animasi napas halus NPC dan efek melayang pada *Present Time Crystal*.
