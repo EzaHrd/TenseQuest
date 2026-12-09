@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 
 namespace TenseQuest.Model
@@ -11,35 +10,30 @@ namespace TenseQuest.Model
         Dialog,
         Kartu,
         Soal,
-        Selesai,
-        Codex
+        Selesai
     }
 
     // Keadaan satu misi yang sedang dimainkan. Hanya menyimpan data.
     public class MissionModel
     {
         public MisiData Misi { get; }
-        public IReadOnlyList<SoalData> DaftarSoal { get; }
+        public IReadOnlyList<SoalData> Soal { get; }
         public bool[] PetunjukDiperiksa { get; } = new bool[2];
         public PanelMisi PanelAktif { get; set; } = PanelMisi.TidakAda;
         public bool BahasaIndonesia { get; set; }
-        public int IndeksSoalAktif { get; set; }
-        public string[] OpsiAktif { get; set; } = Array.Empty<string>();
-        public List<int> IndeksSlotTerpilih { get; } = new List<int>();
+
+        // Soal aktif (indeks mulai 0) dan urutan opsi/kepingan yang sudah diacak untuk soal itu.
+        public int IndeksSoal { get; set; }
+        public string[] OpsiTampil { get; set; } = new string[0];
+
+        // Indeks kepingan (di OpsiTampil) yang sudah masuk slot, urut dari slot pertama. Hanya untuk susun_kata.
+        public List<int> KepingDiSlot { get; } = new List<int>();
         public bool BantuanTerbuka { get; set; }
-        public string UmpanBalikSalah { get; set; }
-        public bool MisiSelesai { get; set; }
-        public int IndeksCodexAktif { get; set; }
 
-        public SoalData SoalAktif =>
-            DaftarSoal != null && IndeksSoalAktif >= 0 && IndeksSoalAktif < DaftarSoal.Count
-                ? DaftarSoal[IndeksSoalAktif]
-                : null;
-
-        public MissionModel(MisiData misi, IReadOnlyList<SoalData> daftarSoal = null)
+        public MissionModel(MisiData misi, IReadOnlyList<SoalData> soal = null)
         {
-            Misi = misi ?? throw new ArgumentNullException(nameof(misi));
-            DaftarSoal = daftarSoal ?? Array.Empty<SoalData>();
+            Misi = misi;
+            Soal = soal ?? new List<SoalData>();
         }
     }
 }

@@ -7,21 +7,18 @@ namespace TenseQuest.Presenter
     // Mesin aturan C# murni untuk duel Time Wizard ("Move & Change").
     public class WizardDuelPresenter
     {
+        // Dipicu tiap langkah duel benar: (percobaan pertama, combo saat ini).
+        public event System.Action<bool, int> LangkahBenar;
+
         private readonly IWizardDuelView view;
         private readonly WizardDuelModel model;
-        private readonly Random acak;
+        private int faseTerakhir;
 
-        public WizardDuelPresenter(IWizardDuelView view, WizardDuelModel model, Random acak = null)
+        public WizardDuelPresenter(IWizardDuelView view, WizardDuelModel model)
         {
             this.view = view ?? throw new ArgumentNullException(nameof(view));
             this.model = model ?? throw new ArgumentNullException(nameof(model));
-            this.acak = acak ?? new Random();
         }
-
-        public bool SudahSelesai => model.SudahSelesai;
-        public int SpellCombo => model.SpellCombo;
-        public int MaxSpellCombo => model.MaxSpellCombo;
-        public int SisaKesempatan => model.SisaKesempatan;
 
         public void MulaiDuel()
         {
@@ -32,80 +29,9 @@ namespace TenseQuest.Presenter
             model.JumlahLangkahBenarMandiri = 0;
             model.JumlahPenyelamatanOliver = 0;
             model.SudahSelesai = false;
-            model.KristalDuniaDiraih = false;
-            model.IndeksRuneTerpilih.Clear();
+            faseTerakhir = 0;
 
-            SiapkanDanTampilkanLangkahSaatIni();
-        }
-
-        // Klik kepingan Word Rune: bila belum dipilih masuk slot, bila diklik ulang batal pilih.
-        public void KlikRune(int indeksRune)
-        {
-            if (model.SudahSelesai || model.LangkahAktif == null)
-            {
-                return;
-            }
-
-            if (indeksRune < 0 || indeksRune >= model.RuneAktif.Length)
-            {
-                throw new ArgumentOutOfRangeException(nameof(indeksRune));
-            }
-
-            int posisi = model.IndeksRuneTerpilih.IndexOf(indeksRune);
-            if (posisi >= 0)
-            {
-                model.IndeksRuneTerpilih.RemoveAt(posisi);
-            }
-            else
-            {
-                model.IndeksRuneTerpilih.Add(indeksRune);
-            }
-
-            view.PerbaruiRuneDanSlot(model.RuneAktif, model.IndeksRuneTerpilih);
-        }
-
-        public void LepasSlotRune(int indeksSlot)
-        {
-            if (model.SudahSelesai || model.LangkahAktif == null)
-            {
-                return;
-            }
-
-            if (indeksSlot < 0 || indeksSlot >= model.IndeksRuneTerpilih.Count)
-            {
-                throw new ArgumentOutOfRangeException(nameof(indeksSlot));
-            }
-
-            model.IndeksRuneTerpilih.RemoveAt(indeksSlot);
-            view.PerbaruiRuneDanSlot(model.RuneAktif, model.IndeksRuneTerpilih);
-        }
-
-        public void ResetPilihanRune()
-        {
-            if (model.SudahSelesai || model.LangkahAktif == null)
-            {
-                return;
-            }
-
-            model.IndeksRuneTerpilih.Clear();
-            view.PerbaruiRuneDanSlot(model.RuneAktif, model.IndeksRuneTerpilih);
-        }
-
-        // Menembakkan mantra (CAST) berdasarkan urutan Word Runes yang sudah disusun di slot.
-        public void CastDariPilihanAktif()
-        {
-            if (model.SudahSelesai || model.LangkahAktif == null)
-            {
-                return;
-            }
-
-            var tokenPilihan = new string[model.IndeksRuneTerpilih.Count];
-            for (int i = 0; i < model.IndeksRuneTerpilih.Count; i++)
-            {
-                tokenPilihan[i] = model.RuneAktif[model.IndeksRuneTerpilih[i]];
-            }
-
-            KirimMantra(tokenPilihan);
+            TampilkanLangkahSaatIni();
         }
 
         public void KirimMantra(IReadOnlyList<string> pilihanToken)
@@ -126,6 +52,7 @@ namespace TenseQuest.Presenter
                 }
 
                 model.JumlahLangkahBenarMandiri++;
+                LangkahBenar?.Invoke(berhasilPercobaanPertama, model.SpellCombo);
                 view.TampilkanMantraBenar(langkah.GabungkanKalimatBenar(), model.SpellCombo);
                 LanjutKeLangkahBerikutnya();
                 return;
@@ -150,12 +77,10 @@ namespace TenseQuest.Presenter
         {
             model.IndeksLangkahAktif++;
             model.SisaKesempatan = WizardDuelModel.KesempatanPerLangkah;
-            model.IndeksRuneTerpilih.Clear();
 
             if (model.IndeksLangkahAktif >= model.DaftarLangkah.Count)
             {
                 model.SudahSelesai = true;
-                model.KristalDuniaDiraih = true;
                 view.TampilkanDuelSelesai(
                     model.JumlahLangkahBenarMandiri,
                     model.DaftarLangkah.Count,
@@ -163,10 +88,10 @@ namespace TenseQuest.Presenter
                 return;
             }
 
-            SiapkanDanTampilkanLangkahSaatIni();
+            TampilkanLangkahSaatIni();
         }
 
-        private void SiapkanDanTampilkanLangkahSaatIni()
+        private void TampilkanLangkahSaatIni()
         {
             MoveAndChangeStep langkah = model.LangkahAktif;
             if (langkah == null)
@@ -174,8 +99,15 @@ namespace TenseQuest.Presenter
                 return;
             }
 
-            model.RuneAktif = AcakSalinan(langkah.KumpulanRune);
-            model.IndeksRuneTerpilih.Clear();
+            int fase = model.FaseAktif;
+            if (fase != faseTerakhir)
+            {
+                faseTerakhir = fase;
+                if (model.JumlahFase > 1)
+                {
+                    view.TampilkanFaseBaru(fase, model.JumlahFase);
+                }
+            }
 
             view.TampilkanLangkah(
                 langkah,
@@ -183,27 +115,6 @@ namespace TenseQuest.Presenter
                 model.DaftarLangkah.Count,
                 model.SisaKesempatan,
                 model.SpellCombo);
-            view.PerbaruiRuneDanSlot(model.RuneAktif, model.IndeksRuneTerpilih);
-        }
-
-        private string[] AcakSalinan(string[] sumber)
-        {
-            if (sumber == null || sumber.Length == 0)
-            {
-                return Array.Empty<string>();
-            }
-
-            var salinan = new string[sumber.Length];
-            Array.Copy(sumber, salinan, sumber.Length);
-            for (int i = salinan.Length - 1; i > 0; i--)
-            {
-                int j = acak.Next(i + 1);
-                string sementara = salinan[i];
-                salinan[i] = salinan[j];
-                salinan[j] = sementara;
-            }
-
-            return salinan;
         }
 
         private static bool ApakahUrutanTokenCocok(IReadOnlyList<string> input, string[] target)

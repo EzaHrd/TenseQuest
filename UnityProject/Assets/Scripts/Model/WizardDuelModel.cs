@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 
 namespace TenseQuest.Model
@@ -16,13 +15,30 @@ namespace TenseQuest.Model
         public int JumlahLangkahBenarMandiri { get; set; }
         public int JumlahPenyelamatanOliver { get; set; }
         public bool SudahSelesai { get; set; }
-        public bool KristalDuniaDiraih { get; set; }
-        public string[] RuneAktif { get; set; } = Array.Empty<string>();
-        public List<int> IndeksRuneTerpilih { get; } = new List<int>();
+
+        // Duel panjang (8 langkah, mis. Malakor) dibagi dua fase; duel pendek satu fase.
+        public const int LangkahMinimalDuaFase = 8;
+
+        public int JumlahFase => DaftarLangkah != null && DaftarLangkah.Count >= LangkahMinimalDuaFase ? 2 : 1;
+
+        public int FaseAktif
+        {
+            get
+            {
+                int total = DaftarLangkah == null ? 0 : DaftarLangkah.Count;
+                if (total == 0)
+                {
+                    return 1;
+                }
+
+                int indeks = System.Math.Min(IndeksLangkahAktif, total - 1);
+                return indeks * JumlahFase / total + 1;
+            }
+        }
 
         public WizardDuelModel(IReadOnlyList<MoveAndChangeStep> daftarLangkah)
         {
-            DaftarLangkah = daftarLangkah ?? Array.Empty<MoveAndChangeStep>();
+            DaftarLangkah = daftarLangkah;
         }
 
         public MoveAndChangeStep LangkahAktif =>

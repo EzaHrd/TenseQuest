@@ -4,367 +4,456 @@ using TenseQuest.Model;
 using TenseQuest.Presenter;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 namespace TenseQuest.View
 {
-    // Panel pertarungan boss Time Wizard ("Move & Change") berbasis klik Word Runes.
-    public class WizardDuelView : MonoBehaviour, IWizardDuelView
+    // Panel Altar: pesan singkat dan duel Time Wizard ("Move & Change") dengan klik Word Runes.
+    // Dibuat lewat kode agar scene tidak diedit. Tidak berisi aturan game: urutan runes dikirim ke Presenter.
+    public class WizardDuelView : MonoBehaviour, IWizardDuelView, IAltarView
     {
-        private static readonly Color WarnaMove = new Color(0.11f, 0.44f, 0.68f, 1f);
-        private static readonly Color WarnaChange = new Color(0.46f, 0.22f, 0.64f, 1f);
-        private static readonly Color WarnaMoveChange = new Color(0.72f, 0.26f, 0.12f, 1f);
+        private static readonly Color WarnaPanel = new Color(0.10f, 0.07f, 0.18f, 0.97f);
+        private static readonly Color WarnaRune = new Color(0.42f, 0.30f, 0.70f, 1f);
+        private static readonly Color WarnaRuneDipilih = new Color(0.20f, 0.55f, 0.70f, 1f);
 
-        private static readonly Color WarnaRuneAktif = new Color(0.15f, 0.28f, 0.44f, 1f);
-        private static readonly Color WarnaRuneTerpakai = new Color(0.68f, 0.66f, 0.61f, 0.65f);
-        private static readonly Color WarnaTeksTerang = new Color(0.98f, 0.96f, 0.92f, 1f);
-        private static readonly Color WarnaTeksRedup = new Color(0.28f, 0.27f, 0.25f, 0.85f);
+        public event Action<IReadOnlyList<string>> CastDitekan;
+        public event Action TutupDitekan;
 
-        private static readonly Color WarnaBannerBenar = new Color(0.86f, 0.96f, 0.89f, 1f);
-        private static readonly Color WarnaTeksBenar = new Color(0.10f, 0.34f, 0.18f, 1f);
-        private static readonly Color WarnaBannerPeringatan = new Color(0.99f, 0.92f, 0.78f, 1f);
-        private static readonly Color WarnaTeksPeringatan = new Color(0.44f, 0.22f, 0.05f, 1f);
-        private static readonly Color WarnaBannerOliver = new Color(0.85f, 0.94f, 0.99f, 1f);
-        private static readonly Color WarnaTeksOliver = new Color(0.09f, 0.25f, 0.42f, 1f);
+        private TopDownPlayerView pemain;
+        [SerializeField] private TMP_Text judul;
+        [SerializeField] private TMP_Text kalimat;
+        [SerializeField] private TMP_Text perintah;
+        [SerializeField] private TMP_Text umpanBalik;
+        [SerializeField] private RectTransform wadahJawaban;
+        [SerializeField] private RectTransform wadahRune;
+        [SerializeField] private Button tombolCast;
+        [SerializeField] private Button tombolHapus;
+        [SerializeField] private Button tombolTutup;
 
-        [Header("Header Duel")]
-        [SerializeField] private TMP_Text teksNamaBoss;
-        [SerializeField] private TMP_Text teksNomorLangkah;
-        [SerializeField] private TMP_Text teksKesempatan;
-        [SerializeField] private TMP_Text teksSpellCombo;
-        [SerializeField] private UnityEngine.UI.Button tombolTutup;
+        private readonly SusunanMantra susunan = new SusunanMantra();
+        private string pesanFase = string.Empty;
+        private Coroutine kilatBerjalan;
+        private Vector3? asalJudul; // posisi judul sebelum diguncang; diambil sekali agar tidak melenceng
+        private bool duelAktif;
+        [SerializeField] private bool dibangun;
+        private bool tersambung;
+        private int faseSaatIni = 1;
 
-        [Header("Papan Transformasi Move & Change")]
-        [SerializeField] private TMP_Text teksLabelAwal;
-        [SerializeField] private TMP_Text teksKalimatAwal;
-        [SerializeField] private UnityEngine.UI.Image latarBadgePerintah;
-        [SerializeField] private TMP_Text teksBadgePerintah;
-        [SerializeField] private TMP_Text teksInstruksiTarget;
+        // Diisi bootstrap agar musik duel mengikuti dunia (Present: Duel, Past: Malakor fase 1/2).
+        public string IdDunia { get; set; } = string.Empty;
 
-        [Header("Arena Word Runes")]
-        [SerializeField] private GameObject grupArenaAktif;
-        [SerializeField] private TMP_Text teksSlotKosong;
-        [SerializeField] private UnityEngine.UI.Button[] tombolSlotRune;
-        [SerializeField] private TMP_Text[] teksSlotRune;
-        [SerializeField] private UnityEngine.UI.Button[] tombolBankRune;
-        [SerializeField] private UnityEngine.UI.Image[] latarBankRune;
-        [SerializeField] private TMP_Text[] teksBankRune;
-        [SerializeField] private UnityEngine.UI.Button tombolResetRune;
-        [SerializeField] private UnityEngine.UI.Button tombolCast;
-
-        [Header("Umpan Balik & Professor Oliver")]
-        [SerializeField] private GameObject kotakStatus;
-        [SerializeField] private UnityEngine.UI.Image latarKotakStatus;
-        [SerializeField] private TMP_Text teksKotakStatus;
-
-        [Header("Layar Kemenangan Duel")]
-        [SerializeField] private GameObject grupMenang;
-        [SerializeField] private TMP_Text teksRingkasanMenang;
-        [SerializeField] private UnityEngine.UI.Button tombolSelesaiDuel;
-
-        private bool pertahankanPesanTransisi;
-
-        public event Action<int> RuneDiklik;
-        public event Action<int> SlotRuneDiklik;
-        public event Action TombolResetDitekan;
-        public event Action TombolCastDitekan;
-        public event Action TombolTutupDitekan;
-
-        public bool Terbuka => gameObject.activeSelf;
-
-        private void Awake()
+        public static WizardDuelView Buat(Transform canvas, TopDownPlayerView pemain)
         {
-            if (tombolTutup != null)
-            {
-                tombolTutup.onClick.AddListener(() => TombolTutupDitekan?.Invoke());
-            }
-
-            if (tombolSelesaiDuel != null)
-            {
-                tombolSelesaiDuel.onClick.AddListener(() => TombolTutupDitekan?.Invoke());
-            }
-
-            if (tombolResetRune != null)
-            {
-                tombolResetRune.onClick.AddListener(() => TombolResetDitekan?.Invoke());
-            }
-
-            if (tombolCast != null)
-            {
-                tombolCast.onClick.AddListener(() => TombolCastDitekan?.Invoke());
-            }
-
-            DaftarkanKlikIndeks(tombolBankRune, indeks => RuneDiklik?.Invoke(indeks));
-            DaftarkanKlikIndeks(tombolSlotRune, indeks => SlotRuneDiklik?.Invoke(indeks));
+            var objek = new GameObject("PanelDuel", typeof(RectTransform));
+            objek.transform.SetParent(canvas, false);
+            var tampilan = objek.AddComponent<WizardDuelView>();
+            tampilan.pemain = pemain;
+            tampilan.Bangun();
+            objek.SetActive(false);
+            return tampilan;
         }
 
-        public void ResetDanBuka()
+        // ---- IAltarView ----
+
+        public void KunciGerak(bool terkunci)
         {
-            pertahankanPesanTransisi = false;
-            if (kotakStatus != null)
-            {
-                kotakStatus.SetActive(false);
-            }
+            pemain.SetMovementLocked(terkunci);
+        }
 
-            if (grupMenang != null)
-            {
-                grupMenang.SetActive(false);
-            }
-
-            if (grupArenaAktif != null)
-            {
-                grupArenaAktif.SetActive(true);
-            }
-
+        public void TampilkanPesanAltar(string pesan)
+        {
+            duelAktif = false;
+            judul.text = "Altar Kristal";
+            kalimat.text = pesan;
+            AturModePesan();
             gameObject.SetActive(true);
         }
 
-        public void Sembunyikan()
+        public void BukaPanelDuel()
         {
+            duelAktif = true;
+            umpanBalik.text = string.Empty;
+            umpanBalik.gameObject.SetActive(false);
+            perintah.gameObject.SetActive(true);
+            wadahJawaban.gameObject.SetActive(true);
+            wadahRune.gameObject.SetActive(true);
+            tombolCast.gameObject.SetActive(true);
+            tombolHapus.gameObject.SetActive(true);
+            tombolTutup.gameObject.SetActive(false);
+            gameObject.SetActive(true);
+            faseSaatIni = 1;
+            Suara.Musik(PemetaanSuara.MusikDuel(IdDunia, faseSaatIni));
+        }
+
+        public void TutupPanel()
+        {
+            if (duelAktif)
+            {
+                Suara.Musik(PemetaanSuara.MusikEksplorasi(IdDunia));
+            }
+
+            duelAktif = false;
             gameObject.SetActive(false);
         }
 
-        public void TampilkanLangkah(
-            MoveAndChangeStep langkah,
-            int nomorLangkah,
-            int totalLangkah,
-            int sisaKesempatan,
-            int comboSaatIni)
+        // ---- IWizardDuelView ----
+
+        public void TampilkanLangkah(MoveAndChangeStep langkah, int nomorLangkah, int totalLangkah, int sisaKesempatan, int comboSaatIni)
         {
-            if (langkah == null)
+            judul.text = $"{langkah.NamaBoss}  |  Langkah {nomorLangkah}/{totalLangkah}  |  Combo {comboSaatIni}x  |  Kesempatan {sisaKesempatan}";
+            kalimat.text = $"\"{langkah.KalimatAwal}\"  [{langkah.LabelAwal}]";
+            perintah.text = $"{NamaPerintah(langkah.JenisPerintah)}  >>  {langkah.InstruksiTarget}";
+            susunan.Mulai(langkah.KumpulanRune);
+            GambarUlangRune();
+
+            // Langkah MOVE+CHANGE = Overdrive: perintah ditandai emas agar pemain tahu dua perubahan sekaligus.
+            if (langkah.Overdrive)
             {
-                return;
+                perintah.text = "OVERDRIVE  " + perintah.text;
+                perintah.color = new Color(1f, 0.85f, 0.3f);
+            }
+            else
+            {
+                perintah.color = new Color(0.8f, 0.7f, 1f);
             }
 
-            if (grupMenang != null) grupMenang.SetActive(false);
-            if (grupArenaAktif != null) grupArenaAktif.SetActive(true);
-
-            if (teksNamaBoss != null) teksNamaBoss.text = langkah.NamaBoss.ToUpperInvariant();
-            if (teksNomorLangkah != null) teksNomorLangkah.text = $"LANGKAH {nomorLangkah} / {totalLangkah}";
-            PerbaruiLabelKesempatanDanCombo(sisaKesempatan, comboSaatIni);
-
-            if (teksLabelAwal != null) teksLabelAwal.text = langkah.LabelAwal;
-            if (teksKalimatAwal != null) teksKalimatAwal.text = langkah.KalimatAwal;
-
-            AturBadgePerintah(langkah.JenisPerintah);
-            if (teksInstruksiTarget != null)
+            if (pesanFase.Length > 0)
             {
-                teksInstruksiTarget.text = $"Target Mantra:  {langkah.InstruksiTarget}";
+                AturUmpanBalik(pesanFase, new Color(1f, 0.75f, 0.4f));
+                pesanFase = string.Empty;
             }
-
-            if (!pertahankanPesanTransisi && kotakStatus != null)
-            {
-                kotakStatus.SetActive(false);
-            }
-
-            pertahankanPesanTransisi = false;
-            gameObject.SetActive(true);
         }
 
-        public void PerbaruiRuneDanSlot(IReadOnlyList<string> runeTampil, IReadOnlyList<int> indeksTerpilih)
+        // Duel dua fase: pesan ditampilkan saat langkah pertama fase itu muncul.
+        public void TampilkanFaseBaru(int fase, int jumlahFase)
         {
-            int jumlahBank = runeTampil != null ? runeTampil.Count : 0;
-            int jumlahSlot = indeksTerpilih != null ? indeksTerpilih.Count : 0;
-
-            if (teksSlotKosong != null)
+            pesanFase = $"Fase {fase}/{jumlahFase}" + (fase > 1 ? " - sang penyihir makin garang!" : string.Empty);
+            if (fase != faseSaatIni)
             {
-                teksSlotKosong.gameObject.SetActive(jumlahSlot == 0);
-            }
-
-            if (tombolSlotRune != null)
-            {
-                for (int i = 0; i < tombolSlotRune.Length; i++)
-                {
-                    bool aktif = i < jumlahSlot && indeksTerpilih[i] >= 0 && indeksTerpilih[i] < jumlahBank;
-                    if (tombolSlotRune[i] != null)
-                    {
-                        tombolSlotRune[i].gameObject.SetActive(aktif);
-                    }
-
-                    if (aktif && teksSlotRune != null && i < teksSlotRune.Length && teksSlotRune[i] != null)
-                    {
-                        teksSlotRune[i].text = runeTampil[indeksTerpilih[i]];
-                    }
-                }
-            }
-
-            var terpakai = new HashSet<int>();
-            if (indeksTerpilih != null)
-            {
-                for (int i = 0; i < indeksTerpilih.Count; i++)
-                {
-                    terpakai.Add(indeksTerpilih[i]);
-                }
-            }
-
-            if (tombolBankRune != null)
-            {
-                for (int i = 0; i < tombolBankRune.Length; i++)
-                {
-                    bool aktif = i < jumlahBank;
-                    if (tombolBankRune[i] != null)
-                    {
-                        tombolBankRune[i].gameObject.SetActive(aktif);
-                    }
-
-                    if (!aktif)
-                    {
-                        continue;
-                    }
-
-                    bool dipakai = terpakai.Contains(i);
-                    if (teksBankRune != null && i < teksBankRune.Length && teksBankRune[i] != null)
-                    {
-                        teksBankRune[i].text = runeTampil[i];
-                        teksBankRune[i].color = dipakai ? WarnaTeksRedup : WarnaTeksTerang;
-                    }
-
-                    if (latarBankRune != null && i < latarBankRune.Length && latarBankRune[i] != null)
-                    {
-                        latarBankRune[i].color = dipakai ? WarnaRuneTerpakai : WarnaRuneAktif;
-                    }
-                }
-            }
-
-            if (tombolCast != null)
-            {
-                tombolCast.interactable = jumlahSlot > 0;
+                faseSaatIni = fase;
+                Suara.Musik(PemetaanSuara.MusikDuel(IdDunia, fase));
             }
         }
 
         public void TampilkanMantraBenar(string kalimatBaru, int comboSaatIni)
         {
-            TampilkanBanner(
-                WarnaBannerBenar,
-                WarnaTeksBenar,
-                $"Mantra Tepat! '{kalimatBaru}' dikunci ke papan — Spell Combo x{comboSaatIni}!");
-            pertahankanPesanTransisi = true;
+            string tingkat = TingkatCombo.Nama(TingkatCombo.Hitung(comboSaatIni));
+            string combo = tingkat.Length > 0 ? $"  Combo {tingkat} x{comboSaatIni}!" : string.Empty;
+            AturUmpanBalik($"Mantra tepat!  {kalimatBaru}{combo}", new Color(0.6f, 1f, 0.7f));
+            Kilat(new Color(0.6f, 1f, 0.7f));
+
+            int tingkatCombo = TingkatCombo.Hitung(comboSaatIni);
+            Suara.Sfx(PemetaanSuara.SfxMantraKena(tingkatCombo));
+            EfekPartikel.Mantra((RectTransform)transform, tingkatCombo);
         }
 
         public void TampilkanCobaLagi(int sisaKesempatan)
         {
-            PerbaruiLabelKesempatanDanCombo(sisaKesempatan, 0);
-            TampilkanBanner(
-                WarnaBannerPeringatan,
-                WarnaTeksPeringatan,
-                $"Mantra belum tepat! Periksa pola kalimat target — sisa {sisaKesempatan} kesempatan lagi (tekan [Tab] untuk membuka Codex).");
-            pertahankanPesanTransisi = false;
+            susunan.Bersihkan();
+            GambarUlangRune();
+            Kilat(new Color(1f, 0.5f, 0.45f));
+            Suara.Sfx(JenisSfx.JawabanSalah);
+            AturUmpanBalik($"Belum tepat. Sisa kesempatan: {sisaKesempatan}. Susun ulang Word Runes.", new Color(1f, 0.6f, 0.5f));
         }
 
         public void TampilkanPenyelamatanOliver(string kalimatStabil, string tipsOliverId)
         {
-            TampilkanBanner(
-                WarnaBannerOliver,
-                WarnaTeksOliver,
-                $"Bantuan Professor Oliver: '{kalimatStabil}' dikunci ke papan agar rantai tidak putus! Tips: {tipsOliverId}");
-            pertahankanPesanTransisi = true;
+            AturUmpanBalik($"Professor Oliver menstabilkan mantra: {kalimatStabil}\n{tipsOliverId}", new Color(1f, 0.92f, 0.5f));
+            Suara.Sfx(JenisSfx.OliverSelamat);
         }
 
         public void TampilkanDuelSelesai(int langkahBenarMandiri, int totalLangkah, int maxCombo)
         {
-            if (grupArenaAktif != null)
-            {
-                grupArenaAktif.SetActive(false);
-            }
-
-            if (grupMenang != null)
-            {
-                grupMenang.SetActive(true);
-            }
-
-            if (teksNomorLangkah != null)
-            {
-                teksNomorLangkah.text = "DUEL SELESAI";
-            }
-
-            PerbaruiLabelKesempatanDanCombo(WizardDuelModel.KesempatanPerLangkah, maxCombo);
-
-            if (teksRingkasanMenang != null)
-            {
-                teksRingkasanMenang.text =
-                    $"Mantra Time Wizard berhasil dipatahkan!\n\n" +
-                    $"• Langkah Mandiri Berhasil:  {langkahBenarMandiri} dari {totalLangkah}\n" +
-                    $"• Spell Combo Tertinggi:  x{maxCombo}\n\n" +
-                    $"Present Crystal kini telah stabil dan siap dikembalikan ke Chronos Core!";
-            }
-
-            gameObject.SetActive(true);
+            string ringkasan = $"Duel selesai! Mantra benar mandiri: {langkahBenarMandiri}/{totalLangkah}. Combo tertinggi: {maxCombo}x.";
+            // Header diganti agar tidak menampilkan combo/langkah lama; rinciannya ada di ringkasan di bawah.
+            judul.text = "Duel selesai";
+            umpanBalik.text += "\n" + ringkasan;
+            wadahJawaban.gameObject.SetActive(false);
+            wadahRune.gameObject.SetActive(false);
+            tombolCast.gameObject.SetActive(false);
+            tombolHapus.gameObject.SetActive(false);
+            tombolTutup.gameObject.SetActive(true);
+            Suara.Musik(JenisMusik.Kemenangan);
+            Suara.Sfx(JenisSfx.Menang);
         }
 
-        private void PerbaruiLabelKesempatanDanCombo(int sisaKesempatan, int combo)
+        // ---- Tampilan ----
+
+        private static string NamaPerintah(WizardCommandType jenis)
         {
-            if (teksKesempatan != null)
-            {
-                string simbol = sisaKesempatan >= 2 ? "●●" : (sisaKesempatan == 1 ? "●-" : "--");
-                teksKesempatan.text = $"COBA: {simbol} ({sisaKesempatan}/2)";
-            }
-
-            if (teksSpellCombo != null)
-            {
-                teksSpellCombo.text = $"COMBO x{combo}";
-                teksSpellCombo.color = combo >= 2
-                    ? new Color(1f, 0.86f, 0.36f, 1f)
-                    : new Color(0.84f, 0.88f, 0.94f, 1f);
-            }
-        }
-
-        private void AturBadgePerintah(WizardCommandType jenis)
-        {
-            if (teksBadgePerintah == null || latarBadgePerintah == null)
-            {
-                return;
-            }
-
             switch (jenis)
             {
                 case WizardCommandType.Move:
-                    latarBadgePerintah.color = WarnaMove;
-                    teksBadgePerintah.text = "► MOVE";
-                    break;
+                    return "MOVE (pindah tense)";
                 case WizardCommandType.Change:
-                    latarBadgePerintah.color = WarnaChange;
-                    teksBadgePerintah.text = "◄► CHANGE";
-                    break;
+                    return "CHANGE (ubah pola + / - / ?)";
                 default:
-                    latarBadgePerintah.color = WarnaMoveChange;
-                    teksBadgePerintah.text = "► MOVE + CHANGE ◄";
-                    break;
+                    return "MOVE + CHANGE";
             }
         }
 
-        private void TampilkanBanner(Color warnaLatar, Color warnaTeks, string pesan)
+        private void AturModePesan()
         {
-            if (kotakStatus == null || teksKotakStatus == null)
-            {
-                return;
-            }
-
-            if (latarKotakStatus != null)
-            {
-                latarKotakStatus.color = warnaLatar;
-            }
-
-            teksKotakStatus.color = warnaTeks;
-            teksKotakStatus.text = pesan;
-            kotakStatus.SetActive(true);
+            perintah.gameObject.SetActive(false);
+            umpanBalik.gameObject.SetActive(false);
+            wadahJawaban.gameObject.SetActive(false);
+            wadahRune.gameObject.SetActive(false);
+            tombolCast.gameObject.SetActive(false);
+            tombolHapus.gameObject.SetActive(false);
+            tombolTutup.gameObject.SetActive(true);
         }
 
-        private static void DaftarkanKlikIndeks(UnityEngine.UI.Button[] daftar, Action<int> aksiKlik)
+        private void AturUmpanBalik(string teks, Color warna)
         {
-            if (daftar == null)
+            umpanBalik.text = teks;
+            umpanBalik.color = warna;
+            umpanBalik.gameObject.SetActive(true);
+        }
+
+
+        // Baris atas: runes yang sudah dipilih (klik = lepas). Baris bawah: runes tersisa (klik = pilih).
+        // Tiap rune bawah diberi nomor 1-9 sesuai urutan aslinya, yang sekaligus menjadi hotkey-nya.
+        private void GambarUlangRune()
+        {
+            SoalView.Kosongkan(wadahJawaban);
+            SoalView.Kosongkan(wadahRune);
+
+            for (int posisi = 0; posisi < susunan.Dipilih.Count; posisi++)
             {
-                return;
+                int p = posisi;
+                SoalView.BuatTombol(wadahJawaban, susunan.Rune[susunan.Dipilih[posisi]], new Vector2(0, 52), () => Lepas(p), WarnaRuneDipilih);
             }
 
-            for (int i = 0; i < daftar.Length; i++)
+            for (int i = 0; i < susunan.Rune.Count; i++)
             {
-                if (daftar[i] == null)
+                if (susunan.SudahDipilih(i))
                 {
                     continue;
                 }
 
-                int idx = i;
-                daftar[i].onClick.AddListener(() => aksiKlik(idx));
+                int indeks = i;
+                string label = i < SusunanMantra.HotkeyMaks ? $"{i + 1} {susunan.Rune[i]}" : susunan.Rune[i];
+                SoalView.BuatTombol(wadahRune, label, new Vector2(0, 52), () => Pilih(indeks), WarnaRune);
             }
+
+            tombolCast.interactable = susunan.Jumlah > 0;
+        }
+
+        private void Update()
+        {
+            if (!duelAktif || !gameObject.activeInHierarchy || Keyboard.current == null)
+            {
+                return;
+            }
+
+            Keyboard kb = Keyboard.current;
+            Key[] angka =
+            {
+                Key.Digit1, Key.Digit2, Key.Digit3, Key.Digit4, Key.Digit5, Key.Digit6, Key.Digit7, Key.Digit8, Key.Digit9
+            };
+            for (int i = 0; i < angka.Length; i++)
+            {
+                if (kb[angka[i]].wasPressedThisFrame)
+                {
+                    if (susunan.PilihNomor(i + 1))
+                    {
+                        Suara.Sfx(JenisSfx.RuneKlik);
+                        GambarUlangRune();
+                    }
+                }
+            }
+
+            if (kb.backspaceKey.wasPressedThisFrame && susunan.LepasTerakhir())
+            {
+                Suara.Sfx(JenisSfx.RuneKlik);
+                GambarUlangRune();
+            }
+
+            if (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame)
+            {
+                Cast();
+            }
+        }
+
+        private void Pilih(int indeks)
+        {
+            if (duelAktif && susunan.Pilih(indeks))
+            {
+                GambarUlangRune();
+            }
+        }
+
+        private void Lepas(int posisi)
+        {
+            if (duelAktif && susunan.Lepas(posisi))
+            {
+                GambarUlangRune();
+            }
+        }
+
+        private void KosongkanPilihan()
+        {
+            susunan.Bersihkan();
+            GambarUlangRune();
+        }
+
+        private void Cast()
+        {
+            if (!duelAktif || susunan.Jumlah == 0)
+            {
+                return;
+            }
+
+            Suara.Sfx(JenisSfx.MantraCast);
+            CastDitekan?.Invoke(susunan.Token());
+        }
+
+        // Reaksi sesaat: judul (nama boss) dan papan kalimat berkilat dengan warna hasil mantra.
+        private void Kilat(Color warna)
+        {
+            if (kilatBerjalan != null)
+            {
+                StopCoroutine(kilatBerjalan);
+                PulihkanKilat();
+            }
+
+            kilatBerjalan = StartCoroutine(JalankanKilat(warna));
+        }
+
+        private void PulihkanKilat()
+        {
+            kilatBerjalan = null;
+            if (judul == null)
+            {
+                return;
+            }
+
+            if (asalJudul.HasValue)
+            {
+                judul.rectTransform.localPosition = asalJudul.Value;
+            }
+
+            judul.color = Color.white;
+            if (kalimat != null)
+            {
+                kalimat.color = Color.white;
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (kilatBerjalan != null)
+            {
+                PulihkanKilat();
+            }
+        }
+
+        private System.Collections.IEnumerator JalankanKilat(Color warna)
+        {
+            if (!asalJudul.HasValue)
+            {
+                asalJudul = judul.rectTransform.localPosition;
+            }
+
+            Vector3 asal = asalJudul.Value;
+            for (float t = 0f; t < 0.35f; t += Time.unscaledDeltaTime)
+            {
+                float k = t / 0.35f;
+                kalimat.color = Color.Lerp(warna, Color.white, k);
+                judul.color = Color.Lerp(warna, Color.white, k);
+                // Boss "terguncang" saat terkena mantra benar.
+                judul.rectTransform.localPosition = asal + new Vector3(Mathf.Sin(t * 60f) * 6f * (1f - k), 0f, 0f);
+                yield return null;
+            }
+
+            PulihkanKilat();
+        }
+
+        private void Bangun()
+        {
+            if (!dibangun)
+            {
+                BangunHierarki();
+                dibangun = true;
+            }
+
+            if (!tersambung)
+            {
+                tersambung = true;
+                tombolCast.onClick.AddListener(Cast);
+                tombolHapus.onClick.AddListener(KosongkanPilihan);
+                tombolTutup.onClick.AddListener(() => TutupDitekan?.Invoke());
+            }
+        }
+
+        private void BangunHierarki()
+        {
+            var rect = (RectTransform)transform;
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.sizeDelta = new Vector2(1000, 700);
+            rect.anchoredPosition = Vector2.zero;
+
+            gameObject.AddComponent<Image>().color = WarnaPanel;
+
+            var tata = gameObject.AddComponent<VerticalLayoutGroup>();
+            tata.padding = new RectOffset(32, 32, 24, 24);
+            tata.spacing = 12;
+            tata.childAlignment = TextAnchor.UpperCenter;
+            tata.childControlWidth = true;
+            tata.childControlHeight = true;
+            tata.childForceExpandWidth = true;
+            tata.childForceExpandHeight = false;
+
+            judul = BuatTeks("Judul", 24, FontStyles.Bold, 40);
+            kalimat = BuatTeks("Kalimat", 30, FontStyles.Normal, 90);
+            perintah = BuatTeks("Perintah", 26, FontStyles.Bold, 44);
+            perintah.color = new Color(0.8f, 0.7f, 1f);
+            wadahJawaban = BuatWadah("Jawaban", 66);
+            wadahRune = BuatWadah("Rune", 66);
+            umpanBalik = BuatTeks("UmpanBalik", 22, FontStyles.Normal, 130);
+
+            var baris = new GameObject("Tombol", typeof(RectTransform));
+            baris.transform.SetParent(transform, false);
+            var tataBaris = baris.AddComponent<HorizontalLayoutGroup>();
+            tataBaris.spacing = 16;
+            tataBaris.childAlignment = TextAnchor.MiddleCenter;
+            tataBaris.childControlWidth = false;
+            tataBaris.childControlHeight = false;
+            baris.AddComponent<LayoutElement>().preferredHeight = 56;
+
+            var barisRect = (RectTransform)baris.transform;
+            tombolCast = SoalView.BuatTombol(barisRect, "CAST", new Vector2(180, 52), null);
+            tombolHapus = SoalView.BuatTombol(barisRect, "Hapus", new Vector2(180, 52), null);
+            tombolTutup = SoalView.BuatTombol(barisRect, "Tutup", new Vector2(180, 52), null);
+        }
+
+        private TMP_Text BuatTeks(string nama, float ukuran, FontStyles gaya, float tinggi)
+        {
+            var teks = new GameObject(nama, typeof(RectTransform)).AddComponent<TextMeshProUGUI>();
+            teks.transform.SetParent(transform, false);
+            teks.fontSize = ukuran;
+            teks.fontStyle = gaya;
+            teks.alignment = TextAlignmentOptions.Center;
+            teks.textWrappingMode = TextWrappingModes.Normal;
+            teks.color = Color.white;
+            teks.gameObject.AddComponent<LayoutElement>().preferredHeight = tinggi;
+            return teks;
+        }
+
+        private RectTransform BuatWadah(string nama, float tinggi)
+        {
+            var objek = new GameObject(nama, typeof(RectTransform));
+            objek.transform.SetParent(transform, false);
+            var grup = objek.AddComponent<HorizontalLayoutGroup>();
+            grup.spacing = 10;
+            grup.childAlignment = TextAnchor.MiddleCenter;
+            grup.childControlWidth = false;
+            grup.childControlHeight = false;
+            grup.childForceExpandWidth = false;
+            grup.childForceExpandHeight = false;
+            objek.AddComponent<LayoutElement>().minHeight = tinggi;
+            return (RectTransform)objek.transform;
         }
     }
 }

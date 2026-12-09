@@ -4,39 +4,49 @@ using TenseQuest.Model;
 
 namespace TenseQuest.Presenter
 {
-    // Aturan misi: 2 petunjuk -> dialog NPC [EN/ID] -> kartu Chronos Tuner -> 3 soal -> pemulihan zona (+25% & Codex).
+    // Aturan awal misi: 2 petunjuk, lalu dialog NPC, lalu kartu Chronos Tuner, lalu soal.
     public class MissionPresenter
     {
         public const string PesanPetunjukBelumLengkap = "Periksa 2 petunjuk dulu.";
-        public const string PesanCodexBelumTerbuka = "Belum ada kartu Chronos Codex yang terbuka. Pulihkan zona anomali terlebih dahulu.";
-        public const int JumlahSoal = 3;
+        public const string PesanSoalKosong = "Soal belum tersedia.";
+        public const string PesanMisiSudahSelesai = "Anomali di zona ini sudah distabilkan.";
 
         private readonly IMissionView view;
+
         private readonly MissionModel model;
         private readonly Random acak;
-        private readonly WorldProgressModel progres;
+        private readonly ProgresDuniaModel progres;
 
-        public MissionPresenter(
-            IMissionView view,
-            MissionModel model,
-            Random acak = null,
-            WorldProgressModel progres = null)
+        // Dipanggil sekali saat soal terakhir dijawab benar.
+        public event Action MisiSelesai;
+
+        // Dipicu tiap soal terjawab benar; argumen = benar pada percobaan pertama (untuk XP dan rank).
+        public event Action<bool> SoalBenar;
+        private bool salahDiSoalIni;
+
+        public Func<bool> BahasaBawaanIndonesia { get; set; }
+
+        public MissionPresenter(IMissionView view, MissionModel model, Random acak = null, ProgresDuniaModel progres = null)
         {
             this.view = view ?? throw new ArgumentNullException(nameof(view));
             this.model = model ?? throw new ArgumentNullException(nameof(model));
             this.acak = acak ?? new Random();
-            this.progres = progres ?? new WorldProgressModel();
-
-            if (this.progres.ApakahMisiPulih(model.Misi.IdMisi))
-            {
-                model.MisiSelesai = true;
-            }
+            this.progres = progres ?? new ProgresDuniaModel();
         }
 
+        public ProgresDuniaModel Progres => progres;
+
+        // Memberi tahu View keadaan awal (mis. HUD Timeline Stability).
+        public void Mulai()
+        {
+            view.PerbaruiStability(progres.Stability);
+        }
+
+        public int NomorSoalAktif => model.IndeksSoal + 1;
+        private SoalData SoalAktif => model.Soal[model.IndeksSoal];
+        private bool SedangMenjawab => model.PanelAktif == PanelMisi.Soal;
+
         public bool PanelTerbuka => model.PanelAktif != PanelMisi.TidakAda;
-        public bool MisiSelesai => model.MisiSelesai || progres.ApakahMisiPulih(model.Misi.IdMisi);
-        public int StabilitasDunia => progres.AmbilStabilitas(KodeDuniaMisi);
-        public IReadOnlyList<MisiData> KartuCodexTerbuka => progres.KartuCodexTerbuka;
 
         public int PetunjukTerkumpul
         {
@@ -55,16 +65,7 @@ namespace TenseQuest.Presenter
             }
         }
 
-        private string KodeDuniaMisi =>
-            string.IsNullOrEmpty(model.Misi.IdDunia) ? "PRESENT" : model.Misi.IdDunia;
-
         private bool PetunjukLengkap => PetunjukTerkumpul == model.PetunjukDiperiksa.Length;
-
-        public void SinkronkanAwal()
-        {
-            view.AturVisualZonaPulih(MisiSelesai);
-            view.PerbaruiHudProgres(StabilitasDunia, KartuCodexTerbuka.Count);
-        }
 
         // indeks 0 = petunjuk_1, 1 = petunjuk_2
         public void PeriksaPetunjuk(int indeks)
@@ -92,14 +93,6 @@ namespace TenseQuest.Presenter
                 return;
             }
 
-            // Misi yang sudah pulih tidak diulang dan tidak menambah Timeline Stability dua kali.
-            if (MisiSelesai)
-            {
-                Buka(PanelMisi.Selesai);
-                view.TampilkanMisiSelesai(model.Misi, StabilitasDunia, baruPulih: false);
-                return;
-            }
-
             if (!PetunjukLengkap)
             {
                 Buka(PanelMisi.Pesan);
@@ -107,8 +100,17 @@ namespace TenseQuest.Presenter
                 return;
             }
 
+            // Misi yang sudah dijawab tuntas tidak diulang; satu-satunya sumber status adalah ProgresDuniaModel.
+            if (progres.MisiSudahSelesai(model.Misi.IdMisi))
+            {
+                Buka(PanelMisi.Pesan);
+                view.TampilkanPesan(PesanMisiSudahSelesai);
+                return;
+            }
+
             Buka(PanelMisi.Dialog);
-            model.BahasaIndonesia = false;
+            // Bahasa dialog awal mengikuti pengaturan pemain (bawaan: Inggris bila tidak ada pengaturan).
+            model.BahasaIndonesia = BahasaBawaanIndonesia != null && BahasaBawaanIndonesia();
             TampilkanDialog();
         }
 
@@ -130,214 +132,209 @@ namespace TenseQuest.Presenter
                 return;
             }
 
+            // Gerak tetap terkunci selama kartu terbuka.
             model.PanelAktif = PanelMisi.Kartu;
             view.TampilkanKartu(model.Misi);
         }
 
         public void MulaiStabilisasi()
         {
-            if (model.PanelAktif != PanelMisi.Kartu || model.DaftarSoal.Count == 0 || MisiSelesai)
+            if (model.PanelAktif != PanelMisi.Kartu)
             {
                 return;
             }
 
+            if (model.Soal.Count == 0)
+            {
+                model.PanelAktif = PanelMisi.Pesan;
+                view.TampilkanPesan(PesanSoalKosong);
+                return;
+            }
+
             model.PanelAktif = PanelMisi.Soal;
-            BukaSoal(0);
+            model.IndeksSoal = 0;
+            MulaiSoalAktif();
         }
 
-        public void MintaBantuan()
+        // Pilihan ganda: memilih opsi langsung menjawab.
+        public void PilihOpsi(int indeks)
         {
-            if (model.PanelAktif != PanelMisi.Soal || model.SoalAktif == null)
+            if (!SedangMenjawab || SoalAktif.Tipe != TipeSoal.PilihanGanda)
+            {
+                return;
+            }
+
+            if (indeks < 0 || indeks >= model.OpsiTampil.Length)
+            {
+                throw new ArgumentOutOfRangeException(nameof(indeks));
+            }
+
+            NilaiJawaban(model.OpsiTampil[indeks] == SoalAktif.JawabanBenar);
+        }
+
+        // Susun kata: memindahkan kepingan (indeks di daftar acak) ke slot berikutnya.
+        public void TaruhKeping(int indeksKeping)
+        {
+            if (!SedangMenjawab || SoalAktif.Tipe != TipeSoal.SusunKata)
+            {
+                return;
+            }
+
+            if (indeksKeping < 0 || indeksKeping >= model.OpsiTampil.Length)
+            {
+                throw new ArgumentOutOfRangeException(nameof(indeksKeping));
+            }
+
+            if (model.KepingDiSlot.Contains(indeksKeping))
+            {
+                return;
+            }
+
+            model.KepingDiSlot.Add(indeksKeping);
+            view.PerbaruiSlot(model.OpsiTampil, model.KepingDiSlot);
+        }
+
+        // Mengeluarkan kepingan dari slot (posisi slot, mulai 0); kepingan setelahnya bergeser maju.
+        public void AmbilKeping(int posisiSlot)
+        {
+            if (!SedangMenjawab || SoalAktif.Tipe != TipeSoal.SusunKata)
+            {
+                return;
+            }
+
+            if (posisiSlot < 0 || posisiSlot >= model.KepingDiSlot.Count)
+            {
+                return;
+            }
+
+            model.KepingDiSlot.RemoveAt(posisiSlot);
+            view.PerbaruiSlot(model.OpsiTampil, model.KepingDiSlot);
+        }
+
+        public void KirimJawaban()
+        {
+            if (!SedangMenjawab || SoalAktif.Tipe != TipeSoal.SusunKata || model.KepingDiSlot.Count == 0)
+            {
+                return;
+            }
+
+            // Dicocokkan per kepingan lalu disambung spasi; satu kepingan boleh berisi beberapa kata.
+            var susunan = new List<string>();
+            foreach (int indeks in model.KepingDiSlot)
+            {
+                susunan.Add(model.OpsiTampil[indeks]);
+            }
+
+            NilaiJawaban(string.Join(" ", susunan) == SoalAktif.JawabanBenar);
+        }
+
+        // Bantuan tanpa penalti dan tidak mengubah susunan opsi.
+        public void BukaBantuan()
+        {
+            if (!SedangMenjawab)
             {
                 return;
             }
 
             model.BantuanTerbuka = true;
-            view.TampilkanBantuan(model.SoalAktif.BantuanId);
+            view.TampilkanBantuan(SoalAktif.BantuanId);
         }
 
-        public void PilihOpsi(int indeksOpsi)
+        public void TutupBantuan()
         {
-            SoalData soal = model.SoalAktif;
-            if (model.PanelAktif != PanelMisi.Soal || soal == null || soal.Tipe != TipeSoal.PilihanGanda)
+            if (!SedangMenjawab || !model.BantuanTerbuka)
             {
                 return;
             }
 
-            if (indeksOpsi < 0 || indeksOpsi >= model.OpsiAktif.Length)
-            {
-                throw new ArgumentOutOfRangeException(nameof(indeksOpsi));
-            }
-
-            string pilihan = model.OpsiAktif[indeksOpsi];
-            PeriksaJawaban(pilihan, soal);
+            model.BantuanTerbuka = false;
+            view.SembunyikanBantuan();
         }
 
-        public void KlikKepinganKata(int indeksOpsi)
+        private void NilaiJawaban(bool benar)
         {
-            SoalData soal = model.SoalAktif;
-            if (model.PanelAktif != PanelMisi.Soal || soal == null || soal.Tipe != TipeSoal.SusunKata)
+            if (!benar)
             {
+                salahDiSoalIni = true;
+                // Soal yang sama diulang: opsi tidak diacak ulang, tidak ada nyawa, tidak kembali ke soal 1.
+                model.KepingDiSlot.Clear();
+                view.TampilkanUmpanBalikSalah(SoalAktif.PenjelasanId);
+                if (SoalAktif.Tipe == TipeSoal.SusunKata)
+                {
+                    view.PerbaruiSlot(model.OpsiTampil, model.KepingDiSlot);
+                }
+
                 return;
             }
 
-            if (indeksOpsi < 0 || indeksOpsi >= model.OpsiAktif.Length)
+            SoalBenar?.Invoke(!salahDiSoalIni);
+
+            if (model.IndeksSoal + 1 >= model.Soal.Count)
             {
-                throw new ArgumentOutOfRangeException(nameof(indeksOpsi));
+                model.PanelAktif = PanelMisi.Selesai;
+
+                // Stability +25% dan kartu Codex hanya dihitung sekali per misi.
+                progres.CatatMisiSelesai(model.Misi);
+                view.PerbaruiStability(progres.Stability);
+                view.TampilkanMisiSelesai(progres.Stability, model.Misi.JudulKartu);
+                MisiSelesai?.Invoke();
+                return;
             }
 
-            int posisiSlot = model.IndeksSlotTerpilih.IndexOf(indeksOpsi);
-            if (posisiSlot >= 0)
+            model.IndeksSoal++;
+            MulaiSoalAktif();
+        }
+
+        private void MulaiSoalAktif()
+        {
+            SoalData soal = SoalAktif;
+            model.KepingDiSlot.Clear();
+            model.BantuanTerbuka = false;
+            salahDiSoalIni = false;
+            model.OpsiTampil = Acak(soal.OpsiAtauToken);
+
+            int total = model.Soal.Count;
+            if (soal.Tipe == TipeSoal.PilihanGanda)
             {
-                model.IndeksSlotTerpilih.RemoveAt(posisiSlot);
+                view.TampilkanSoalPilihanGanda(NomorSoalAktif, total, soal.KalimatSoal, model.OpsiTampil);
             }
             else
             {
-                model.IndeksSlotTerpilih.Add(indeksOpsi);
+                view.TampilkanSoalSusunKata(NomorSoalAktif, total, soal.KalimatSoal, model.OpsiTampil);
             }
-
-            view.PerbaruiSusunKata(model.OpsiAktif, model.IndeksSlotTerpilih);
         }
 
-        public void LepasSlotKata(int indeksSlot)
+        // Fisher-Yates pada salinan.
+        private string[] Acak(string[] asal)
         {
-            SoalData soal = model.SoalAktif;
-            if (model.PanelAktif != PanelMisi.Soal || soal == null || soal.Tipe != TipeSoal.SusunKata)
+            var hasil = (string[])asal.Clone();
+            for (int i = hasil.Length - 1; i > 0; i--)
             {
-                return;
+                int j = acak.Next(i + 1);
+                (hasil[i], hasil[j]) = (hasil[j], hasil[i]);
             }
 
-            if (indeksSlot < 0 || indeksSlot >= model.IndeksSlotTerpilih.Count)
-            {
-                throw new ArgumentOutOfRangeException(nameof(indeksSlot));
-            }
-
-            model.IndeksSlotTerpilih.RemoveAt(indeksSlot);
-            view.PerbaruiSusunKata(model.OpsiAktif, model.IndeksSlotTerpilih);
-        }
-
-        public void ResetSusunKata()
-        {
-            SoalData soal = model.SoalAktif;
-            if (model.PanelAktif != PanelMisi.Soal || soal == null || soal.Tipe != TipeSoal.SusunKata)
-            {
-                return;
-            }
-
-            model.IndeksSlotTerpilih.Clear();
-            view.PerbaruiSusunKata(model.OpsiAktif, model.IndeksSlotTerpilih);
-        }
-
-        public void KirimSusunKata()
-        {
-            SoalData soal = model.SoalAktif;
-            if (model.PanelAktif != PanelMisi.Soal || soal == null || soal.Tipe != TipeSoal.SusunKata)
-            {
-                return;
-            }
-
-            var susunan = new string[model.IndeksSlotTerpilih.Count];
-            for (int i = 0; i < model.IndeksSlotTerpilih.Count; i++)
-            {
-                susunan[i] = model.OpsiAktif[model.IndeksSlotTerpilih[i]];
-            }
-
-            string kalimatJawaban = string.Join(" ", susunan);
-            PeriksaJawaban(kalimatJawaban, soal);
-        }
-
-        public void ToggleCodex()
-        {
-            if (model.PanelAktif == PanelMisi.Codex)
-            {
-                Tutup();
-                return;
-            }
-
-            if (PanelTerbuka)
-            {
-                return;
-            }
-
-            if (KartuCodexTerbuka.Count == 0)
-            {
-                Buka(PanelMisi.Pesan);
-                view.TampilkanPesan(PesanCodexBelumTerbuka);
-                return;
-            }
-
-            model.IndeksCodexAktif = KartuCodexTerbuka.Count - 1;
-            Buka(PanelMisi.Codex);
-            view.TampilkanCodex(KartuCodexTerbuka, model.IndeksCodexAktif);
+            return hasil;
         }
 
         public void Tutup()
         {
-            if (!PanelTerbuka)
+            // Selama soal berjalan panel tidak boleh ditutup: menutup lalu membuka lagi akan mengulang dari soal 1.
+            if (!PanelTerbuka || SedangMenjawab)
             {
                 return;
             }
 
+            bool barusanSelesai = model.PanelAktif == PanelMisi.Selesai;
             model.PanelAktif = PanelMisi.TidakAda;
             view.TutupPanel();
             view.KunciGerak(false);
-        }
 
-        private void BukaSoal(int indeks)
-        {
-            model.IndeksSoalAktif = indeks;
-            model.BantuanTerbuka = false;
-            model.UmpanBalikSalah = null;
-            model.IndeksSlotTerpilih.Clear();
-
-            SoalData soal = model.SoalAktif;
-            model.OpsiAktif = AcakSalinan(soal.OpsiAtauToken);
-            view.TampilkanSoal(soal, indeks + 1, model.DaftarSoal.Count, model.OpsiAktif);
-        }
-
-        private void PeriksaJawaban(string jawabanPemain, SoalData soal)
-        {
-            if (string.Equals(jawabanPemain, soal.JawabanBenar, StringComparison.Ordinal))
+            // Perubahan rusak -> pulih baru terlihat setelah panel ditutup.
+            if (barusanSelesai)
             {
-                model.UmpanBalikSalah = null;
-                int indeksBerikut = model.IndeksSoalAktif + 1;
-                if (indeksBerikut < model.DaftarSoal.Count)
-                {
-                    BukaSoal(indeksBerikut);
-                    return;
-                }
-
-                bool baruPulih = progres.TandaiMisiPulih(model.Misi);
-                model.MisiSelesai = true;
-                model.PanelAktif = PanelMisi.Selesai;
-                view.AturVisualZonaPulih(true);
-                view.PerbaruiHudProgres(StabilitasDunia, KartuCodexTerbuka.Count);
-                view.TampilkanMisiSelesai(model.Misi, StabilitasDunia, baruPulih);
-                return;
+                view.PulihkanZona(model.Misi.JudulKartu);
             }
-
-            model.UmpanBalikSalah = soal.PenjelasanId;
-            view.TampilkanUmpanBalikSalah(soal.PenjelasanId);
-        }
-
-        private string[] AcakSalinan(string[] sumber)
-        {
-            if (sumber == null || sumber.Length == 0)
-            {
-                return Array.Empty<string>();
-            }
-
-            var salinan = new string[sumber.Length];
-            Array.Copy(sumber, salinan, sumber.Length);
-            for (int i = salinan.Length - 1; i > 0; i--)
-            {
-                int j = acak.Next(i + 1);
-                string sementara = salinan[i];
-                salinan[i] = salinan[j];
-                salinan[j] = sementara;
-            }
-
-            return salinan;
         }
 
         private void Buka(PanelMisi panel)

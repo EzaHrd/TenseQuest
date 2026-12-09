@@ -17,18 +17,24 @@ namespace TenseQuest.Model
             return Misi.Find(m => m.IdMisi == idMisi);
         }
 
-        // Soal satu misi, urut sesuai kolom urutan.
-        public List<SoalData> SoalUntukMisi(string idMisi)
+        // Mengembalikan null bila id tidak ada.
+        public DuniaData CariDunia(string idDunia)
         {
-            List<SoalData> hasil = Soal.FindAll(s => s.IdMisi == idMisi);
+            return Dunia.Find(d => d.IdDunia == idDunia);
+        }
+
+        // Langkah duel boss satu dunia, urut sesuai kolom urutan.
+        public List<MoveAndChangeStep> LangkahBossUntukDunia(string idDunia)
+        {
+            List<MoveAndChangeStep> hasil = LangkahBoss.FindAll(l => l.IdDunia == idDunia);
             hasil.Sort((a, b) => a.Urutan.CompareTo(b.Urutan));
             return hasil;
         }
 
-        // Langkah boss Move & Change untuk satu dunia, urut sesuai kolom urutan.
-        public List<MoveAndChangeStep> LangkahBossUntukDunia(string idDunia)
+        // Soal satu misi, urut sesuai kolom urutan.
+        public List<SoalData> SoalUntukMisi(string idMisi)
         {
-            List<MoveAndChangeStep> hasil = LangkahBoss.FindAll(l => l.IdDunia == idDunia);
+            List<SoalData> hasil = Soal.FindAll(s => s.IdMisi == idMisi);
             hasil.Sort((a, b) => a.Urutan.CompareTo(b.Urutan));
             return hasil;
         }

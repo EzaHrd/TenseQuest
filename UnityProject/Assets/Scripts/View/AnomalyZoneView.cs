@@ -6,89 +6,59 @@ using UnityEngine;
 
 namespace TenseQuest.View
 {
-    // Menampilkan panel petunjuk, dialog, kartu Chronos Tuner, 3 soal misi, HUD stabilitas, Codex, & visual Before->After.
+    // Menampilkan panel petunjuk, dialog, dan kartu. Tidak berisi aturan game.
     public class AnomalyZoneView : MonoBehaviour, IMissionView
     {
         [SerializeField] private PanelTeksView panelPesan;
         [SerializeField] private PanelTeksView panelDialog;
         [SerializeField] private ChronosTunerView kartu;
-        [SerializeField] private PanelSoalView panelSoal;
-        [SerializeField] private PanelCodexView panelCodex;
-        [SerializeField] private HudProgresView hudProgres;
-        [SerializeField] private ZonaVisualView zonaVisual;
         [SerializeField] private TopDownPlayerView pemain;
 
         public event Action TombolTutupDitekan;
         public event Action TombolBahasaDitekan;
         public event Action TombolLanjutDitekan;
         public event Action TombolMulaiDitekan;
-        public event Action TombolBantuanDitekan;
-        public event Action<int> OpsiSoalDipilih;
-        public event Action<int> KepinganKataDiklik;
-        public event Action<int> SlotKataDiklik;
-        public event Action TombolResetSusunDitekan;
-        public event Action TombolKirimSusunDitekan;
-        public event Action TombolCodexDitekan;
+        public event Action<int> OpsiDipilih;
+        public event Action<int> KepingDitaruh;
+        public event Action<int> SlotDiambil;
+        public event Action KirimDitekan;
+        public event Action BantuanDitekan;
+        public event Action TutupBantuanDitekan;
+
+        private SoalView soal;
+        private EfekZonaView efekZona;
+        // Di peta dunia, efek rusak dan pulih dipasang per zona (bukan selubung layar penuh).
+        [SerializeField] private ZonaAnomaliView zonaLokal;
+        private StabilityHudView hud;
 
         public PanelTeksView PanelPesan => panelPesan;
         public PanelTeksView PanelDialog => panelDialog;
         public ChronosTunerView Kartu => kartu;
-        public PanelSoalView PanelSoal => panelSoal;
-        public PanelCodexView PanelCodex => panelCodex;
-        public HudProgresView HudProgres => hudProgres;
-        public ZonaVisualView ZonaVisual => zonaVisual;
+        public SoalView Soal => soal;
 
         private void Awake()
         {
-            if (panelPesan != null && panelPesan.TombolUtama != null)
+            Transform canvas = panelDialog.GetComponentInParent<Canvas>(true).transform;
+            if (zonaLokal == null)
             {
-                panelPesan.TombolUtama.onClick.AddListener(() => TombolTutupDitekan?.Invoke());
+                efekZona = EfekZonaView.Buat();
             }
 
-            if (panelDialog != null)
-            {
-                if (panelDialog.TombolUtama != null)
-                {
-                    panelDialog.TombolUtama.onClick.AddListener(() => TombolTutupDitekan?.Invoke());
-                }
-
-                if (panelDialog.TombolKedua != null)
-                {
-                    panelDialog.TombolKedua.onClick.AddListener(() => TombolBahasaDitekan?.Invoke());
-                }
-
-                if (panelDialog.TombolLanjut != null)
-                {
-                    panelDialog.TombolLanjut.onClick.AddListener(() => TombolLanjutDitekan?.Invoke());
-                }
-            }
-
-            if (kartu != null && kartu.TombolMulai != null)
-            {
-                kartu.TombolMulai.onClick.AddListener(() => TombolMulaiDitekan?.Invoke());
-            }
-
-            if (panelSoal != null)
-            {
-                panelSoal.TombolTutupDitekan += () => TombolTutupDitekan?.Invoke();
-                panelSoal.TombolBantuanDitekan += () => TombolBantuanDitekan?.Invoke();
-                panelSoal.OpsiDipilih += indeks => OpsiSoalDipilih?.Invoke(indeks);
-                panelSoal.KepinganKataDiklik += indeks => KepinganKataDiklik?.Invoke(indeks);
-                panelSoal.SlotKataDiklik += indeks => SlotKataDiklik?.Invoke(indeks);
-                panelSoal.TombolResetSusunDitekan += () => TombolResetSusunDitekan?.Invoke();
-                panelSoal.TombolKirimSusunDitekan += () => TombolKirimSusunDitekan?.Invoke();
-            }
-
-            if (panelCodex != null)
-            {
-                panelCodex.TombolTutupDitekan += () => TombolTutupDitekan?.Invoke();
-            }
-
-            if (hudProgres != null)
-            {
-                hudProgres.TombolCodexDitekan += () => TombolCodexDitekan?.Invoke();
-            }
-
+            hud = StabilityHudView.Buat(canvas);
+            hud.transform.SetAsFirstSibling();
+            soal = SoalView.Buat(canvas);
+            soal.OpsiDipilih += i => OpsiDipilih?.Invoke(i);
+            soal.KepingDitaruh += i => KepingDitaruh?.Invoke(i);
+            soal.SlotDiambil += i => SlotDiambil?.Invoke(i);
+            soal.KirimDitekan += () => KirimDitekan?.Invoke();
+            soal.BantuanDitekan += () => BantuanDitekan?.Invoke();
+            soal.TutupBantuanDitekan += () => TutupBantuanDitekan?.Invoke();
+            soal.TutupDitekan += () => TombolTutupDitekan?.Invoke();
+            panelPesan.TombolUtama.onClick.AddListener(() => TombolTutupDitekan?.Invoke());
+            panelDialog.TombolUtama.onClick.AddListener(() => TombolTutupDitekan?.Invoke());
+            panelDialog.TombolKedua.onClick.AddListener(() => TombolBahasaDitekan?.Invoke());
+            panelDialog.TombolLanjut.onClick.AddListener(() => TombolLanjutDitekan?.Invoke());
+            kartu.TombolMulai.onClick.AddListener(() => TombolMulaiDitekan?.Invoke());
             TutupPanel();
         }
 
@@ -99,7 +69,7 @@ namespace TenseQuest.View
 
         public void TampilkanPesan(string pesan)
         {
-            panelPesan.Tampilkan("Informasi Chronos", pesan);
+            panelPesan.Tampilkan("Belum lengkap", pesan);
         }
 
         public void TampilkanDialog(string namaNpc, string teks, bool bahasaIndonesia)
@@ -110,120 +80,76 @@ namespace TenseQuest.View
         public void TampilkanKartu(MisiData misi)
         {
             panelDialog.Sembunyikan();
-            if (panelSoal != null)
-            {
-                panelSoal.Sembunyikan();
-            }
-
             kartu.Tampilkan(misi);
         }
 
-        public void TampilkanSoal(SoalData soal, int nomor, int total, IReadOnlyList<string> opsiTampil)
+        public void TampilkanSoalPilihanGanda(int nomor, int total, string kalimat, string[] opsi)
         {
             kartu.Sembunyikan();
-            panelPesan.Sembunyikan();
-            if (panelSoal != null)
-            {
-                panelSoal.TampilkanSoal(soal, nomor, total, opsiTampil);
-            }
+            soal.TampilkanPilihanGanda(nomor, total, kalimat, opsi);
         }
 
-        public void PerbaruiSusunKata(IReadOnlyList<string> opsiTampil, IReadOnlyList<int> indeksTerpilih)
+        public void TampilkanSoalSusunKata(int nomor, int total, string kalimat, string[] keping)
         {
-            if (panelSoal != null)
-            {
-                panelSoal.PerbaruiSusunKata(opsiTampil, indeksTerpilih);
-            }
-        }
-
-        public void TampilkanBantuan(string teksBantuan)
-        {
-            if (panelSoal != null)
-            {
-                panelSoal.TampilkanBantuan(teksBantuan);
-            }
-        }
-
-        public void TampilkanUmpanBalikSalah(string penjelasanId)
-        {
-            if (panelSoal != null)
-            {
-                panelSoal.TampilkanUmpanBalikSalah(penjelasanId);
-            }
-        }
-
-        public void TampilkanMisiSelesai(MisiData misi, int stabilitasDunia, bool baruPulih)
-        {
-            if (panelSoal != null)
-            {
-                panelSoal.Sembunyikan();
-            }
-
             kartu.Sembunyikan();
-            if (baruPulih)
+            soal.TampilkanSusunKata(nomor, total, kalimat, keping);
+        }
+
+        public void PerbaruiSlot(string[] keping, IReadOnlyList<int> kepingDiSlot) => soal.PerbaruiSlot(keping, kepingDiSlot);
+
+        public void TampilkanUmpanBalikSalah(string penjelasan)
+        {
+            Suara.Sfx(JenisSfx.JawabanSalah);
+            soal.TampilkanUmpanBalikSalah(penjelasan);
+        }
+
+        public void TampilkanBantuan(string bantuan)
+        {
+            Suara.Sfx(JenisSfx.Bantuan);
+            soal.TampilkanBantuan(bantuan);
+        }
+
+        public void SembunyikanBantuan() => soal.SembunyikanBantuan();
+
+        // Hasil ditampilkan di panel soal; efek pulih baru berjalan lewat PulihkanZona setelah panel ditutup.
+        public void TampilkanMisiSelesai(int stabilityBaru, string namaKartuCodex) => soal.TampilkanSelesai(stabilityBaru, namaKartuCodex);
+
+        public void PerbaruiStability(int persen) => hud.Perbarui(persen);
+
+        public void PulihkanZona(string namaKartuCodex)
+        {
+            if (zonaLokal != null)
             {
-                panelPesan.Tampilkan(
-                    "Anomali Berhasil Distabilkan! (+25%)",
-                    $"Zona {misi.Zona} telah pulih! Timeline Stability kini {stabilitasDunia}% dan kartu Chronos Codex '{misi.JudulKartu}' terbuka (tekan Tab kapan saja).");
+                zonaLokal.Pulihkan();
             }
             else
             {
-                panelPesan.Tampilkan(
-                    "Zona Sudah Stabil",
-                    $"{misi.Zona} sudah pulih (Timeline Stability: {stabilitasDunia}%). Tekan Tab untuk melihat kartu Chronos Codex.");
+                efekZona.Pulihkan();
             }
+            Suara.Sfx(JenisSfx.ZonaPulih);
+            Suara.Sfx(JenisSfx.StabilityNaik);
+            hud.TampilkanKartuCodex(namaKartuCodex);
         }
 
-        public void AturVisualZonaPulih(bool pulih)
+        // Zona yang sedang dikerjakan: efek pulih dijalankan pada zona ini.
+        public ZonaAnomaliView ZonaAktif
         {
-            if (zonaVisual != null)
-            {
-                zonaVisual.AturPulih(pulih);
-            }
+            get => zonaLokal;
+            set => zonaLokal = value;
         }
 
-        public void PerbaruiHudProgres(int stabilitasDunia, int jumlahCodexTerbuka)
+        // Dipakai saat memuat save: zona yang sudah pulih langsung tampil pulih.
+        public void TandaiZonaPulih(ZonaAnomaliView zona)
         {
-            if (hudProgres != null)
-            {
-                hudProgres.Perbarui(stabilitasDunia, jumlahCodexTerbuka);
-            }
-        }
-
-        public void TampilkanCodex(IReadOnlyList<MisiData> kartuTerbuka, int indeksAktif)
-        {
-            if (panelCodex != null)
-            {
-                panelCodex.Tampilkan(kartuTerbuka, indeksAktif);
-            }
+            zona?.Pulihkan(false);
         }
 
         public void TutupPanel()
         {
-            if (panelPesan != null)
-            {
-                panelPesan.Sembunyikan();
-            }
-
-            if (panelDialog != null)
-            {
-                panelDialog.Sembunyikan();
-            }
-
-            if (kartu != null)
-            {
-                kartu.Sembunyikan();
-            }
-
-            if (panelSoal != null)
-            {
-                panelSoal.Sembunyikan();
-            }
-
-            if (panelCodex != null)
-            {
-                panelCodex.Sembunyikan();
-            }
+            panelPesan.Sembunyikan();
+            panelDialog.Sembunyikan();
+            kartu.Sembunyikan();
+            soal.Sembunyikan();
         }
 
         public void KunciGerak(bool terkunci)
