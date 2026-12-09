@@ -1,16 +1,22 @@
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 namespace TenseQuest.View
 {
-    // Mengubah tampilan dunia zona anomali dari kondisi rusak (Before) menjadi pulih (After).
+    // Mengubah tampilan dan pencahayaan zona anomali dari kondisi rusak (Before) menjadi pulih (After).
     public class ZonaVisualView : MonoBehaviour
     {
         [SerializeField] private SpriteRenderer lantaiZona;
         [SerializeField] private SpriteRenderer bangunanUtama;
-        [SerializeField] private Color warnaLantaiRusak = new Color(0.28f, 0.25f, 0.36f, 1f);
-        [SerializeField] private Color warnaLantaiPulih = new Color(0.30f, 0.66f, 0.34f, 1f);
-        [SerializeField] private Color warnaBangunanRusak = new Color(0.32f, 0.20f, 0.42f, 1f);
-        [SerializeField] private Color warnaBangunanPulih = new Color(0.82f, 0.66f, 0.34f, 1f);
+        [SerializeField] private Light2D lampuZona;
+        [SerializeField] private Color warnaLantaiRusak = new Color(0.58f, 0.46f, 0.78f, 0.72f);
+        [SerializeField] private Color warnaLantaiPulih = new Color(1.00f, 0.92f, 0.74f, 0.82f);
+        [SerializeField] private Color warnaBangunanRusak = new Color(0.76f, 0.70f, 0.92f, 1f);
+        [SerializeField] private Color warnaBangunanPulih = Color.white;
+        [SerializeField] private Color warnaCahayaRusak = new Color(0.80f, 0.34f, 1.00f, 1f);
+        [SerializeField] private Color warnaCahayaPulih = new Color(1.00f, 0.84f, 0.45f, 1f);
+        [SerializeField] private float intensitasCahayaRusak = 0.95f;
+        [SerializeField] private float intensitasCahayaPulih = 1.25f;
         [SerializeField] private GameObject[] objekSaatRusak;
         [SerializeField] private GameObject[] objekSaatPulih;
 
@@ -28,6 +34,12 @@ namespace TenseQuest.View
             if (bangunanUtama != null)
             {
                 bangunanUtama.color = pulih ? warnaBangunanPulih : warnaBangunanRusak;
+            }
+
+            if (lampuZona != null)
+            {
+                lampuZona.color = pulih ? warnaCahayaPulih : warnaCahayaRusak;
+                lampuZona.intensity = pulih ? intensitasCahayaPulih : intensitasCahayaRusak;
             }
 
             AturAktif(objekSaatRusak, !pulih);
