@@ -2,18 +2,18 @@ using System.Collections;
 using System.Collections.Generic;
 using TenseQuest.Model;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 namespace TenseQuest.View
 {
-    // Satu zona anomali di peta dunia. Lapisan rusak (selubung ungu + retakan waktu) menutup area zona
-    // dan memudar saat zona dipulihkan. Tidak berisi aturan game: Presenter yang memutuskan kapan pulih.
+    // Satu zona anomali di peta dunia. Mendukung mode lapisan piksel bawaan maupun mode visual HD-2D
+    // (bingkai batu, bangunan utama, Light2D dinamis, dan partikel pemulihan).
     public class ZonaAnomaliView : MonoBehaviour
     {
         private static readonly Color WarnaRusak = new Color(0.30f, 0.12f, 0.45f, 0.40f);
         private static readonly Color WarnaKilat = new Color(1f, 0.97f, 0.80f, 0.70f);
         private const float DurasiPulih = 1.6f;
 
-        // string.GetHashCode() berbeda tiap proses; hash sederhana ini menjaga retakan tetap sama.
         private static int HashStabil(string teks)
         {
             unchecked
@@ -32,6 +32,22 @@ namespace TenseQuest.View
         [SerializeField] private Vector2 ukuran = new Vector2(12f, 9f);
         [SerializeField] private int jumlahRetakan = 4;
 
+        [Header("Mode Visual HD-2D (Opsional)")]
+        [SerializeField] private bool modeVisualHD;
+        [SerializeField] private SpriteRenderer bingkaiPelataranHD;
+        [SerializeField] private SpriteRenderer bangunanUtamaHD;
+        [SerializeField] private Light2D lampuZonaHD;
+        [SerializeField] private GameObject efekRusakHD;
+        [SerializeField] private GameObject efekPulihHD;
+        [SerializeField] private Color warnaBingkaiRusakHD = new Color(0.76f, 0.58f, 0.98f, 0.88f);
+        [SerializeField] private Color warnaBingkaiPulihHD = new Color(1.00f, 0.90f, 0.62f, 0.95f);
+        [SerializeField] private Color warnaBangunanRusakHD = new Color(0.78f, 0.74f, 0.94f, 1f);
+        [SerializeField] private Color warnaBangunanPulihHD = Color.white;
+        [SerializeField] private Color warnaCahayaRusakHD = new Color(0.84f, 0.38f, 1.00f, 1f);
+        [SerializeField] private Color warnaCahayaPulihHD = new Color(1.00f, 0.86f, 0.46f, 1f);
+        [SerializeField] private float intensitasCahayaRusakHD = 1.10f;
+        [SerializeField] private float intensitasCahayaPulihHD = 1.45f;
+
         private SpriteRenderer selubung;
         private Sprite spritePolos;
         private readonly List<SpriteRenderer> retakan = new List<SpriteRenderer>();
@@ -48,6 +64,12 @@ namespace TenseQuest.View
 
         private void Awake()
         {
+            if (modeVisualHD)
+            {
+                TerapkanStatusHD(pulih: false);
+                return;
+            }
+
             spritePolos = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f), 4f);
             var objek = new GameObject("LapisanRusak");
             objek.transform.SetParent(transform, false);
@@ -63,7 +85,6 @@ namespace TenseQuest.View
                 return;
             }
 
-            // Posisi retakan deterministik (berdasarkan id) agar tampak sama tiap dimuat.
             var acak = new System.Random(HashStabil(idMisi));
             for (int i = 0; i < jumlahRetakan; i++)
             {
@@ -82,12 +103,11 @@ namespace TenseQuest.View
 
         private void Update()
         {
-            if (Pulih || selubung == null)
+            if (Pulih)
             {
                 return;
             }
 
-            // Glitch acak sesekali, hanya terdengar bila kamera dekat dengan zona.
             if (Time.unscaledTime > waktuGlitch)
             {
                 waktuGlitch = Time.unscaledTime + 7f + (float)(new System.Random(Time.frameCount).NextDouble() * 9.0);
@@ -98,13 +118,26 @@ namespace TenseQuest.View
                 }
             }
 
-            // Berkedip pelan agar zona rusak terasa tidak stabil.
+            if (modeVisualHD)
+            {
+                if (lampuZonaHD != null)
+                {
+                    lampuZonaHD.intensity = intensitasCahayaRusakHD + 0.14f * Mathf.Sin(Time.time * 2.6f + transform.position.x);
+                }
+
+                return;
+            }
+
+            if (selubung == null)
+            {
+                return;
+            }
+
             Color c = WarnaRusak;
             c.a = WarnaRusak.a + 0.08f * Mathf.Sin(Time.time * 3f + transform.position.x);
             selubung.color = c;
         }
 
-        // animasi=false dipakai saat memuat save: zona langsung tampil pulih.
         public void Pulihkan(bool animasi = true)
         {
             if (Pulih)
@@ -127,6 +160,31 @@ namespace TenseQuest.View
 
         private IEnumerator JalankanPulih()
         {
+            if (modeVisualHD)
+            {
+                if (efekRusakHD != null) efekRusakHD.SetActive(false);
+                if (efekPulihHD != null) efekPulihHD.SetActive(true);
+
+                for (float t = 0f; t < DurasiPulih; t += Time.unscaledDeltaTime)
+                {
+                    float k = t / DurasiPulih;
+                    if (bingkaiPelataranHD != null)
+                        bingkaiPelataranHD.color = Color.Lerp(warnaBingkaiRusakHD, warnaBingkaiPulihHD, k);
+                    if (bangunanUtamaHD != null)
+                        bangunanUtamaHD.color = Color.Lerp(warnaBangunanRusakHD, warnaBangunanPulihHD, k);
+                    if (lampuZonaHD != null)
+                    {
+                        lampuZonaHD.color = Color.Lerp(warnaCahayaRusakHD, warnaCahayaPulihHD, k);
+                        lampuZonaHD.intensity = Mathf.Lerp(intensitasCahayaRusakHD + 0.5f, intensitasCahayaPulihHD, k);
+                    }
+
+                    yield return null;
+                }
+
+                TerapkanStatusHD(pulih: true);
+                yield break;
+            }
+
             for (float t = 0f; t < DurasiPulih; t += Time.unscaledDeltaTime)
             {
                 float k = t / DurasiPulih;
@@ -144,6 +202,12 @@ namespace TenseQuest.View
 
         private void Sembunyikan()
         {
+            if (modeVisualHD)
+            {
+                TerapkanStatusHD(pulih: true);
+                return;
+            }
+
             if (selubung != null)
             {
                 selubung.gameObject.SetActive(false);
@@ -153,6 +217,22 @@ namespace TenseQuest.View
             {
                 r.gameObject.SetActive(false);
             }
+        }
+
+        private void TerapkanStatusHD(bool pulih)
+        {
+            if (bingkaiPelataranHD != null)
+                bingkaiPelataranHD.color = pulih ? warnaBingkaiPulihHD : warnaBingkaiRusakHD;
+            if (bangunanUtamaHD != null)
+                bangunanUtamaHD.color = pulih ? warnaBangunanPulihHD : warnaBangunanRusakHD;
+            if (lampuZonaHD != null)
+            {
+                lampuZonaHD.color = pulih ? warnaCahayaPulihHD : warnaCahayaRusakHD;
+                lampuZonaHD.intensity = pulih ? intensitasCahayaPulihHD : intensitasCahayaRusakHD;
+            }
+
+            if (efekRusakHD != null) efekRusakHD.SetActive(!pulih);
+            if (efekPulihHD != null) efekPulihHD.SetActive(pulih);
         }
 
         private void OnDestroy()

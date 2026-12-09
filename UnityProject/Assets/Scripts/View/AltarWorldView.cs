@@ -12,6 +12,12 @@ namespace TenseQuest.View
         // Mengembalikan komponen interaksi yang siap didaftarkan ke PemainInteraksiView.
         public static InteractableView Buat(Vector2 posisi)
         {
+            GameObject sudahAda = GameObject.Find("Altar_Kristal");
+            if (sudahAda != null && sudahAda.TryGetComponent<InteractableView>(out var interaksiAda))
+            {
+                return interaksiAda;
+            }
+
             var objek = new GameObject("Altar_Kristal");
 
             // Nonaktif dulu agar Awake InteractableView berjalan setelah tanda "Tekan E" disiapkan.
