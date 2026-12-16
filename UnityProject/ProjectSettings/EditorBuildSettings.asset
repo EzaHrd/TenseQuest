@@ -6,6 +6,27 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/Boot.unity
+    guid: eed7f1e1c482b0f4aa96dc7ee05e46ba
+  - enabled: 1
+    path: Assets/Scenes/MenuUtama.unity
+    guid: 7240087b3557cf046ae2570dfdf5871a
+  - enabled: 1
+    path: Assets/Scenes/Intro.unity
+    guid: 1f3b4b193e3f1f746aa0e3bc6718f0e7
+  - enabled: 1
+    path: Assets/Scenes/PetaWaktu.unity
+    guid: 43f04c29d33750f4198422999172358e
+  - enabled: 1
+    path: Assets/Scenes/DuniaPresent.unity
+    guid: 555447ac4be04794692ccaab3e34c1d0
+  - enabled: 1
+    path: Assets/Scenes/DuniaPast.unity
+    guid: e5312e8f14e690646817076288356af1
+  - enabled: 1
+    path: Assets/Scenes/Ending.unity
+    guid: d6a1a18a665255346bc571df16428476
+  - enabled: 1
     path: Assets/Scenes/Misi.unity
     guid: ecabb70f4654ecd4e8ac4e5b908adb99
   m_configObjects:

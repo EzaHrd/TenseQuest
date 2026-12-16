@@ -72,6 +72,12 @@ namespace TenseQuest.View
             panelPesan.Tampilkan("Belum lengkap", pesan);
         }
 
+        public void TampilkanInfoDunia(string judul, string pesan)
+        {
+            KunciGerak(true);
+            panelPesan.Tampilkan(string.IsNullOrEmpty(judul) ? "Catatan Dunia" : judul, pesan);
+        }
+
         public void TampilkanDialog(string namaNpc, string teks, bool bahasaIndonesia)
         {
             panelDialog.Tampilkan(namaNpc, teks);

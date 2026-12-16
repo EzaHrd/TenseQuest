@@ -59,14 +59,18 @@ Font piksel harus berlisensi bebas (mis. SIL OFL), diubah menjadi TMP Font Asset
 
 ## 8. Paket Visual 2D URP HD-2D Illustrated (Present World — Clockwork Town)
 
-Untuk peningkatan visual *Clockwork Town* (`Assets/Scenes/DuniaPresent.unity`), proyek menyediakan jalur aset **2D URP HD-2D Illustrated** yang tetap mempertahankan arsitektur `2D Top-Down Orthographic` (`Rigidbody2D` + `Collider2D`) tanpa bentrok dengan preset piksel:
+Untuk peningkatan visual dan eksplorasi *Clockwork Town* (`Assets/Scenes/DuniaPresent.unity`), proyek menyediakan peta luas **`112 × 84` ubin** bergaya **2D URP HD-2D Illustrated** (elevated 3/4 top-down RPG) dengan kamera dinamis **Cinemachine 3 (`com.unity.cinemachine`)** yang tetap mempertahankan arsitektur `2D Top-Down Orthographic` (`Rigidbody2D` + `Collider2D`) tanpa bentrok dengan preset piksel:
 
 - **Lokasi folder terpisah dari preset piksel:**
-  - `Assets/Sprites/ClockworkTownHD/` — Sprite ilustrasi resolusi tinggi (`FilterMode.Bilinear`, `Uncompressed`, outline tinta gelap `#15151E`, pivot kaki bawah untuk Y-sorting): karakter `HD_Traveler`, 4 NPC bernama (`HD_MasterHendra`, `HD_BakerRina` / Madam Selin, `HD_ArchivistBram`, `HD_GardenerMaya`), 4 bangunan zona (`HD_Workshop`, `HD_Fountain`, `HD_ArchiveLibrary`, `HD_GardenGreenhouse`), altar (`HD_AltarBase`, `HD_TimeCrystal`), serta dekorasi (`HD_Streetlamp`, `HD_Tree`, `HD_Planter`, `HD_Bench`).
-  - `Assets/Tiles/ClockworkTownHD/` — Sub-ubin `2x2` seamless (`Tile_HD_Cobble_0..1`, `Tile_HD_Grass_0..1`, `Tile_HD_BorderWall`) + `ClockworkTownHDPalette.prefab`.
+  - `Assets/Sprites/ClockworkTownHD/` — Sprite ilustrasi resolusi tinggi (`FilterMode.Bilinear`, `Uncompressed`, outline tinta gelap `#15151E`, pivot kaki bawah untuk Y-sorting): karakter arah penuh (`HD_Traveler`, `HD_Traveler_Back`, `HD_Traveler_Side`), NPC bernama & warga kota (`HD_MasterHendra`, `HD_BakerRina`, `HD_ArchivistBram`, `HD_GardenerMaya`, `HD_ConductorBima`, `HD_Clara`), bangunan & tengara 6 distrik (`HD_GrandAcademy`, `HD_Workshop`, `HD_Bakery`, `HD_ArchiveLibrary`, `HD_GardenGreenhouse`, `HD_VillageCottage`, `HD_MarketStall`, `HD_Windmill`, `HD_SteamTrain`, `HD_Fountain`, `HD_StoneBridge`), altar (`HD_AltarBase`, `HD_TimeCrystal`), serta dekorasi (`HD_Streetlamp`, `HD_Tree`, `HD_Planter`, `HD_Bench`, `HD_WoodenFence`, `HD_Signpost`).
+  - `Assets/Tiles/ClockworkTownHD/` — Sub-ubin `2x2` seamless (`Tile_HD_Cobble_0..1`, `Tile_HD_Grass_0..1`, `Tile_HD_Water_0..1`, `Tile_HD_BorderWall`) + `ClockworkTownHDPalette.prefab` di atas 3 lapisan Tilemap (`Lantai`, `Air` berkolisi dengan 4 celah jembatan batu, dan `Dinding` berkolisi).
+- **Kamera Dinamis Cinemachine & HUD Eksplorasi:**
+  - `Main Camera` memakai `CinemachineBrain` (`SmartUpdate`) yang dikendalikan oleh `CM_PlayerFollowCamera` (`CinemachineCamera`, `OrthographicSize = 6.85`, `CinemachinePositionComposer` dengan `TargetOffset.y = 1.85` agar karakter tampil natural sedikit di bawah tengah layar menghadap dunia luas di depannya, serta `CinemachineConfiner2D` pada `WorldCameraBounds` `112 × 84`).
+  - `WorldMinimapHudView.cs` menampilkan minimap bundar di kanan atas (membaca Tilemap otomatis, kristal pusat, status 4 zona anomali, posisi pemain, dan nama distrik aktif) beserta panel petunjuk objektif di kiri bawah.
 - **Pencahayaan 2D URP & Post-Processing:**
-  - `Global Light 2D` senja hangat-sejuk (`intensity = 0.74`) dipadukan dengan 15 `Light2D` Point (8 lentera jalan kuningan `#FFB347`, lentera saku pemain, `AltarLight2D` cyan `#3CF0FF`, dan 4 `LampuZona` yang berubah dari ungu anomali ke cahaya keemasan saat zona pulih).
+  - `Global Light 2D` senja hangat-sejuk (`intensity = 0.74`) dipadukan dengan lentera jalan `Light2D` Point (`#FFB347`), lentera saku pemain, `AltarLight2D` cyan (`#3CF0FF`), dan 4 `LampuZona` yang berubah dari ungu anomali ke cahaya keemasan saat zona pulih.
   - `Assets/Settings/ClockworkTownVolumeProfile.asset` (`Bloom`, `Tonemapping: Neutral`, `ColorAdjustments`, `Vignette`) dengan `renderPostProcessing = true` pada `Main Camera`.
-- **Komponen View pendukung (`TenseQuest.View`):**
+- **Komponen View & Builder pendukung (`TenseQuest.View` / `TenseQuest.EditorTools`):**
   - `YSortOrderView.cs` — Mengurutkan `sortingOrder` otomatis berdasarkan posisi `Y` kaki objek/karakter.
   - `WorldIdleMotionView.cs` — Animasi napas halus NPC dan efek melayang pada *Present Time Crystal*.
+  - `PembuatDuniaPresentLuasHD.cs` — Menu Editor `TenseQuest/Bangun Dunia Present Luas (112x84 HD-2D + Cinemachine)` untuk membangun ulang tata letak distrik secara idempoten.
