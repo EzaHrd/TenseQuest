@@ -9,6 +9,7 @@ namespace TenseQuest.View
     public class TopDownPlayerView : MonoBehaviour
     {
         [SerializeField] private float kecepatanGerak = 5.4f;
+        [SerializeField] private float pengaliLari = 1.55f;
         [SerializeField] private bool batasiKeLayarKamera = true;
 
         // Animasi 4 arah (mode piksel cadangan): tiap arah punya 3 bingkai. Kosong = pakai mode HD atau statis.
@@ -18,9 +19,13 @@ namespace TenseQuest.View
         [SerializeField] private Sprite[] spriteKanan;
         [SerializeField] private float kecepatanAnimasi = 8f;
 
-        // Mode visual HD-2D: anak Visual dengan gerakan langkah halus, miring, flipX, dan partikel debu pijakan.
+        // Mode visual HD-2D: anak Visual dengan sprite arah (depan/belakang/samping), gerakan langkah halus, dan debu.
         [SerializeField] private Transform visualKarakter;
         [SerializeField] private SpriteRenderer spriteKarakterHD;
+        [SerializeField] private Sprite spriteDepanHD;
+        [SerializeField] private Sprite spriteBelakangHD;
+        [SerializeField] private Sprite spriteSampingHD;
+        [SerializeField] private bool hadapBelakangSaatMulai;
         [SerializeField] private ParticleSystem debuLangkah;
 
         private Sprite[] arahSaatIni;
@@ -56,6 +61,20 @@ namespace TenseQuest.View
             if (spriteKarakterHD == null && visualKarakter != null)
             {
                 spriteKarakterHD = visualKarakter.GetComponent<SpriteRenderer>();
+            }
+
+            if (spriteKarakterHD != null)
+            {
+                if (spriteDepanHD == null)
+                {
+                    spriteDepanHD = spriteKarakterHD.sprite;
+                }
+
+                if (hadapBelakangSaatMulai && spriteBelakangHD != null)
+                {
+                    spriteKarakterHD.sprite = spriteBelakangHD;
+                    spriteKarakterHD.flipX = false;
+                }
             }
 
             if (visualKarakter != null)
@@ -144,16 +163,38 @@ namespace TenseQuest.View
             spriteRenderer.sprite = arahSaatIni[Mathf.Min(indeks, arahSaatIni.Length - 1)];
         }
 
+        private bool SedangLari() =>
+            pengaliLari > 1f && Keyboard.current != null && Keyboard.current.shiftKey.isPressed;
+
         private void PerbaruiVisualHD(bool bergerak)
         {
-            if (spriteKarakterHD != null && Mathf.Abs(inputArah.x) > 0.08f)
+            if (spriteKarakterHD != null && bergerak)
             {
-                spriteKarakterHD.flipX = inputArah.x < -0.08f;
+                if (Mathf.Abs(inputArah.x) > Mathf.Abs(inputArah.y) * 0.95f)
+                {
+                    if (spriteSampingHD != null)
+                    {
+                        spriteKarakterHD.sprite = spriteSampingHD;
+                    }
+
+                    spriteKarakterHD.flipX = inputArah.x < 0f;
+                }
+                else if (inputArah.y > 0.08f && spriteBelakangHD != null)
+                {
+                    spriteKarakterHD.sprite = spriteBelakangHD;
+                    spriteKarakterHD.flipX = false;
+                }
+                else if (inputArah.y < -0.08f && spriteDepanHD != null)
+                {
+                    spriteKarakterHD.sprite = spriteDepanHD;
+                    spriteKarakterHD.flipX = false;
+                }
             }
 
             if (bergerak)
             {
-                faseLangkahHD += Time.deltaTime * 11.5f * Mathf.Clamp(inputArah.magnitude, 0.55f, 1f);
+                float lajuAnim = SedangLari() ? 15.5f : 11.5f;
+                faseLangkahHD += Time.deltaTime * lajuAnim * Mathf.Clamp(inputArah.magnitude, 0.55f, 1f);
                 float loncat = Mathf.Abs(Mathf.Sin(faseLangkahHD)) * 0.075f;
                 float miring = Mathf.Sin(faseLangkahHD) * 4.2f;
                 float regang = Mathf.Sin(faseLangkahHD * 2f) * 0.032f;
@@ -171,7 +212,7 @@ namespace TenseQuest.View
                 if (debuLangkah != null && Time.time >= waktuDebuBerikutnya)
                 {
                     debuLangkah.Emit(2);
-                    waktuDebuBerikutnya = Time.time + 0.24f;
+                    waktuDebuBerikutnya = Time.time + (SedangLari() ? 0.16f : 0.24f);
                 }
             }
             else
@@ -195,7 +236,8 @@ namespace TenseQuest.View
                 return;
             }
 
-            Vector2 posisiTarget = rb.position + inputArah * (kecepatanGerak * Time.fixedDeltaTime);
+            float laju = SedangLari() ? kecepatanGerak * pengaliLari : kecepatanGerak;
+            Vector2 posisiTarget = rb.position + inputArah * (laju * Time.fixedDeltaTime);
             if (batasiKeLayarKamera && Camera.main != null && Camera.main.orthographic)
             {
                 posisiTarget = BatasiKeKamera(posisiTarget, Camera.main);

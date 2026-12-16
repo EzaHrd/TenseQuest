@@ -6,23 +6,30 @@ namespace TenseQuest.View
     {
         Petunjuk,
         Npc,
-        Altar
+        Altar,
+        Info
     }
 
-    // Objek yang bisa diperiksa pemain (petunjuk atau NPC).
+    // Objek yang bisa diperiksa pemain (petunjuk, NPC misi, altar, atau papan/warga dunia).
     [RequireComponent(typeof(Collider2D))]
     public class InteractableView : MonoBehaviour
     {
         [SerializeField] private JenisInteraksi jenis;
         [SerializeField] private int indeksPetunjuk; // 0 = petunjuk_1, 1 = petunjuk_2
-        [SerializeField] private string idMisi = "PRESENT_M1"; // misi pemilik objek (kosong untuk altar)
+        [SerializeField] private string idMisi = "PRESENT_M1"; // misi pemilik objek (kosong untuk altar/info)
         [SerializeField] private GameObject tandaTekanE;
+        [SerializeField] private string judulInfo;
+        [SerializeField] [TextArea(2, 4)] private string teksInfoEn;
+        [SerializeField] [TextArea(2, 4)] private string teksInfoId;
 
         private Collider2D badan;
 
         public JenisInteraksi Jenis => jenis;
         public int IndeksPetunjuk => indeksPetunjuk;
         public string IdMisi => idMisi;
+        public string JudulInfo => judulInfo;
+        public string TeksInfoEn => teksInfoEn;
+        public string TeksInfoId => string.IsNullOrEmpty(teksInfoId) ? teksInfoEn : teksInfoId;
         public bool TandaTerlihat => tandaTekanE.activeSelf;
 
         private void Awake()
@@ -47,6 +54,16 @@ namespace TenseQuest.View
         {
             jenis = jenisBaru;
             tandaTekanE = tanda;
+        }
+
+        public void SiapkanInfo(GameObject tanda, string judul, string infoEn, string infoId)
+        {
+            jenis = JenisInteraksi.Info;
+            idMisi = string.Empty;
+            tandaTekanE = tanda;
+            judulInfo = judul;
+            teksInfoEn = infoEn;
+            teksInfoId = infoId;
         }
 
         public void TampilkanTanda(bool tampil)

@@ -25,7 +25,7 @@ Agar cocok untuk pengunjung pameran (waktu coba singkat) **sekaligus** memenuhi 
 
 ## 3. Kamera, Eksplorasi, dan Alur Satu Misi
 
-1. **Kamera 2D Top-Down:** Perspektif atas-bawah (*orthographic top-down*), gerak **WASD / Tombol Panah** ke segala arah (X dan Y) memakai `Rigidbody2D` dan `Collider2D`. Satu dunia terdiri dari 1 scene ringkas (`40 × 30` tile) berisi **4 Zona Mikro Anomali** + **1 Altar Kristal** di tengah.
+1. **Kamera 2D Top-Down & Peta Eksplorasi Multi-Distrik:** Perspektif atas-bawah 3/4 (*elevated 3/4 orthographic top-down*), gerak **WASD / Tombol Panah** (+ `Shift` untuk berlari) memakai `Rigidbody2D` dan `Collider2D` dengan kamera dinamis **Cinemachine** (`CinemachineCamera` + `CinemachinePositionComposer` + `CinemachineConfiner2D`) dan minimap bundar penunjuk distrik. Satu dunia terdiri dari 1 scene Tilemap utuh tanpa loading antar-area (*Present World* diperluas ke **`112 × 84` tile** berisi 6 distrik eksplorasi, jembatan kanal, rambu arah, **4 Zona Anomali**, dan **1 Altar Kristal** di tengah).
 2. **Urutan Misi Anomali:**
    - **Investigasi 2 Petunjuk (`E`):** Pemain memeriksa 2 objek bukti di sekitar NPC (mis. papan jadwal atau jejak kejadian) agar konteks waktu terlihat jelas sebelum menjawab.
    - **Dialog NPC (`[EN / ID]`):** Dialog cerita berbahasa Inggris sederhana (A2–B1) dengan tombol **terjemahan bahasa Indonesia (`[ID]`)** satu klik agar kosakata cerita tidak menghambat pemahaman grammar.

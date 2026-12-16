@@ -20,10 +20,13 @@ namespace TenseQuest.View
         // Scene prototype Misi (1 misi) menurunkannya ke 25 lewat inspector.
         [SerializeField] private int ambangAltar = 100;
         [SerializeField] private Vector2 posisiAltar = new Vector2(-5.5f, 3f);
+        [SerializeField] private Vector2 ukuranDunia = new Vector2(112f, 84f);
 
         private readonly Dictionary<string, MissionPresenter> presenter = new Dictionary<string, MissionPresenter>();
         private readonly Dictionary<string, ZonaAnomaliView> zona = new Dictionary<string, ZonaAnomaliView>();
         private MissionPresenter aktif;
+        private bool infoDuniaTerbuka;
+        private WorldMinimapHudView minimap;
 
         private void Start()
         {
@@ -85,6 +88,14 @@ namespace TenseQuest.View
                     return;
                 }
 
+                if (objek.Jenis == JenisInteraksi.Info)
+                {
+                    infoDuniaTerbuka = true;
+                    string isi = SesiGame.Pengaturan.DialogBahasaIndonesia ? objek.TeksInfoId : objek.TeksInfoEn;
+                    tampilan.TampilkanInfoDunia(objek.JudulInfo, isi);
+                    return;
+                }
+
                 if (!AktifkanZona(objek.IdMisi))
                 {
                     return;
@@ -102,6 +113,7 @@ namespace TenseQuest.View
 
             PulihkanDariSave(progres, konten, idDunia);
             SiapkanCodex(konten, altar);
+            SiapkanMinimap(idDunia);
             // Mulai() hanya menyegarkan HUD Stability dari progres dunia yang dipakai bersama,
             // jadi cukup memanggil satu presenter mana pun.
             foreach (MissionPresenter p in presenter.Values)
@@ -124,6 +136,7 @@ namespace TenseQuest.View
             {
                 SesiGame.MisiSelesai.Add(misi.IdMisi);
                 SesiGame.Simpan(progres);
+                minimap?.PerbaruiStatusObjektif();
             };
             presenter[misi.IdMisi] = p;
         }
@@ -137,7 +150,18 @@ namespace TenseQuest.View
             tampilan.KirimDitekan += () => aktif?.KirimJawaban();
             tampilan.BantuanDitekan += () => aktif?.BukaBantuan();
             tampilan.TutupBantuanDitekan += () => aktif?.TutupBantuan();
-            tampilan.TombolTutupDitekan += () => aktif?.Tutup();
+            tampilan.TombolTutupDitekan += () =>
+            {
+                if (infoDuniaTerbuka)
+                {
+                    infoDuniaTerbuka = false;
+                    tampilan.TutupPanel();
+                    tampilan.KunciGerak(false);
+                    return;
+                }
+
+                aktif?.Tutup();
+            };
             tampilan.TombolBahasaDitekan += () => aktif?.GantiBahasa();
             tampilan.TombolLanjutDitekan += () => aktif?.LanjutDariDialog();
             tampilan.TombolMulaiDitekan += () => aktif?.MulaiStabilisasi();
@@ -196,7 +220,7 @@ namespace TenseQuest.View
                 new CodexModel(),
                 konten.Misi,
                 konten.Soal,
-                () => KeluarDuniaView.JedaAktif || altar.PanelTerbuka || (aktif != null && aktif.PanelTerbuka));
+                () => KeluarDuniaView.JedaAktif || infoDuniaTerbuka || altar.PanelTerbuka || (aktif != null && aktif.PanelTerbuka));
             view.AlihkanDitekan += codex.Alihkan;
             view.BerikutDitekan += codex.Berikut;
             view.SebelumDitekan += codex.Sebelum;
@@ -207,6 +231,24 @@ namespace TenseQuest.View
             }
 
             codex.Segarkan(SesiGame.MisiSelesai);
+        }
+
+        private void SiapkanMinimap(string idDunia)
+        {
+            if (zona.Count < 2 || interaksi == null || tampilan == null || tampilan.PanelDialog == null)
+            {
+                return;
+            }
+
+            Transform canvas = tampilan.PanelDialog.GetComponentInParent<Canvas>(true).transform;
+            minimap = WorldMinimapHudView.Buat(
+                canvas,
+                interaksi.transform,
+                ukuranDunia,
+                Vector2.zero,
+                posisiAltar,
+                zona.Values,
+                idDunia);
         }
 
         // Altar dan panel duel dibuat lewat kode (belum ada di scene). Duel boss dunia ini terbuka di Altar.

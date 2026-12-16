@@ -101,8 +101,8 @@ flowchart TD
     F --> G["7. At 100% World Stability: Crystal Altar Opens for Wizard Boss Trial"]
 ```
 
-### Compact, Zero-Filler Map Layout
-Each playable world is built inside **one compact `40 × 30` tile Unity scene** divided into **4 distinct micro-zones** surrounding a central **Crystal Altar**. This eliminates empty walking corridors and extra scene-loading screens.
+### Multi-District Single-Scene Map Layout & Cinemachine Follow
+Each playable world is built inside **one seamless Unity Tilemap scene** (expanded to **`112 × 84` tiles** in *Present World — Clockwork Town* with 6 interconnected districts, canal bridges, cottages, marketplace, academy, gardens, directional signposts, `Shift` sprint, circular minimap HUD, and **Cinemachine** dynamic camera following) surrounding a central **Crystal Altar**. This gives players rich elevated 3/4 top-down exploration from the character's perspective without extra scene-loading screens.
 
 #### World 1: Present World — *Clockwork Town*
 | Mission | Tense | Micro-Zone | Visible Time Anomaly & Clues |
