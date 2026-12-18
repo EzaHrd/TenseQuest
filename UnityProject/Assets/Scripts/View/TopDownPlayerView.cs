@@ -3,14 +3,14 @@ using UnityEngine.InputSystem;
 
 namespace TenseQuest.View
 {
-    // Menggerakkan karakter secara 2D Top-Down (WASD / tombol panah) dengan Rigidbody2D & Collider2D.
-    [RequireComponent(typeof(Rigidbody2D))]
-    [RequireComponent(typeof(Collider2D))]
+    // Menggerakkan karakter secara Top-Down / 2.5D Diorama (WASD / tombol panah + Shift lari).
+    // Mode 2D memakai Rigidbody2D & Collider2D (X, Y); mode 3D memakai CharacterController (X, Y, Z) lengkap dengan tangga & jembatan.
     public class TopDownPlayerView : MonoBehaviour
     {
         [SerializeField] private float kecepatanGerak = 5.4f;
         [SerializeField] private float pengaliLari = 1.55f;
         [SerializeField] private bool batasiKeLayarKamera = true;
+        [SerializeField] private bool modeDunia3D;
 
         // Animasi 4 arah (mode piksel cadangan): tiap arah punya 3 bingkai. Kosong = pakai mode HD atau statis.
         [SerializeField] private Sprite[] spriteBawah;
@@ -31,6 +31,8 @@ namespace TenseQuest.View
         private Sprite[] arahSaatIni;
         private float waktuAnimasi;
         private Rigidbody2D rb;
+        private CharacterController pengontrol3D;
+        private float kecepatanVertikal3D;
         private SpriteRenderer spriteRenderer;
         private InputAction aksiGerak;
         private Vector2 inputArah;
@@ -45,13 +47,28 @@ namespace TenseQuest.View
 
         private void Awake()
         {
-            rb = GetComponent<Rigidbody2D>();
-            rb.gravityScale = 0f;
-            rb.constraints = RigidbodyConstraints2D.FreezeRotation;
+            if (modeDunia3D)
+            {
+                pengontrol3D = GetComponent<CharacterController>();
+            }
+            else
+            {
+                rb = GetComponent<Rigidbody2D>();
+                if (rb != null)
+                {
+                    rb.gravityScale = 0f;
+                    rb.constraints = RigidbodyConstraints2D.FreezeRotation;
+                }
+            }
 
             if (visualKarakter == null)
             {
                 Transform anakVisual = transform.Find("Visual");
+                if (anakVisual == null)
+                {
+                    anakVisual = transform.Find("BillboardPivot/Visual");
+                }
+
                 if (anakVisual != null)
                 {
                     visualKarakter = anakVisual;
@@ -106,6 +123,16 @@ namespace TenseQuest.View
 
             inputArah = Vector2.ClampMagnitude(aksiGerak.ReadValue<Vector2>(), 1f);
             PerbaruiAnimasi();
+
+            if (modeDunia3D && pengontrol3D != null && pengontrol3D.enabled)
+            {
+                float laju = SedangLari() ? kecepatanGerak * pengaliLari : kecepatanGerak;
+                kecepatanVertikal3D = pengontrol3D.isGrounded
+                    ? -1.8f
+                    : Mathf.Max(-20f, kecepatanVertikal3D - 28f * Time.deltaTime);
+                Vector3 gerak3D = new Vector3(inputArah.x * laju, kecepatanVertikal3D, inputArah.y * laju);
+                pengontrol3D.Move(gerak3D * Time.deltaTime);
+            }
         }
 
         private void PerbaruiAnimasi()
@@ -230,6 +257,11 @@ namespace TenseQuest.View
 
         private void FixedUpdate()
         {
+            if (modeDunia3D || rb == null)
+            {
+                return;
+            }
+
             if (gerakTerkunci)
             {
                 rb.linearVelocity = Vector2.zero;

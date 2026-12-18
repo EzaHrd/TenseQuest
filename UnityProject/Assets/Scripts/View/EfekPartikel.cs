@@ -65,17 +65,26 @@ namespace TenseQuest.View
             var go = new GameObject("EfekMekar");
             var e = go.AddComponent<EfekPartikel>();
             e.sampai = Time.unscaledTime + 3f;
+            bool dunia3D = Camera.main != null && !Camera.main.orthographic;
+            Vector3 pusatEfek = dunia3D ? pusat + Vector3.up * 0.5f : pusat;
 
             // Cincin cahaya yang melebar dari pusat zona.
-            e.TambahDunia(pusat, Vector3.zero, 1.6f, new Color(1f, 0.97f, 0.7f, 0.45f), ukuranZona.x * 0.9f, SpriteLingkaran(), 0f, true);
+            e.TambahDunia(pusatEfek, Vector3.zero, 1.6f, new Color(1f, 0.97f, 0.7f, 0.45f), ukuranZona.x * 0.9f, SpriteLingkaran(), 0f, true);
 
             var acak = new System.Random(pusat.GetHashCode());
             for (int i = 0; i < 46; i++)
             {
-                Vector3 posisi = pusat + new Vector3((float)(acak.NextDouble() - 0.5) * ukuranZona.x, (float)(acak.NextDouble() - 0.5) * ukuranZona.y, 0f);
+                float ox = (float)(acak.NextDouble() - 0.5) * ukuranZona.x;
+                float oy = (float)(acak.NextDouble() - 0.5) * ukuranZona.y;
+                Vector3 posisi = dunia3D
+                    ? pusat + new Vector3(ox, 0.35f + (float)acak.NextDouble() * 1.1f, oy)
+                    : pusat + new Vector3(ox, oy, 0f);
+                Vector3 laju = dunia3D
+                    ? new Vector3(((float)acak.NextDouble() - 0.5f) * 0.8f, 0.9f + (float)acak.NextDouble() * 1.8f, ((float)acak.NextDouble() - 0.5f) * 0.8f)
+                    : new Vector3(((float)acak.NextDouble() - 0.5f) * 0.6f, 0.6f + (float)acak.NextDouble() * 1.4f, 0f);
                 Color warna = PaletMekar[acak.Next(PaletMekar.Length)];
                 float hidup = 1.2f + (float)acak.NextDouble() * 1.2f;
-                e.TambahDunia(posisi, new Vector3(((float)acak.NextDouble() - 0.5f) * 0.6f, 0.6f + (float)acak.NextDouble() * 1.4f, 0f), hidup, warna, 0.18f + (float)acak.NextDouble() * 0.22f, SpriteLingkaran(), 0f, false);
+                e.TambahDunia(posisi, laju, hidup, warna, 0.18f + (float)acak.NextDouble() * 0.22f, SpriteLingkaran(), 0f, false);
             }
         }
 
@@ -84,6 +93,10 @@ namespace TenseQuest.View
             var go = new GameObject("Butir");
             go.transform.SetParent(transform, false);
             go.transform.position = posisi;
+            if (Camera.main != null && !Camera.main.orthographic)
+            {
+                go.transform.rotation = membesar ? Quaternion.Euler(90f, 0f, 0f) : Camera.main.transform.rotation;
+            }
             var sr = go.AddComponent<SpriteRenderer>();
             sr.sprite = sprite;
             sr.color = warna;

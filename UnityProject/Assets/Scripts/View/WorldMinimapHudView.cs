@@ -33,6 +33,7 @@ namespace TenseQuest.View
         private Texture2D teksturBulat;
         private Sprite spriteBulat;
         private string idDunia = "PRESENT";
+        private bool mode3D;
 
         public static WorldMinimapHudView Buat(
             Transform canvas,
@@ -65,6 +66,12 @@ namespace TenseQuest.View
             pusatDunia = pusatPeta;
             posisiAltar = letakAltar;
             idDunia = string.IsNullOrEmpty(kodeDunia) ? "PRESENT" : kodeDunia;
+            mode3D = Camera.main != null && !Camera.main.orthographic;
+            GameObject altarGo = GameObject.Find("Altar_Kristal");
+            if (mode3D && altarGo != null)
+            {
+                posisiAltar = ProyeksiDatar(altarGo.transform.position);
+            }
 
             if (zonaDunia != null)
             {
@@ -83,6 +90,9 @@ namespace TenseQuest.View
             PerbaruiStatusObjektif();
         }
 
+        private Vector2 ProyeksiDatar(Vector3 pos) =>
+            mode3D ? new Vector2(pos.x, pos.z) : new Vector2(pos.x, pos.y);
+
         private void LateUpdate()
         {
             if (pemain == null)
@@ -90,7 +100,7 @@ namespace TenseQuest.View
                 return;
             }
 
-            Vector2 pos = pemain.position;
+            Vector2 pos = ProyeksiDatar(pemain.position);
             if (titikPemain != null)
             {
                 titikPemain.anchoredPosition = DuniaKeMinimap(pos);
@@ -253,7 +263,7 @@ namespace TenseQuest.View
                 ZonaAnomaliView z = daftarZona[i];
                 var pin = BuatLingkaran($"PinZona_{z.IdMisi}", gambarPeta.transform, new Vector2(11f, 11f), new Color(0.82f, 0.36f, 1f, 0.95f));
                 Pusatkan(pin.rectTransform);
-                pin.rectTransform.anchoredPosition = DuniaKeMinimap(z.transform.position);
+                pin.rectTransform.anchoredPosition = DuniaKeMinimap(ProyeksiDatar(z.transform.position));
                 pinZona.Add(pin);
             }
 
@@ -393,7 +403,33 @@ namespace TenseQuest.View
                     var sel = new Vector3Int(Mathf.FloorToInt(wx), Mathf.FloorToInt(wy), 0);
 
                     Color32 warna = rumput;
-                    if (tmLantai != null)
+                    if (mode3D && tmLantai == null)
+                    {
+                        if (Physics.Raycast(new Vector3(wx, 22f, wy), Vector3.down, out RaycastHit hit, 34f))
+                        {
+                            string nh = hit.collider.gameObject.name.ToLowerInvariant();
+                            if (nh.Contains("water") || nh.Contains("canal") || nh.Contains("waterfall"))
+                            {
+                                warna = air;
+                            }
+                            else if (nh.Contains("roof") || nh.Contains("cottage") || nh.Contains("academy") ||
+                                     nh.Contains("workshop") || nh.Contains("bakery") || nh.Contains("windmill") ||
+                                     nh.Contains("greenhouse") || nh.Contains("stall"))
+                            {
+                                warna = new Color32(94, 116, 154, 255);
+                            }
+                            else if (nh.Contains("cobble") || nh.Contains("road") || nh.Contains("plaza") ||
+                                     nh.Contains("bridge") || nh.Contains("stair") || nh.Contains("terrace"))
+                            {
+                                warna = jalan;
+                            }
+                            else if (nh.Contains("wall") || nh.Contains("cliff") || nh.Contains("border"))
+                            {
+                                warna = dinding;
+                            }
+                        }
+                    }
+                    else if (tmLantai != null)
                     {
                         TileBase ubin = tmLantai.GetTile(sel);
                         if (ubin != null)
