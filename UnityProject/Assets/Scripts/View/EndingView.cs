@@ -78,7 +78,7 @@ namespace TenseQuest.View
 
             Suara.Sfx(JenisSfx.ChronosMenyatu);
             foreach (RectTransform k in kristal) Destroy(k.gameObject);
-            RectTransform cincin = UiKode.Sprite(kanvas, "Cincin", "Efek/Cincin", new Vector2(0, 150), 2).rectTransform;
+            Image cincinGambar = UiKode.Sprite(kanvas, "Cincin", "Efek/Cincin", new Vector2(0, 150));
             UiKode.Sprite(kanvas, "Core", "Objek/MukaJam", new Vector2(0, 150));
             UiKode.TeksJudul(kanvas, expo ? "PRESENT WORLD PULIH!" : "CHRONOS CORE PULIH!", new Vector2(0, 405), new Vector2(1700, 120));
             Image kilat = UiKode.Gambar(kanvas, "Kilat", Color.white);
@@ -98,9 +98,9 @@ namespace TenseQuest.View
             }
 
             Destroy(kilat.gameObject);
-            while (cincin != null)
+            while (cincinGambar != null)
             {
-                cincin.sizeDelta = Vector2.one * 96 * 3 * (1 + Mathf.FloorToInt(Time.unscaledTime * 2) % 2);
+                cincinGambar.color = new Color(1f, 0.9f, 0.55f, Mathf.FloorToInt(Time.unscaledTime * 2) % 2 == 0 ? 0.9f : 0.35f);
                 yield return null;
             }
         }
@@ -117,13 +117,15 @@ namespace TenseQuest.View
                 for (int i = 0; i < 8; i++) Baris(panel.transform, rapor.Baris[kolom * 8 + i], x, 246 - i * 72, kolom * 8 + i);
             }
 
+            UiKode.Panel(kanvas, "LatarTotal", new Vector2(0, -354), new Vector2(1500, 60), "PanelTipis");
             UiKode.Teks(kanvas, "Total",
                 $"Latihan {rapor.TotalLatihan}   Benar sekali coba {rapor.PersenBenarPertama}%   Tense mahir {rapor.Dikuasai}/16   XP {SesiGame.Kampanye.Xp}   Rank {SesiGame.Kampanye.Rank}",
                 UiKode.Kecil, new Vector2(0, -354), new Vector2(1800, 48), FontStyles.Normal, UiKode.Emas);
             Button ekspor = UiKode.BuatTombol(kanvas, "Ekspor CSV", new Vector2(-270, -438), new Vector2(480, 84), () => Ekspor(rapor));
             UiKode.BuatTombol(kanvas, "Kembali ke Menu", new Vector2(270, -438), new Vector2(480, 84), () => SesiGame.Alur.KeMenuDariEnding());
             UiKode.Pilih(ekspor);
-            catatan = UiKode.Teks(kanvas, "Catatan", "Skor membandingkan latihan awal dan akhir di dalam game.", UiKode.Kecil, new Vector2(0, -507), new Vector2(1800, 48), FontStyles.Normal, UiKode.Redup);
+            UiKode.Panel(kanvas, "LatarCatatan", new Vector2(0, -510), new Vector2(1500, 54), "PanelTipis");
+            catatan = UiKode.Teks(kanvas, "Catatan", "Skor membandingkan latihan awal dan akhir di dalam game.", UiKode.Kecil, new Vector2(0, -510), new Vector2(1800, 48), FontStyles.Normal, UiKode.Redup);
         }
 
         private static void Kepala(Transform induk, float x)

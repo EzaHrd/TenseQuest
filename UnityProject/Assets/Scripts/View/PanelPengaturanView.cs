@@ -69,7 +69,7 @@ namespace TenseQuest.View
         // Satu baris: nama di kiri, tombol nilai di kanan (tombol bergulir ke pilihan berikutnya).
         private Button Baris(RectTransform rt, string nama, ref float y, System.Action klik)
         {
-            UiKode.Teks(rt, "Nama" + nama, nama, 30, new Vector2(-330, y), new Vector2(480, 50), FontStyles.Normal, Color.white, TextAlignmentOptions.Left);
+            UiKode.Teks(rt, "Nama" + nama, nama, 30, new Vector2(-300, y), new Vector2(480, 50), FontStyles.Normal, Color.white, TextAlignmentOptions.Left);
             Button b = UiKode.BuatTombol(rt, string.Empty, new Vector2(300, y), new Vector2(420, 66), klik, UiKode.Tombol, 28);
             y -= 70f;
             return b;

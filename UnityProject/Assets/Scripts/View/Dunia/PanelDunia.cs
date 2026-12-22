@@ -433,6 +433,15 @@ namespace TenseQuest.View
             umpan.text = "Tepat! " + penjelasan;
         }
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        // Dipakai penguji otomatis.
+        public bool JawabOtomatis()
+        {
+            Jawab(p.Aktif.JawabanBenar);
+            return menunggu;
+        }
+#endif
+
         // Kalimat susun kata dicocokkan sebagai kalimat utuh.
         private void Maju()
         {

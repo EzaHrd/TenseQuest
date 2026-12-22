@@ -1,4 +1,4 @@
-#if UNITY_EDITOR
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -9,7 +9,7 @@ using UnityEngine.InputSystem.LowLevel;
 
 namespace TenseQuest.View
 {
-    // Hanya di Editor: memainkan satu dunia sampai kristalnya didapat, lewat tombol dan titik interaksi yang sama dengan pemain.
+    // Hanya di Editor dan Development Build: memainkan satu dunia sampai kristalnya didapat, lewat tombol dan titik interaksi yang sama dengan pemain.
     // Sengaja merapal satu varian tense lain dan salah dua kali di awal duel, supaya jalur salah ikut teruji.
     public partial class DuniaView
     {
@@ -30,6 +30,106 @@ namespace TenseQuest.View
         private static void CatatGalat(string pesan, string jejak, LogType jenis)
         {
             if (jenis != LogType.Log && jenis != LogType.Warning) CatatanOtomatis += "\nGALAT " + pesan;
+        }
+
+        // Isi sampingan: jeda, kostum, pengaturan, Codex, peta, teleport, pecahan waktu, dan semua papan tantangan.
+        public void MainSampingan(string folder)
+        {
+            folderGambar = folder;
+            nomorGambar = 80;
+            Directory.CreateDirectory(folder);
+            CatatanOtomatis = "mulai sampingan";
+            Application.logMessageReceived += CatatGalat;
+            StartCoroutine(Sampingan());
+        }
+
+        private static bool KlikTombol(string label)
+        {
+            foreach (UnityEngine.UI.Button b in FindObjectsByType<UnityEngine.UI.Button>(FindObjectsInactive.Exclude))
+            {
+                TMPro.TMP_Text t = b.GetComponentInChildren<TMPro.TMP_Text>();
+                if (t == null || t.text != label) continue;
+                b.onClick.Invoke();
+                return true;
+            }
+
+            CatatanOtomatis += "\nGAGAL tombol " + label;
+            return false;
+        }
+
+        private IEnumerator Sampingan()
+        {
+            yield return new WaitForSecondsRealtime(1.5f);
+            yield return TutupDialog();
+            foreach (MisiData m in SesiGame.Konten.Misi) SesiGame.MisiSelesai.Add(m.IdMisi);
+            codex.Segarkan(SesiGame.MisiSelesai);
+            yield return Tombol(Key.Escape);
+            yield return Foto("jeda");
+            KlikTombol("Kostum dan Jejak");
+            yield return Foto("kostum_awal");
+            foreach (string id in InfoTense.UrutanDunia) SesiGame.Kampanye.DapatKristal(id);
+            KlikTombol("Kembali");
+            KlikTombol("Kostum dan Jejak");
+            foreach (ItemKosmetik i in Kosmetik.Semua)
+            {
+                if (!Kosmetik.Terbuka(i, SesiGame.Kampanye)) continue;
+                KlikTombol(i.Nama);
+                if ((i.Jejak ? SesiGame.Kampanye.Jejak : SesiGame.Kampanye.Kostum) != i.Id) CatatanOtomatis += "\nGAGAL memakai " + i.Id;
+            }
+
+            yield return Foto("kostum");
+            yield return Tombol(Key.Escape);
+            KlikTombol("Pengaturan");
+            yield return Foto("pengaturan");
+            yield return Tombol(Key.Escape);
+            yield return Tombol(Key.Escape);
+            yield return Foto("kostum_dunia");
+            yield return Tombol(Key.Tab);
+            yield return Foto("codex");
+            yield return Tombol(Key.Escape);
+            if (PanelDunia.AdaTerbuka) CatatanOtomatis += "\nGAGAL panel masih terbuka setelah Codex";
+
+            int awal = HitungPecahan();
+            foreach (Titik p in peta.Pecahan)
+            {
+                pemain.Pindah(AlatDunia.V(p));
+                yield return new WaitForSecondsRealtime(0.3f);
+                yield return TutupDialog();
+            }
+
+            yield return Foto("pecahan");
+            CatatanOtomatis += $"\npecahan {awal} -> {HitungPecahan()} dari {peta.Pecahan.Count}";
+            foreach (TitikTeleport t in peta.Teleport)
+            {
+                pemain.Pindah(Lega(AlatDunia.V(t.Posisi) + new Vector2(0f, -1.4f)));
+                yield return new WaitForSecondsRealtime(0.3f);
+            }
+
+            yield return Tombol(Key.M);
+            yield return Foto("peta");
+            yield return Tombol(Key.Escape);
+            for (int i = 0; i < misi.Count; i++)
+            {
+                pemain.Pindah(AlatDunia.V(peta.Tantangan[i]) + new Vector2(0f, -1f));
+                yield return new WaitForSecondsRealtime(0.4f);
+                if (i == 0) yield return Foto("papan_tantangan");
+                yield return Tombol(Key.E);
+                if (!tantangan.Terbuka) { CatatanOtomatis += "\nGAGAL membuka tantangan " + i; continue; }
+                List<SoalData> soal = SesiGame.Konten.SoalUntukMisi(misi[i].Data.IdMisi);
+                for (int n = 0; n < soal.Count; n++)
+                {
+                    if (i == 0) yield return Foto("tantangan" + n);
+                    if (!tantangan.JawabOtomatis()) CatatanOtomatis += $"\nGAGAL menjawab {soal[n].IdSoal}";
+                    if (i == 0 && n == 0) yield return Foto("tantangan_benar");
+                    yield return Tombol(Key.Enter);
+                }
+
+                yield return null;
+                if (tantangan.Terbuka || !SesiGame.Kampanye.Tantangan.Contains(misi[i].Data.IdMisi)) CatatanOtomatis += "\nGAGAL menutup tantangan " + i;
+            }
+
+            CatatanOtomatis += $"\ntantangan {SesiGame.Kampanye.Tantangan.Count}, xp {SesiGame.Kampanye.Xp}\nTAMAT sampingan";
+            Application.logMessageReceived -= CatatGalat;
         }
 
         private IEnumerator Foto(string nama)

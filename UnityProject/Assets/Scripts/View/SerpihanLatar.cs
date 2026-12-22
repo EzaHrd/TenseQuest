@@ -26,6 +26,8 @@ namespace TenseQuest.View
                 if (i % 5 != 0) g.color = new Color(warna.r, warna.g, warna.b, 0.35f + (float)acak.NextDouble() * 0.5f);
                 s.serpihan[i] = g.rectTransform;
                 s.posisi[i] = new Vector2((float)(acak.NextDouble() - 0.5) * 2100f, (float)(acak.NextDouble() - 0.5) * 1200f);
+                // Pecahan besar hanya melayang di tepi, supaya tidak menutupi judul dan panel di tengah.
+                if (i % 5 == 0) s.posisi[i].x = (i % 2 == 0 ? -1f : 1f) * (760f + (float)acak.NextDouble() * 160f);
                 s.laju[i] = 15f + (float)acak.NextDouble() * 50f;
             }
 

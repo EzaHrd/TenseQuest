@@ -120,9 +120,18 @@ namespace TenseQuest.View
             Alur.Model.IntroSudah = mode == ModePermainan.Kampanye && Kampanye.IntroSudah;
         }
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        // Penguji otomatis memakai folder lain agar save pemain tidak tersentuh.
+        public static string FolderSaveUji { get; set; }
+#endif
+
         private static void BuatPenyimpanan()
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            Berkas = new BerkasSaveView(FolderSaveUji);
+#else
             Berkas = new BerkasSaveView();
+#endif
             Penyimpanan = new PenyimpananProgres(Berkas, new KodekJsonUnity());
             if (SimpanAktif && Penyimpanan.Muat(Kampanye, out SaveData data) == HasilMuatSave.Berhasil)
             {
