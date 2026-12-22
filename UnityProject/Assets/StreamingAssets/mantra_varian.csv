@@ -1,0 +1,72 @@
+id_mantra,jawaban_token,tense,efek,akibat_id
+PRESENT_M1_S1,The bell|is ringing|now|.,present_continuous,SEDANG,"Lonceng berbunyi sekali, lalu diam. Itu kejadian saat ini, bukan jadwal tetap."
+PRESENT_M1_S2,The gears|stop|at night|.,simple_present,HENTI,"Kalimatnya benar, tetapi artinya roda gigi memang berhenti tiap malam. Kita butuh bentuk negatif."
+PRESENT_M2_S1,Look!|The water|falls|.,simple_present,RUTIN,"Air bergerak sebentar lalu membeku lagi. Itu fakta umum tentang air, bukan kejadian saat ini."
+PRESENT_M2_S1,Look!|The water|fell|.,simple_past,LAMPAU,Hanya bayangan air kemarin yang terlihat. Fell berarti sudah lewat.
+PRESENT_M2_S2,The pigeons|are|sleeping|.,present_continuous,HENTI,Merpati justru tidur lelap. Tambahkan not supaya artinya menjadi tidak sedang tidur.
+PRESENT_M3_S1,Rina|is|baking|the bread|.,present_continuous,SEDANG,"Roti baru dipanggang dan belum jadi. Itu proses, bukan hasil."
+PRESENT_M3_S1,Rina|baked|the bread|.,simple_past,LAMPAU,"Kita tahu itu terjadi dulu, tetapi tidak ada roti di sini sekarang."
+PRESENT_M3_S2,The oven|has|burned|the bread|.,present_perfect,HENTI,"Rotinya hangus! Kalimat ini benar, tetapi kita butuh bentuk negatif."
+PRESENT_M4_S1,The train|is|waiting|.,present_continuous,SEDANG,"Kereta memang menunggu, tetapi tidak ada yang tahu sudah berapa lama."
+PRESENT_M4_S1,The train|has|waited|since 8 AM|.,present_perfect,SELESAI,"Kalimat ini benar juga. Tetapi untuk menekankan kegiatan yang terus berjalan, pakai been + V-ing."
+PRESENT_M4_S2,The wheels|have|not|turned|for hours|.,present_perfect,SELESAI,Benar secara tata bahasa. Misi ini melatih bentuk Continuous: been + V-ing.
+PRESENT_M4_S3,How long|has|the fire|burned|?,present_perfect,SELESAI,"Bisa dimengerti, tetapi api itu masih menyala. Pakai been + V-ing."
+PAST_M5_S1,The stall|is falling|now|.,present_continuous,SEDANG,"Lapaknya runtuh lagi, sekarang juga! Kita butuh kejadian yang sudah selesai."
+PAST_M5_S2,The guards|do not|see|the thief|.,simple_present,RUTIN,Itu berarti para penjaga tidak pernah melihatnya secara umum. Kita membahas kejadian kemarin.
+PAST_M5_S2,The guards|saw|the thief|.,simple_past,HENTI,Artinya para penjaga melihatnya. Kesaksian mereka justru sebaliknya.
+PAST_M6_S1,The lantern|swung|when|the meteor|passed|.,simple_past,LAMPAU,"Lentera baru berayun setelah meteor lewat. Dua kejadian berurutan, bukan bersamaan."
+PAST_M6_S2,The guests|were|sleeping|at 8 PM|.,past_continuous,HENTI,Semua tamu tertidur! Tambahkan not.
+PAST_M7_S1,The students|left|after|the shelf|fell|.,simple_past,LAMPAU,"Rak roboh dulu, baru murid pergi. Berarti mereka ada di dalam saat kejadian!"
+PAST_M7_S1,The students|left|before|the shelf|fell|.,simple_past,LAMPAU,Kata before sudah memberi urutan. Pakai had + V3 supaya kejadian pertama makin jelas.
+PAST_M7_S2,The guard|has|not|locked|the door|.,present_perfect,SELESAI,Itu berarti pintunya masih belum terkunci sekarang. Kita membahas keadaan sebelum kejadian lampau.
+PAST_M8_S1,The lamp|burned|for hours|.,simple_past,LAMPAU,"Lampu memang menyala lama, tetapi hubungannya dengan badai hilang."
+PAST_M8_S1,The lamp|had|burned|for hours|before the storm|.,past_perfect,SELESAI,"Urutannya benar. Untuk menekankan nyala yang terus berlangsung, pakai been + V-ing."
+PAST_M8_S2,The keeper|had|not|slept|that night|.,past_perfect,SELESAI,Benar juga. Misi ini melatih bentuk Continuous: been + V-ing.
+PAST_M8_S3,How long|had|it|rained|before sunset|?,past_perfect,SELESAI,"Bisa dimengerti. Untuk menekankan hujan yang terus turun, pakai been + V-ing."
+FUTURE_M9_S1,The bridge|opened|yesterday|.,simple_past,LAMPAU,Muncul bayangan jembatan lama yang sudah runtuh. Kita butuh masa depan.
+FUTURE_M9_S1,The bridge|opens|tomorrow|.,simple_present,RUTIN,Kalimat ini benar untuk jadwal resmi. Misi ini melatih janji dengan will.
+FUTURE_M9_S2,It|will|disappear|at night|.,simple_future,HENTI,Jembatan berkedip dan menghilang! Tambahkan not.
+FUTURE_M9_S3,Do|the robots|help|us|?,simple_present,RUTIN,"Itu menanyakan kebiasaan mereka. Untuk bantuan yang akan datang, pakai Will."
+FUTURE_M10_S1,The tram|is|passing|.,present_continuous,SEDANG,Trem melintas sekarang dan stasiun kosong pukul sembilan nanti.
+FUTURE_M10_S1,The tram|passed|at nine|.,simple_past,LAMPAU,Itu trem kemarin. Penumpang bertanya tentang nanti.
+FUTURE_M10_S2,We|will|not|wait|long|.,simple_future,RENCANA,Benar sebagai janji. Misi ini melatih kegiatan yang akan sedang berlangsung: be + V-ing.
+FUTURE_M10_S3,Will|you|ride|the tram|tonight|?,simple_future,RENCANA,Benar sebagai pertanyaan rencana. Tambahkan be + V-ing untuk kegiatan yang sedang berlangsung nanti.
+FUTURE_M10_S3,Are|you|riding|the tram|tonight|?,present_continuous,SEDANG,Benar untuk rencana pribadi yang sudah pasti. Misi ini melatih will be + V-ing.
+FUTURE_M11_S1,The battery|will|be|charging|.,future_continuous,SEDANG,Baterai masih terus mengisi saat fajar. Belum penuh!
+FUTURE_M11_S1,The battery|has|charged|.,present_perfect,SELESAI,"Itu berarti sudah penuh sekarang, padahal panelnya masih kosong."
+FUTURE_M11_S2,The city|will|not|lose|power|.,simple_future,RENCANA,"Benar sebagai janji. Untuk hasil sebelum batas waktu, pakai have + V3."
+FUTURE_M11_S2,The city|has|not|lost|power|.,present_perfect,SELESAI,Itu tentang sampai sekarang. Kita membahas sampai fajar nanti.
+FUTURE_M12_S1,The tower|has|been|turning|for ten hours|.,present_perfect_continuous,LAMA,Itu hitungan sampai sekarang. Sekarang hitungannya masih nol.
+FUTURE_M12_S1,The tower|will|have|turned|for ten hours|.,future_perfect,SELESAI,"Benar juga. Untuk menekankan putaran yang terus berjalan, pakai been + V-ing."
+FUTURE_M12_S2,It|will|not|be|resting|.,future_continuous,SEDANG,"Itu tentang satu saat saja. Kita menghitung lamanya, jadi pakai have been."
+FUTURE_M12_S2,It|will|not|have|rested|.,future_perfect,SELESAI,Benar juga. Misi ini melatih bentuk Continuous: been + V-ing.
+FUTURE_M12_S3,How long|will|you|have|worked|?,future_perfect,SELESAI,Bisa dimengerti. Pakai been + V-ing karena ia terus bekerja.
+LOST_M13_S1,Alden|returns|.,simple_present,RUTIN,Bayangan Alden datang dan pergi berulang-ulang. Kita butuh janji yang diucapkan dulu.
+LOST_M13_S2,He|will|not|forget|the promise|.,simple_future,RENCANA,Itu janji dari sudut pandang sekarang. Kita melihatnya dari masa lalu: would.
+LOST_M13_S3,Will|the king|believe|him|?,simple_future,RENCANA,Itu bertanya tentang nanti. Rajanya hidup di masa lalu: pakai Would.
+LOST_M13_S3,Did|the king|believe|him|?,simple_past,LAMPAU,Itu menanyakan fakta. Kita menanyakan kemungkinan dari sudut masa lalu.
+LOST_M14_S1,The island|is|floating|.,present_continuous,SEDANG,Pulau melompat sebentar lalu jatuh. Kenyataannya ia tidak sedang melayang.
+LOST_M14_S1,The island|will|be|floating|by now|.,future_continuous,SEDANG,Itu dugaan dari sudut pandang sekarang. Rencananya dibuat dulu: would.
+LOST_M14_S2,It|is|not|falling|.,present_continuous,SEDANG,Kenyataannya batu itu memang jatuh. Kita membahas rencana lama.
+LOST_M14_S2,It|will|not|be|falling|.,future_continuous,SEDANG,Itu tentang nanti. Rencana lama memakai would.
+LOST_M14_S3,Will|the stars|be|shining|too|?,future_continuous,SEDANG,Itu bertanya tentang nanti. Pakai Would untuk rencana lama.
+LOST_M14_S3,Are|the stars|shining|too|?,present_continuous,SEDANG,Itu bertanya tentang sekarang. Langitnya masih gelap.
+LOST_M15_S1,The bridge|will|stand|here|.,simple_future,RENCANA,"Hanya garis rancangan yang muncul. Itu janji untuk nanti, bukan pengandaian masa lalu."
+LOST_M15_S1,The bridge|has|stood|here|.,present_perfect,SELESAI,Itu berarti jembatannya pernah ada. Kenyataannya tidak pernah.
+LOST_M15_S2,We|will|not|lose|our way|.,simple_future,RENCANA,Itu janji tentang nanti. Kita membayangkan masa lalu yang berbeda.
+LOST_M15_S3,Did|the builders|finish|it|?,simple_past,LAMPAU,"Itu menanyakan fakta, dan jawabannya tidak. Kita bertanya tentang pengandaian."
+LOST_M15_S3,Had|the builders|finished|it|?,past_perfect,SELESAI,Itu menanyakan urutan fakta masa lalu. Pakai Would + have + V3.
+LOST_M16_S1,The choir|will|have|been|singing|for hours|.,future_perfect_continuous,RENCANA,Itu hitungan sampai nanti. Kita membayangkan masa lalu yang berbeda: would.
+LOST_M16_S1,The choir|would|have|sung|for hours|.,past_future_perfect,ANDAI,"Benar juga. Untuk menekankan nyanyian yang terus berlangsung, pakai been + V-ing."
+LOST_M16_S1,The choir|will|have|sung|for hours|.,future_perfect,RENCANA,Itu hasil di masa depan. Ganti dengan would dan been + V-ing.
+LOST_M16_S2,They|would|not|have|rested|.,past_future_perfect,ANDAI,Benar juga. Misi ini melatih been + V-ing.
+LOST_M16_S3,Will|you|have|been|listening|?,future_perfect_continuous,RENCANA,Itu bertanya sampai nanti. Pakai Would untuk pengandaian.
+LOST_M16_S3,Had|you|been|listening|?,past_perfect_continuous,LAMA,"Itu menanyakan fakta masa lalu. Kursinya kosong, jadi kita berandai-andai."
+LOST_M16_S3,Would|you|have|listened|?,past_future_perfect,ANDAI,"Benar juga. Untuk kegiatan yang berlangsung lama, pakai been + V-ing."
+PRESENT_M2_S3,Do|the people|dance|?,simple_present,RUTIN,"Mereka mengangguk: ya, kami biasa menari. Tetapi kamu perlu bertanya tentang saat ini."
+PRESENT_M3_S3,Have|you|tasted|it|?,present_perfect,SELESAI,Pertanyaannya sudah benar! Tambahkan yet untuk menanyakan keadaan sampai sekarang.
+PAST_M5_S3,Does|anyone|fix|the stall|?,simple_present,RUTIN,"Itu menanyakan kebiasaan. Kita ingin tahu kejadian tadi malam, jadi pakai Did."
+PAST_M6_S3,What|are|you|doing|?,present_continuous,SEDANG,Isolde bingung: sekarang ia sedang berbicara denganmu. Tanyakan tentang saat itu.
+PAST_M7_S3,Has|the wood|cracked|?,present_perfect,SELESAI,Has menanyakan keadaan sampai sekarang. Kita bertanya tentang sebelum rak itu jatuh.
+FUTURE_M11_S3,Will|the lights|return|by then|?,simple_future,RENCANA,Lampu hanya tergambar sebagai rencana. Kita bertanya apakah sudah selesai pada saat itu.
+FUTURE_M11_S3,Do|the lights|return|?,simple_present,RUTIN,Itu pertanyaan tentang kebiasaan. Kita bertanya tentang saat yang belum tiba.

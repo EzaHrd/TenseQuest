@@ -10,7 +10,7 @@ namespace TenseQuest.Tests
 {
     public class KontenLoaderTests
     {
-        private static readonly string[] NamaFile = { "dunia", "misi", "soal", "wizard_boss", "kalibrasi_tes" };
+        private static readonly string[] NamaFile = { "dunia", "misi", "soal", "wizard_boss", "mantra", "mantra_varian", "warga", "pecahan" };
         private string folder;
 
         // Tiap tes bekerja pada salinan CSV asli di folder sementara.
@@ -57,7 +57,7 @@ namespace TenseQuest.Tests
 
             Assert.IsTrue(hasil.Berhasil, string.Join("\n", hasil.Galat));
             Assert.AreEqual(4, hasil.Konten.Dunia.Count);
-            Assert.AreEqual(13, hasil.Konten.LangkahBoss.Count); // 5 Lyra (Present) + 8 Malakor (Past)
+            Assert.AreEqual(29, hasil.Konten.LangkahBoss.Count); // 5 Lyra + 8 Malakor + 8 Vega + 8 Paradox
             MisiData misi = hasil.Konten.CariMisi("PRESENT_M1");
             Assert.NotNull(misi);
             Assert.AreEqual("Master Hendra", misi.Npc);
@@ -106,11 +106,11 @@ namespace TenseQuest.Tests
         }
 
         [Test]
-        public void FolderTidakAda_LimaPesanTanpaCrash()
+        public void FolderTidakAda_SatuPesanPerBerkasTanpaCrash()
         {
             HasilMuat hasil = KontenLoader.Muat(Path.Combine(folder, "tidak-ada"));
 
-            Assert.AreEqual(5, hasil.Galat.Count);
+            Assert.AreEqual(NamaFile.Length, hasil.Galat.Count);
         }
 
         [Test]
@@ -137,8 +137,8 @@ namespace TenseQuest.Tests
         [Test]
         public void TenseTidakResmi_Ditolak()
         {
-            Ubah("kalibrasi_tes.csv", "simple_present", "present_simple");
-            HarusDitolak("kalibrasi_tes.csv baris 2", "daftar kode resmi");
+            Ubah("warga.csv", "simple_present", "present_simple");
+            HarusDitolak("warga.csv baris 2", "daftar kode resmi");
         }
 
         [Test]
@@ -180,10 +180,19 @@ namespace TenseQuest.Tests
         }
 
         [Test]
-        public void JawabanKalibrasiDiLuarSatuSampaiEmpat_Ditolak()
+        public void MantraEfekTidakDikenal_Ditolak()
         {
-            Ubah("kalibrasi_tes.csv", ",has departed,1,", ",has departed,5,");
-            HarusDitolak("kalibrasi_tes.csv baris 2", "1 sampai 4");
+            Ubah("mantra.csv", ",TUNTUN,", ",NGAWUR,");
+            HarusDitolak("mantra.csv baris 2", "tahap 'NGAWUR' tidak dikenal");
+        }
+
+        [Test]
+        public void MisiTanpaTigaMantra_Ditolak()
+        {
+            string path = Path.Combine(folder, "mantra.csv");
+            string[] baris = File.ReadAllLines(path);
+            File.WriteAllLines(path, new[] { baris[0], baris[1], baris[2] }, new UTF8Encoding(false));
+            HarusDitolak("misi.csv baris 2", "3 mantra berurutan");
         }
 
         [Test]

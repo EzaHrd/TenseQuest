@@ -3,38 +3,30 @@ using UnityEngine.UI;
 
 namespace TenseQuest.View
 {
-    // Latar bergerak untuk Intro/Ending: serpihan kristal waktu melayang pelan ke atas (UI, tanpa aset).
+    // Pecahan waktu melayang pelan ke atas di layar cerita. Bergerak per piksel seni, tanpa diputar.
     public class SerpihanLatar : MonoBehaviour
     {
         private RectTransform[] serpihan;
+        private Vector2[] posisi;
         private float[] laju;
-        private float[] putar;
 
         public static SerpihanLatar Buat(RectTransform kanvas, int jumlah, Color warna)
         {
-            var go = new GameObject("SerpihanLatar", typeof(RectTransform));
-            go.transform.SetParent(kanvas, false);
-            go.transform.SetAsFirstSibling();
-            var rt = (RectTransform)go.transform;
-            rt.anchorMin = Vector2.zero;
-            rt.anchorMax = Vector2.one;
-            rt.offsetMin = rt.offsetMax = Vector2.zero;
-            var s = go.AddComponent<SerpihanLatar>();
+            RectTransform akar = UiKode.WadahPenuh(kanvas, "SerpihanLatar");
+            var s = akar.gameObject.AddComponent<SerpihanLatar>();
             s.serpihan = new RectTransform[jumlah];
+            s.posisi = new Vector2[jumlah];
             s.laju = new float[jumlah];
-            s.putar = new float[jumlah];
             var acak = new System.Random(7);
             for (int i = 0; i < jumlah; i++)
             {
-                Image g = UiKode.Gambar(go.transform, "Serpih", new Color(warna.r, warna.g, warna.b, 0.10f + (float)acak.NextDouble() * 0.2f));
-                g.raycastTarget = false;
-                float ukuran = 14f + (float)acak.NextDouble() * 46f;
-                g.rectTransform.sizeDelta = new Vector2(ukuran, ukuran);
-                g.rectTransform.anchoredPosition = new Vector2((float)(acak.NextDouble() - 0.5) * 1900f, (float)(acak.NextDouble() - 0.5) * 1100f);
-                g.rectTransform.localRotation = Quaternion.Euler(0, 0, (float)acak.NextDouble() * 90f);
+                Image g = i % 5 == 0
+                    ? UiKode.Sprite(akar, "Serpih", "Objek/Pecahan", Vector2.zero)
+                    : UiKode.Sprite(akar, "Serpih", "Efek/Kotak" + (1 + i % 3), Vector2.zero);
+                if (i % 5 != 0) g.color = new Color(warna.r, warna.g, warna.b, 0.35f + (float)acak.NextDouble() * 0.5f);
                 s.serpihan[i] = g.rectTransform;
-                s.laju[i] = 15f + (float)acak.NextDouble() * 40f;
-                s.putar[i] = ((float)acak.NextDouble() - 0.5f) * 40f;
+                s.posisi[i] = new Vector2((float)(acak.NextDouble() - 0.5) * 2100f, (float)(acak.NextDouble() - 0.5) * 1200f);
+                s.laju[i] = 15f + (float)acak.NextDouble() * 50f;
             }
 
             return s;
@@ -44,15 +36,10 @@ namespace TenseQuest.View
         {
             for (int i = 0; i < serpihan.Length; i++)
             {
-                RectTransform r = serpihan[i];
-                Vector2 p = r.anchoredPosition + Vector2.up * (laju[i] * Time.unscaledDeltaTime);
-                if (p.y > 620f)
-                {
-                    p.y = -620f;
-                }
-
-                r.anchoredPosition = p;
-                r.Rotate(0, 0, putar[i] * Time.unscaledDeltaTime);
+                posisi[i].y += laju[i] * Time.unscaledDeltaTime;
+                if (posisi[i].y > 660f) posisi[i].y = -660f;
+                float ayun = Mathf.Sin(Time.unscaledTime * 0.7f + i) * 18f;
+                serpihan[i].anchoredPosition = new Vector2(UiKode.Bulat(posisi[i].x + ayun), UiKode.Bulat(posisi[i].y));
             }
         }
     }

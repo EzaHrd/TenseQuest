@@ -55,7 +55,7 @@ namespace TenseQuest.Tests
             alur = new AlurGamePresenter(alurView, model, Dunia());
             alur.BootSelesai();
             alur.PilihMode(ModePermainan.Kampanye);
-            alur.KalibrasiSelesai();
+            alur.IntroSelesai();
             view = new ViewPalsu();
             kristal = new HashSet<string>();
             presenter = new PetaWaktuPresenter(view, alur, Dunia(), () => kristal);
@@ -152,15 +152,12 @@ namespace TenseQuest.Tests
         }
 
         [Test]
-        public void DuniaFutureTetapTerkunci_MeskipunCsvMenandaiBisaDimainkan()
+        public void DuniaFuture_TerbukaSetelahPresentDanPast_BilaCsvMenandaiBisaDimainkan()
         {
-            var peta = PetaWaktuModel.Bangun(Dunia(futureBisaDimainkan: true), new string[0]);
-            Assert.AreEqual(StatusDunia.Terkunci, peta.First(d => d.IdDunia == "FUTURE").Status);
-
-            var a = new AlurGamePresenter(alurView, model, Dunia(futureBisaDimainkan: true));
-            int sebelum = alurView.Riwayat.Count;
-            a.PilihDunia("FUTURE");
-            Assert.AreEqual(sebelum, alurView.Riwayat.Count);
+            StatusDunia Status(params string[] k) => PetaWaktuModel.Bangun(Dunia(futureBisaDimainkan: true), k).First(d => d.IdDunia == "FUTURE").Status;
+            Assert.AreEqual(StatusDunia.MenungguDunia, Status());
+            Assert.AreEqual(StatusDunia.MenungguDunia, Status("PRESENT"));
+            Assert.AreEqual(StatusDunia.Terbuka, Status("PRESENT", "PAST"));
         }
 
         [Test]
