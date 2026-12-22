@@ -142,6 +142,7 @@ namespace TenseQuest.View
             t.alignment = rata;
             t.color = warna ?? Color.white;
             t.raycastTarget = false;
+            t.textWrappingMode = TextWrappingModes.Normal; // bawaan TMP adalah NoWrap bila induknya sedang tidak aktif
             t.lineSpacing = 12f;
             t.rectTransform.anchoredPosition = Pos(posisi);
             t.rectTransform.sizeDelta = Uk(dimensi);
@@ -170,7 +171,7 @@ namespace TenseQuest.View
                 highlightedSprite = biru ? Aset32.Gambar("UI/TombolSorot") : null,
                 selectedSprite = biru ? Aset32.Gambar("UI/TombolSorot") : null,
                 pressedSprite = biru ? Aset32.Gambar("UI/TombolTekan") : null,
-                disabledSprite = Aset32.Gambar("UI/TombolMati")
+                disabledSprite = Aset32.Gambar(rupa == "RunePakai" ? "UI/RunePakai" : "UI/TombolMati")
             };
             b.onClick.AddListener(() =>
             {

@@ -37,7 +37,7 @@ namespace TenseQuest.View
 
         public static Sprite Putih => Gambar("UI/Putih");
 
-        public static TMP_FontAsset FontBaca => baca != null ? baca : baca = Resources.Load<TMP_FontAsset>("Font32/PixelifySans");
+        public static TMP_FontAsset FontBaca => baca != null ? baca : baca = Resources.Load<TMP_FontAsset>("Font32/TenseQuestBaca");
         public static TMP_FontAsset FontJudul => judul != null ? judul : judul = Resources.Load<TMP_FontAsset>("Font32/TenseQuestJam");
 
         // Material disimpan di Resources agar shader-nya ikut di dalam build.

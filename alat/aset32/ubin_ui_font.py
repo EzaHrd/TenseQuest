@@ -471,7 +471,7 @@ def buat_font(berkas, nama, glif, em, naik, turun, spasi):
     fb = FontBuilder(em * U, isTTF=True)
     urut = [".notdef", "space"] + [f"g{ord(c):04X}" for c in glif]
     fb.setupGlyphOrder(urut)
-    fb.setupCharacterMap({32: "space", **{ord(c): f"g{ord(c):04X}" for c in glif}, **{ord(c.lower()): f"g{ord(c):04X}" for c in glif if c.isalpha()}})
+    fb.setupCharacterMap({32: "space", **{ord(c): f"g{ord(c):04X}" for c in glif}, **{ord(c.lower()): f"g{ord(c):04X}" for c in glif if c.isalpha() and c.lower() not in glif}})
     tabel, metrik = {}, {}
     pena = TTGlyphPen(None)
     tabel[".notdef"] = tabel["space"] = pena.glyph()
@@ -542,6 +542,8 @@ def main():
     F = AKAR / "Art/Font"
     buat_font(F / "TenseQuestJam.ttf", "Tense Quest Jam", {c: (glif_judul(c), glif_judul(c).shape[1] + 1, 1) for c in HURUF}, 26, 22, 4, 9)
     buat_font(F / "TenseQuestSimbol.ttf", "Tense Quest Simbol", {c: (np.array([[int(x) for x in r] for r in b]), 8, 0) for c, b in SIMBOL.items()}, 11, 9, 2, 4)
+    from font_baca import glif
+    buat_font(F / "TenseQuestBaca.ttf", "Tense Quest Baca", glif(), 11, 9, 2, 3)
     logo()
     print("ubin, UI, font, dan logo selesai")
 

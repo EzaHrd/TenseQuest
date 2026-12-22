@@ -36,7 +36,7 @@ namespace TenseQuest.EditorTools
 
             var atur = new TextureImporterSettings();
             imp.ReadTextureSettings(atur);
-            bool berdiri = kelompok == "Tokoh" || kelompok == "Boss" || kelompok == "Bangunan" || kelompok == "Prop" || kelompok == "Hewan";
+            bool berdiri = kelompok == "Tokoh" || kelompok == "Boss" || kelompok == "Bangunan" || kelompok == "Prop" || kelompok == "Hewan" || kelompok == "Kostum";
             atur.spriteAlignment = (int)(berdiri ? SpriteAlignment.BottomCenter : SpriteAlignment.Center);
             if (nama.StartsWith("Jarum"))
             {

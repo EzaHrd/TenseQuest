@@ -74,3 +74,16 @@ Untuk peningkatan visual dan eksplorasi *Clockwork Town* (`Assets/Scenes/DuniaPr
   - `YSortOrderView.cs` — Mengurutkan `sortingOrder` otomatis berdasarkan posisi `Y` kaki objek/karakter.
   - `WorldIdleMotionView.cs` — Animasi napas halus NPC dan efek melayang pada *Present Time Crystal*.
   - `PembuatDuniaPresentLuasHD.cs` — Menu Editor `TenseQuest/Bangun Dunia Present Luas (112x84 HD-2D + Cinemachine)` untuk membangun ulang tata letak distrik secara idempoten.
+
+## 9. Standar 32 px (branch `full-version`)
+
+- **Semua gambar 32 px per tile**, PPU 32, filter Point, tanpa kompresi, di `Assets/Resources/Art32/`. Gambar tidak boleh diskalakan dengan pecahan.
+- Sumber gambar: lembar dari generator gambar lalu dikecilkan, dibatasi warnanya, dan dibersihkan oleh skrip di `alat/aset32/`; ubin, ikon, panel, partikel, tiang, dan kostum dibuat langsung oleh skrip.
+- UI: 1 piksel seni = 3 satuan kanvas (1920 x 1080). Pembesaran selalu bilangan bulat lewat `SkalaPiksel`.
+- Font:
+
+| Font | Pakai | Berkas |
+| :--- | :--- | :--- |
+| **Tense Quest Baca** (buatan sendiri) | Semua teks baca | `alat/aset32/font_baca.py` |
+| **Tense Quest Jam** (buatan sendiri, bertema roda jam) | Judul dan angka besar | `alat/aset32/ubin_ui_font.py` |
+| Pixelify Sans (OFL) | Cadangan untuk huruf beraksen | `Assets/Art/Font/` |

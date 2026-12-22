@@ -18,16 +18,10 @@ EditorBuildSettings:
     path: Assets/Scenes/PetaWaktu.unity
     guid: 43f04c29d33750f4198422999172358e
   - enabled: 1
-    path: Assets/Scenes/DuniaPresent.unity
-    guid: 555447ac4be04794692ccaab3e34c1d0
-  - enabled: 1
-    path: Assets/Scenes/DuniaPast.unity
-    guid: e5312e8f14e690646817076288356af1
+    path: Assets/Scenes/Dunia.unity
+    guid: 18f974e4887c46c4481da4050501032b
   - enabled: 1
     path: Assets/Scenes/Ending.unity
     guid: d6a1a18a665255346bc571df16428476
-  - enabled: 1
-    path: Assets/Scenes/Misi.unity
-    guid: ecabb70f4654ecd4e8ac4e5b908adb99
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

@@ -1,0 +1,196 @@
+#if UNITY_EDITOR
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using TenseQuest.Model;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+
+namespace TenseQuest.View
+{
+    // Hanya di Editor: memainkan satu dunia sampai kristalnya didapat, lewat tombol dan titik interaksi yang sama dengan pemain.
+    // Sengaja merapal satu varian tense lain dan salah dua kali di awal duel, supaya jalur salah ikut teruji.
+    public partial class DuniaView
+    {
+        public static string CatatanOtomatis { get; private set; } = string.Empty;
+        private string folderGambar;
+        private int nomorGambar;
+
+        public void MainOtomatis(string folder)
+        {
+            folderGambar = folder;
+            Directory.CreateDirectory(folder);
+            CatatanOtomatis = "mulai";
+            Time.timeScale = 2f;
+            Application.logMessageReceived += CatatGalat;
+            StartCoroutine(Otomatis());
+        }
+
+        private static void CatatGalat(string pesan, string jejak, LogType jenis)
+        {
+            if (jenis != LogType.Log && jenis != LogType.Warning) CatatanOtomatis += "\nGALAT " + pesan;
+        }
+
+        private IEnumerator Foto(string nama)
+        {
+            yield return new WaitForEndOfFrame();
+            ScreenCapture.CaptureScreenshot(Path.Combine(folderGambar, $"{idDunia}_{nomorGambar++:00}_{nama}.png"));
+            yield return null;
+        }
+
+        private static IEnumerator Tombol(Key k)
+        {
+            InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState(k));
+            yield return null;
+            yield return null;
+            InputSystem.QueueStateEvent(Keyboard.current, new KeyboardState());
+            yield return null;
+            yield return null;
+        }
+
+        private IEnumerator TutupDialog()
+        {
+            for (int i = 0; i < 12 && dialog.Terbuka; i++) yield return Tombol(Key.E);
+        }
+
+        private IEnumerator Datangi(Vector2 p, string label)
+        {
+            pemain.Pindah(p);
+            yield return null;
+            yield return new WaitForSeconds(0.15f);
+            string l = Terdekat()?.Label();
+            if (label != null && l != label) Gagal($"label '{l}' bukan '{label}' di {p}");
+        }
+
+        private static void Gagal(string s)
+        {
+            CatatanOtomatis += "\nGAGAL " + s;
+            Debug.LogError("Otomatis: " + s);
+        }
+
+        private static IEnumerator Susun(PapanKata papan, string[] keping, string[] jawaban)
+        {
+            var dipakai = new HashSet<int>();
+            foreach (string kata in jawaban)
+            {
+                int i = -1;
+                for (int n = 0; n < keping.Length; n++) if (keping[n] == kata && !dipakai.Contains(n)) { i = n; break; }
+                if (i < 0) { Gagal("keping tidak ada: " + kata); yield break; }
+                dipakai.Add(i);
+                papan.Pilih(i);
+                yield return null;
+            }
+        }
+
+        private IEnumerator Otomatis()
+        {
+            yield return new WaitForSeconds(1.2f);
+            if (dialog.Terbuka) { yield return new WaitForSeconds(1.5f); yield return Foto("sambutan"); }
+            yield return TutupDialog();
+            foreach (MisiDuniaView m in misi)
+            {
+                if (!m.Aktif || m.Presenter.Model.Selesai) continue;
+                SitusMisi s = m.Situs;
+                yield return Datangi(AlatDunia.V(s.Npc) + new Vector2(0f, -1.2f), m.Data.Npc);
+                yield return Tombol(Key.E);
+                if (!dialog.Terbuka) Gagal("dialog NPC tidak terbuka");
+                yield return TutupDialog();
+                for (int i = 0; i < 2; i++)
+                {
+                    yield return Datangi(AlatDunia.V(s.Petunjuk[i]) + new Vector2(0f, -0.9f), "Petunjuk");
+                    yield return Tombol(Key.E);
+                    yield return TutupDialog();
+                }
+
+                for (int i = 0; i < 3; i++) yield return Datangi(AlatDunia.V(s.Kristal[i]), null);
+                if (!m.Presenter.Model.SiapMerapal) Gagal(m.Presenter.AlasanBelumSiap());
+                yield return Datangi(m.Pusat + new Vector2(0f, -1.6f), "Anomali waktu");
+                yield return new WaitForSeconds(0.8f);
+                yield return Foto(m.Data.IdMisi + "_beku");
+                yield return Tombol(Key.E);
+                if (tuner.Terbuka) { yield return Foto("tuner"); yield return Tombol(Key.Enter); } else Gagal("tuner tidak terbuka");
+                for (int n = 0; n < 3; n++)
+                {
+                    yield return new WaitForSeconds(0.3f);
+                    MantraData d = m.Presenter.Model.MantraAktif;
+                    if (d == null || !mantra.Terbuka) { Gagal("papan mantra tidak terbuka"); break; }
+                    string[] keping = PapanKata.Acak(d.Keping, d.IdMantra);
+                    if (d.Varian.Count > 0)
+                    {
+                        yield return Susun(mantra.Papan, keping, d.Varian[0].Token);
+                        yield return Foto("papan");
+                        yield return Tombol(Key.Enter);
+                        yield return new WaitForSecondsRealtime(1.15f);
+                        yield return Foto("varian_" + d.Varian[0].Efek);
+                        yield return Tombol(Key.E);
+                        mantra.Papan.Bersihkan();
+                    }
+
+                    yield return Susun(mantra.Papan, keping, d.Jawaban);
+                    yield return Tombol(Key.Enter);
+                    yield return new WaitForSecondsRealtime(1.35f);
+                    yield return Foto("tepat_" + d.Efek);
+                    yield return Tombol(Key.E);
+                }
+
+                for (float t = 0f; t < 12f && !m.Presenter.Model.Selesai; t += Time.deltaTime) yield return null;
+                yield return new WaitForSeconds(3f);
+                yield return Foto(m.Data.IdMisi + "_pulih");
+                for (float t = 0f; t < 6f && sibuk; t += Time.deltaTime) yield return null;
+                CatatanOtomatis += "\n" + m.Data.IdMisi + " selesai, stability " + progres.Stability;
+            }
+
+            yield return new WaitForSeconds(0.5f);
+            yield return TutupDialog();
+            yield return new WaitForSeconds(1f);
+            yield return Datangi(AlatDunia.V(peta.Altar) + new Vector2(0f, -1.6f), "Crystal Altar");
+            yield return new WaitForSeconds(0.6f);
+            yield return Foto("altar");
+            yield return Tombol(Key.E);
+            yield return Foto("tantangan_boss");
+            yield return TutupDialog();
+            yield return new WaitForSeconds(1.2f);
+            if (duel == null || !duel.Terbuka) { Gagal("duel tidak terbuka"); yield break; }
+            List<MoveAndChangeStep> langkah = SesiGame.Konten.LangkahBossUntukDunia(idDunia);
+            for (int i = 0; i < langkah.Count; i++)
+            {
+                MoveAndChangeStep l = langkah[i];
+                for (float t = 0f; t < 10f && !(duel.Siap && duel.Aktif == l); t += Time.unscaledDeltaTime) yield return null;
+                if (duel.Aktif != l) { Gagal("langkah duel macet di " + l.IdLangkah); yield break; }
+                string[] rune = PapanKata.Acak(l.KumpulanRune, l.IdLangkah);
+                if (i == 0)
+                {
+                    duel.Papan.Pilih(0);
+                    yield return Foto("duel");
+                    yield return Tombol(Key.Enter);
+                    yield return new WaitForSeconds(0.55f);
+                    yield return Foto("duel_serang");
+                    for (float t = 0f; t < 6f && !duel.Siap; t += Time.unscaledDeltaTime) yield return null;
+                    yield return Tombol(Key.Enter);
+                    yield return new WaitForSeconds(2.2f);
+                    yield return Foto("duel_oliver");
+                    yield return Tombol(Key.E);
+                    continue;
+                }
+
+                duel.Papan.Bersihkan();
+                yield return Susun(duel.Papan, rune, l.JawabanToken);
+                if (i == 3) yield return Foto("duel_susun");
+                yield return Tombol(Key.Enter);
+                if (i == 3) { yield return new WaitForSeconds(0.65f); yield return Foto("duel_kena"); }
+            }
+
+            yield return new WaitForSecondsRealtime(5f);
+            yield return Foto("menang");
+            CatatanOtomatis += $"\nduel selesai; kampanye benar={SesiGame.Kampanye.JawabanBenar} pertama={SesiGame.Kampanye.BenarPercobaanPertama} xp={SesiGame.Kampanye.Xp}";
+            Time.timeScale = 1f;
+            CatatanOtomatis += "\nTAMAT " + idDunia;
+            yield return Tombol(Key.Enter);
+            yield return new WaitForSeconds(0.3f);
+            Application.logMessageReceived -= CatatGalat;
+            CatatanOtomatis += "\nPINDAH " + idDunia + " -> " + SesiGame.Alur.Model.SceneSaatIni;
+        }
+    }
+}
+#endif

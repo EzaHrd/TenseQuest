@@ -2,6 +2,8 @@
 
 Panduan ini digunakan untuk menulis dan memperbarui konten game melalui **Google Sheets** tanpa perlu mengubah kode C# di Unity. Semua file disimpan sebagai **CSV UTF-8 (pemisah koma `,`)** di dalam folder `UnityProject/Assets/StreamingAssets/`.
 
+> **Branch `full-version`:** `kalibrasi_tes.csv` dihapus, dan ada 4 file baru. Lihat bagian 8 di bawah.
+
 ---
 
 ## 1. Ringkasan 5 File CSV di `StreamingAssets/`
@@ -116,3 +118,30 @@ Salin persis (huruf kecil dengan garis bawah `_`):
 - Pembaca CSV harus menerima akhir baris **CRLF maupun LF**, serta file dengan atau tanpa **BOM** UTF-8.
 - Teks bisa memuat koma dan tanda kutip (dibungkus `"..."`, tanda kutip di dalamnya ditulis dua kali).
 - Pada `susun_kata`, satu kepingan bisa berisi beberapa kata (`the town bell`). Cocokkan jawaban berdasarkan kepingan, jangan memecah per spasi.
+
+---
+
+## 8. File Tambahan di Branch `full-version`
+
+Jumlah baris: `misi.csv` 16, `mantra.csv` 48, `soal.csv` 48 (dipakai papan tantangan), `wizard_boss.csv` 4 boss, `pecahan.csv` 24, `warga.csv` 48.
+
+### A. `mantra.csv` (inti permainan, 3 baris per misi)
+`id_mantra,id_misi,urutan,tahap,pola,situasi_id,keping,jawaban_token,efek,akibat_id,bantuan_id`
+- `tahap`: `TUNTUN` (huruf awal tiap slot terlihat), `PETUNJUK`, atau `MANDIRI`.
+- `pola`: `+`, `-`, atau `?`.
+- `keping`: semua kepingan dipisah `|`, termasuk pengecoh dan tanda baca. Tulis dengan huruf besar/kecil yang tepat.
+- `jawaban_token`: urutan kepingan yang benar, dipisah `|`.
+- `efek`: apa yang dilakukan objek di dunia, misalnya `RUTIN`, `SEDANG`, `SELESAI`, `LAMA`, `LAMPAU`, `RENCANA`, `ANDAI`, `TANYA`.
+- `akibat_id`: kejadian yang terlihat beserta alasannya. Maksimal 2 kalimat.
+
+### B. `mantra_varian.csv` (kalimat benar dengan tense lain)
+`id_mantra,jawaban_token,tense,efek,akibat_id`
+- Dipakai saat pemain menyusun kalimat yang gramatikal, tetapi tense atau maknanya tidak cocok dengan situasi.
+- Semua kepingannya harus tersedia di `keping` milik mantra tersebut.
+
+### C. `pecahan.csv` (kisah tersembunyi, 6 per dunia)
+`id_pecahan,id_dunia,urutan,judul_en,judul_id,isi_id`
+
+### D. `warga.csv` (ucapan warga, 12 per dunia)
+`id_warga,id_dunia,tense,kalimat_en,arti_id`
+- Kalimatnya menjadi contoh `tense` yang tertulis di baris itu.

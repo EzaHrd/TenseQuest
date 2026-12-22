@@ -20,6 +20,21 @@ Game petualangan edukasi **2D Top-Down Pixel Art** di Unity 6 (`6000.6.7f1`), C#
 
 Jika ada hal yang belum jelas di dokumen, diskusikan dan sepakati bersama antara **Julfikar** dan **Bunga** sebelum mengubah aturan inti.
 
+## Usulan Versi Penuh (hanya branch `full-version`)
+
+> **Belum disepakati tim.** Branch `full-version` mengubah beberapa aturan inti di bagian bawah. Selama Julfikar dan Bunga belum menyetujuinya, aturan asli tetap berlaku di `main`.
+
+| Aturan asli | Di branch `full-version` |
+| :--- | :--- |
+| 2 dunia dimainkan, 2 terkunci | 4 dunia dan 16 tense dimainkan, terbuka berurutan |
+| 3 soal di panel per misi | 3 **mantra** per misi: susun kalimat utuh, dan dunia bereaksi sesuai tense-nya |
+| Pre-Test dan Post-Test 8 soal | Dihapus. Rapor dihitung dari permainan (percobaan awal dibanding akhir) |
+| Satu scene per dunia | Satu scene `Dunia.unity`; isi dunia dibangun dari kode dan CSV |
+| Gambar dengan PPU campuran | Semua gambar **32 px per tile**, filter Point, di `Resources/Art32/` |
+| Expo: misi Present dan Past | Expo: satu misi (`PRESENT_M2`) dan duel Lyra, tetap 5-7 menit, `F5` untuk reset |
+
+Rincian dan alasannya ada di `docs/rencana-full-build.md`. Soal baru wajib diperiksa pendidik (`docs/review-konten.md`).
+
 ## Ringkasan Konsep yang Wajib Dijaga (Jangan Menyimpang!)
 
 - **Cakupan Dunia Expo:** **2 dunia dimainkan penuh** (*Present World* & *Past World* = 8 tense) dan **2 dunia ditampilkan terkunci** di Peta Waktu (*Future World* & *Lost Timeline*). Jangan membuka paksa ke-4 dunia sebelum Expo selesai.

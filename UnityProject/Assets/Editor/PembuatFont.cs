@@ -23,7 +23,10 @@ namespace TenseQuest.EditorTools
             latin.Append("\u2013\u2014\u2018\u2019\u201C\u201D\u2022\u2026\u00A0");
 
             TMP_FontAsset simbol = BuatSatu("TenseQuestSimbol", 11, 128, "─●○►◄→←✓✗★☆◆◇×√≥═▲▼ ", null);
-            TMP_FontAsset baca = BuatSatu("PixelifySans", 11, 256, latin.ToString(), simbol);
+            TMP_FontAsset aksen = BuatSatu("PixelifySans", 11, 256, latin.ToString(), simbol); // hanya untuk huruf beraksen
+            var ascii = new StringBuilder("\u2013\u2014\u2018\u2019\u201C\u201D\u2022\u2026\u00A0");
+            for (int c = 32; c < 127; c++) if (c != '`') ascii.Append((char)c);
+            TMP_FontAsset baca = BuatSatu("TenseQuestBaca", 11, 128, ascii.ToString(), aksen);
             TMP_FontAsset judul = BuatSatu("TenseQuestJam", 26, 512, "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!?.,:-+/%'&() ", baca);
 
             var pengaturan = AssetDatabase.LoadAssetAtPath<TMP_Settings>("Assets/TextMesh Pro/Resources/TMP Settings.asset");
