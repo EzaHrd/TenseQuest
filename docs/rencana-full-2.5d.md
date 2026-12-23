@@ -24,3 +24,22 @@ Cabang `full-2.5d`, dikerjakan dari `main` (setelah Clockwork Town 2,5D buatan J
 - `Scripts/View/Dunia`: dunia 3D, pemain, sihir, makhluk, cahaya, HUD, panel.
 - `Editor/PembuatDekor`, `PembuatKota`, `PembuatMaterialHD`: menu `TenseQuest/HD` untuk membangun ulang prefab dunia.
 - `Assets/Scenes/Dunia.unity`: satu scene untuk empat dunia. `DuniaPresent.unity` milik Julfikar tidak diubah; kotanya dibaca lalu disalin menjadi prefab `HD/Dekor/Kota`.
+
+## Cara main
+
+| Tombol | Fungsi |
+| :--- | :--- |
+| WASD / panah, Shift | Jalan, lari |
+| E | Bicara, periksa, lanjut |
+| J / klik kiri | Tembak sihir |
+| Ctrl, Spasi | Berguling, melompat |
+| Tab, M, Esc | Codex, peta, jeda |
+| F5 | Kembali ke menu (untuk ganti pengunjung pameran) |
+
+Alur satu dunia: periksa dua petunjuk, bicara dengan warga, jawab tiga soal, wilayah pulih. Setelah empat misi, altar membuka duel Move & Change. Dua belas zona tantangan bersifat pilihan.
+
+## Uji otomatis
+
+- `UjiAlurView` memainkan alur dari Boot sampai Ending. Di Development Build: `TenseQuest.exe -ujiAlur Kampanye -ujiFolder <folder>` (atau `Expo`). Save uji ditulis di folder itu, bukan di save pemain.
+- `DuniaView.Otomatis` memainkan satu dunia, isi sampingan, atau kedua belas zona dari Editor.
+- Kode uji hanya ada di Editor dan Development Build.

@@ -23,7 +23,7 @@ namespace TenseQuest.View
         private float menang;
 
         protected override string Petunjuk => "Dorong tiap balok kata ke pelatnya: subjek, kata bantu, kata kerja, lalu objek.";
-        protected override string Ikon => "UI/Slot";
+        protected override string Ikon => "UI/Rune";
 
         protected override void Hias(Transform induk) => Keliling(induk, AwalanProp + (Dunia.IdDunia == "PRESENT" ? "Gerobak" : Dunia.IdDunia == "FUTURE" ? "Kontainer" : Dunia.IdDunia == "PAST" ? "Peti" : "Batu"), 3, 55f, 125f, 8f, 6.6f);
 

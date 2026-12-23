@@ -5,6 +5,8 @@ using System.IO;
 using TenseQuest.Model;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.InputSystem.LowLevel;
 
 namespace TenseQuest.View
@@ -130,6 +132,55 @@ namespace TenseQuest.View
 
             CatatanOtomatis += $"\ntantangan {SesiGame.Kampanye.Tantangan.Count}, xp {SesiGame.Kampanye.Xp}\nTAMAT sampingan";
             Application.logMessageReceived -= CatatGalat;
+        }
+
+        // Memotret dunia dari atas untuk peta kecil dan peta besar (matikan RenderSettings.fog satu bingkai sebelumnya). Jalankan ulang bila susunan dunia berubah.
+        public string PotretPeta(string berkas)
+        {
+            const int l = 1280, t = 960;
+            var sembunyi = new List<Renderer>();
+            foreach (Renderer r in FindObjectsByType<Renderer>(FindObjectsInactive.Exclude))
+            {
+                bool gambar2d = r is SpriteRenderer || r is ParticleSystemRenderer || r is TMPro.TextMeshPro || r.GetComponent<TMPro.TMP_Text>() != null;
+                if (r.enabled && (gambar2d || r.GetComponentInParent<AnomaliView>() != null)) sembunyi.Add(r);
+            }
+
+            foreach (Renderer r in sembunyi) r.enabled = false;
+            var rt = new RenderTexture(l, t, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+            var go = new GameObject("KameraPeta");
+            go.transform.SetPositionAndRotation(new Vector3(0f, 90f, 0f), Quaternion.Euler(90f, 0f, 0f));
+            var k = go.AddComponent<Camera>();
+            k.orthographic = true;
+            k.orthographicSize = PetaDunia.Tinggi / 2f;
+            k.aspect = (float)l / t;
+            k.farClipPlane = 140f;
+            k.GetUniversalAdditionalCameraData().SetRenderer(1);
+            Shader.SetGlobalVector("_TQ_Pemain", Vector4.zero); // tanpa lubang pandang
+            var minta = new UniversalRenderPipeline.SingleCameraRequest { destination = rt };
+            RenderPipeline.SubmitRenderRequest(k, minta);
+            RenderTexture.active = rt;
+            var g = new Texture2D(l, t, TextureFormat.RGB24, false);
+            g.ReadPixels(new Rect(0, 0, l, t), 0, 0);
+            RenderTexture.active = null;
+            Texture2D denah = HudDunia.BuatGambarPeta(peta);
+            Color[] w = g.GetPixels();
+            for (int y = 0; y < t; y++)
+            {
+                for (int x = 0; x < l; x++)
+                {
+                    float px = (x + 0.5f) / l, py = (y + 0.5f) / t;
+                    JenisTile j = peta.Tile[Mathf.Min(PetaDunia.Lebar - 1, (int)(px * PetaDunia.Lebar)), Mathf.Min(PetaDunia.Tinggi - 1, (int)(py * PetaDunia.Tinggi))];
+                    float kuat = j == JenisTile.Jalan || j == JenisTile.Lantai ? 0.4f : 0.12f; // jalan dipertegas supaya terbaca saat kecil
+                    w[y * l + x] = Color.Lerp(w[y * l + x], denah.GetPixelBilinear(px, py), kuat);
+                }
+            }
+
+            g.SetPixels(w);
+            File.WriteAllBytes(berkas, g.EncodeToJPG(90));
+            foreach (Renderer r in sembunyi) if (r != null) r.enabled = true;
+            Destroy(go);
+            rt.Release();
+            return berkas;
         }
 
         internal static IEnumerator TekanOtomatis(Key k) => Tombol(k);
@@ -292,7 +343,7 @@ namespace TenseQuest.View
             yield return Tombol(Key.E);
             yield return Foto("tantangan_boss");
             yield return TutupDialog();
-            yield return new WaitForSeconds(1.2f);
+            for (float t = 0f; t < 8f && (duel == null || !duel.Terbuka); t += Time.unscaledDeltaTime) yield return null;
             if (duel == null || !duel.Terbuka) { Gagal("duel tidak terbuka"); yield break; }
             List<MoveAndChangeStep> langkah = SesiGame.Konten.LangkahBossUntukDunia(idDunia);
             for (int i = 0; i < langkah.Count; i++)

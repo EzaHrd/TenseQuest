@@ -139,7 +139,7 @@ namespace TenseQuest.View
         private void BuatUi()
         {
             kanvas = UiKode.BuatKanvas(transform, false, 10);
-            Texture2D gambarPeta = HudDunia.BuatGambarPeta(peta);
+            Texture2D gambarPeta = Resources.Load<Texture2D>("HD/Peta/" + idDunia) ?? HudDunia.BuatGambarPeta(peta); // potret dibuat lewat DuniaView.PotretPeta
             string nama = NamaDunia();
             hud = new HudDunia(kanvas, nama, warna, gambarPeta);
             dialog = new PanelDialog(kanvas);

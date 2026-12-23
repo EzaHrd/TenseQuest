@@ -48,7 +48,7 @@ namespace TenseQuest.View
             this.idDunia = idDunia;
             this.arena = arena;
             warna = UiKode.WarnaDunia(idDunia);
-            Image atas = UiKode.Jangkar(UiKode.Panel(Akar, "Atas", new Vector2(591, -75), new Vector2(1140, 114)), 0f, 1f);
+            Image atas = UiKode.Jangkar(UiKode.Panel(Akar, "Atas", new Vector2(591, -72), new Vector2(1140, 114), "PanelTipis"), 0f, 1f);
             namaBoss = UiKode.Teks(atas.transform, "Nama", string.Empty, UiKode.Kecil, new Vector2(-120, 21), new Vector2(810, 48), FontStyles.Normal, warna, TextAlignmentOptions.Left);
             langkah = UiKode.Teks(atas.transform, "Langkah", string.Empty, UiKode.Kecil, new Vector2(420, 21), new Vector2(210, 48), FontStyles.Normal, UiKode.Redup, TextAlignmentOptions.Right);
             nyawa = UiKode.Bilah(atas.transform, new Vector2(0, -24), 1050, UiKode.Merah);

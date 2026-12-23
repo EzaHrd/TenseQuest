@@ -61,7 +61,7 @@ namespace TenseQuest.View
                 a.perisai[i] = b.transform;
             }
 
-            KameraDunia.Aktif.Fokus(altar + new Vector2(0f, -3f), -1.35f, 14.5f, 9f);
+            KameraDunia.Aktif.Fokus(altar + new Vector2(0f, -3f), -0.55f, 17f, 20f);
             return a;
         }
 

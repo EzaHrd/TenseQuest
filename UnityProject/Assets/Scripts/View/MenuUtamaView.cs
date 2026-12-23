@@ -34,16 +34,17 @@ namespace TenseQuest.View
             SerpihanLatar.Buat(kanvas, 26, UiKode.Emas);
             logo = UiKode.Wadah(kanvas, "Logo");
             logo.sizeDelta = new Vector2(1200, 260);
-            UiKode.Sprite(logo, "Roda", "Objek/MukaJam", new Vector2(0, 18), 330f).color = new Color(1f, 1f, 1f, 0.55f);
-            TMP_Text j = UiKode.TeksJudul(logo, "TENSE QUEST", new Vector2(0, 20), new Vector2(1500, 240), Color.white, 3f);
+            TMP_Text j = UiKode.TeksJudul(logo, "TENSE QUEST", new Vector2(0, 20), new Vector2(1500, 240), Color.white, 2.75f);
             UiKode.Timbul(j);
-            UiKode.Teks(logo, "Sub", "Kata yang tepat, waktu yang pulih", UiKode.Kecil, new Vector2(0, -92), new Vector2(1000, 50), FontStyles.Bold, UiKode.Emas);
+            Image pita = UiKode.Panel(logo, "Pita", new Vector2(0, -104), new Vector2(620, 62), "PanelTipis");
+            pita.raycastTarget = false;
+            UiKode.Teks(pita.transform, "Sub", "Kata yang tepat, waktu yang pulih", UiKode.Kecil, Vector2.zero, new Vector2(600, 50), FontStyles.Bold, UiKode.Emas);
 
             bool adaSave = SesiGame.Berkas != null && SesiGame.Berkas.Baca() != null;
-            tombolUtama = Tombol(kanvas, adaSave ? "LANJUTKAN" : "PETUALANGAN", new Vector2(0, 45), new Vector2(720, 126), "TombolEmas",
+            tombolUtama = Tombol(kanvas, adaSave ? "LANJUTKAN" : "PETUALANGAN", new Vector2(X, 45), new Vector2(720, 126), "TombolEmas",
                 () => SesiGame.Alur.PilihMode(ModePermainan.Kampanye),
                 "Full Campaign: 4 dunia, 16 tense, dan 4 Time Wizard. Kemajuan tersimpan otomatis.");
-            Tombol(kanvas, "EXPO SHOWCASE", new Vector2(0, -99), new Vector2(720, 126), "Tombol",
+            Tombol(kanvas, "EXPO SHOWCASE", new Vector2(X, -99), new Vector2(720, 126), "Tombol",
                 () => SesiGame.Alur.PilihMode(ModePermainan.Expo),
                 "Demo 5-7 menit: satu misi dan satu duel. Tidak menyimpan. F5 untuk mulai ulang.");
             pengaturan = new PanelPengaturanView(kanvas, true, () => UiKode.Pilih(tombolUtama));
@@ -55,14 +56,19 @@ namespace TenseQuest.View
             latarKet.raycastTarget = false;
             keterangan = UiKode.Teks(latarKet.transform, "Isi", string.Empty, UiKode.Kecil, Vector2.zero, new Vector2(1400, 60), FontStyles.Normal, UiKode.Redup);
 
-            kredit = UiKode.Panel(kanvas, "PanelKredit", Vector2.zero, new Vector2(1320, 900)).gameObject;
-            UiKode.TeksJudul(kredit.transform, "KREDIT", new Vector2(0, 360), new Vector2(900, 90));
-            UiKode.Teks(kredit.transform, "Isi", string.Join("\n", NaskahCerita.Kredit), UiKode.Kecil, new Vector2(0, 15), new Vector2(1200, 600));
-            UiKode.BuatTombol(kredit.transform, "Tutup", new Vector2(0, -372), new Vector2(360, 84), () => kredit.SetActive(false));
+            Image tirai = UiKode.Gambar(kanvas, "PanelKredit", new Color(0.03f, 0.03f, 0.08f, 0.8f));
+            UiKode.Penuhi(tirai.rectTransform);
+            kredit = tirai.gameObject;
+            RectTransform k = UiKode.Panel(tirai.transform, "Isi", Vector2.zero, new Vector2(1320, 900)).rectTransform;
+            UiKode.TeksJudul(k, "KREDIT", new Vector2(0, 360), new Vector2(900, 90));
+            UiKode.Teks(k, "Isi", string.Join("\n", NaskahCerita.Kredit), UiKode.Kecil, new Vector2(0, 15), new Vector2(1200, 600));
+            UiKode.BuatTombol(k, "Tutup", new Vector2(0, -372), new Vector2(360, 84), () => kredit.SetActive(false));
             kredit.SetActive(false);
             pengaturan.KeDepan();
             UiKode.Pilih(tombolUtama);
         }
+
+        private const float X = -400f; // kolom menu di kiri, supaya jam dan tokoh pada gambar tetap terlihat
 
         private Button Tombol(Transform kanvas, string label, Vector2 posisi, Vector2 ukuran, string rupa, System.Action klik, string info)
         {
@@ -74,7 +80,7 @@ namespace TenseQuest.View
 
         private void Kecil(Transform kanvas, string label, float x, System.Action klik, string info)
         {
-            Button b = UiKode.BuatTombol(kanvas, label, new Vector2(x, -222), new Vector2(234, 78), klik);
+            Button b = UiKode.BuatTombol(kanvas, label, new Vector2(X + x, -222), new Vector2(234, 78), klik);
             b.GetComponent<SorotTombol>().Disorot = () => keterangan.text = info;
         }
 
@@ -82,7 +88,7 @@ namespace TenseQuest.View
         {
             if (logo != null)
             {
-                logo.anchoredPosition = new Vector2(0, (330 + Mathf.Sin(Time.unscaledTime * 1.4f) * 9f));
+                logo.anchoredPosition = new Vector2(X, (330 + Mathf.Sin(Time.unscaledTime * 1.4f) * 9f));
             }
 
             if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)

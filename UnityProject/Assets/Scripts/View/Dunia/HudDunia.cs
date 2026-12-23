@@ -38,13 +38,13 @@ namespace TenseQuest.View
         {
             this.kanvas = kanvas.GetComponent<Canvas>();
             akar = UiKode.WadahPenuh(kanvas, "Hud");
-            Image kiri = UiKode.Jangkar(UiKode.Panel(akar, "Stability", new Vector2(273, -81), new Vector2(516, 132)), 0f, 1f);
+            Image kiri = UiKode.Jangkar(UiKode.Panel(akar, "Stability", new Vector2(261, -72), new Vector2(492, 114), "PanelTipis"), 0f, 1f);
             kiri.raycastTarget = false;
-            UiKode.Teks(kiri.transform, "Nama", namaDunia, UiKode.Kecil, new Vector2(-54, 27), new Vector2(330, 48), FontStyles.Normal, warna, TextAlignmentOptions.Left);
-            stability = UiKode.Teks(kiri.transform, "Persen", "0%", UiKode.Kecil, new Vector2(168, 27), new Vector2(120, 48), FontStyles.Normal, Color.white, TextAlignmentOptions.Right);
-            bilah = UiKode.Bilah(kiri.transform, new Vector2(0, -24), 450, warna);
+            UiKode.Teks(kiri.transform, "Nama", namaDunia, UiKode.Kecil, new Vector2(-48, 22), new Vector2(348, 48), FontStyles.Normal, warna, TextAlignmentOptions.Left);
+            stability = UiKode.Teks(kiri.transform, "Persen", "0%", UiKode.Kecil, new Vector2(162, 22), new Vector2(120, 48), FontStyles.Normal, Color.white, TextAlignmentOptions.Right);
+            bilah = UiKode.Bilah(kiri.transform, new Vector2(0, -25), 448, warna);
 
-            Image t = UiKode.Jangkar(UiKode.Panel(akar, "Tujuan", new Vector2(453, -186), new Vector2(876, 66), "PanelTipis"), 0f, 1f);
+            Image t = UiKode.Jangkar(UiKode.Panel(akar, "Tujuan", new Vector2(453, -171), new Vector2(876, 66), "PanelTipis"), 0f, 1f);
             t.raycastTarget = false;
             tujuan = UiKode.Teks(t.transform, "Isi", string.Empty, UiKode.Kecil, new Vector2(0, 0), new Vector2(840, 48), FontStyles.Normal, UiKode.Emas, TextAlignmentOptions.Left);
             tujuan.textWrappingMode = TextWrappingModes.NoWrap;
@@ -61,9 +61,13 @@ namespace TenseQuest.View
             titikTujuan.GetComponent<Image>().color = UiKode.Emas;
             titikTujuan.gameObject.AddComponent<Kedip>();
             panah = UiKode.Sprite(peta.transform, "Pemain", "UI/Ikon_Kursor", Vector2.zero, 26f).rectTransform;
-            Image kotakKoleksi = UiKode.Jangkar(UiKode.Panel(akar, "Koleksi", new Vector2(-181, -302), new Vector2(326, 84), "PanelTipis"), 1f, 1f);
+            Image kotakKoleksi = UiKode.Jangkar(UiKode.Panel(akar, "Koleksi", new Vector2(-181, -290), new Vector2(326, 62), "PanelTipis"), 1f, 1f);
             kotakKoleksi.raycastTarget = false;
-            koleksi = UiKode.Teks(kotakKoleksi.transform, "Isi", string.Empty, UiKode.Kecil, Vector2.zero, new Vector2(300, 80));
+            koleksi = UiKode.Teks(kotakKoleksi.transform, "Isi", string.Empty, UiKode.Kecil, Vector2.zero, new Vector2(296, 60));
+            koleksi.textWrappingMode = TextWrappingModes.NoWrap;
+            koleksi.enableAutoSizing = true;
+            koleksi.fontSizeMax = UiKode.Kecil;
+            koleksi.fontSizeMin = 22f;
 
             petunjukTombol = UiKode.Jangkar(UiKode.Panel(akar, "Tombol", new Vector2(0, 42), new Vector2(1300, 54), "PanelTipis"), 0.5f, 0f);
             petunjukTombol.raycastTarget = false;
@@ -89,7 +93,7 @@ namespace TenseQuest.View
             labelPrompt = UiKode.Teks(prompt, "Label", string.Empty, UiKode.Kecil, new Vector2(27, 0), new Vector2(324, 48));
             labelPrompt.textWrappingMode = TextWrappingModes.NoWrap;
 
-            latarToast = UiKode.Jangkar(UiKode.Panel(akar, "Toast", new Vector2(66, -72), new Vector2(1200, 96), "PanelSihir"), 0.5f, 1f);
+            latarToast = UiKode.Jangkar(UiKode.Panel(akar, "Toast", new Vector2(66, -72), new Vector2(1200, 96), "PanelTipis"), 0.5f, 1f);
             latarToast.raycastTarget = false;
             toast = UiKode.Teks(latarToast.transform, "Isi", string.Empty, UiKode.Kecil, Vector2.zero, new Vector2(1140, 72), FontStyles.Bold, UiKode.Emas);
             latarToast.gameObject.AddComponent<Muncul>();
@@ -135,7 +139,7 @@ namespace TenseQuest.View
             float w = tujuan.GetPreferredValues(teks, 9999f, 100f).x + 48f;
             var kotak = (RectTransform)tujuan.transform.parent;
             kotak.sizeDelta = new Vector2(w, 66);
-            kotak.anchoredPosition = new Vector2(15 + w / 2f, -186);
+            kotak.anchoredPosition = new Vector2(15 + w / 2f, -171);
             tujuan.rectTransform.sizeDelta = new Vector2(w - 36f, 48);
         }
 
@@ -144,8 +148,8 @@ namespace TenseQuest.View
         public void Toast(string teks, float detik = 3.5f)
         {
             toast.text = teks;
-            latarToast.rectTransform.sizeDelta = new Vector2(Mathf.Clamp(toast.GetPreferredValues(teks, 9999f, 100f).x + 96f, 420, 980), 104);
-            toast.rectTransform.sizeDelta = latarToast.rectTransform.sizeDelta - new Vector2(60, 24);
+            latarToast.rectTransform.sizeDelta = new Vector2(Mathf.Clamp(toast.GetPreferredValues(teks, 9999f, 100f).x + 84f, 420, 980), toast.GetPreferredValues(teks, 9999f, 100f).x > 896f ? 112 : 72);
+            toast.rectTransform.sizeDelta = latarToast.rectTransform.sizeDelta - new Vector2(60, 8);
             latarToast.gameObject.SetActive(true);
             toastSampai = Time.unscaledTime + detik;
         }
@@ -217,6 +221,18 @@ namespace TenseQuest.View
                     {
                         int x = Mathf.FloorToInt(d.X) + dx, y = Mathf.FloorToInt(d.Y) + dy;
                         if (PetaDunia.Dalam(x, y)) warna[(y - PetaDunia.Y0) * PetaDunia.Lebar + x - PetaDunia.X0] = rumah ? bangunan : pohon;
+                    }
+                }
+            }
+
+            // Titik emas di tengah arena tantangan, supaya zona terlihat juga di peta kecil.
+            foreach (ZonaDunia z in p.Zona)
+            {
+                for (int dx = -2; dx <= 2; dx++)
+                {
+                    for (int dy = -2; dy <= 2; dy++)
+                    {
+                        if (dx * dx + dy * dy <= 5) warna[(Mathf.RoundToInt(z.Pusat.Y) + dy - PetaDunia.Y0) * PetaDunia.Lebar + Mathf.RoundToInt(z.Pusat.X) + dx - PetaDunia.X0] = Hex("#e8892f");
                     }
                 }
             }

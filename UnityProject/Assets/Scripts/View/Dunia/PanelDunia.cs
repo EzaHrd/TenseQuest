@@ -97,9 +97,9 @@ namespace TenseQuest.View
             potret.rectTransform.anchorMin = potret.rectTransform.anchorMax = potret.rectTransform.pivot = new Vector2(0.5f, 1f);
             nama = UiKode.Teks(p.transform, "Nama", string.Empty, UiKode.Kecil, new Vector2(-180, 105), new Vector2(720, 48), FontStyles.Normal, UiKode.Emas, TextAlignmentOptions.Left);
             isi = UiKode.Teks(p.transform, "Isi", string.Empty, UiKode.Kecil, new Vector2(126, 0), new Vector2(1332, 150), FontStyles.Normal, Color.white, TextAlignmentOptions.TopLeft);
-            bahasa = UiKode.BuatTombol(p.transform, "EN / ID", new Vector2(690, 105), new Vector2(210, 60), GantiBahasa);
+            bahasa = UiKode.BuatTombol(p.transform, "EN / ID", new Vector2(657, 99), new Vector2(210, 60), GantiBahasa);
             bahasa.navigation = new Navigation { mode = Navigation.Mode.None };
-            label = UiKode.Teks(p.transform, "Lanjut", "[E] Lanjut", UiKode.Kecil, new Vector2(660, -111), new Vector2(300, 48), FontStyles.Normal, UiKode.Cyan, TextAlignmentOptions.Right);
+            label = UiKode.Teks(p.transform, "Lanjut", "[E] Lanjut", UiKode.Kecil, new Vector2(612, -105), new Vector2(300, 48), FontStyles.Normal, UiKode.Cyan, TextAlignmentOptions.Right);
             Button klik = p.gameObject.AddComponent<Button>();
             klik.transition = Selectable.Transition.None;
             klik.navigation = new Navigation { mode = Navigation.Mode.None };
@@ -623,7 +623,7 @@ namespace TenseQuest.View
             go.transform.SetParent(wadah, false);
             go.GetComponent<RawImage>().texture = gambar;
             ((RectTransform)go.transform).sizeDelta = new Vector2(PetaDunia.Lebar, PetaDunia.Tinggi) * Zum;
-            info.text = dariTeleport ? "Pilih jam teleport tujuan." : "Jam teleport hanya bisa dipakai dari jam lain.";
+            info.text = dariTeleport ? "Pilih jam teleport tujuan." : "Kuning: jam teleport.  Merah: tantangan.  Hijau: tantangan selesai.";
             foreach (TitikTeleport t in peta.Teleport)
             {
                 TitikTeleport tuju = t;
@@ -638,10 +638,51 @@ namespace TenseQuest.View
                 b.GetComponent<SorotTombol>().Disorot = () => info.text = nama(tuju) + (ada ? dariTeleport ? "\nKlik untuk berpindah" : string.Empty : "\nDatangi jamnya untuk membuka");
             }
 
+            foreach (ZonaDunia z in peta.Zona)
+            {
+                ZonaDunia zona = z;
+                bool tamat = SesiGame.Kampanye.ZonaSelesai(peta.IdDunia, z.Id);
+                Button b = UiKode.BuatTombol(wadah, string.Empty, Letak(new Vector2(z.Pusat.X, z.Pusat.Y)), new Vector2(46, 46), null, null, UiKode.Kecil, tamat ? "TombolHijau" : "TombolMerah");
+                b.navigation = new Navigation { mode = Navigation.Mode.None };
+                UiKode.Sprite(b.transform, "Ikon", tamat ? "UI/Ikon_Centang" : Lambang(z.Jenis), Vector2.zero, 28f);
+                b.GetComponent<SorotTombol>().Disorot = () => info.text = $"{zona.Nama}\n{Jenis(zona.Jenis)}{(tamat ? ", sudah selesai" : string.Empty)}";
+            }
+
+            UiKode.Sprite(wadah, "Altar", "UI/Kristal_" + peta.IdDunia, Letak(new Vector2(peta.Altar.X, peta.Altar.Y + 4f)), 62f);
+
             Image aku = UiKode.Sprite(wadah, "Pemain", "UI/Ikon_Titik", Letak(pemain), 34f);
             aku.color = Color.white;
             aku.gameObject.AddComponent<Kedip>();
             Buka();
+        }
+
+        private static string Lambang(JenisZona j)
+        {
+            switch (j)
+            {
+                case JenisZona.Sarang: return "UI/Ikon_Tanda";
+                case JenisZona.Balapan: return "UI/Ikon_Panah";
+                case JenisZona.Reruntuhan: return "UI/Ikon_Tanya";
+                default: return "UI/Ikon_Bintang";
+            }
+        }
+
+        private static string Jenis(JenisZona j)
+        {
+            switch (j)
+            {
+                case JenisZona.Sarang: return "Sarang glitch";
+                case JenisZona.Balok: return "Teka-teki balok kalimat";
+                case JenisZona.Timbangan: return "Timbangan kata";
+                case JenisZona.Bandul: return "Rintangan bandul";
+                case JenisZona.Ketapel: return "Ketapel kata";
+                case JenisZona.Balapan: return "Balapan waktu";
+                case JenisZona.Reruntuhan: return "Reruntuhan rahasia";
+                case JenisZona.Eja: return "Kebun ejaan";
+                case JenisZona.Gerbang: return "Dua gerbang";
+                case JenisZona.Balon: return "Tembak balon";
+                default: return "Ubin berpasangan";
+            }
         }
 
         private static Vector2 Letak(Vector2 dunia) => dunia * Zum;
@@ -696,15 +737,15 @@ namespace TenseQuest.View
             utama.gameObject.SetActive(false);
             kostum.gameObject.SetActive(true);
             UiKode.Kosongkan(kostum);
-            UiKode.TeksJudul(kostum, "KOSTUM DAN JEJAK", new Vector2(0, 372), new Vector2(1400, 90));
+            UiKode.TeksJudul(kostum, "KOSTUM DAN JEJAK", new Vector2(0, 370), new Vector2(1400, 90));
             int[] baris = { 0, 0 };
             foreach (ItemKosmetik i in Kosmetik.Semua)
             {
                 ItemKosmetik item = i;
                 bool buka = Kosmetik.Terbuka(i, SesiGame.Kampanye);
                 bool pakai = (i.Jejak ? SesiGame.Kampanye.Jejak : SesiGame.Kampanye.Kostum) == i.Id;
-                float x = i.Jejak ? 360 : -360, y = 225 - baris[i.Jejak ? 1 : 0]++ * 114;
-                Button b = UiKode.BuatTombol(kostum, buka ? i.Nama : i.TeksSyarat(), new Vector2(x + 42, y), new Vector2(570, 90), () =>
+                float x = i.Jejak ? 360 : -360, y = 270 - baris[i.Jejak ? 1 : 0]++ * 92;
+                Button b = UiKode.BuatTombol(kostum, buka ? i.Nama : i.TeksSyarat(), new Vector2(x + 42, y), new Vector2(570, 78), () =>
                 {
                     if (!Kosmetik.Terbuka(item, SesiGame.Kampanye)) return;
                     if (item.Jejak) SesiGame.Kampanye.Jejak = item.Id; else SesiGame.Kampanye.Kostum = item.Id;
@@ -713,7 +754,7 @@ namespace TenseQuest.View
                     BukaKostum();
                 }, null, UiKode.Kecil, pakai ? "TombolHijau" : buka ? "Tombol" : "TombolMati");
                 b.GetComponentInChildren<TMP_Text>().color = buka ? Color.white : UiKode.Redup;
-                Image g = i.Jejak ? UiKode.Sprite(kostum, "Contoh", "Efek/Bintang", new Vector2(x - 294, y), 90f) : UiKode.Sprite(kostum, "Contoh", "Tokoh/Pemain_Depan_0", new Vector2(x - 294, y), 104f);
+                Image g = i.Jejak ? UiKode.Sprite(kostum, "Contoh", "Efek/Bintang", new Vector2(x - 294, y), 76f) : UiKode.Sprite(kostum, "Contoh", "Tokoh/Pemain_Depan_0", new Vector2(x - 294, y), 88f);
                 if (!i.Jejak) g.material = PemainDuniaView.BahanKostum(i.Id);
                 if (i.Jejak) g.color = JejakMantra.Warna(i.Id, 0);
                 if (!buka) g.color = new Color(0.15f, 0.15f, 0.22f);

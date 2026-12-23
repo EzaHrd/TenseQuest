@@ -21,7 +21,9 @@ namespace TenseQuest.View
         private Button tombolBahasa;
         private Button tombolHapus;
         private TMP_Text catatan;
+        private Button tombolGerak;
         private bool menungguKonfirmasi;
+        private const float Jarak = 63f;
 
         public bool Terbuka => akar.activeSelf;
 
@@ -35,7 +37,7 @@ namespace TenseQuest.View
 
             UiKode.TeksJudul(rt, "PENGATURAN", new Vector2(0, 405), new Vector2(900, 90));
 
-            float y = 295f;
+            float y = 312f;
             for (int i = 0; i < Grup.Length; i++)
             {
                 KelompokAudio k = Grup[i];
@@ -47,7 +49,7 @@ namespace TenseQuest.View
                     persen.text = Mathf.RoundToInt(v * 100f) + "%";
                 });
                 persen.text = Mathf.RoundToInt(s.value * 100f) + "%";
-                y -= 70f;
+                y -= Jarak;
             }
 
             tombolLayar = Baris(rt, "Tampilan", ref y, () => { SesiGame.Pengaturan.LayarPenuh = !SesiGame.Pengaturan.LayarPenuh; Terapkan(); });
@@ -55,12 +57,14 @@ namespace TenseQuest.View
             tombolTeks = Baris(rt, "Kecepatan teks dialog", ref y, () => { SesiGame.Pengaturan.KecepatanBerikut(); Terapkan(); });
             tombolBahasa = Baris(rt, "Bahasa dialog bawaan", ref y, () => { SesiGame.Pengaturan.GantiBahasa(); Terapkan(); });
 
+            tombolGerak = Baris(rt, "Guncangan dan kilatan", ref y, () => { SesiGame.Pengaturan.KurangiGerak = !SesiGame.Pengaturan.KurangiGerak; Terapkan(); });
+
             if (bolehHapusProgres)
             {
-                tombolHapus = UiKode.BuatTombol(rt, "Hapus Progres Kampanye", new Vector2(-270, -330), new Vector2(510, 84), KlikHapus, null, UiKode.Kecil, "TombolMerah");
+                tombolHapus = UiKode.BuatTombol(rt, "Hapus Progres Kampanye", new Vector2(-270, -318), new Vector2(510, 84), KlikHapus, null, UiKode.Kecil, "TombolMerah");
             }
 
-            UiKode.BuatTombol(rt, "Tutup (Esc)", new Vector2(bolehHapusProgres ? 270 : 0, -330), new Vector2(510, 84), Tutup, UiKode.Tombol, 30);
+            UiKode.BuatTombol(rt, "Tutup (Esc)", new Vector2(bolehHapusProgres ? 270 : 0, -318), new Vector2(510, 84), Tutup, UiKode.Tombol, 30);
             catatan = UiKode.Teks(rt, "Catatan", string.Empty, 24, new Vector2(0, -414), new Vector2(1080, 90), FontStyles.Normal, new Color(1f, 0.8f, 0.5f));
 
             akar.SetActive(false);
@@ -70,8 +74,8 @@ namespace TenseQuest.View
         private Button Baris(RectTransform rt, string nama, ref float y, System.Action klik)
         {
             UiKode.Teks(rt, "Nama" + nama, nama, 30, new Vector2(-300, y), new Vector2(480, 50), FontStyles.Normal, Color.white, TextAlignmentOptions.Left);
-            Button b = UiKode.BuatTombol(rt, string.Empty, new Vector2(300, y), new Vector2(420, 66), klik, UiKode.Tombol, 28);
-            y -= 70f;
+            Button b = UiKode.BuatTombol(rt, string.Empty, new Vector2(300, y), new Vector2(420, 58), klik, UiKode.Tombol, 28);
+            y -= Jarak;
             return b;
         }
 
@@ -88,6 +92,7 @@ namespace TenseQuest.View
             UiKode.UbahLabel(tombolLayar, p.LayarPenuh ? "Layar Penuh" : "Jendela");
             UiKode.UbahLabel(tombolResolusi, p.ResolusiDipilih.ToString());
             UiKode.UbahLabel(tombolTeks, p.Teks.ToString());
+            UiKode.UbahLabel(tombolGerak, p.KurangiGerak ? "Dikurangi" : "Penuh");
             UiKode.UbahLabel(tombolBahasa, p.DialogBahasaIndonesia ? "Indonesia" : "English");
         }
 

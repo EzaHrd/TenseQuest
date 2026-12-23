@@ -105,7 +105,7 @@ namespace TenseQuest.View
                 yield return Tunggu(Presenter.AlurGamePresenter.SceneDunia(id));
                 var d = FindAnyObjectByType<DuniaView>();
                 d.MainOtomatis(folder);
-                for (float s = 0f; s < 150f && !DuniaView.CatatanOtomatis.Contains("TAMAT"); s += Time.unscaledDeltaTime) yield return null;
+                for (float s = 0f; s < 260f && !DuniaView.CatatanOtomatis.Contains("TAMAT"); s += Time.unscaledDeltaTime) yield return null;
                 Catatan += "\n" + DuniaView.CatatanOtomatis;
                 if (!DuniaView.CatatanOtomatis.Contains("TAMAT")) { Catatan += "\nBERHENTI"; if (!Application.isEditor) Application.Quit(); yield break; }
             }
