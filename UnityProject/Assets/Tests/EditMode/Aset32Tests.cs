@@ -52,6 +52,15 @@ namespace TenseQuest.Tests
             StringAssert.StartsWith("TenseQuest", TMP_Settings.defaultFontAsset.name);
         }
 
+        // Semua lampu dunia dibuat dari kode, jadi Unity tidak menemukannya di scene. Bila opsi ini menyala,
+        // varian shader cahaya dibuang dari build dan layar .exe menjadi magenta (di Editor tetap terlihat normal).
+        [Test]
+        public void VarianShaderCahayaTidakDibuangDariBuild()
+        {
+            string isi = File.ReadAllText("Assets/Settings/UniversalRenderPipelineGlobalSettings.asset");
+            StringAssert.DoesNotContain("m_Strip2DUnusedVariants: 1", isi);
+        }
+
         [Test]
         public void SetiapKostumPunyaSemuaFrame()
         {

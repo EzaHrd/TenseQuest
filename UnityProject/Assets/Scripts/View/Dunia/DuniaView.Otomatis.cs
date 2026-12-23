@@ -268,7 +268,8 @@ namespace TenseQuest.View
                     yield return Foto("duel_serang");
                     for (float t = 0f; t < 6f && !duel.Siap; t += Time.unscaledDeltaTime) yield return null;
                     yield return Tombol(Key.Enter);
-                    yield return new WaitForSeconds(2.2f);
+                    for (float t = 0f; t < 8f && !duel.MenungguLanjut; t += Time.unscaledDeltaTime) yield return null;
+                    yield return new WaitForSecondsRealtime(0.3f);
                     yield return Foto("duel_oliver");
                     yield return Tombol(Key.E);
                     continue;

@@ -116,6 +116,7 @@ namespace TenseQuest.View
         public Action BukaCodex;
         public PapanKata Papan => papan;
         public bool Siap => Terbuka && !berjalan && papan.Aktif;
+        public bool MenungguLanjut => menungguLanjut;
 
         private Button Tombol(string label, float x, Action klik, string rupa)
         {
