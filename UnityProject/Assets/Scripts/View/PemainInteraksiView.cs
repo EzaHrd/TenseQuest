@@ -57,9 +57,19 @@ namespace TenseQuest.View
         {
             InteractableView hasil = null;
             float jarakTerbaik = jarakMaksimum;
+            if (objek == null)
+            {
+                return null;
+            }
+
             foreach (InteractableView o in objek)
             {
-                float jarak = o.JarakDari(transform.position);
+                if (o == null || !o.isActiveAndEnabled)
+                {
+                    continue;
+                }
+
+                float jarak = o.JarakDari3D(transform.position);
                 if (jarak <= jarakTerbaik)
                 {
                     jarakTerbaik = jarak;

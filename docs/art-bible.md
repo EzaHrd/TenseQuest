@@ -73,4 +73,20 @@ Untuk peningkatan visual dan eksplorasi *Clockwork Town* (`Assets/Scenes/DuniaPr
 - **Komponen View & Builder pendukung (`TenseQuest.View` / `TenseQuest.EditorTools`):**
   - `YSortOrderView.cs` — Mengurutkan `sortingOrder` otomatis berdasarkan posisi `Y` kaki objek/karakter.
   - `WorldIdleMotionView.cs` — Animasi napas halus NPC dan efek melayang pada *Present Time Crystal*.
-  - `PembuatDuniaPresentLuasHD.cs` — Menu Editor `TenseQuest/Bangun Dunia Present Luas (112x84 HD-2D + Cinemachine)` untuk membangun ulang tata letak distrik secara idempoten.
+  - `PembuatDuniaPresentLuasHD.cs` — Menu Editor `TenseQuest/Bangun Dunia Present Luas (112x84 HD-2D + Cinemachine)` untuk membangun ulang tata letak distrik 2D secara idempoten.
+
+## 9. Paket Visual 2.5D URP "HD-2D Diorama" (3D Environment + 2D Upright Shadow-Casting Characters)
+
+Untuk peningkatan visual *Present World (Clockwork Town)* (`Assets/Scenes/DuniaPresent.unity`) ke gaya **2.5D HD-2D Diorama** (*Octopath Traveler* / *Dragon Quest HD-2D*), proyek menambahkan renderer 3D URP berdampingan dengan `Renderer2D.asset` (indeks `0` tetap untuk adegan 2D seperti `Misi.unity` dan `DuniaPast.unity`, sementara `Assets/Settings/UniversalRenderer3D.asset` pada indeks `1` digunakan oleh kamera perspektif `DuniaPresent.unity`):
+
+- **Palet Tunggal (`Assets/Scripts/View/ClockworkDioramaPalette.cs`):**
+  - Batu jalan `#D6CCC4`, batu pahat `#E5DDD0`, plester krem `#F5EAD6`, kayu ek `#7A4F30`, atap sirap biru `#6D89B5`, rumput `#76B85B`, air kanal turquoise, matahari sore hangat `#FFE3B8`, ambient langit sejuk `#6F95CE`, serta aksen emisi HDR untuk jendela (`#FFB84D` HDR), lentera (`#FFC45E` HDR), dan *Present Time Crystal* (`#38F0FF` HDR).
+- **Tekstur, Material, & Mesh 3D (`Assets/Materials/ClockworkDiorama3D/`, `Assets/Models/ClockworkDiorama3D/`):**
+  - 17 tekstur seamless + normal/emission map untuk jalan batu timbul, kanal air cekung berdinding batu dengan 4 jembatan lengkung batu 3D, tangga batu 10 tingkat menuju Teras *Grand Chronos Academy* (`+2.20m`), tebing air terjun berbuih & kincir angin berputar (`+2.50m`), rumah beratap sirap biru & jendela HDR, lapak pasar bergaris 3D, kubah kaca konservatori 3D, dan air mancur kristal pusat.
+- **Shader Karakter 2.5D Berbayangan 3D (`Assets/Shaders/HD2DSpriteLit.shader`):**
+  - Shader URP alpha-cutout lit `TenseQuest/HD2DSpriteLit` (`ForwardLit`, `ShadowCaster`, `DepthOnly`) yang membaca `unity_SpriteProps.xy` (`flipX`) dan `unity_SpriteColor`, sehingga seluruh sprite karakter, NPC, petunjuk, dan pepohonan menerima cahaya matahari/lentera 3D serta melempar bayangan 3D dua sisi ke permukaan jalan dan tangga.
+- **Kamera Perspektif Cinemachine 3, Bokeh DoF, & Navigasi 3D:**
+  - `TopDownPlayerView.cs` (`modeDunia3D = true`) memakai `CharacterController` (`stepOffset = 0.36m`) untuk mendaki tangga dan jembatan 3D secara mulus sambil mengganti sprite arah (`HD_Traveler_Back`, `HD_Traveler`, `HD_Traveler_Side`).
+  - `Main Camera` perspektif (`FOV = 40.5°`, pitch `16.2°`) dikendalikan `CM_PlayerFollowCamera` (`CinemachineFollow`, `FollowOffset = (0, 8.9, -20.2)`) dengan `CameraFollowProxy3D`, `Assets/Settings/ClockworkDiorama3DVolumeProfile.asset` (`ACES Tonemapping`, `Bloom`, `Bokeh DepthOfField` fokus otomatis ke pemain via `DioramaBillboard3DView.cs`, `ColorAdjustments`, `Vignette`), serta `WorldMinimapHudView.cs` yang memindai geometri 3D via raycast ke minimap bundar kanan atas.
+  - Builder idempoten: `Assets/Editor/PembuatDuniaPresent25DDiorama.cs` (`TenseQuest/Bangun Dunia Present 2.5D HD-2D Diorama (3D World + 2D Characters)`).
+

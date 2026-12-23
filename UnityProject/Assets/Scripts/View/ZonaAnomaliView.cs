@@ -32,11 +32,13 @@ namespace TenseQuest.View
         [SerializeField] private Vector2 ukuran = new Vector2(12f, 9f);
         [SerializeField] private int jumlahRetakan = 4;
 
-        [Header("Mode Visual HD-2D (Opsional)")]
+        [Header("Mode Visual HD-2D / Diorama 3D (Opsional)")]
         [SerializeField] private bool modeVisualHD;
         [SerializeField] private SpriteRenderer bingkaiPelataranHD;
         [SerializeField] private SpriteRenderer bangunanUtamaHD;
         [SerializeField] private Light2D lampuZonaHD;
+        [SerializeField] private Light lampuZona3D;
+        [SerializeField] private Renderer cincinAura3D;
         [SerializeField] private GameObject efekRusakHD;
         [SerializeField] private GameObject efekPulihHD;
         [SerializeField] private Color warnaBingkaiRusakHD = new Color(0.76f, 0.58f, 0.98f, 0.88f);
@@ -112,9 +114,15 @@ namespace TenseQuest.View
             {
                 waktuGlitch = Time.unscaledTime + 7f + (float)(new System.Random(Time.frameCount).NextDouble() * 9.0);
                 Camera kamera = Camera.main;
-                if (kamera != null && Vector2.Distance(kamera.transform.position, transform.position) < Mathf.Max(ukuran.x, ukuran.y))
+                if (kamera != null)
                 {
-                    Suara.Sfx(JenisSfx.GlitchAcak);
+                    float jarak = kamera.orthographic
+                        ? Vector2.Distance(kamera.transform.position, transform.position)
+                        : Vector3.Distance(kamera.transform.position, transform.position);
+                    if (jarak < Mathf.Max(ukuran.x, ukuran.y) * (kamera.orthographic ? 1f : 2.2f))
+                    {
+                        Suara.Sfx(JenisSfx.GlitchAcak);
+                    }
                 }
             }
 
@@ -123,6 +131,11 @@ namespace TenseQuest.View
                 if (lampuZonaHD != null)
                 {
                     lampuZonaHD.intensity = intensitasCahayaRusakHD + 0.14f * Mathf.Sin(Time.time * 2.6f + transform.position.x);
+                }
+
+                if (lampuZona3D != null)
+                {
+                    lampuZona3D.intensity = 2.35f + 0.40f * Mathf.Sin(Time.time * 2.6f + transform.position.x);
                 }
 
                 return;
@@ -178,6 +191,12 @@ namespace TenseQuest.View
                         lampuZonaHD.intensity = Mathf.Lerp(intensitasCahayaRusakHD + 0.5f, intensitasCahayaPulihHD, k);
                     }
 
+                    if (lampuZona3D != null)
+                    {
+                        lampuZona3D.color = Color.Lerp(warnaCahayaRusakHD, warnaCahayaPulihHD, k);
+                        lampuZona3D.intensity = Mathf.Lerp(3.6f, 2.85f, k);
+                    }
+
                     yield return null;
                 }
 
@@ -229,6 +248,17 @@ namespace TenseQuest.View
             {
                 lampuZonaHD.color = pulih ? warnaCahayaPulihHD : warnaCahayaRusakHD;
                 lampuZonaHD.intensity = pulih ? intensitasCahayaPulihHD : intensitasCahayaRusakHD;
+            }
+
+            if (lampuZona3D != null)
+            {
+                lampuZona3D.color = pulih ? warnaCahayaPulihHD : warnaCahayaRusakHD;
+                lampuZona3D.intensity = pulih ? 2.85f : 2.35f;
+            }
+
+            if (cincinAura3D != null)
+            {
+                cincinAura3D.gameObject.SetActive(!pulih);
             }
 
             if (efekRusakHD != null) efekRusakHD.SetActive(!pulih);
