@@ -43,3 +43,16 @@ Alur satu dunia: periksa dua petunjuk, bicara dengan warga, jawab tiga soal, wil
 - `UjiAlurView` memainkan alur dari Boot sampai Ending. Di Development Build: `TenseQuest.exe -ujiAlur Kampanye -ujiFolder <folder>` (atau `Expo`). Save uji ditulis di folder itu, bukan di save pemain.
 - `DuniaView.Otomatis` memainkan satu dunia, isi sampingan, atau kedua belas zona dari Editor.
 - Kode uji hanya ada di Editor dan Development Build.
+
+## Hasil uji (23 Desember 2026)
+
+| Uji | Hasil |
+| :--- | :--- |
+| EditMode | 269 lulus, 0 gagal |
+| Kampanye otomatis di Editor | Tamat: 16 misi, 4 boss, save terbaca kembali |
+| 12 zona di tiap dunia | 48 dari 48 selesai |
+| Expo di `.exe` (1366 x 768) | Tamat |
+| Kampanye di `.exe` (1920 x 1080) | Tamat, save terbaca kembali |
+| Kecepatan di Editor (PC pengembang) | sekitar 150 sampai 180 fps |
+
+Belum diuji: PC lain, siswa sungguhan, dan keseimbangan tingkat sulit oleh manusia. Pemain otomatis hanya membuktikan game tidak macet.

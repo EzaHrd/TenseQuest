@@ -39,23 +39,6 @@ namespace TenseQuest.EditorTools
             return "Scene alur siap: " + string.Join(", ", daftar);
         }
 
-        // Material sprite disimpan sebagai aset agar shader-nya ikut di dalam build.
-        [MenuItem("TenseQuest/Buat Material Sprite")]
-        public static string BuatMaterial()
-        {
-            const string folder = "Assets/Resources/Material32";
-            System.IO.Directory.CreateDirectory(folder);
-            foreach (string jenis in new[] { "Lit", "Unlit" })
-            {
-                string path = $"{folder}/Sprite{jenis}.mat";
-                if (AssetDatabase.LoadAssetAtPath<Material>(path) != null) continue;
-                AssetDatabase.CreateAsset(new Material(Shader.Find($"Universal Render Pipeline/2D/Sprite-{jenis}-Default")), path);
-            }
-
-            AssetDatabase.SaveAssets();
-            return "Material sprite siap";
-        }
-
         private static string BuatScene(string nama, TujuanScene? tujuan)
         {
             string path = $"{Folder}/{nama}.unity";
