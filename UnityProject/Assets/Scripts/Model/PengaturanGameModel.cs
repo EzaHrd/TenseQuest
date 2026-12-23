@@ -48,6 +48,8 @@ namespace TenseQuest.Model
         public KecepatanTeks Teks { get; set; } = KecepatanTeks.Normal;
         public BahasaDialog Bahasa { get; set; } = BahasaDialog.Indonesia;
 
+        public bool KurangiGerak { get; set; } // guncangan kamera dan kilatan dikurangi
+
         public Resolusi ResolusiDipilih => DaftarResolusi[IndeksResolusi];
         public bool DialogBahasaIndonesia => Bahasa == BahasaDialog.Indonesia;
 
@@ -80,7 +82,8 @@ namespace TenseQuest.Model
                 "layar=" + (LayarPenuh ? "1" : "0"),
                 "res=" + IndeksResolusi.ToString(CultureInfo.InvariantCulture),
                 "teks=" + Teks,
-                "bahasa=" + Bahasa);
+                "bahasa=" + Bahasa,
+                "gerak=" + (KurangiGerak ? "1" : "0"));
 
         public void Muat(string teks)
         {
@@ -102,6 +105,9 @@ namespace TenseQuest.Model
                 {
                     case "layar":
                         LayarPenuh = nilai != "0";
+                        break;
+                    case "gerak":
+                        KurangiGerak = nilai == "1";
                         break;
                     case "res":
                         if (int.TryParse(nilai, NumberStyles.Integer, CultureInfo.InvariantCulture, out int indeks))

@@ -1,34 +1,31 @@
 namespace TenseQuest.Model
 {
-    public enum JenisIntro { Sinopsis, PreTest }
-
-    public enum JenisEnding { PenutupExpo, PostTest, Laporan }
+    public enum JenisEnding { PenutupExpo, Laporan }
 
     // Semua perbedaan perilaku Expo Showcase dan Full Campaign ada di sini; View tidak boleh bercabang menurut mode.
     public static class AturanMode
     {
-        public static bool PakaiPreDanPostTest(ModePermainan mode) => mode == ModePermainan.Kampanye;
+        // Misi tunggal yang dimainkan di Expo: air mancur (Present Continuous), lalu duel Lyra. Total 5-7 menit.
+        public const string DuniaExpo = "PRESENT";
+        public const string MisiExpo = "PRESENT_M2";
 
         public static bool SimpanKemajuan(ModePermainan mode) => mode == ModePermainan.Kampanye;
 
         public static bool PakaiPetaWaktu(ModePermainan mode) => mode == ModePermainan.Kampanye;
 
-        public static bool TampilkanLaporan(ModePermainan mode) => mode == ModePermainan.Kampanye;
-
         // Expo mulai dari kemajuan kosong setiap kali; Kampanye melanjutkan save bila ada.
         public static bool MulaiDariKosong(ModePermainan mode) => mode == ModePermainan.Expo;
 
-        public static JenisIntro IntroUntuk(ModePermainan mode) =>
-            PakaiPreDanPostTest(mode) ? JenisIntro.PreTest : JenisIntro.Sinopsis;
+        // Stability yang dibutuhkan agar altar boss terbuka.
+        public static int AmbangAltar(ModePermainan mode) =>
+            mode == ModePermainan.Expo ? ProgresDuniaModel.TambahanPerMisi : ProgresDuniaModel.StabilityMaks;
 
-        // Kampanye: Post-Test dulu bila belum dikerjakan, lalu Mastery Report Card. Expo: penutup Chronos Core saja.
-        public static JenisEnding EndingUntuk(ModePermainan mode, bool postTestSelesai)
-        {
-            if (!PakaiPreDanPostTest(mode)) return JenisEnding.PenutupExpo;
-            return postTestSelesai ? JenisEnding.Laporan : JenisEnding.PostTest;
-        }
+        public static bool MisiAktif(ModePermainan mode, string idMisi) => mode != ModePermainan.Expo || idMisi == MisiExpo;
 
-        // Sinopsis Expo otomatis lewat setelah detik ini (pemain juga bisa melewatinya).
-        public const float DurasiSinopsisExpo = 20f;
+        public static JenisEnding EndingUntuk(ModePermainan mode) =>
+            mode == ModePermainan.Kampanye ? JenisEnding.Laporan : JenisEnding.PenutupExpo;
+
+        // Sinopsis otomatis lewat setelah detik ini (pemain juga bisa melewatinya).
+        public const float DurasiSinopsis = 25f;
     }
 }

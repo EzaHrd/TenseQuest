@@ -8,7 +8,7 @@ namespace TenseQuest.Model
         Terbuka,        // bisa dimasuki
         Selesai,        // kristal sudah didapat (masih bisa dikunjungi lagi)
         MenungguDunia,  // dunia aktif tetapi dunia sebelumnya belum selesai
-        Terkunci        // Future World / Lost Timeline: hanya teaser, tidak pernah bisa dibuka di Expo Edition
+        Terkunci        // status_expo=locked di dunia.csv
     }
 
     // Satu simpul dunia di Peta Waktu yang siap ditampilkan.
@@ -28,11 +28,6 @@ namespace TenseQuest.Model
         public const int JumlahSlot = 4;
         public const string PesanTerkunciBawaan = "Lini waktu ini belum stabil.";
         public const string PesanMenunggu = "Selesaikan dunia sebelumnya dulu.";
-
-        // Dunia ini tidak pernah bisa dibuka sebelum Expo selesai, apa pun isi dunia.csv.
-        private static readonly HashSet<string> TerkunciPermanen = new HashSet<string> { "FUTURE", "LOST" };
-
-        public static bool TerkunciPermanenKah(string idDunia) => idDunia != null && TerkunciPermanen.Contains(idDunia);
 
         public static List<DuniaPetaInfo> Bangun(IReadOnlyList<DuniaData> dunia, IReadOnlyCollection<string> kristal)
         {
@@ -54,7 +49,7 @@ namespace TenseQuest.Model
                     PunyaKristal = punya.Contains(d.IdDunia)
                 };
 
-                if (!d.BisaDimainkan || TerkunciPermanenKah(d.IdDunia))
+                if (!d.BisaDimainkan)
                 {
                     info.Status = StatusDunia.Terkunci;
                     info.Pesan = string.IsNullOrEmpty(d.PesanTerkunci) ? PesanTerkunciBawaan : d.PesanTerkunci;

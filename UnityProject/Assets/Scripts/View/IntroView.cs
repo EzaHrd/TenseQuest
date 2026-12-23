@@ -1,22 +1,27 @@
 using System.Collections.Generic;
 using TenseQuest.Model;
-using TenseQuest.Presenter;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 namespace TenseQuest.View
 {
-    // Scene Intro: Expo menampilkan sinopsis singkat (lewat otomatis), Kampanye menjalankan Pre-Test.
-    // Pilihan perilaku datang dari Core (AturanMode.IntroUntuk).
+    // Cerita pembuka "Chronos Shatter". Slide menurut naskah Core; bisa dimajukan atau dilewati kapan saja.
     public class IntroView : MonoBehaviour
     {
-        private float sisaWaktu;
+        private static readonly string[] Latar = { "Latar/Judul", "Latar/LOST", "Latar/PRESENT", "Latar/PAST", "Latar/Judul" };
+        private static readonly string[] Tokoh = { "Objek/MukaJam", "Boss/Paradox", "Boss/Lyra", "Tokoh/Oliver", "Tokoh/Pemain_Depan_0" };
+
         private float berjalan;
-        private bool sinopsis;
-        private TMP_Text judulSlide;
-        private TMP_Text isiSlide;
-        private RectTransform bilah;
+        private bool aktif;
         private int slideSaatIni = -1;
+        private Image latar;
+        private Image tokoh;
+        private Image kilat;
+        private TMP_Text judul;
+        private TMP_Text isi;
+        private RectTransform bilah;
 
         private void Start()
         {
@@ -38,78 +43,79 @@ namespace TenseQuest.View
 
             UiKode.SiapkanEventSystem();
             RectTransform kanvas = UiKode.BuatKanvas(transform);
-
-            if (AturanMode.IntroUntuk(SesiGame.Alur.Model.Mode) == JenisIntro.PreTest)
-            {
-                var panel = new KalibrasiPanelView(kanvas, () => SesiGame.Alur.KalibrasiSelesai());
-                var presenter = new KalibrasiPresenter(panel, SesiGame.Konten.Kalibrasi, SesiGame.Kampanye.Kalibrasi);
-                panel.Presenter = presenter;
-                presenter.TesSelesai += _ => SesiGame.Simpan(null);
-                presenter.Mulai(false);
-                return;
-            }
-
-            sinopsis = true;
-            sisaWaktu = AturanMode.DurasiSinopsisExpo;
-            SerpihanLatar.Buat(kanvas, 22, UiKode.Cyan);
-            judulSlide = UiKode.Teks(kanvas, "JudulSlide", string.Empty, 76, new Vector2(0, 150), new Vector2(1600, 120), FontStyles.Bold, UiKode.Emas);
-            isiSlide = UiKode.Teks(kanvas, "IsiSlide", string.Empty, 40, new Vector2(0, -20), new Vector2(1400, 260));
-            var jalur = UiKode.Gambar(kanvas, "Jalur", new Color(1f, 1f, 1f, 0.12f));
-            jalur.rectTransform.anchoredPosition = new Vector2(0, -400);
-            jalur.rectTransform.sizeDelta = new Vector2(1200, 10);
-            var isiBar = UiKode.Gambar(jalur.transform, "Isi", UiKode.Cyan);
-            isiBar.rectTransform.anchorMin = new Vector2(0, 0);
-            isiBar.rectTransform.anchorMax = new Vector2(0, 1);
-            isiBar.rectTransform.pivot = new Vector2(0, 0.5f);
-            isiBar.rectTransform.offsetMin = isiBar.rectTransform.offsetMax = Vector2.zero;
-            bilah = isiBar.rectTransform;
-            UiKode.BuatTombol(kanvas, "Lewati", new Vector2(780, -460), new Vector2(260, 80), () => SesiGame.Alur.IntroSelesai(), UiKode.Tombol, 32);
-            Suara.Sfx(JenisSfx.Mekar);
+            latar = UiKode.GambarLatar(kanvas, Latar[0]);
+            latar.color = new Color(0.72f, 0.72f, 0.86f);
+            SerpihanLatar.Buat(kanvas, 30, UiKode.Cyan);
+            tokoh = UiKode.Sprite(kanvas, "Tokoh", Tokoh[0], new Vector2(0, 130), 520f);
+            Image panel = UiKode.Jangkar(UiKode.Panel(kanvas, "Panel", new Vector2(0, 210), new Vector2(1560, 306)), 0.5f, 0f);
+            judul = UiKode.TeksJudul(panel.transform, string.Empty, new Vector2(0, 84), new Vector2(1480, 90));
+            isi = UiKode.Teks(panel.transform, "Isi", string.Empty, UiKode.Kecil, new Vector2(0, -24), new Vector2(1440, 150));
+            bilah = UiKode.Bilah(panel.transform, new Vector2(0, -114), 720, UiKode.Cyan);
+            kilat = UiKode.Gambar(kanvas, "Kilat", Color.clear);
+            kilat.raycastTarget = false;
+            UiKode.Penuhi(kilat.rectTransform);
+            Button lanjut = UiKode.Jangkar(UiKode.BuatTombol(kanvas, "Lanjut", new Vector2(-150, -60), new Vector2(240, 78), Maju), 1f, 1f);
+            UiKode.Jangkar(UiKode.BuatTombol(kanvas, "Lewati", new Vector2(-402, -60), new Vector2(240, 78), Selesai), 1f, 1f);
+            UiKode.Pilih(lanjut);
+            aktif = true;
+            Tampilkan(0);
         }
 
         private void Update()
         {
-            if (!sinopsis)
+            if (!aktif)
             {
+                return;
+            }
+
+            if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+            {
+                Selesai();
                 return;
             }
 
             berjalan += Time.unscaledDeltaTime;
-            TampilkanSlide();
-            sisaWaktu -= Time.unscaledDeltaTime;
-            if (sisaWaktu <= 0f)
-            {
-                sinopsis = false;
-                SesiGame.Alur.IntroSelesai();
-            }
-        }
-        // Slide berganti menurut naskah Core; teks memudar masuk lalu keluar di ujung slide.
-        private void TampilkanSlide()
-        {
             IReadOnlyList<SlideCerita> slide = NaskahCerita.Intro;
-            float skala = AturanMode.DurasiSinopsisExpo / NaskahCerita.TotalDurasi(slide);
-            float detik = berjalan / skala;
-            int indeks = NaskahCerita.IndeksPadaWaktu(slide, detik);
-            if (indeks < 0)
+            UiKode.IsiBilah(bilah, berjalan / NaskahCerita.TotalDurasi(slide));
+            if (berjalan >= NaskahCerita.TotalDurasi(slide))
             {
+                Selesai();
                 return;
             }
 
-            if (indeks != slideSaatIni)
-            {
-                slideSaatIni = indeks;
-                judulSlide.text = slide[indeks].Judul;
-                isiSlide.text = slide[indeks].Isi;
-                Suara.Sfx(indeks == slide.Count - 1 ? JenisSfx.ZonaPulih : JenisSfx.PanelBuka);
-            }
+            int indeks = NaskahCerita.IndeksPadaWaktu(slide, berjalan);
+            if (indeks != slideSaatIni) Tampilkan(indeks);
 
+            tokoh.rectTransform.anchoredPosition = new Vector2(0, (130 + Mathf.Sin(Time.unscaledTime * 1.6f) * 12f));
+            kilat.color = new Color(1, 1, 1, Mathf.Max(0, kilat.color.a - Time.unscaledDeltaTime * 2.5f));
+        }
+
+        private void Tampilkan(int i)
+        {
+            slideSaatIni = i;
+            SlideCerita s = NaskahCerita.Intro[i];
+            judul.text = s.Judul.ToUpperInvariant();
+            isi.text = s.Isi;
+            latar.sprite = AsetHD.Gambar(Latar[i % Latar.Length]);
+            UiKode.GantiSprite(tokoh, Tokoh[i % Tokoh.Length], i == 0 ? 420f : 560f);
+            kilat.color = new Color(1, 1, 1, 0.7f);
+            Suara.Sfx(i == 1 ? JenisSfx.GlitchAcak : i == NaskahCerita.Intro.Count - 1 ? JenisSfx.ZonaPulih : JenisSfx.Mekar);
+        }
+
+        private void Maju()
+        {
             float awal = 0f;
-            for (int i = 0; i < indeks; i++) awal += slide[i].Durasi;
-            float dalam = detik - awal;
-            float alfa = Mathf.Clamp01(Mathf.Min(dalam / 0.6f, (slide[indeks].Durasi - dalam) / 0.6f));
-            judulSlide.alpha = alfa;
-            isiSlide.alpha = alfa;
-            bilah.anchorMax = new Vector2(Mathf.Clamp01(berjalan / AturanMode.DurasiSinopsisExpo), 1f);
+            for (int i = 0; i <= slideSaatIni; i++) awal += NaskahCerita.Intro[i].Durasi;
+            berjalan = awal;
+        }
+
+        private void Selesai()
+        {
+            if (!aktif) return;
+            aktif = false;
+            SesiGame.Kampanye.IntroSudah = true;
+            SesiGame.Simpan();
+            SesiGame.Alur.IntroSelesai();
         }
     }
 }

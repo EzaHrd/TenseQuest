@@ -23,14 +23,11 @@ namespace TenseQuest.EditorTools
             foreach (TujuanScene tujuan in new[]
             {
                 TujuanScene.MenuUtama, TujuanScene.Intro, TujuanScene.PetaWaktu,
-                TujuanScene.DuniaPresent, TujuanScene.DuniaPast, TujuanScene.Ending
+                TujuanScene.DuniaPresent, TujuanScene.Ending
             })
             {
                 daftar.Add(BuatScene(SceneLoaderView.NamaScene(tujuan), tujuan));
             }
-
-            // Misi.unity tetap di build sebagai scene uji misi tunggal.
-            daftar.Add(Folder + "/Misi.unity");
 
             var pengaturan = new List<EditorBuildSettingsScene>();
             foreach (string path in daftar)
@@ -60,7 +57,12 @@ namespace TenseQuest.EditorTools
             kamera.transform.position = new Vector3(0f, 0f, -10f);
 
             var penjaga = new GameObject(tujuan.HasValue ? "Layar" : "Boot");
-            if (tujuan.HasValue)
+            if (nama == "Dunia")
+            {
+                penjaga.name = "Dunia";
+                penjaga.AddComponent<DuniaView>();
+            }
+            else if (tujuan.HasValue)
             {
                 var layar = penjaga.AddComponent<LayarSementaraView>();
                 var so = new SerializedObject(layar);

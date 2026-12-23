@@ -56,10 +56,10 @@ namespace TenseQuest.Tests
         }
 
         [Test]
-        public void AwalnyaSemuaKartuTerkunci_DelapanKartu()
+        public void AwalnyaSemuaKartuTerkunci_EnamBelasKartu()
         {
             IReadOnlyList<KartuCodexInfo> kartu = presenter.BuatKartu();
-            Assert.AreEqual(8, kartu.Count);
+            Assert.AreEqual(16, kartu.Count);
             foreach (KartuCodexInfo k in kartu)
             {
                 Assert.IsFalse(k.Terbuka);
@@ -130,15 +130,15 @@ namespace TenseQuest.Tests
         }
 
         [Test]
-        public void BerikutDanSebelum_BerputarDiDelapanKartu()
+        public void BerikutDanSebelum_BerputarDiEnamBelasKartu()
         {
             presenter.Buka();
             presenter.Sebelum();
-            Assert.AreEqual(7, view.Indeks);
+            Assert.AreEqual(15, view.Indeks);
             presenter.Berikut();
             Assert.AreEqual(0, view.Indeks);
             presenter.Pilih(99);
-            Assert.AreEqual(7, view.Indeks);
+            Assert.AreEqual(15, view.Indeks);
         }
 
         [Test]

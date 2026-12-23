@@ -7,7 +7,7 @@ namespace TenseQuest.Model
     [Serializable]
     public class SaveData
     {
-        public const int VersiSkemaSaatIni = 1;
+        public const int VersiSkemaSaatIni = 2;
 
         public int versiSkema = VersiSkemaSaatIni;
         public int xp;
@@ -16,11 +16,14 @@ namespace TenseQuest.Model
         public List<string> misiSelesai = new List<string>();
         public List<string> kartuCodex = new List<string>();
         public List<string> kristal = new List<string>();
-        // Pre/Post-Test per tense ("tense:1" benar, "tense:0" salah). Field baru: save lama tetap terbaca (kosong).
-        public List<string> hasilPre = new List<string>();
-        public List<string> hasilPost = new List<string>();
-        public bool preSelesai;
-        public bool postSelesai;
+        // Skema 2. Save skema 1 tetap terbaca: field baru kosong, field Pre/Post-Test lama diabaikan.
+        public List<string> catatan = new List<string>();
+        public List<string> pecahan = new List<string>();
+        public List<string> tantangan = new List<string>();
+        public List<string> teleport = new List<string>();
+        public string kostum = "biru";
+        public string jejak = "cahaya";
+        public bool introSudah;
         public string pengaturanAudio = string.Empty;
         public string bahasa = "ID";
     }

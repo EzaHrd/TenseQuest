@@ -38,11 +38,11 @@ namespace TenseQuest.Tests
 
         private void KeMenu() => presenter.BootSelesai();
 
-        // Kampanye baru: Pre-Test di scene Intro dulu, lalu Peta Waktu.
+        // Kampanye baru: cerita pembuka dulu, lalu Peta Waktu.
         private void MulaiKampanye()
         {
             presenter.PilihMode(ModePermainan.Kampanye);
-            presenter.KalibrasiSelesai();
+            presenter.IntroSelesai();
         }
 
         [Test]
@@ -122,7 +122,7 @@ namespace TenseQuest.Tests
         }
 
         [Test]
-        public void Expo_IntroLaluPresentLaluPastLaluEnding_TanpaPetaWaktu()
+        public void Expo_IntroLaluPresentLaluEnding_TanpaPetaWaktu()
         {
             KeMenu();
             presenter.PilihMode(ModePermainan.Expo);
@@ -131,10 +131,53 @@ namespace TenseQuest.Tests
             presenter.IntroSelesai();
             Assert.AreEqual(TujuanScene.DuniaPresent, view.Terakhir);
             presenter.DuniaSelesai();
-            Assert.AreEqual(TujuanScene.DuniaPast, view.Terakhir);
-            presenter.DuniaSelesai();
             Assert.AreEqual(TujuanScene.Ending, view.Terakhir);
             CollectionAssert.DoesNotContain(view.Riwayat, TujuanScene.PetaWaktu);
+        }
+
+        [Test]
+        public void Kampanye_IntroSudahDilihat_LangsungPetaWaktu()
+        {
+            KeMenu();
+            presenter.ModeDipilih += _ => presenter.Model.IntroSudah = true; // dipulihkan dari save
+            presenter.PilihMode(ModePermainan.Kampanye);
+
+            Assert.AreEqual(TujuanScene.PetaWaktu, view.Terakhir);
+        }
+
+        [Test]
+        public void Kampanye_EmpatDunia_TerbukaBerurutan_LaluEnding()
+        {
+            var dunia = new List<DuniaData>();
+            foreach (string id in InfoTense.UrutanDunia) dunia.Add(new DuniaData { IdDunia = id, BisaDimainkan = true });
+            presenter = new AlurGamePresenter(view, new AlurGameModel(), dunia);
+            KeMenu();
+            MulaiKampanye();
+            var scene = new[] { TujuanScene.DuniaPresent, TujuanScene.DuniaPast, TujuanScene.DuniaFuture, TujuanScene.DuniaLost };
+            for (int i = 0; i < 4; i++)
+            {
+                if (i < 3)
+                {
+                    presenter.PilihDunia("LOST");
+                    Assert.AreEqual(TujuanScene.PetaWaktu, view.Terakhir, "LOST tidak boleh terbuka lebih awal");
+                }
+
+                presenter.PilihDunia(InfoTense.UrutanDunia[i]);
+                Assert.AreEqual(scene[i], view.Terakhir);
+                presenter.DuniaSelesai();
+                Assert.AreEqual(i == 3 ? TujuanScene.Ending : TujuanScene.PetaWaktu, view.Terakhir);
+            }
+        }
+
+        [Test]
+        public void BukaRapor_HanyaDariPetaWaktu()
+        {
+            KeMenu();
+            presenter.BukaRapor();
+            Assert.AreEqual(TujuanScene.MenuUtama, view.Terakhir);
+            MulaiKampanye();
+            presenter.BukaRapor();
+            Assert.AreEqual(TujuanScene.Ending, view.Terakhir);
         }
 
         [Test]
@@ -197,7 +240,6 @@ namespace TenseQuest.Tests
             KeMenu();
             presenter.PilihMode(ModePermainan.Expo);
             presenter.IntroSelesai();
-            presenter.DuniaSelesai();
             presenter.DuniaSelesai();
             presenter.KeMenuDariEnding();
 

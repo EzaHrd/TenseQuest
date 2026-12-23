@@ -33,7 +33,53 @@ namespace TenseQuest.Model
 
         public IReadOnlyCollection<string> Kristal => kristal;
 
-        public HasilKalibrasi Kalibrasi { get; } = new HasilKalibrasi();
+        // Setiap kalimat yang berhasil disusun, urut waktu; bahan rapor.
+        public List<CatatanLatihan> Catatan { get; } = new List<CatatanLatihan>();
+
+        public HashSet<string> Pecahan { get; } = new HashSet<string>();
+        public HashSet<string> Tantangan { get; } = new HashSet<string>();
+        public HashSet<string> Teleport { get; } = new HashSet<string>();
+        public string Kostum { get; set; } = "biru";
+        public string Jejak { get; set; } = "cahaya";
+        public bool IntroSudah { get; set; }
+
+        public const int XpPecahan = 5;
+
+        // true hanya saat pecahan itu baru pertama ditemukan.
+        public bool AmbilPecahan(string id)
+        {
+            if (string.IsNullOrEmpty(id) || !Pecahan.Add(id)) return false;
+            Xp += XpPecahan;
+            return true;
+        }
+
+        public const int XpZona = 25;
+
+        // Zona tantangan boleh diulang sepuasnya, tetapi hadiahnya sekali. true = baru pertama selesai.
+        public bool SelesaikanZona(string idDunia, string idZona)
+        {
+            if (!Tantangan.Add(idDunia + ":" + idZona)) return false;
+            Xp += XpZona;
+            return true;
+        }
+
+        public bool ZonaSelesai(string idDunia, string idZona) => Tantangan.Contains(idDunia + ":" + idZona);
+
+        public int JumlahZona
+        {
+            get
+            {
+                int n = 0;
+                foreach (string t in Tantangan) if (t.IndexOf(':') > 0) n++;
+                return n;
+            }
+        }
+
+        public void CatatLatihan(CatatanLatihan c)
+        {
+            Catatan.Add(c);
+            CatatSoalMisi(c.Percobaan == 1);
+        }
 
         public void CatatSoalMisi(bool percobaanPertama)
         {

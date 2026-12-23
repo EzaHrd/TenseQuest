@@ -43,12 +43,19 @@ namespace TenseQuest.Tests
         public void JumlahKonten_SesuaiRencana()
         {
             KontenGame k = MuatFinal();
-            Assert.AreEqual(8, k.Misi.Count);
-            Assert.AreEqual(24, k.Soal.Count);
+            Assert.AreEqual(16, k.Misi.Count);
+            Assert.AreEqual(48, k.Soal.Count);
             Assert.AreEqual(5, k.LangkahBossUntukDunia("PRESENT").Count);
             Assert.AreEqual(8, k.LangkahBossUntukDunia("PAST").Count);
-            Assert.AreEqual(8, k.Kalibrasi.Count(c => !c.PostTest));
-            Assert.AreEqual(8, k.Kalibrasi.Count(c => c.PostTest));
+            Assert.AreEqual(8, k.LangkahBossUntukDunia("FUTURE").Count);
+            Assert.AreEqual(8, k.LangkahBossUntukDunia("LOST").Count);
+            Assert.AreEqual(48, k.Mantra.Count);
+            foreach (string id in InfoTense.UrutanDunia)
+            {
+                CollectionAssert.AreEqual(InfoTense.UntukDunia(id).ToArray(), k.MisiUntukDunia(id).Select(m => m.Tense).ToArray());
+                Assert.AreEqual(12, k.Warga.Count(w => w.IdDunia == id));
+                Assert.AreEqual(6, k.Pecahan.Count(w => w.IdDunia == id));
+            }
         }
 
         [Test]
@@ -58,7 +65,7 @@ namespace TenseQuest.Tests
             Directory.CreateDirectory(folder);
             try
             {
-                foreach (string n in new[] { "dunia", "misi", "soal", "wizard_boss", "kalibrasi_tes" })
+                foreach (string n in new[] { "dunia", "misi", "soal", "wizard_boss", "mantra", "mantra_varian", "warga", "pecahan" })
                 {
                     File.Copy(Path.Combine(Application.streamingAssetsPath, n + ".csv"), Path.Combine(folder, n + ".csv"));
                 }
@@ -91,7 +98,8 @@ namespace TenseQuest.Tests
             teks.AddRange(k.Misi.Select(m => (m.IdMisi, m.PenjelasanId)));
             teks.AddRange(k.Soal.Select(s => (s.IdSoal + " penjelasan", s.PenjelasanId)));
             teks.AddRange(k.Soal.Select(s => (s.IdSoal + " bantuan", s.BantuanId)));
-            teks.AddRange(k.Kalibrasi.Select(c => (c.IdTes, c.PenjelasanId)));
+            teks.AddRange(k.Mantra.Select(m => (m.IdMantra + " bantuan", m.BantuanId)));
+            teks.AddRange(k.Mantra.Select(m => (m.IdMantra + " situasi", m.SituasiId)));
             teks.AddRange(k.LangkahBoss.Select(l => (l.IdLangkah, l.TipsOliverId)));
             foreach ((string id, string isi) in teks)
             {
@@ -118,18 +126,30 @@ namespace TenseQuest.Tests
                     Assert.IsFalse(KataKerjaStatis.Contains(kk), $"{l.IdLangkah}: '{kk}' bukan kata kerja aksi");
                 }
 
-                Assert.IsTrue(Regex.IsMatch(string.Join(" ", l.JawabanToken), "speak|spoken|walk"), $"{l.IdLangkah}: kata kerja aksi duel tidak ditemukan");
+                Assert.IsTrue(Regex.IsMatch(string.Join(" ", l.JawabanToken), "speak|spoken|walk|build|built|sing|sung"), $"{l.IdLangkah}: kata kerja aksi duel tidak ditemukan");
             }
         }
 
         [Test]
-        public void SoalKalibrasi_PilihanUnikDanJawabanDiDalamRentang()
+        public void Mantra_SetiapVarianBerakibatBeda_DanMencakupTigaPola()
         {
-            foreach (KalibrasiData c in MuatFinal().Kalibrasi)
+            KontenGame k = MuatFinal();
+            foreach (MisiData misi in k.Misi)
             {
-                Assert.AreEqual(4, c.Pilihan.Distinct().Count(), c.IdTes);
-                Assert.That(c.JawabanBenar, Is.InRange(1, 4), c.IdTes);
-                StringAssert.Contains("___", c.KalimatSoal, c.IdTes);
+                List<MantraData> m = k.MantraUntukMisi(misi.IdMisi);
+                CollectionAssert.AreEqual(new[] { TahapMantra.Tuntun, TahapMantra.Petunjuk, TahapMantra.Mandiri }, m.Select(x => x.Tahap).ToArray(), misi.IdMisi);
+                Assert.GreaterOrEqual(m.Select(x => x.Pola).Distinct().Count(), 2, misi.IdMisi + ": pola kurang beragam");
+                foreach (MantraData x in m)
+                {
+                    if (x.Urutan < 3) Assert.IsNotEmpty(x.Varian, x.IdMantra + ": tidak ada kalimat waktu lain");
+                    foreach (VarianMantra v in x.Varian)
+                    {
+                        Assert.IsTrue(v.Efek != x.Efek || v.Tense != misi.Tense, x.IdMantra + ": varian tidak terlihat beda");
+                        Assert.AreEqual(JenisHasil.WaktuLain, PenilaiMantra.Nilai(x, misi.Tense, v.Token).Jenis);
+                    }
+
+                    Assert.AreEqual(JenisHasil.Tepat, PenilaiMantra.Nilai(x, misi.Tense, x.Jawaban).Jenis);
+                }
             }
         }
 
@@ -139,7 +159,10 @@ namespace TenseQuest.Tests
             KontenGame k = MuatFinal();
             IEnumerable<string> semua = k.Soal.SelectMany(s => new[] { s.KalimatSoal, s.BantuanId, s.PenjelasanId })
                 .Concat(k.Misi.SelectMany(m => new[] { m.DialogEn, m.DialogId, m.Petunjuk1, m.Petunjuk2, m.PenjelasanId }))
-                .Concat(k.Kalibrasi.Select(c => c.KalimatSoal));
+                .Concat(k.Mantra.SelectMany(m => new[] { m.SituasiId, m.AkibatId, m.BantuanId }))
+                .Concat(k.Mantra.SelectMany(m => m.Varian).Select(v => v.AkibatId))
+                .Concat(k.Warga.SelectMany(w => new[] { w.KalimatEn, w.ArtiId }))
+                .Concat(k.Pecahan.Select(x => x.IsiId));
             foreach (string t in semua)
             {
                 Assert.AreEqual(t.Trim(), t);

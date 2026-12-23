@@ -3,6 +3,7 @@
     "rootNamespace": "TenseQuest.Tests",
     "references": [
         "TenseQuest.Core",
+        "Unity.TextMeshPro",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

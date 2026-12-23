@@ -17,14 +17,10 @@ namespace TenseQuest.Model
         public string Contoh;
     }
 
-    // Buku saku 8 kartu tense (dunia Present dan Past). Kartu terbuka saat misi tense itu pulih. Core murni.
+    // Buku saku 16 kartu tense. Kartu terbuka saat misi tense itu pulih. Core murni.
     public class CodexModel
     {
-        public static readonly string[] UrutanTense =
-        {
-            "simple_present", "present_continuous", "present_perfect", "present_perfect_continuous",
-            "simple_past", "past_continuous", "past_perfect", "past_perfect_continuous"
-        };
+        public static readonly string[] UrutanTense = InfoTense.Semua;
 
         private readonly HashSet<string> terbuka = new HashSet<string>();
 

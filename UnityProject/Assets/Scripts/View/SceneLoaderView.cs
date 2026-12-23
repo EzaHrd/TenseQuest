@@ -1,6 +1,7 @@
 using System.Collections;
 using TenseQuest.Model;
 using TenseQuest.Presenter;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -15,7 +16,9 @@ namespace TenseQuest.View
         private Image tirai;
         private bool sedangMemuat;
         private TujuanScene? tujuanTertunda; // tujuan terakhir yang diminta saat fade/muat masih berjalan
-        private Text pesan;
+        private TMP_Text pesan;
+        private Image latarPesan;
+        private Image jam;
         private float pesanSampai;
 
         public static string NamaScene(TujuanScene tujuan)
@@ -26,8 +29,10 @@ namespace TenseQuest.View
                 case TujuanScene.MenuUtama: return "MenuUtama";
                 case TujuanScene.Intro: return "Intro";
                 case TujuanScene.PetaWaktu: return "PetaWaktu";
-                case TujuanScene.DuniaPresent: return "DuniaPresent";
-                case TujuanScene.DuniaPast: return "DuniaPast";
+                case TujuanScene.DuniaPresent:
+                case TujuanScene.DuniaPast:
+                case TujuanScene.DuniaFuture:
+                case TujuanScene.DuniaLost: return "Dunia"; // satu scene, isinya dibangun menurut dunia aktif
                 default: return "Ending";
             }
         }
@@ -43,34 +48,16 @@ namespace TenseQuest.View
 
         private void SiapkanTirai()
         {
-            var kanvas = gameObject.AddComponent<Canvas>();
-            kanvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            kanvas.sortingOrder = 1000;
-
-            var gambar = new GameObject("Tirai");
-            gambar.transform.SetParent(transform, false);
-            tirai = gambar.AddComponent<Image>();
-            tirai.color = new Color(0.07f, 0.06f, 0.12f, 0f);
+            RectTransform kanvas = UiKode.BuatKanvas(transform, false, 1000);
+            tirai = UiKode.Gambar(kanvas, "Tirai", new Color(0.07f, 0.06f, 0.12f, 0f));
             tirai.raycastTarget = false;
-            var rt = tirai.rectTransform;
-            rt.anchorMin = Vector2.zero;
-            rt.anchorMax = Vector2.one;
-            rt.offsetMin = rt.offsetMax = Vector2.zero;
-
-            var teks = new GameObject("Pesan");
-            teks.transform.SetParent(transform, false);
-            pesan = teks.AddComponent<Text>();
-            pesan.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            pesan.fontSize = 28;
-            pesan.alignment = TextAnchor.LowerCenter;
-            pesan.color = Color.white;
-            pesan.raycastTarget = false;
-            var rtp = pesan.rectTransform;
-            rtp.anchorMin = Vector2.zero;
-            rtp.anchorMax = Vector2.one;
-            rtp.offsetMin = new Vector2(40, 40);
-            rtp.offsetMax = new Vector2(-40, -40);
-            pesan.text = string.Empty;
+            UiKode.Penuhi(tirai.rectTransform);
+            jam = UiKode.Sprite(kanvas, "Roda", "Objek/Roda", Vector2.zero, 150f);
+            jam.color = Color.clear;
+            latarPesan = UiKode.Jangkar(UiKode.Panel(kanvas, "LatarPesan", new Vector2(0, 150), new Vector2(1200, 90), "PanelTipis"), 0.5f, 0f);
+            latarPesan.raycastTarget = false;
+            pesan = UiKode.Teks(latarPesan.transform, "Pesan", string.Empty, UiKode.Kecil, Vector2.zero, new Vector2(1160, 60));
+            latarPesan.gameObject.SetActive(false);
         }
 
         public void PindahKe(TujuanScene tujuan)
@@ -88,14 +75,16 @@ namespace TenseQuest.View
         public void TampilkanPesan(string teks)
         {
             pesan.text = teks;
+            latarPesan.gameObject.SetActive(true);
             pesanSampai = Time.unscaledTime + 3f;
         }
 
         private void Update()
         {
-            if (pesan != null && pesan.text.Length > 0 && Time.unscaledTime > pesanSampai)
+            if (jam != null && jam.color.a > 0f) jam.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -Time.unscaledTime * 90f);
+            if (latarPesan != null && latarPesan.gameObject.activeSelf && Time.unscaledTime > pesanSampai)
             {
-                pesan.text = string.Empty;
+                latarPesan.gameObject.SetActive(false);
             }
         }
 
@@ -137,6 +126,7 @@ namespace TenseQuest.View
             Color c = tirai.color;
             c.a = alfa;
             tirai.color = c;
+            jam.color = alfa >= 0.99f ? Color.white : Color.clear;
         }
     }
 }

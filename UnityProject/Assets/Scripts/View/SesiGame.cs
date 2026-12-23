@@ -59,7 +59,7 @@ namespace TenseQuest.View
             MisiSelesai.Clear();
             if (Alur != null)
             {
-                Alur.Model.PreTestSelesai = false;
+                Alur.Model.IntroSudah = false;
                 Alur.Model.DuniaSelesai.Clear();
                 Alur.Model.DuniaAktif = null;
             }
@@ -117,12 +117,21 @@ namespace TenseQuest.View
                 }
             }
 
-            Alur.Model.PreTestSelesai = Kampanye.Kalibrasi.PreSelesai;
+            Alur.Model.IntroSudah = mode == ModePermainan.Kampanye && Kampanye.IntroSudah;
         }
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        // Penguji otomatis memakai folder lain agar save pemain tidak tersentuh.
+        public static string FolderSaveUji { get; set; }
+#endif
 
         private static void BuatPenyimpanan()
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            Berkas = new BerkasSaveView(FolderSaveUji);
+#else
             Berkas = new BerkasSaveView();
+#endif
             Penyimpanan = new PenyimpananProgres(Berkas, new KodekJsonUnity());
             if (SimpanAktif && Penyimpanan.Muat(Kampanye, out SaveData data) == HasilMuatSave.Berhasil)
             {
@@ -143,6 +152,25 @@ namespace TenseQuest.View
 
             Penyimpanan.PengaturanAudio = Audio != null ? Audio.Pengaturan.Serialisasi() : string.Empty;
             Penyimpanan.Simpan(Kampanye, dunia ?? new ProgresDuniaModel(), MisiSelesai);
+        }
+
+        public static void Simpan()
+        {
+            var dunia = new ProgresDuniaModel();
+            foreach (MisiData m in Konten.Misi)
+            {
+                if (MisiSelesai.Contains(m.IdMisi)) dunia.CatatMisiSelesai(m);
+            }
+
+            Simpan(dunia);
+        }
+
+        // Dipakai scene dunia bila dibuka langsung dari Editor.
+        public static void MulaiTanpaMenu(ModePermainan mode, string idDunia)
+        {
+            Alur.Model.Mode = mode;
+            Alur.Model.DuniaAktif = idDunia;
+            Alur.Model.SceneSaatIni = AlurGamePresenter.SceneDunia(idDunia);
         }
 
         private static void BuatAudio()
