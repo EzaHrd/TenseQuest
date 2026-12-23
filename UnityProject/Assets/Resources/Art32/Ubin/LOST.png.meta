@@ -1,0 +1,3278 @@
+fileFormatVersion: 2
+guid: e45aea4544d437f4cb106ea9e7eded3e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8553729160663099411
+    second: LOST_0
+  - first:
+      213: 3860866677323575613
+    second: LOST_1
+  - first:
+      213: 486391149615337945
+    second: LOST_2
+  - first:
+      213: 1674659903952314630
+    second: LOST_3
+  - first:
+      213: -643477473473540946
+    second: LOST_4
+  - first:
+      213: -332575432199010929
+    second: LOST_5
+  - first:
+      213: 2497855852920236302
+    second: LOST_6
+  - first:
+      213: -1656525327779284979
+    second: LOST_7
+  - first:
+      213: -443570468149271966
+    second: LOST_8
+  - first:
+      213: 9008295967297357066
+    second: LOST_9
+  - first:
+      213: -5440121675175115547
+    second: LOST_10
+  - first:
+      213: 896546073084487662
+    second: LOST_11
+  - first:
+      213: -6431932896285219339
+    second: LOST_12
+  - first:
+      213: -6246645406174185723
+    second: LOST_13
+  - first:
+      213: -8333297453347410604
+    second: LOST_14
+  - first:
+      213: -7348506093444183581
+    second: LOST_15
+  - first:
+      213: 5979360364205340892
+    second: LOST_16
+  - first:
+      213: 4750878122503363143
+    second: LOST_17
+  - first:
+      213: -8614197802184642464
+    second: LOST_18
+  - first:
+      213: -4706396157231379141
+    second: LOST_19
+  - first:
+      213: -8183587702414362985
+    second: LOST_20
+  - first:
+      213: 6867493737338874857
+    second: LOST_21
+  - first:
+      213: 205247005142245484
+    second: LOST_22
+  - first:
+      213: 8777835606949730772
+    second: LOST_23
+  - first:
+      213: 6464270998932898828
+    second: LOST_24
+  - first:
+      213: -660322630858278837
+    second: LOST_25
+  - first:
+      213: -4796985593877981977
+    second: LOST_26
+  - first:
+      213: -7305459556422808360
+    second: LOST_27
+  - first:
+      213: -7871910128102520408
+    second: LOST_28
+  - first:
+      213: 6138145367046747006
+    second: LOST_29
+  - first:
+      213: 830943105527889670
+    second: LOST_30
+  - first:
+      213: -3067284579429717828
+    second: LOST_31
+  - first:
+      213: 4323485042424392508
+    second: LOST_32
+  - first:
+      213: -88438404399130917
+    second: LOST_33
+  - first:
+      213: 5080082077496859255
+    second: LOST_34
+  - first:
+      213: -1876443456676315054
+    second: LOST_35
+  - first:
+      213: 491202941414993838
+    second: LOST_36
+  - first:
+      213: -6542600550319743969
+    second: LOST_37
+  - first:
+      213: 5764894444788843028
+    second: LOST_38
+  - first:
+      213: -6792921623510634592
+    second: LOST_39
+  - first:
+      213: -6261283232581976511
+    second: LOST_40
+  - first:
+      213: 1125977481346429658
+    second: LOST_41
+  - first:
+      213: 3508122262748138596
+    second: LOST_42
+  - first:
+      213: 1825738179002364538
+    second: LOST_43
+  - first:
+      213: -2342703827462522397
+    second: LOST_44
+  - first:
+      213: 2912742282968306140
+    second: LOST_45
+  - first:
+      213: 5560684635828473986
+    second: LOST_46
+  - first:
+      213: -5775611891657650176
+    second: LOST_47
+  - first:
+      213: 797685676261018422
+    second: LOST_48
+  - first:
+      213: -1234288828046579715
+    second: LOST_49
+  - first:
+      213: 356043067288164398
+    second: LOST_50
+  - first:
+      213: 5269062895018805618
+    second: LOST_51
+  - first:
+      213: 1859457656516349703
+    second: LOST_52
+  - first:
+      213: 3240631184998920789
+    second: LOST_53
+  - first:
+      213: 4189730649151816534
+    second: LOST_54
+  - first:
+      213: -6494472746567059628
+    second: LOST_55
+  - first:
+      213: 2026319443993292732
+    second: LOST_56
+  - first:
+      213: 570369718737178630
+    second: LOST_57
+  - first:
+      213: 3438594139439044321
+    second: LOST_58
+  - first:
+      213: -5763893947517391847
+    second: LOST_59
+  - first:
+      213: 3538558516827048603
+    second: LOST_60
+  - first:
+      213: -7494980266679123853
+    second: LOST_61
+  - first:
+      213: -7483658367675633299
+    second: LOST_62
+  - first:
+      213: 6293310261846799613
+    second: LOST_63
+  - first:
+      213: 6217741680506306052
+    second: LOST_64
+  - first:
+      213: -4590672932684328749
+    second: LOST_65
+  - first:
+      213: -6049866075385451041
+    second: LOST_66
+  - first:
+      213: -5064051235924040687
+    second: LOST_67
+  - first:
+      213: 2416139715341207644
+    second: LOST_68
+  - first:
+      213: 5463558131303601745
+    second: LOST_69
+  - first:
+      213: 3739304031685414992
+    second: LOST_70
+  - first:
+      213: -756263068051820158
+    second: LOST_71
+  - first:
+      213: 2582681790619936179
+    second: LOST_72
+  - first:
+      213: -1170410713275176226
+    second: LOST_73
+  - first:
+      213: -8888574239860156808
+    second: LOST_74
+  - first:
+      213: 1902879925494633626
+    second: LOST_75
+  - first:
+      213: -5424406933589232064
+    second: LOST_76
+  - first:
+      213: -823538690609272810
+    second: LOST_77
+  - first:
+      213: 1063813903089043436
+    second: LOST_78
+  - first:
+      213: -6728334764236059813
+    second: LOST_79
+  - first:
+      213: 8680753074724859704
+    second: LOST_80
+  - first:
+      213: 5282545092619117427
+    second: LOST_81
+  - first:
+      213: 789012679828494437
+    second: LOST_82
+  - first:
+      213: 3094723716159328671
+    second: LOST_83
+  - first:
+      213: 28657809624859277
+    second: LOST_84
+  - first:
+      213: 6468321511077690976
+    second: LOST_85
+  - first:
+      213: 7040414607719250038
+    second: LOST_86
+  - first:
+      213: 4981418645770891887
+    second: LOST_87
+  - first:
+      213: -1233153194733703861
+    second: LOST_88
+  - first:
+      213: 7024628470348187379
+    second: LOST_89
+  - first:
+      213: 3778471386572137870
+    second: LOST_90
+  - first:
+      213: 6120377095391283435
+    second: LOST_91
+  - first:
+      213: 3395959108557203784
+    second: LOST_92
+  - first:
+      213: -8129707679496558176
+    second: LOST_93
+  - first:
+      213: -9023667104047836948
+    second: LOST_94
+  - first:
+      213: -2866851639619970130
+    second: LOST_95
+  - first:
+      213: -1277125625696971730
+    second: LOST_96
+  - first:
+      213: 9186851308724771078
+    second: LOST_97
+  - first:
+      213: 8611148474730160467
+    second: LOST_98
+  - first:
+      213: 8260231850712209389
+    second: LOST_99
+  - first:
+      213: -5056134840954313473
+    second: LOST_100
+  - first:
+      213: 7018234069732189778
+    second: LOST_101
+  - first:
+      213: -6556820659729250566
+    second: LOST_102
+  - first:
+      213: -6103986105180318325
+    second: LOST_103
+  - first:
+      213: -2646748075152679190
+    second: LOST_104
+  - first:
+      213: 6588970172053289356
+    second: LOST_105
+  - first:
+      213: 2150505631828638410
+    second: LOST_106
+  - first:
+      213: 7115365030674590505
+    second: LOST_107
+  - first:
+      213: 8536452942878352627
+    second: LOST_108
+  - first:
+      213: -9105790097639425169
+    second: LOST_109
+  - first:
+      213: -7677523558236738426
+    second: LOST_110
+  - first:
+      213: -1234038851511774496
+    second: LOST_111
+  - first:
+      213: -2100068996221784825
+    second: LOST_112
+  - first:
+      213: -3667903471626496951
+    second: LOST_113
+  - first:
+      213: 1233183482240729091
+    second: LOST_114
+  - first:
+      213: -9209545187977213389
+    second: LOST_115
+  - first:
+      213: -167186153767982750
+    second: LOST_116
+  - first:
+      213: 4204739176068116991
+    second: LOST_117
+  - first:
+      213: 7986828757792660285
+    second: LOST_118
+  - first:
+      213: 9180452592134724963
+    second: LOST_119
+  - first:
+      213: 6215929901413698108
+    second: LOST_120
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: LOST_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1250
+        width: 256
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de796c1e5ac0b4980800000000000000
+      internalID: -8553729160663099411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_1
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 1250
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d31b30b89cd849530800000000000000
+      internalID: 3860866677323575613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_2
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 1250
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d157be6c2200c600800000000000000
+      internalID: 486391149615337945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_3
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 1250
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 601eaa65f469d3710800000000000000
+      internalID: 1674659903952314630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_4
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1218
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eacc4aca5a8e117f0800000000000000
+      internalID: -643477473473540946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_5
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 1218
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8581ce0864726bf0800000000000000
+      internalID: -332575432199010929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_6
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 1218
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e09e07df9aa2aa220800000000000000
+      internalID: 2497855852920236302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_7
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 1218
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d083744bdf6d209e0800000000000000
+      internalID: -1656525327779284979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_8
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 1218
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 262eb15620f18d9f0800000000000000
+      internalID: -443570468149271966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_9
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 1218
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a05c75a4475e30d70800000000000000
+      internalID: 9008295967297357066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_10
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 1218
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e4c840d82ec084b0800000000000000
+      internalID: -5440121675175115547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_11
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 1218
+        width: 30
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee7e8f247eb217c00800000000000000
+      internalID: 896546073084487662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_12
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1183
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f525c1db1f2db6a0800000000000000
+      internalID: -6431932896285219339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_13
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 1183
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 507792769157f49a0800000000000000
+      internalID: -6246645406174185723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_14
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 1183
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45d6f8d2e1e2a5c80800000000000000
+      internalID: -8333297453347410604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_15
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 1122
+        width: 158
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e9477e54acd40a90800000000000000
+      internalID: -7348506093444183581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_16
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1151
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd8728c3294faf250800000000000000
+      internalID: 5979360364205340892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_17
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 1151
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74adcfe2b728ee140800000000000000
+      internalID: 4750878122503363143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_18
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 1151
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06075d72db8347880800000000000000
+      internalID: -8614197802184642464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_19
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1122
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3dc5fb61a58faeb0800000000000000
+      internalID: -4706396157231379141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_20
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 1122
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7963659d75e0e6e80800000000000000
+      internalID: -8183587702414362985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_21
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 1122
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ebad472b2d3e4f50800000000000000
+      internalID: 6867493737338874857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_22
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 1122
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6067b0501f29d200800000000000000
+      internalID: 205247005142245484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_23
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1090
+        width: 256
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d993014af221d970800000000000000
+      internalID: 8777835606949730772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 994
+        width: 256
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c04414f6934b5b950800000000000000
+      internalID: 6464270998932898828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_25
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 994
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b487a86d01016d6f0800000000000000
+      internalID: -660322630858278837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_26
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 994
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e49c34940fad6db0800000000000000
+      internalID: -4796985593877981977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_27
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 994
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dc8f6a4d3bcd9a90800000000000000
+      internalID: -7305459556422808360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_28
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 962
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a946a6127b51c290800000000000000
+      internalID: -7871910128102520408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_29
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 962
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e73f786a0b21f2550800000000000000
+      internalID: 6138145367046747006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_30
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 962
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60fbc891a5a188b00800000000000000
+      internalID: 830943105527889670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_31
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 962
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb8ee0a1de0de65d0800000000000000
+      internalID: -3067284579429717828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_32
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 962
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3bab614dba100c30800000000000000
+      internalID: 4323485042424392508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_33
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 962
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd699416dbdc5cef0800000000000000
+      internalID: -88438404399130917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_34
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 962
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77a570bebb3108640800000000000000
+      internalID: 5080082077496859255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_35
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 962
+        width: 30
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 250c3b33e9885f5e0800000000000000
+      internalID: -1876443456676315054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_36
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 927
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eafeaa3097a11d600800000000000000
+      internalID: 491202941414993838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_37
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 927
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1c9ae2b6730435a0800000000000000
+      internalID: -6542600550319743969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_38
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 927
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 412034d24f4010050800000000000000
+      internalID: 5764894444788843028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_39
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 866
+        width: 158
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0af249b16c1bab1a0800000000000000
+      internalID: -6792921623510634592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_40
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 895
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14e77dbd2147b19a0800000000000000
+      internalID: -6261283232581976511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_41
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 895
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad23eb8bd8640af00800000000000000
+      internalID: 1125977481346429658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_42
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 895
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46c0eb37c9a5fa030800000000000000
+      internalID: 3508122262748138596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_43
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 866
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a72fd4c5333565910800000000000000
+      internalID: 1825738179002364538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_44
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 866
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e9f526f74b0d7fd0800000000000000
+      internalID: -2342703827462522397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_45
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 866
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd1169a8ca32c6820800000000000000
+      internalID: 2912742282968306140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_46
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 866
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 280578ae6358b2d40800000000000000
+      internalID: 5560684635828473986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_47
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 834
+        width: 256
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0005935c597e8dfa0800000000000000
+      internalID: -5775611891657650176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 738
+        width: 256
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63b84ff65e2f11b00800000000000000
+      internalID: 797685676261018422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_49
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 738
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df7ec06b9dceedee0800000000000000
+      internalID: -1234288828046579715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_50
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 738
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e289376884be0f400800000000000000
+      internalID: 356043067288164398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_51
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 738
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27989cc49c87f1940800000000000000
+      internalID: 5269062895018805618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_52
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 706
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70f898303ee1ec910800000000000000
+      internalID: 1859457656516349703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_53
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 706
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 552f9e5a4e809fc20800000000000000
+      internalID: 3240631184998920789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_54
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 706
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 653c247c3d9e42a30800000000000000
+      internalID: 4189730649151816534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_55
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 706
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4573a69327ffed5a0800000000000000
+      internalID: -6494472746567059628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_56
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 706
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbfefa46cceee1c10800000000000000
+      internalID: 2026319443993292732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_57
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 706
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60018fbbc3c5ae700800000000000000
+      internalID: 570369718737178630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_58
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 706
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e61100c62758bf20800000000000000
+      internalID: 3438594139439044321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_59
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 706
+        width: 30
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91ca33f3ef88200b0800000000000000
+      internalID: -5763893947517391847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_60
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 671
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9ac864193c7b1130800000000000000
+      internalID: 3538558516827048603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_61
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 671
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3704706582b7cf790800000000000000
+      internalID: -7494980266679123853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_62
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 671
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d61705e5d54b42890800000000000000
+      internalID: -7483658367675633299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_63
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 610
+        width: 158
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df4f2baf654565750800000000000000
+      internalID: 6293310261846799613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_64
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 639
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40ef7bb8d1bd94650800000000000000
+      internalID: 6217741680506306052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_65
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 639
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d099574a47aa40c0800000000000000
+      internalID: -4590672932684328749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_66
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 639
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdda6f5abde8a0ca0800000000000000
+      internalID: -6049866075385451041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_67
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 610
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 114ae5e3b30e8b9b0800000000000000
+      internalID: -5064051235924040687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_68
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 610
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5840a4154ad78120800000000000000
+      internalID: 2416139715341207644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_69
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 610
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1565c0a5c2572db40800000000000000
+      internalID: 5463558131303601745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_70
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 610
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0509bc3843da4e330800000000000000
+      internalID: 3739304031685414992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_71
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 578
+        width: 256
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28136081fb63185f0800000000000000
+      internalID: -756263068051820158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_72
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 482
+        width: 256
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b565c9a76787d320800000000000000
+      internalID: 2582681790619936179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_73
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 482
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edaebe948add1cfe0800000000000000
+      internalID: -1170410713275176226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_74
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 482
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 876927192d075a480800000000000000
+      internalID: -8888574239860156808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_75
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 482
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a945459d533686a10800000000000000
+      internalID: 1902879925494633626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_76
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 450
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0467f3632a2a8b4b0800000000000000
+      internalID: -5424406933589232064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_77
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 450
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 618a1779ce33294f0800000000000000
+      internalID: -823538690609272810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_78
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 450
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce78eb8cb1d63ce00800000000000000
+      internalID: 1063813903089043436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_79
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 450
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5b4ccf1e2720a2a0800000000000000
+      internalID: -6728334764236059813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_80
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 450
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83fead9cdea387870800000000000000
+      internalID: 8680753074724859704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_81
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 450
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 373ab8b06ce5f4940800000000000000
+      internalID: 5282545092619117427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_82
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 450
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 568d4781ad223fa00800000000000000
+      internalID: 789012679828494437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_83
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 450
+        width: 30
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9157a3c2daa2fa20800000000000000
+      internalID: 3094723716159328671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_84
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 415
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d820bb24020d56000800000000000000
+      internalID: 28657809624859277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_85
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 415
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06ebdc8c42814c950800000000000000
+      internalID: 6468321511077690976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_86
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 415
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 678b394b8c394b160800000000000000
+      internalID: 7040414607719250038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_87
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 354
+        width: 158
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f627eaa9ddd812540800000000000000
+      internalID: 4981418645770891887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_88
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 383
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4d6242f3b5f2eee0800000000000000
+      internalID: -1233153194733703861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_89
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 383
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f6033e206e7c7160800000000000000
+      internalID: 7024628470348187379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_90
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 383
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e852c96f4b3df6430800000000000000
+      internalID: 3778471386572137870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_91
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 354
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be80c368a82ffe450800000000000000
+      internalID: 6120377095391283435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_92
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 354
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 849ed4111ded02f20800000000000000
+      internalID: 3395959108557203784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_93
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 354
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a9a7d340f97d2f80800000000000000
+      internalID: -8129707679496558176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_94
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 354
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce0d9db049e75c280800000000000000
+      internalID: -9023667104047836948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_95
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 322
+        width: 256
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eab94bc7f95e638d0800000000000000
+      internalID: -2866851639619970130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_96
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 226
+        width: 256
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2498ca820db64ee0800000000000000
+      internalID: -1277125625696971730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_97
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 226
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6095fdc57904e7f70800000000000000
+      internalID: 9186851308724771078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_98
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 226
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3512078f9e1f08770800000000000000
+      internalID: 8611148474730160467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_99
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 226
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de791188a1d32a270800000000000000
+      internalID: 8260231850712209389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_100
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 194
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff42174962005d9b0800000000000000
+      internalID: -5056134840954313473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_101
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 194
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2566ee4c3b6c56160800000000000000
+      internalID: 7018234069732189778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_102
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 194
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af645e8795e7105a0800000000000000
+      internalID: -6556820659729250566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_103
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 194
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b859ec64af84a4ba0800000000000000
+      internalID: -6103986105180318325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_104
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 194
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aee539216acd44bd0800000000000000
+      internalID: -2646748075152679190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_105
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 194
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8971ec2679b07b50800000000000000
+      internalID: 6588970172053289356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_106
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 194
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aca7f907a7128dd10800000000000000
+      internalID: 2150505631828638410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_107
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 194
+        width: 30
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92b689cebcadeb260800000000000000
+      internalID: 7115365030674590505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_108
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 159
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f42a1639b2977670800000000000000
+      internalID: 8536452942878352627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_109
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 159
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6bbee6962cb1a180800000000000000
+      internalID: -9105790097639425169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_110
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 159
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68c2b944005f37590800000000000000
+      internalID: -7677523558236738426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_111
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 98
+        width: 158
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e21c98e330dfdee0800000000000000
+      internalID: -1234038851511774496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_112
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 127
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70da364ef5e0bd2e0800000000000000
+      internalID: -2100068996221784825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_113
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 127
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 944d747d93df81dc0800000000000000
+      internalID: -3667903471626496951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_114
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 127
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30086d9e7d52d1110800000000000000
+      internalID: 1233183482240729091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_115
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 98
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33ac5bf127f113080800000000000000
+      internalID: -9209545187977213389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_116
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 98
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 269ab4534190eadf0800000000000000
+      internalID: -167186153767982750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_117
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 98
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff175b2c00c3a5a30800000000000000
+      internalID: 4204739176068116991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_118
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 98
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3b1b1e607ae6de60800000000000000
+      internalID: 7986828757792660285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_119
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 66
+        width: 256
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36d118f0ef4876f70800000000000000
+      internalID: 9180452592134724963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LOST_120
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 256
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3a0e7adf4b634650800000000000000
+      internalID: 6215929901413698108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      LOST_0: -8553729160663099411
+      LOST_1: 3860866677323575613
+      LOST_10: -5440121675175115547
+      LOST_100: -5056134840954313473
+      LOST_101: 7018234069732189778
+      LOST_102: -6556820659729250566
+      LOST_103: -6103986105180318325
+      LOST_104: -2646748075152679190
+      LOST_105: 6588970172053289356
+      LOST_106: 2150505631828638410
+      LOST_107: 7115365030674590505
+      LOST_108: 8536452942878352627
+      LOST_109: -9105790097639425169
+      LOST_11: 896546073084487662
+      LOST_110: -7677523558236738426
+      LOST_111: -1234038851511774496
+      LOST_112: -2100068996221784825
+      LOST_113: -3667903471626496951
+      LOST_114: 1233183482240729091
+      LOST_115: -9209545187977213389
+      LOST_116: -167186153767982750
+      LOST_117: 4204739176068116991
+      LOST_118: 7986828757792660285
+      LOST_119: 9180452592134724963
+      LOST_12: -6431932896285219339
+      LOST_120: 6215929901413698108
+      LOST_13: -6246645406174185723
+      LOST_14: -8333297453347410604
+      LOST_15: -7348506093444183581
+      LOST_16: 5979360364205340892
+      LOST_17: 4750878122503363143
+      LOST_18: -8614197802184642464
+      LOST_19: -4706396157231379141
+      LOST_2: 486391149615337945
+      LOST_20: -8183587702414362985
+      LOST_21: 6867493737338874857
+      LOST_22: 205247005142245484
+      LOST_23: 8777835606949730772
+      LOST_24: 6464270998932898828
+      LOST_25: -660322630858278837
+      LOST_26: -4796985593877981977
+      LOST_27: -7305459556422808360
+      LOST_28: -7871910128102520408
+      LOST_29: 6138145367046747006
+      LOST_3: 1674659903952314630
+      LOST_30: 830943105527889670
+      LOST_31: -3067284579429717828
+      LOST_32: 4323485042424392508
+      LOST_33: -88438404399130917
+      LOST_34: 5080082077496859255
+      LOST_35: -1876443456676315054
+      LOST_36: 491202941414993838
+      LOST_37: -6542600550319743969
+      LOST_38: 5764894444788843028
+      LOST_39: -6792921623510634592
+      LOST_4: -643477473473540946
+      LOST_40: -6261283232581976511
+      LOST_41: 1125977481346429658
+      LOST_42: 3508122262748138596
+      LOST_43: 1825738179002364538
+      LOST_44: -2342703827462522397
+      LOST_45: 2912742282968306140
+      LOST_46: 5560684635828473986
+      LOST_47: -5775611891657650176
+      LOST_48: 797685676261018422
+      LOST_49: -1234288828046579715
+      LOST_5: -332575432199010929
+      LOST_50: 356043067288164398
+      LOST_51: 5269062895018805618
+      LOST_52: 1859457656516349703
+      LOST_53: 3240631184998920789
+      LOST_54: 4189730649151816534
+      LOST_55: -6494472746567059628
+      LOST_56: 2026319443993292732
+      LOST_57: 570369718737178630
+      LOST_58: 3438594139439044321
+      LOST_59: -5763893947517391847
+      LOST_6: 2497855852920236302
+      LOST_60: 3538558516827048603
+      LOST_61: -7494980266679123853
+      LOST_62: -7483658367675633299
+      LOST_63: 6293310261846799613
+      LOST_64: 6217741680506306052
+      LOST_65: -4590672932684328749
+      LOST_66: -6049866075385451041
+      LOST_67: -5064051235924040687
+      LOST_68: 2416139715341207644
+      LOST_69: 5463558131303601745
+      LOST_7: -1656525327779284979
+      LOST_70: 3739304031685414992
+      LOST_71: -756263068051820158
+      LOST_72: 2582681790619936179
+      LOST_73: -1170410713275176226
+      LOST_74: -8888574239860156808
+      LOST_75: 1902879925494633626
+      LOST_76: -5424406933589232064
+      LOST_77: -823538690609272810
+      LOST_78: 1063813903089043436
+      LOST_79: -6728334764236059813
+      LOST_8: -443570468149271966
+      LOST_80: 8680753074724859704
+      LOST_81: 5282545092619117427
+      LOST_82: 789012679828494437
+      LOST_83: 3094723716159328671
+      LOST_84: 28657809624859277
+      LOST_85: 6468321511077690976
+      LOST_86: 7040414607719250038
+      LOST_87: 4981418645770891887
+      LOST_88: -1233153194733703861
+      LOST_89: 7024628470348187379
+      LOST_9: 9008295967297357066
+      LOST_90: 3778471386572137870
+      LOST_91: 6120377095391283435
+      LOST_92: 3395959108557203784
+      LOST_93: -8129707679496558176
+      LOST_94: -9023667104047836948
+      LOST_95: -2866851639619970130
+      LOST_96: -1277125625696971730
+      LOST_97: 9186851308724771078
+      LOST_98: 8611148474730160467
+      LOST_99: 8260231850712209389
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

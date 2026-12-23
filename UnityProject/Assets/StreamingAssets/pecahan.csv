@@ -1,0 +1,25 @@
+id_pecahan,id_dunia,urutan,judul_en,judul_id,isi_id
+PRESENT_P1,PRESENT,1,The First Gear,Roda Pertama,"Oliver muda membuat jam pertamanya di bengkel ini. Jam itu selalu terlambat satu menit, dan ia menyukainya."
+PRESENT_P2,PRESENT,2,The Missing Minute,Menit yang Hilang,"Suatu pagi Oliver sadar satu menit lenyap dari kota. Tak ada yang percaya, kecuali Lyra, murid terbaiknya."
+PRESENT_P3,PRESENT,3,Lyra's Question,Pertanyaan Lyra,"""Kalau semua hari sama, untuk apa ada besok?"" tanya Lyra. Oliver tidak punya jawaban waktu itu."
+PRESENT_P4,PRESENT,4,The Chronos Core,Chronos Core,Oliver dan Lyra merakit empat kristal menjadi satu inti yang menjaga urutan waktu.
+PRESENT_P5,PRESENT,5,A Quiet Town,Kota yang Sunyi,"Ketika inti itu retak, Lyra tinggal di kota untuk menjaga hari ini agar tidak pernah berakhir."
+PRESENT_P6,PRESENT,6,A Note to You,Catatan untukmu,"""Kalau kamu membaca ini, berarti hari ini bergerak lagi. Terima kasih. - O."""
+PAST_P1,PAST,1,The Old Friend,Sahabat Lama,"Malakor dan Oliver belajar bersama di benteng ini. Malakor hafal semua tanggal, Oliver selalu lupa."
+PAST_P2,PAST,2,The Treaty,Perjanjian,Malakor menulis perjanjian damai tahun 1204. Ia ingin hari itu tidak pernah menjadi masa lalu.
+PAST_P3,PAST,3,The Night of the Meteor,Malam Meteor,Malam itu Malakor kehilangan seseorang. Sejak itu ia mencari cara memutar waktu.
+PAST_P4,PAST,4,The Forbidden Page,Halaman Terlarang,Satu halaman arsip disobek. Isinya cara memindahkan kejadian dari satu waktu ke waktu lain.
+PAST_P5,PAST,5,The Crack,Retakan,Malakor mencobanya sekali saja. Itu cukup untuk meretakkan Chronos Core.
+PAST_P6,PAST,6,What He Kept,Yang Ia Simpan,"Di balik jubahnya, Malakor masih menyimpan jam pertama buatan Oliver. Jam itu tetap terlambat satu menit."
+FUTURE_P1,FUTURE,1,The Plan,Rencana,Vega lahir di kota yang semua harinya sudah dijadwalkan. Ia tidak pernah terkejut seumur hidupnya.
+FUTURE_P2,FUTURE,2,"Prediction 9,041",Prediksi 9.041,Mesin Vega meramalkan inti akan retak. Tak seorang pun bertanya kapan.
+FUTURE_P3,FUTURE,3,The Empty Seat,Kursi Kosong,Dalam semua ramalan Vega ada satu kursi kosong di sebelahnya. Itu kursimu.
+FUTURE_P4,FUTURE,4,The Robot's Wish,Harapan Robot,Nova ingin tahu rasanya tidak tahu apa yang akan terjadi. Vega menganggapnya kerusakan.
+FUTURE_P5,FUTURE,5,The Surprise,Kejutan,"Ketika kamu datang, untuk pertama kalinya ramalan Vega salah. Ia tersenyum sedikit."
+FUTURE_P6,FUTURE,6,By Tomorrow,Sebelum Besok,"""By tomorrow, you will have changed everything."" Itu ramalan terakhirnya, dan ia berharap benar."
+LOST_P1,LOST,1,What Would Be,Yang Seharusnya,Dunia ini berisi semua hari yang tidak jadi terjadi. Ada banyak sekali.
+LOST_P2,LOST,2,The Unsent Letter,Surat yang Tak Terkirim,Oliver pernah menulis surat maaf untuk Malakor. Surat itu berakhir di sini.
+LOST_P3,LOST,3,The Third Student,Murid Ketiga,"Oliver punya tiga murid. Yang ketiga menghilang bersama lini waktu ini, dan namanya ikut hilang."
+LOST_P4,LOST,4,The Mask,Topeng,Paradox Sovereign tidak punya wajah karena ia adalah semua orang yang tidak jadi ada.
+LOST_P5,LOST,5,The Last Page,Halaman Terakhir,"Halaman arsip yang disobek ada di sini. Di baliknya tertulis: ""Jangan perbaiki. Maafkan."""
+LOST_P6,LOST,6,You,Kamu,Tulisan tangan di dinding ini mirip sekali dengan tulisanmu. Mungkin kamulah murid ketiga itu.

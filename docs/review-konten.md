@@ -25,3 +25,19 @@ Dokumen ini mencatat pemeriksaan konten sebelum rilis. **Pemeriksaan bahasa dan 
 - [ ] Catatan: ragam bahasa Inggris (British/American) dan terjemahan Indonesia konsisten
 
 Pemeriksa: ______________  Tanggal: ______________
+
+---
+
+# Tambahan branch `full-version`
+
+**Semua konten di bawah ini ditulis dengan bantuan AI dan belum diperiksa pendidik.** Mesin hanya menjamin formatnya (tes `MisiMantraTests`, `KontenFinalTests`), bukan mutu bahasanya.
+
+- [ ] 48 mantra (`mantra.csv`): kalimat, pengecoh, situasi, bantuan
+- [ ] 71 varian (`mantra_varian.csv`): benar secara grammar, dan alasannya tepat
+- [ ] 8 misi baru Future World dan Lost Timeline (`misi.csv`)
+- [ ] 24 soal baru Future dan Lost (`soal.csv`)
+- [ ] Duel Vega dan Paradox (`wizard_boss.csv`)
+- [ ] 48 ucapan warga (`warga.csv`) dan 24 kisah pecahan (`pecahan.csv`)
+- [ ] Apakah empat tense Past Future cocok untuk siswa SMP, atau sebaiknya bersifat pilihan
+
+Pemeriksa: ______________  Tanggal: ______________

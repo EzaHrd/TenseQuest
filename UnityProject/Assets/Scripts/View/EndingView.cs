@@ -1,15 +1,13 @@
+using System.Collections;
 using System.IO;
-using TenseQuest.Data;
 using TenseQuest.Model;
-using TenseQuest.Presenter;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace TenseQuest.View
 {
-    // Scene Ending: Expo menampilkan penutup Chronos Core; Kampanye menjalankan Post-Test lalu Mastery Report Card.
-    // Pilihan perilaku datang dari Core (AturanMode.EndingUntuk).
+    // Ending: penutup Expo (satu kristal, ajakan memainkan kampanye) atau penutup kampanye beserta rapor 16 tense.
     public class EndingView : MonoBehaviour
     {
         private RectTransform kanvas;
@@ -34,210 +32,138 @@ namespace TenseQuest.View
             }
 
             UiKode.SiapkanEventSystem();
-            kanvas = UiKode.BuatKanvas(transform);
-
-            JenisEnding jenis = AturanMode.EndingUntuk(SesiGame.Alur.Model.Mode, SesiGame.Kampanye.Kalibrasi.PostSelesai);
-            switch (jenis)
+            BuatLatar();
+            if (AturanMode.EndingUntuk(SesiGame.Alur.Model.Mode) == JenisEnding.Laporan && !SesiGame.Alur.SemuaSelesai())
             {
-                case JenisEnding.PenutupExpo:
-                    TampilkanPenutup();
-                    break;
-                case JenisEnding.PostTest:
-                    JalankanPostTest();
-                    break;
-                default:
-                    TampilkanLaporan();
-                    break;
+                TampilkanRapor(); // dibuka dari Peta Waktu sebelum tamat
+            }
+            else
+            {
+                StartCoroutine(JalankanPenutup());
             }
         }
 
-        // Penutup Expo: dua kristal menyatu jadi Chronos Core, dua dunia terkunci diperlihatkan sebagai teaser, lalu kredit bergulir.
-        private void TampilkanPenutup()
+        private void BuatLatar()
         {
-            UiKode.Kosongkan(kanvas.parent);
+            UiKode.Kosongkan(transform);
             kanvas = UiKode.BuatKanvas(transform);
-            SerpihanLatar.Buat(kanvas, 18, UiKode.Emas);
-            StartCoroutine(JalankanPenutup());
+            UiKode.GambarLatar(kanvas, "Latar/Judul").color = new Color(0.6f, 0.6f, 0.78f);
+            SerpihanLatar.Buat(kanvas, 34, UiKode.Emas);
         }
 
-        private System.Collections.IEnumerator JalankanPenutup()
+        private IEnumerator JalankanPenutup()
         {
-            // Tahap 1: Present Crystal (cyan) dan Past Crystal (emas) bergerak ke tengah dan menyatu.
-            Image kiri = UiKode.Gambar(kanvas, "PresentCrystal", UiKode.Cyan);
-            Image kanan = UiKode.Gambar(kanvas, "PastCrystal", UiKode.Emas);
-            foreach (Image g in new[] { kiri, kanan })
+            bool expo = AturanMode.EndingUntuk(SesiGame.Alur.Model.Mode) == JenisEnding.PenutupExpo;
+            var kristal = new RectTransform[4];
+            for (int i = 0; i < 4; i++)
             {
-                g.rectTransform.sizeDelta = new Vector2(90, 90);
-                g.rectTransform.localRotation = Quaternion.Euler(0, 0, 45);
+                string id = InfoTense.UrutanDunia[i];
+                kristal[i] = UiKode.Sprite(kanvas, "Kristal" + id, "UI/Kristal_" + (SesiGame.Kampanye.PunyaKristal(id) ? id : "KOSONG"), Vector2.zero, 2).rectTransform;
             }
 
-            for (float t = 0f; t < 2.2f; t += Time.unscaledDeltaTime)
+            // Kristal mengorbit lalu menyatu: jari-jari mengecil, momentum sudut tetap (makin dekat makin cepat).
+            float sudut = 0f;
+            for (float t = 0f; t < 3.4f; t += Time.unscaledDeltaTime)
             {
-                float k = Mathf.SmoothStep(0f, 1f, t / 2.2f);
-                kiri.rectTransform.anchoredPosition = new Vector2(Mathf.Lerp(-600f, 0f, k), 250f);
-                kanan.rectTransform.anchoredPosition = new Vector2(Mathf.Lerp(600f, 0f, k), 250f);
+                float r = Mathf.Lerp(420f, 36f, Mathf.SmoothStep(0, 1, t / 3.4f));
+                sudut += Mathf.Min(14f, 1.1f * (420f / r)) * Time.unscaledDeltaTime;
+                for (int i = 0; i < 4; i++)
+                {
+                    float a = sudut + i * Mathf.PI / 2f;
+                    kristal[i].anchoredPosition = new Vector2(UiKode.Bulat(Mathf.Cos(a) * r), UiKode.Bulat(150 + Mathf.Sin(a) * r * 0.6f));
+                }
+
                 yield return null;
             }
 
             Suara.Sfx(JenisSfx.ChronosMenyatu);
-            Destroy(kiri.gameObject);
-            Destroy(kanan.gameObject);
-            Image inti = UiKode.Gambar(kanvas, "ChronosCore", new Color(1f, 0.95f, 0.7f));
-            inti.rectTransform.anchoredPosition = new Vector2(0, 250);
-            inti.rectTransform.localRotation = Quaternion.Euler(0, 0, 45);
-            Image kilat = UiKode.Gambar(kanvas, "KilatCore", new Color(1f, 1f, 1f, 0.9f));
-            kilat.rectTransform.anchorMin = new Vector2(-5, -5);
-            kilat.rectTransform.anchorMax = new Vector2(6, 6);
-            kilat.rectTransform.offsetMin = kilat.rectTransform.offsetMax = Vector2.zero;
+            foreach (RectTransform k in kristal) Destroy(k.gameObject);
+            Image cincinGambar = UiKode.Sprite(kanvas, "Cincin", "Efek/Cincin", new Vector2(0, 150));
+            UiKode.Sprite(kanvas, "Core", "Objek/MukaJam", new Vector2(0, 150));
+            UiKode.TeksJudul(kanvas, expo ? "PRESENT WORLD PULIH!" : "CHRONOS CORE PULIH!", new Vector2(0, 405), new Vector2(1700, 120));
+            Image kilat = UiKode.Gambar(kanvas, "Kilat", Color.white);
+            UiKode.Penuhi(kilat.rectTransform);
             kilat.raycastTarget = false;
-            EfekPartikel.Mantra(inti.rectTransform, 3);
 
-            TMP_Text judul = UiKode.Teks(kanvas, "Judul", "CHRONOS CORE PULIH!", 80, new Vector2(0, 90), new Vector2(1700, 130), FontStyles.Bold, UiKode.Emas);
-            TMP_Text isi = UiKode.Teks(kanvas, "Isi",
-                "Present Crystal dan Past Crystal menyatu di Chronos Core.\nSebagian lini waktu kembali berdetak, tetapi dua dunia lain masih terkunci.",
-                34, new Vector2(0, -20), new Vector2(1500, 150));
+            Image panel = UiKode.Panel(kanvas, "Panel", new Vector2(0, -204), new Vector2(1500, 270));
+            UiKode.Teks(panel.transform, "Isi", expo ? NaskahCerita.PenutupExpo : NaskahCerita.PenutupKampanye, UiKode.Kecil, new Vector2(0, 0), new Vector2(1380, 210));
+            Button b = UiKode.BuatTombol(kanvas, expo ? "Kembali ke Menu" : "Lihat Rapor", new Vector2(0, -414), new Vector2(480, 90),
+                () => { if (expo) SesiGame.Alur.KeMenuDariEnding(); else { StopAllCoroutines(); BuatLatar(); TampilkanRapor(); } }, null, 33, "TombolEmas");
+            UiKode.Pilih(b);
+            kilat.transform.SetAsLastSibling();
             for (float t = 0f; t < 1.2f; t += Time.unscaledDeltaTime)
             {
-                float k = t / 1.2f;
-                inti.rectTransform.sizeDelta = Vector2.one * Mathf.Lerp(70f, 170f, Mathf.SmoothStep(0f, 1f, k));
-                kilat.color = new Color(1f, 1f, 1f, 0.9f * (1f - k));
-                judul.alpha = k;
-                isi.alpha = k;
+                kilat.color = new Color(1f, 1f, 1f, 1f - t / 1.2f);
                 yield return null;
             }
 
             Destroy(kilat.gameObject);
-
-            // Tahap 2: teaser dunia terkunci (rantai + siluet) memakai pesan dari dunia.csv.
-            float xTeaser = -330f;
-            foreach (string id in new[] { "FUTURE", "LOST" })
+            while (cincinGambar != null)
             {
-                DuniaData dunia = SesiGame.Konten.CariDunia(id);
-                if (dunia == null)
-                {
-                    continue;
-                }
-
-                Image kartu = UiKode.Gambar(kanvas, "Teaser_" + id, new Color(0.1f, 0.1f, 0.15f, 0.95f));
-                kartu.rectTransform.anchoredPosition = new Vector2(xTeaser, -200);
-                kartu.rectTransform.sizeDelta = new Vector2(600, 250);
-                UiKode.Teks(kartu.transform, "Nama", dunia.NamaDunia + "  [TERKUNCI]", 30, new Vector2(0, 90), new Vector2(560, 50), FontStyles.Bold, new Color(0.7f, 0.72f, 0.85f));
-                UiKode.Teks(kartu.transform, "Siluet", "?", 120, new Vector2(-180, -10), new Vector2(160, 150), FontStyles.Bold, new Color(0.25f, 0.27f, 0.38f));
-                UiKode.Teks(kartu.transform, "Pesan", dunia.PesanTerkunci, 18, new Vector2(60, -20), new Vector2(380, 170), FontStyles.Italic, new Color(0.75f, 0.6f, 0.6f));
-                var rantai = UiKode.Gambar(kartu.transform, "Rantai", new Color(0.55f, 0.55f, 0.62f));
-                rantai.rectTransform.sizeDelta = new Vector2(620, 8);
-                rantai.rectTransform.localRotation = Quaternion.Euler(0, 0, 12);
-                rantai.raycastTarget = false;
-                Suara.Sfx(JenisSfx.Gembok);
-                xTeaser += 660f;
-                yield return new WaitForSecondsRealtime(0.6f);
-            }
-
-            UiKode.BuatTombol(kanvas, "Kembali ke Menu", new Vector2(0, -420), new Vector2(520, 90), () => SesiGame.Alur.KeMenuDariEnding(), UiKode.Tombol, 34);
-
-            // Tahap 3: kredit bergulir pelan di sisi bawah selama layar dibiarkan.
-            TMP_Text kredit = UiKode.Teks(kanvas, "Kredit", string.Join("\n", NaskahCerita.Kredit), 22, new Vector2(790, -700), new Vector2(340, 700), FontStyles.Normal, new Color(0.8f, 0.85f, 1f, 0.9f));
-            kredit.raycastTarget = false;
-            kredit.rectTransform.SetAsFirstSibling();
-            for (float y = -700f; y < 600f; y += 45f * Time.unscaledDeltaTime)
-            {
-                kredit.rectTransform.anchoredPosition = new Vector2(790, y);
+                cincinGambar.color = new Color(1f, 0.9f, 0.55f, Mathf.FloorToInt(Time.unscaledTime * 2) % 2 == 0 ? 0.9f : 0.35f);
                 yield return null;
             }
         }
 
-        private void JalankanPostTest()
+        private void TampilkanRapor()
         {
-            var panel = new KalibrasiPanelView(kanvas, () =>
+            RaporTense rapor = RaporTense.Bangun(SesiGame.Kampanye.Catatan);
+            UiKode.TeksJudul(kanvas, "RAPOR WAKTU", new Vector2(0, 465), new Vector2(1200, 90));
+            Image panel = UiKode.Panel(kanvas, "Panel", new Vector2(0, 42), new Vector2(1800, 726));
+            for (int kolom = 0; kolom < 2; kolom++)
             {
-                UiKode.Kosongkan(transform);
-                kanvas = UiKode.BuatKanvas(transform);
-                TampilkanLaporan();
-            });
-            var presenter = new KalibrasiPresenter(panel, SesiGame.Konten.Kalibrasi, SesiGame.Kampanye.Kalibrasi);
-            panel.Presenter = presenter;
-            presenter.TesSelesai += _ => SesiGame.Simpan(null);
-            presenter.Mulai(true);
+                float x = kolom == 0 ? -435 : 435;
+                Kepala(panel.transform, x);
+                for (int i = 0; i < 8; i++) Baris(panel.transform, rapor.Baris[kolom * 8 + i], x, 246 - i * 72, kolom * 8 + i);
+            }
+
+            UiKode.Panel(kanvas, "LatarTotal", new Vector2(0, -354), new Vector2(1500, 60), "PanelTipis");
+            UiKode.Teks(kanvas, "Total",
+                $"Latihan {rapor.TotalLatihan}   Benar sekali coba {rapor.PersenBenarPertama}%   Tense mahir {rapor.Dikuasai}/16   XP {SesiGame.Kampanye.Xp}   Rank {SesiGame.Kampanye.Rank}",
+                UiKode.Kecil, new Vector2(0, -354), new Vector2(1800, 48), FontStyles.Normal, UiKode.Emas);
+            Button ekspor = UiKode.BuatTombol(kanvas, "Ekspor CSV", new Vector2(-270, -438), new Vector2(480, 84), () => Ekspor(rapor));
+            UiKode.BuatTombol(kanvas, "Kembali ke Menu", new Vector2(270, -438), new Vector2(480, 84), () => SesiGame.Alur.KeMenuDariEnding());
+            UiKode.Pilih(ekspor);
+            UiKode.Panel(kanvas, "LatarCatatan", new Vector2(0, -510), new Vector2(1500, 54), "PanelTipis");
+            catatan = UiKode.Teks(kanvas, "Catatan", "Skor membandingkan latihan awal dan akhir di dalam game.", UiKode.Kecil, new Vector2(0, -510), new Vector2(1800, 48), FontStyles.Normal, UiKode.Redup);
         }
 
-        private void TampilkanLaporan()
+        private static void Kepala(Transform induk, float x)
         {
-            MasteryReport laporan = MasteryReport.Bangun(SesiGame.Kampanye.Kalibrasi, SesiGame.Kampanye);
-            UiKode.Teks(kanvas, "Judul", "MASTERY REPORT CARD", 60, new Vector2(0, 470), new Vector2(1600, 90), FontStyles.Bold, UiKode.Emas);
+            UiKode.Teks(induk, "H1", "Tense", UiKode.Kecil, new Vector2(x - 150, 312), new Vector2(516, 48), FontStyles.Normal, UiKode.Cyan, TextAlignmentOptions.Left);
+            UiKode.Teks(induk, "H2", "Awal → Akhir", UiKode.Kecil, new Vector2(x + 285, 312), new Vector2(270, 48), FontStyles.Normal, UiKode.Cyan);
+        }
 
-            // Tabel: tense | Pre | Post | Perubahan
-            float y = 380f;
-            string[] kepala = { "Tense", "Pre-Test", "Post-Test", "Perubahan" };
-            float[] x = { -520f, -60f, 160f, 430f };
-            for (int c = 0; c < kepala.Length; c++)
+        private static void Baris(Transform induk, BarisRapor b, float x, float y, int i)
+        {
+            Color warna = b.Kuasa == TingkatKuasa.Mahir ? UiKode.Hijau : b.Kuasa == TingkatKuasa.Paham ? UiKode.Emas : b.Kuasa == TingkatKuasa.Berlatih ? UiKode.Merah : UiKode.Redup;
+            UiKode.Teks(induk, "T" + i, InfoTense.Nama(b.Tense).Replace("Past Future Perfect Continuous", "Past Fut. Perfect Cont.").Replace("Perfect Continuous", "Perfect Cont."),
+                UiKode.Kecil, new Vector2(x - 180, y), new Vector2(456, 48), FontStyles.Normal, Color.white, TextAlignmentOptions.Left);
+            for (int s = 0; s < 3; s++)
             {
-                UiKode.Teks(kanvas, "H" + c, kepala[c], 30, new Vector2(x[c], y), new Vector2(420, 50), FontStyles.Bold, UiKode.Cyan);
+                Image bintang = UiKode.Sprite(induk, "B", "UI/Ikon_Bintang", new Vector2(x + 78 + s * 33, y));
+                if (s >= (int)b.Kuasa) bintang.color = new Color(0.2f, 0.2f, 0.3f);
             }
 
-            foreach (BarisLaporan b in laporan.Baris)
-            {
-                y -= 52f;
-                UiKode.Teks(kanvas, "Tense", NamaTense(b.Tense), 28, new Vector2(x[0], y), new Vector2(520, 48), FontStyles.Normal, Color.white, TextAlignmentOptions.Left);
-                UiKode.Teks(kanvas, "Pre", Tanda(b.Pre), 28, new Vector2(x[1], y), new Vector2(200, 48));
-                UiKode.Teks(kanvas, "Post", Tanda(b.Post), 28, new Vector2(x[2], y), new Vector2(200, 48));
-                Color warna = b.Perubahan == PerubahanTense.Naik ? new Color(0.5f, 1f, 0.6f)
-                    : b.Perubahan == PerubahanTense.Turun ? new Color(1f, 0.55f, 0.5f) : Color.white;
-                UiKode.Teks(kanvas, "Ubah", NamaPerubahan(b.Perubahan), 28, new Vector2(x[3], y), new Vector2(300, 48), FontStyles.Bold, warna);
-            }
-
-            UiKode.Teks(kanvas, "Total",
-                $"Skor: Pre {laporan.SkorPre}/8   Post {laporan.SkorPost}/8   ({(laporan.Peningkatan >= 0 ? "+" : string.Empty)}{laporan.Peningkatan})      XP {laporan.Xp}   Rank {laporan.Rank}   Kristal {laporan.Kristal}/{PetaWaktuModel.JumlahSlot}",
-                32, new Vector2(0, -130), new Vector2(1700, 60), FontStyles.Bold, UiKode.Emas);
-
-            UiKode.BuatTombol(kanvas, "Ekspor CSV", new Vector2(-300, -250), new Vector2(460, 100), () => Ekspor(laporan), UiKode.Tombol, 34);
-            UiKode.BuatTombol(kanvas, "Kembali ke Menu", new Vector2(300, -250), new Vector2(460, 100), () => SesiGame.Alur.KeMenuDariEnding(), UiKode.Tombol, 34);
-            catatan = UiKode.Teks(kanvas, "Catatan", string.Empty, 24, new Vector2(0, -350), new Vector2(1700, 80), FontStyles.Italic, new Color(1f, 0.8f, 0.5f));
+            string teks = b.Jumlah == 0 ? "-" : $"{b.SkorAwal} → {b.SkorAkhir}";
+            UiKode.Teks(induk, "S" + i, teks, UiKode.Kecil, new Vector2(x + 285, y), new Vector2(252, 48), FontStyles.Normal, warna);
         }
 
         // Berkas lokal anonim: nama berkas hanya memuat cap waktu, isinya hanya data permainan.
-        private void Ekspor(MasteryReport laporan)
+        private void Ekspor(RaporTense rapor)
         {
             try
             {
-                string path = Path.Combine(Application.persistentDataPath, $"mastery_report_{System.DateTime.Now:yyyyMMdd_HHmmss}.csv");
-                File.WriteAllText(path, laporan.KeCsv(), new System.Text.UTF8Encoding(false));
+                string path = Path.Combine(Application.persistentDataPath, $"rapor_tense_{System.DateTime.Now:yyyyMMdd_HHmmss}.csv");
+                File.WriteAllText(path, rapor.KeCsv(), new System.Text.UTF8Encoding(false));
                 // Hanya nama berkas yang ditampilkan: path lengkap memuat nama pengguna Windows.
-                catatan.text = "Laporan disimpan di folder data game: " + Path.GetFileName(path);
+                catatan.text = "Rapor disimpan di folder data game: " + Path.GetFileName(path);
             }
             catch (System.Exception e)
             {
-                Debug.LogWarning("Gagal mengekspor laporan: " + e.Message);
-                catatan.text = "Gagal menyimpan laporan (cek izin folder).";
+                Debug.LogWarning("Gagal mengekspor rapor: " + e.Message);
+                catatan.text = "Rapor gagal disimpan. Periksa izin folder.";
             }
-        }
-
-        private static string Tanda(bool? nilai) => nilai.HasValue ? (nilai.Value ? "Benar" : "Salah") : "-";
-
-        private static string NamaPerubahan(PerubahanTense p)
-        {
-            switch (p)
-            {
-                case PerubahanTense.Naik: return "Naik";
-                case PerubahanTense.Turun: return "Turun";
-                case PerubahanTense.Tetap: return "Tetap";
-                default: return "-";
-            }
-        }
-
-        private static string NamaTense(string kode)
-        {
-            string[] kata = kode.Split('_');
-            for (int i = 0; i < kata.Length; i++)
-            {
-                if (kata[i].Length == 0)
-                {
-                    continue;
-                }
-
-                kata[i] = char.ToUpperInvariant(kata[i][0]) + kata[i].Substring(1);
-            }
-
-            return string.Join(" ", kata);
         }
     }
 }

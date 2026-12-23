@@ -1,0 +1,49 @@
+id_warga,id_dunia,tense,kalimat_en,arti_id
+PRESENT_W1,PRESENT,simple_present,I open my shop at eight every day.,Aku membuka toko pukul delapan setiap hari.
+PRESENT_W2,PRESENT,simple_present,My cat sleeps here every afternoon.,Kucingku tidur di sini setiap sore.
+PRESENT_W3,PRESENT,simple_present,The train leaves at nine.,Kereta berangkat pukul sembilan.
+PRESENT_W4,PRESENT,present_continuous,I am waiting for my sister.,Aku sedang menunggu kakakku.
+PRESENT_W5,PRESENT,present_continuous,Listen! Someone is playing the piano.,Dengar! Ada yang sedang bermain piano.
+PRESENT_W6,PRESENT,present_continuous,We are looking for a lost clock.,Kami sedang mencari jam yang hilang.
+PRESENT_W7,PRESENT,present_perfect,I have lost my hat again.,Topiku hilang lagi.
+PRESENT_W8,PRESENT,present_perfect,We have lived here for ten years.,Kami sudah tinggal di sini selama sepuluh tahun.
+PRESENT_W9,PRESENT,present_perfect,Have you ever seen a time wizard?,Pernahkah kamu melihat penyihir waktu?
+PRESENT_W10,PRESENT,present_perfect_continuous,I have been walking since sunrise.,Aku sudah berjalan sejak matahari terbit.
+PRESENT_W11,PRESENT,present_perfect_continuous,It has been raining all week.,Hujan sudah turun sepanjang minggu.
+PRESENT_W12,PRESENT,present_perfect_continuous,She has been fixing that gear for hours.,Ia sudah memperbaiki roda gigi itu berjam-jam.
+PAST_W1,PAST,simple_past,I found an old coin yesterday.,Aku menemukan koin tua kemarin.
+PAST_W2,PAST,simple_past,The king closed this gate in 1204.,Raja menutup gerbang ini pada tahun 1204.
+PAST_W3,PAST,simple_past,We did not sleep last night.,Kami tidak tidur tadi malam.
+PAST_W4,PAST,past_continuous,I was cooking when the bell rang.,Aku sedang memasak ketika lonceng berbunyi.
+PAST_W5,PAST,past_continuous,The soldiers were marching at dawn.,Para prajurit sedang berbaris saat fajar.
+PAST_W6,PAST,past_continuous,What were you doing at midnight?,Apa yang sedang kamu lakukan tengah malam?
+PAST_W7,PAST,past_perfect,The rain had stopped before we arrived.,Hujan sudah berhenti sebelum kami tiba.
+PAST_W8,PAST,past_perfect,I had never seen a ghost before that night.,Aku belum pernah melihat hantu sebelum malam itu.
+PAST_W9,PAST,past_perfect,They had locked the door before sunset.,Mereka sudah mengunci pintu sebelum matahari terbenam.
+PAST_W10,PAST,past_perfect_continuous,We had been digging for days before we found water.,Kami sudah menggali berhari-hari sebelum menemukan air.
+PAST_W11,PAST,past_perfect_continuous,He was tired because he had been running.,Ia lelah karena habis berlari.
+PAST_W12,PAST,past_perfect_continuous,She had been waiting for years.,Ia sudah menunggu bertahun-tahun.
+FUTURE_W1,FUTURE,simple_future,I will charge my robot tonight.,Aku akan mengisi daya robotku malam ini.
+FUTURE_W2,FUTURE,simple_future,It will be sunny tomorrow.,Besok akan cerah.
+FUTURE_W3,FUTURE,simple_future,Will you come to the light festival?,Akankah kamu datang ke festival cahaya?
+FUTURE_W4,FUTURE,future_continuous,"At noon, I will be flying to the moon.",Siang nanti aku akan sedang terbang ke bulan.
+FUTURE_W5,FUTURE,future_continuous,The drones will be cleaning the street at six.,Pukul enam drone akan sedang membersihkan jalan.
+FUTURE_W6,FUTURE,future_continuous,"This time tomorrow, we will be dancing.",Besok pada jam ini kita akan sedang menari.
+FUTURE_W7,FUTURE,future_perfect,"By Monday, I will have learned ten new words.",Pada hari Senin aku akan sudah mempelajari sepuluh kata baru.
+FUTURE_W8,FUTURE,future_perfect,The paint will have dried by tonight.,Catnya akan sudah kering malam ini.
+FUTURE_W9,FUTURE,future_perfect,They will have left before you arrive.,Mereka akan sudah pergi sebelum kamu tiba.
+FUTURE_W10,FUTURE,future_perfect_continuous,"By June, I will have been living here for a year.",Pada bulan Juni aku akan sudah tinggal di sini selama setahun.
+FUTURE_W11,FUTURE,future_perfect_continuous,"By noon, it will have been working for six hours.",Siang nanti ia akan sudah bekerja selama enam jam.
+FUTURE_W12,FUTURE,future_perfect_continuous,Soon we will have been waiting for an hour!,Sebentar lagi kita akan sudah menunggu selama satu jam!
+LOST_W1,LOST,simple_past_future,She said she would write to me.,Ia bilang akan menulis surat kepadaku.
+LOST_W2,LOST,simple_past_future,I knew it would be a long journey.,Aku tahu itu akan menjadi perjalanan panjang.
+LOST_W3,LOST,simple_past_future,He promised he would not cry.,Ia berjanji tidak akan menangis.
+LOST_W4,LOST,past_future_continuous,I thought you would be sleeping.,Kukira kamu akan sedang tidur.
+LOST_W5,LOST,past_future_continuous,They said the stars would be falling that night.,Mereka bilang bintang akan berjatuhan malam itu.
+LOST_W6,LOST,past_future_continuous,She hoped we would be singing together.,Ia berharap kami akan sedang bernyanyi bersama.
+LOST_W7,LOST,past_future_perfect,"I would have helped you, but I was too late.","Aku pasti sudah menolongmu, tetapi aku terlambat."
+LOST_W8,LOST,past_future_perfect,We would have been friends.,Kita seharusnya sudah berteman.
+LOST_W9,LOST,past_future_perfect,"With one more day, he would have won.","Dengan satu hari lagi, ia pasti sudah menang."
+LOST_W10,LOST,past_future_perfect_continuous,I would have been sailing for years by now.,Seharusnya aku sudah berlayar bertahun-tahun sekarang.
+LOST_W11,LOST,past_future_perfect_continuous,"Without you, I would have been waiting forever.","Tanpamu, aku pasti sudah menunggu selamanya."
+LOST_W12,LOST,past_future_perfect_continuous,They would have been building it all summer.,Mereka seharusnya sudah membangunnya sepanjang musim panas.

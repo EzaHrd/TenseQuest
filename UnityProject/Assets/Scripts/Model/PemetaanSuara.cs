@@ -16,6 +16,10 @@ namespace TenseQuest.Model
                     return JenisMusik.Eksplorasi;
                 case TujuanScene.DuniaPast:
                     return JenisMusik.EksplorasiPast;
+                case TujuanScene.DuniaFuture:
+                    return JenisMusik.EksplorasiFuture;
+                case TujuanScene.DuniaLost:
+                    return JenisMusik.EksplorasiLost;
                 case TujuanScene.Ending:
                     return JenisMusik.Ending;
                 default:
@@ -31,12 +35,14 @@ namespace TenseQuest.Model
                 return fase >= 2 ? JenisMusik.DuelMalakorFase2 : JenisMusik.DuelMalakor;
             }
 
-            return JenisMusik.Duel;
+            return idDunia == "FUTURE" ? JenisMusik.DuelVega : idDunia == "LOST" ? JenisMusik.DuelParadox : JenisMusik.Duel;
         }
 
         // Dunia yang sedang dimainkan -> musik eksplorasinya (dipakai saat duel ditutup).
         public static JenisMusik MusikEksplorasi(string idDunia) =>
-            idDunia == "PAST" ? JenisMusik.EksplorasiPast : JenisMusik.Eksplorasi;
+            idDunia == "PAST" ? JenisMusik.EksplorasiPast
+            : idDunia == "FUTURE" ? JenisMusik.EksplorasiFuture
+            : idDunia == "LOST" ? JenisMusik.EksplorasiLost : JenisMusik.Eksplorasi;
 
         // tingkat: 0 (belum ada combo), 1 Good, 2 Great, 3 Perfect (lihat TingkatCombo).
         public static JenisSfx SfxMantraKena(int tingkatCombo)

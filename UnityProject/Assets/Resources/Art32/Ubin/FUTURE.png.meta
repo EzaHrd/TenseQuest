@@ -1,0 +1,3278 @@
+fileFormatVersion: 2
+guid: 38226e8128904e14a92b8f2c056b6b46
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7763644739651721181
+    second: FUTURE_0
+  - first:
+      213: 4942985257722885198
+    second: FUTURE_1
+  - first:
+      213: -2960644180242677925
+    second: FUTURE_2
+  - first:
+      213: 8260362082128523671
+    second: FUTURE_3
+  - first:
+      213: 1235427888729787416
+    second: FUTURE_4
+  - first:
+      213: 5085644329872612792
+    second: FUTURE_5
+  - first:
+      213: 2782541843659745253
+    second: FUTURE_6
+  - first:
+      213: 7380807588024983367
+    second: FUTURE_7
+  - first:
+      213: 8711395661601069789
+    second: FUTURE_8
+  - first:
+      213: 2132974101885682861
+    second: FUTURE_9
+  - first:
+      213: 8720247459268991508
+    second: FUTURE_10
+  - first:
+      213: 3038650782694946023
+    second: FUTURE_11
+  - first:
+      213: 6149499020967875753
+    second: FUTURE_12
+  - first:
+      213: -7286377892114095995
+    second: FUTURE_13
+  - first:
+      213: 720378017274872774
+    second: FUTURE_14
+  - first:
+      213: 6084046529317683502
+    second: FUTURE_15
+  - first:
+      213: -6925976724938291474
+    second: FUTURE_16
+  - first:
+      213: -3782266038359278497
+    second: FUTURE_17
+  - first:
+      213: -5911839290230776117
+    second: FUTURE_18
+  - first:
+      213: -7926295675653262091
+    second: FUTURE_19
+  - first:
+      213: 7267937682692466045
+    second: FUTURE_20
+  - first:
+      213: 66785676726859350
+    second: FUTURE_21
+  - first:
+      213: -7099479488044458865
+    second: FUTURE_22
+  - first:
+      213: 6232384457030363037
+    second: FUTURE_23
+  - first:
+      213: -7166366534956550876
+    second: FUTURE_24
+  - first:
+      213: 5302794501100417147
+    second: FUTURE_25
+  - first:
+      213: 1376215803738280516
+    second: FUTURE_26
+  - first:
+      213: 7760394553505396221
+    second: FUTURE_27
+  - first:
+      213: -3021945679434946922
+    second: FUTURE_28
+  - first:
+      213: 8617223686566579230
+    second: FUTURE_29
+  - first:
+      213: -4054549241212647432
+    second: FUTURE_30
+  - first:
+      213: 8074194545031998796
+    second: FUTURE_31
+  - first:
+      213: 7855631013134529346
+    second: FUTURE_32
+  - first:
+      213: -744591176151791429
+    second: FUTURE_33
+  - first:
+      213: -8945316637350076924
+    second: FUTURE_34
+  - first:
+      213: -5967412368979601679
+    second: FUTURE_35
+  - first:
+      213: 8908680231909532224
+    second: FUTURE_36
+  - first:
+      213: 5643850388845572447
+    second: FUTURE_37
+  - first:
+      213: 7799212157000464427
+    second: FUTURE_38
+  - first:
+      213: -8859035767653129137
+    second: FUTURE_39
+  - first:
+      213: -3494572213888486053
+    second: FUTURE_40
+  - first:
+      213: -2036291320235113701
+    second: FUTURE_41
+  - first:
+      213: 6774257118501171765
+    second: FUTURE_42
+  - first:
+      213: 3047257021633353529
+    second: FUTURE_43
+  - first:
+      213: -5265286255618405033
+    second: FUTURE_44
+  - first:
+      213: -5894245533520719346
+    second: FUTURE_45
+  - first:
+      213: 6493882615235373773
+    second: FUTURE_46
+  - first:
+      213: -7464396472213846941
+    second: FUTURE_47
+  - first:
+      213: 8207999964517815921
+    second: FUTURE_48
+  - first:
+      213: -677225935141648967
+    second: FUTURE_49
+  - first:
+      213: 3272037564241143785
+    second: FUTURE_50
+  - first:
+      213: -3852193358508812643
+    second: FUTURE_51
+  - first:
+      213: 479201782287175265
+    second: FUTURE_52
+  - first:
+      213: 5573086684562810288
+    second: FUTURE_53
+  - first:
+      213: -7535975915216983598
+    second: FUTURE_54
+  - first:
+      213: -2110273189922746720
+    second: FUTURE_55
+  - first:
+      213: -5390990895342729981
+    second: FUTURE_56
+  - first:
+      213: -4903532563465134566
+    second: FUTURE_57
+  - first:
+      213: -2778882212446319566
+    second: FUTURE_58
+  - first:
+      213: -8688097694439348957
+    second: FUTURE_59
+  - first:
+      213: -2845680360723572828
+    second: FUTURE_60
+  - first:
+      213: -7538895336388736316
+    second: FUTURE_61
+  - first:
+      213: 5383050972462032312
+    second: FUTURE_62
+  - first:
+      213: 1882920583968205629
+    second: FUTURE_63
+  - first:
+      213: 7502927356647151827
+    second: FUTURE_64
+  - first:
+      213: -236283876521997754
+    second: FUTURE_65
+  - first:
+      213: -6588325874571542397
+    second: FUTURE_66
+  - first:
+      213: -1488897103876155160
+    second: FUTURE_67
+  - first:
+      213: 7260170369972134975
+    second: FUTURE_68
+  - first:
+      213: 1720828283357721576
+    second: FUTURE_69
+  - first:
+      213: -2684879436934435835
+    second: FUTURE_70
+  - first:
+      213: -7397666054693492778
+    second: FUTURE_71
+  - first:
+      213: -1368077803910091968
+    second: FUTURE_72
+  - first:
+      213: -1522794591197833757
+    second: FUTURE_73
+  - first:
+      213: -1275153720490130833
+    second: FUTURE_74
+  - first:
+      213: 7163928243326431649
+    second: FUTURE_75
+  - first:
+      213: 5614493278424492104
+    second: FUTURE_76
+  - first:
+      213: 7337355619397404604
+    second: FUTURE_77
+  - first:
+      213: -8932074103791185188
+    second: FUTURE_78
+  - first:
+      213: 958574901034605451
+    second: FUTURE_79
+  - first:
+      213: -8660286379957564930
+    second: FUTURE_80
+  - first:
+      213: -687926514192548029
+    second: FUTURE_81
+  - first:
+      213: 7159656386245416495
+    second: FUTURE_82
+  - first:
+      213: -586858646083338830
+    second: FUTURE_83
+  - first:
+      213: 8895839638627174727
+    second: FUTURE_84
+  - first:
+      213: -8482292929076613293
+    second: FUTURE_85
+  - first:
+      213: 5081908872473522866
+    second: FUTURE_86
+  - first:
+      213: 4553874917849341404
+    second: FUTURE_87
+  - first:
+      213: -2923274622868970513
+    second: FUTURE_88
+  - first:
+      213: 2872633353353657622
+    second: FUTURE_89
+  - first:
+      213: 227431386612120245
+    second: FUTURE_90
+  - first:
+      213: -1235329204984634951
+    second: FUTURE_91
+  - first:
+      213: 6184739592695432252
+    second: FUTURE_92
+  - first:
+      213: -9100965222363125871
+    second: FUTURE_93
+  - first:
+      213: 6308896200261180417
+    second: FUTURE_94
+  - first:
+      213: 4430109165317940059
+    second: FUTURE_95
+  - first:
+      213: 7635421496407813413
+    second: FUTURE_96
+  - first:
+      213: 5683741062830109959
+    second: FUTURE_97
+  - first:
+      213: -8906952727403104919
+    second: FUTURE_98
+  - first:
+      213: 113019510267799063
+    second: FUTURE_99
+  - first:
+      213: -114071310830709326
+    second: FUTURE_100
+  - first:
+      213: 730046823206942822
+    second: FUTURE_101
+  - first:
+      213: 5476263975584024226
+    second: FUTURE_102
+  - first:
+      213: 6798876031557263524
+    second: FUTURE_103
+  - first:
+      213: -2724804406483133916
+    second: FUTURE_104
+  - first:
+      213: -6753729675646956845
+    second: FUTURE_105
+  - first:
+      213: -4163665538591720906
+    second: FUTURE_106
+  - first:
+      213: 4555571694852478960
+    second: FUTURE_107
+  - first:
+      213: -3854987198833457929
+    second: FUTURE_108
+  - first:
+      213: 5375290105814843433
+    second: FUTURE_109
+  - first:
+      213: 7979021400333336971
+    second: FUTURE_110
+  - first:
+      213: -6757472166848189656
+    second: FUTURE_111
+  - first:
+      213: 4418420586384940678
+    second: FUTURE_112
+  - first:
+      213: -6382428061104832364
+    second: FUTURE_113
+  - first:
+      213: -4185995108154200649
+    second: FUTURE_114
+  - first:
+      213: 5670037936614992932
+    second: FUTURE_115
+  - first:
+      213: -1465429763117973077
+    second: FUTURE_116
+  - first:
+      213: -191035391981005945
+    second: FUTURE_117
+  - first:
+      213: -937711647671054387
+    second: FUTURE_118
+  - first:
+      213: -6681562411568005077
+    second: FUTURE_119
+  - first:
+      213: -8217713108596551288
+    second: FUTURE_120
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: FUTURE_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1250
+        width: 256
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd75545d1c10ebb60800000000000000
+      internalID: 7763644739651721181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_1
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 1250
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e44b09027e2099440800000000000000
+      internalID: 4942985257722885198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_2
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 1250
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5fbe42edcda9e6d0800000000000000
+      internalID: -2960644180242677925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_3
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 1250
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79170656c83b2a270800000000000000
+      internalID: 8260362082128523671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_4
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1218
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81c89558e1f152110800000000000000
+      internalID: 1235427888729787416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_5
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 1218
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bd5908b296d39640800000000000000
+      internalID: 5085644329872612792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_6
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 1218
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e7eff370139d9620800000000000000
+      internalID: 2782541843659745253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_7
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 1218
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74f9cb76565ed6660800000000000000
+      internalID: 7380807588024983367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_8
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 1218
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dda5c93033815e870800000000000000
+      internalID: 8711395661601069789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_9
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 1218
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da4010a05a8d99d10800000000000000
+      internalID: 2132974101885682861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_10
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 1218
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41a1b33ccda840970800000000000000
+      internalID: 8720247459268991508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_11
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 1218
+        width: 30
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e4bef299c47b2a20800000000000000
+      internalID: 3038650782694946023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_12
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1183
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a4176337c8675550800000000000000
+      internalID: 6149499020967875753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_13
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 1183
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 580a74979e591ea90800000000000000
+      internalID: -7286377892114095995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_14
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 1183
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c34baf6dfb4ff900800000000000000
+      internalID: 720378017274872774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_15
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 1122
+        width: 158
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e21cde07510ee6450800000000000000
+      internalID: 6084046529317683502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_16
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1151
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee60e633ddcf1ef90800000000000000
+      internalID: -6925976724938291474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_17
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 1151
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5c3291d311b28bc0800000000000000
+      internalID: -3782266038359278497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_18
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 1151
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bced890ec7de4fda0800000000000000
+      internalID: -5911839290230776117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_19
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1122
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f4f8fb0414200290800000000000000
+      internalID: -7926295675653262091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_20
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 1122
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d756f82b0d6ecd460800000000000000
+      internalID: 7267937682692466045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_21
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 1122
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 656736918354de000800000000000000
+      internalID: 66785676726859350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_22
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 1122
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8c10f03505997d90800000000000000
+      internalID: -7099479488044458865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_23
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1090
+        width: 256
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d97e5f0a4a0ed7650800000000000000
+      internalID: 6232384457030363037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 994
+        width: 256
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 425faa10b93fb8c90800000000000000
+      internalID: -7166366534956550876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_25
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 994
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b703cfad08f479940800000000000000
+      internalID: 5302794501100417147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_26
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 994
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44259146bfc491310800000000000000
+      internalID: 1376215803738280516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_27
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 994
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df5b096eab572bb60800000000000000
+      internalID: 7760394553505396221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_28
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 962
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 696e0ce5a64ef06d0800000000000000
+      internalID: -3021945679434946922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_29
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 962
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1c02e37947869770800000000000000
+      internalID: 8617223686566579230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_30
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 962
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f7c03172f85bb7c0800000000000000
+      internalID: -4054549241212647432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_31
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 962
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4d6708e82d4d0070800000000000000
+      internalID: 8074194545031998796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_32
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 962
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 243fc6819cec40d60800000000000000
+      internalID: 7855631013134529346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_33
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 962
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb80592354eaaa5f0800000000000000
+      internalID: -744591176151791429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_34
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 962
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40e5b53a9e9dbd380800000000000000
+      internalID: -8945316637350076924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_35
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 962
+        width: 30
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f6d2be211e7f2da0800000000000000
+      internalID: -5967412368979601679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_36
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 927
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0422380887df1ab70800000000000000
+      internalID: 8908680231909532224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_37
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 927
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f513798b60cf25e40800000000000000
+      internalID: 5643850388845572447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_38
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 927
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b28bbe1822e5c3c60800000000000000
+      internalID: 7799212157000464427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_39
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 866
+        width: 158
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f442e8018e16e0580800000000000000
+      internalID: -8859035767653129137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_40
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 895
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b55f9352619c08fc0800000000000000
+      internalID: -3494572213888486053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_41
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 895
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b13cc2e35d3adb3e0800000000000000
+      internalID: -2036291320235113701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_42
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 895
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5327c6d25fef20e50800000000000000
+      internalID: 6774257118501171765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_43
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 866
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93755c9bd180a4a20800000000000000
+      internalID: 3047257021633353529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_44
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 866
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75d4e151c02fde6b0800000000000000
+      internalID: -5265286255618405033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_45
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 866
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0290939aee633ea0800000000000000
+      internalID: -5894245533520719346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_46
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 866
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dca603e15d7ee1a50800000000000000
+      internalID: 6493882615235373773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_47
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 834
+        width: 256
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 364c303e4f2296890800000000000000
+      internalID: -7464396472213846941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 738
+        width: 256
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 176d089da7ca8e170800000000000000
+      internalID: 8207999964517815921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_49
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 738
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b5433f99920a96f0800000000000000
+      internalID: -677225935141648967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_50
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 738
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e7e35424dc986d20800000000000000
+      internalID: 3272037564241143785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_51
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 738
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9696fbdc824a8ac0800000000000000
+      internalID: -3852193358508812643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_52
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 706
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16e06f86b7776a600800000000000000
+      internalID: 479201782287175265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_53
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 706
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b563d7efc4975d40800000000000000
+      internalID: 5573086684562810288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_54
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 706
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d9a79915d5da6790800000000000000
+      internalID: -7535975915216983598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_55
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 706
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0aecf97e6bdc6b2e0800000000000000
+      internalID: -2110273189922746720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_56
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 706
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3054bb7e75a5f25b0800000000000000
+      internalID: -5390990895342729981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_57
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 706
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1e99121d1723fbb0800000000000000
+      internalID: -4903532563465134566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_58
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 706
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23c4c76d95d6f69d0800000000000000
+      internalID: -2778882212446319566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_59
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 706
+        width: 30
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3256d0dad2dad6780800000000000000
+      internalID: -8688097694439348957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_60
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 671
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a714caf9cc1288d0800000000000000
+      internalID: -2845680360723572828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_61
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 671
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ca43b362a6706790800000000000000
+      internalID: -7538895336388736316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_62
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 671
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b5ab6db65074ba40800000000000000
+      internalID: 5383050972462032312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_63
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 610
+        width: 158
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3b22b38b4a712a10800000000000000
+      internalID: 1882920583968205629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_64
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 639
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d8938cbda0cf1860800000000000000
+      internalID: 7502927356647151827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_65
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 639
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64a01c1f01d88bcf0800000000000000
+      internalID: -236283876521997754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_66
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 639
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38006a506809194a0800000000000000
+      internalID: -6588325874571542397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_67
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 610
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e89a58f8ff565be0800000000000000
+      internalID: -1488897103876155160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_68
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 610
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3461074c7e41c460800000000000000
+      internalID: 7260170369972134975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_69
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 610
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e37bf4d43c91e710800000000000000
+      internalID: 1720828283357721576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_70
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 610
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50ca5c090646dbad0800000000000000
+      internalID: -2684879436934435835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_71
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 578
+        width: 256
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d76703fae5365990800000000000000
+      internalID: -7397666054693492778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_72
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 482
+        width: 256
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04ba7d85c7c930de0800000000000000
+      internalID: -1368077803910091968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_73
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 482
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e554cd2362fddae0800000000000000
+      internalID: -1522794591197833757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_74
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 482
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f620b20827ebd4ee0800000000000000
+      internalID: -1275153720490130833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_75
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 482
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a13cdbf7c26b6360800000000000000
+      internalID: 7163928243326431649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_76
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 450
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8486f4ec3efaaed40800000000000000
+      internalID: 5614493278424492104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_77
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 450
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb706e49f0683d560800000000000000
+      internalID: 7337355619397404604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_78
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 450
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd29f004de5ea0480800000000000000
+      internalID: -8932074103791185188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_79
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 450
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8bd5c23bca8d4d00800000000000000
+      internalID: 958574901034605451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_80
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 450
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef9c97deb6b70d780800000000000000
+      internalID: -8660286379957564930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_81
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 450
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34ffaf9ea7ef376f0800000000000000
+      internalID: -687926514192548029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_82
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 450
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f26d300cc853c5360800000000000000
+      internalID: 7159656386245416495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_83
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 450
+        width: 30
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bdf5d2bb2f0bd7f0800000000000000
+      internalID: -586858646083338830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_84
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 415
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7494637e40f547b70800000000000000
+      internalID: 8895839638627174727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_85
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 415
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35fa499a587d84a80800000000000000
+      internalID: -8482292929076613293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_86
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 415
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b2b0b4c131968640800000000000000
+      internalID: 5081908872473522866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_87
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 354
+        width: 158
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdd98fd3c1d923f30800000000000000
+      internalID: 4553874917849341404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_88
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 383
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe32bfaf7317e67d0800000000000000
+      internalID: -2923274622868970513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_89
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 383
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61d7594a0d4add720800000000000000
+      internalID: 2872633353353657622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_90
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 383
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ba3ac124aff72300800000000000000
+      internalID: 227431386612120245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_91
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 354
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b1a93412aa3bdee0800000000000000
+      internalID: -1235329204984634951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_92
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 354
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c34c7e234eb94d550800000000000000
+      internalID: 6184739592695432252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_93
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 354
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 197acd76950e2b180800000000000000
+      internalID: -9100965222363125871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_94
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 354
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10c116d0ba3bd8750800000000000000
+      internalID: 6308896200261180417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_95
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 322
+        width: 256
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b536afa60d8ea7d30800000000000000
+      internalID: 4430109165317940059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_96
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 226
+        width: 256
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52de4c3956776f960800000000000000
+      internalID: 7635421496407813413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_97
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 226
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7053a450264b0ee40800000000000000
+      internalID: 5683741062830109959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_98
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 226
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 965f0fb7fa5246480800000000000000
+      internalID: -8906952727403104919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_99
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 226
+        width: 28
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 716633255a6819100800000000000000
+      internalID: 113019510267799063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_100
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 194
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b55fd64fbcba6ef0800000000000000
+      internalID: -114071310830709326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_101
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 194
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 668f6aeb7b5a12a00800000000000000
+      internalID: 730046823206942822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_102
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 194
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a644f042199ffb40800000000000000
+      internalID: 5476263975584024226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_103
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 194
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a063ec8ab57a5e50800000000000000
+      internalID: 6798876031557263524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_104
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 194
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42a572534dc8f2ad0800000000000000
+      internalID: -2724804406483133916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_105
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 194
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3da8c0e84aee542a0800000000000000
+      internalID: -6753729675646956845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_106
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 194
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63a74b0b040b736c0800000000000000
+      internalID: -4163665538591720906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_107
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 194
+        width: 30
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f7918ce154a83f30800000000000000
+      internalID: 4555571694852478960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_108
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 159
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f48ad73195508ac0800000000000000
+      internalID: -3854987198833457929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_109
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 159
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92004c92fddd89a40800000000000000
+      internalID: 5375290105814843433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_110
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 159
+        width: 28
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b81cb1e50bd2bbe60800000000000000
+      internalID: 7979021400333336971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_111
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 98
+        width: 158
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82bac6bedd2a832a0800000000000000
+      internalID: -6757472166848189656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_112
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 127
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68e5fbf0d12615d30800000000000000
+      internalID: 4418420586384940678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_113
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 127
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4908c557e7f0d67a0800000000000000
+      internalID: -6382428061104832364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_114
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 127
+        width: 31
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bd22f2a0ab58e5c0800000000000000
+      internalID: -4185995108154200649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_115
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 98
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42cece2567500be40800000000000000
+      internalID: 5670037936614992932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_116
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 98
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba18116056fb9abe0800000000000000
+      internalID: -1465429763117973077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_117
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 98
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 783d179b25e495df0800000000000000
+      internalID: -191035391981005945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_118
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 98
+        width: 31
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcf02d289349cf2f0800000000000000
+      internalID: -937711647671054387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_119
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 66
+        width: 256
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2003e913625643a0800000000000000
+      internalID: -6681562411568005077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FUTURE_120
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 256
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88118009771d4fd80800000000000000
+      internalID: -8217713108596551288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      FUTURE_0: 7763644739651721181
+      FUTURE_1: 4942985257722885198
+      FUTURE_10: 8720247459268991508
+      FUTURE_100: -114071310830709326
+      FUTURE_101: 730046823206942822
+      FUTURE_102: 5476263975584024226
+      FUTURE_103: 6798876031557263524
+      FUTURE_104: -2724804406483133916
+      FUTURE_105: -6753729675646956845
+      FUTURE_106: -4163665538591720906
+      FUTURE_107: 4555571694852478960
+      FUTURE_108: -3854987198833457929
+      FUTURE_109: 5375290105814843433
+      FUTURE_11: 3038650782694946023
+      FUTURE_110: 7979021400333336971
+      FUTURE_111: -6757472166848189656
+      FUTURE_112: 4418420586384940678
+      FUTURE_113: -6382428061104832364
+      FUTURE_114: -4185995108154200649
+      FUTURE_115: 5670037936614992932
+      FUTURE_116: -1465429763117973077
+      FUTURE_117: -191035391981005945
+      FUTURE_118: -937711647671054387
+      FUTURE_119: -6681562411568005077
+      FUTURE_12: 6149499020967875753
+      FUTURE_120: -8217713108596551288
+      FUTURE_13: -7286377892114095995
+      FUTURE_14: 720378017274872774
+      FUTURE_15: 6084046529317683502
+      FUTURE_16: -6925976724938291474
+      FUTURE_17: -3782266038359278497
+      FUTURE_18: -5911839290230776117
+      FUTURE_19: -7926295675653262091
+      FUTURE_2: -2960644180242677925
+      FUTURE_20: 7267937682692466045
+      FUTURE_21: 66785676726859350
+      FUTURE_22: -7099479488044458865
+      FUTURE_23: 6232384457030363037
+      FUTURE_24: -7166366534956550876
+      FUTURE_25: 5302794501100417147
+      FUTURE_26: 1376215803738280516
+      FUTURE_27: 7760394553505396221
+      FUTURE_28: -3021945679434946922
+      FUTURE_29: 8617223686566579230
+      FUTURE_3: 8260362082128523671
+      FUTURE_30: -4054549241212647432
+      FUTURE_31: 8074194545031998796
+      FUTURE_32: 7855631013134529346
+      FUTURE_33: -744591176151791429
+      FUTURE_34: -8945316637350076924
+      FUTURE_35: -5967412368979601679
+      FUTURE_36: 8908680231909532224
+      FUTURE_37: 5643850388845572447
+      FUTURE_38: 7799212157000464427
+      FUTURE_39: -8859035767653129137
+      FUTURE_4: 1235427888729787416
+      FUTURE_40: -3494572213888486053
+      FUTURE_41: -2036291320235113701
+      FUTURE_42: 6774257118501171765
+      FUTURE_43: 3047257021633353529
+      FUTURE_44: -5265286255618405033
+      FUTURE_45: -5894245533520719346
+      FUTURE_46: 6493882615235373773
+      FUTURE_47: -7464396472213846941
+      FUTURE_48: 8207999964517815921
+      FUTURE_49: -677225935141648967
+      FUTURE_5: 5085644329872612792
+      FUTURE_50: 3272037564241143785
+      FUTURE_51: -3852193358508812643
+      FUTURE_52: 479201782287175265
+      FUTURE_53: 5573086684562810288
+      FUTURE_54: -7535975915216983598
+      FUTURE_55: -2110273189922746720
+      FUTURE_56: -5390990895342729981
+      FUTURE_57: -4903532563465134566
+      FUTURE_58: -2778882212446319566
+      FUTURE_59: -8688097694439348957
+      FUTURE_6: 2782541843659745253
+      FUTURE_60: -2845680360723572828
+      FUTURE_61: -7538895336388736316
+      FUTURE_62: 5383050972462032312
+      FUTURE_63: 1882920583968205629
+      FUTURE_64: 7502927356647151827
+      FUTURE_65: -236283876521997754
+      FUTURE_66: -6588325874571542397
+      FUTURE_67: -1488897103876155160
+      FUTURE_68: 7260170369972134975
+      FUTURE_69: 1720828283357721576
+      FUTURE_7: 7380807588024983367
+      FUTURE_70: -2684879436934435835
+      FUTURE_71: -7397666054693492778
+      FUTURE_72: -1368077803910091968
+      FUTURE_73: -1522794591197833757
+      FUTURE_74: -1275153720490130833
+      FUTURE_75: 7163928243326431649
+      FUTURE_76: 5614493278424492104
+      FUTURE_77: 7337355619397404604
+      FUTURE_78: -8932074103791185188
+      FUTURE_79: 958574901034605451
+      FUTURE_8: 8711395661601069789
+      FUTURE_80: -8660286379957564930
+      FUTURE_81: -687926514192548029
+      FUTURE_82: 7159656386245416495
+      FUTURE_83: -586858646083338830
+      FUTURE_84: 8895839638627174727
+      FUTURE_85: -8482292929076613293
+      FUTURE_86: 5081908872473522866
+      FUTURE_87: 4553874917849341404
+      FUTURE_88: -2923274622868970513
+      FUTURE_89: 2872633353353657622
+      FUTURE_9: 2132974101885682861
+      FUTURE_90: 227431386612120245
+      FUTURE_91: -1235329204984634951
+      FUTURE_92: 6184739592695432252
+      FUTURE_93: -9100965222363125871
+      FUTURE_94: 6308896200261180417
+      FUTURE_95: 4430109165317940059
+      FUTURE_96: 7635421496407813413
+      FUTURE_97: 5683741062830109959
+      FUTURE_98: -8906952727403104919
+      FUTURE_99: 113019510267799063
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

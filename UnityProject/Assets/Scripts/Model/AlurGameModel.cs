@@ -18,7 +18,9 @@ namespace TenseQuest.Model
         PetaWaktu,
         DuniaPresent,
         DuniaPast,
-        Ending
+        Ending,
+        DuniaFuture,
+        DuniaLost
     }
 
     // Keadaan alur game: mode, scene saat ini, dan dunia yang sedang dimainkan. Hanya data.
@@ -28,10 +30,10 @@ namespace TenseQuest.Model
         public TujuanScene SceneSaatIni { get; set; } = TujuanScene.Boot;
         public string DuniaAktif { get; set; }
 
-        // Pre-Test Kampanye sudah dikerjakan (juga dipulihkan dari save): bila ya, Kampanye langsung ke Peta Waktu.
-        public bool PreTestSelesai { get; set; }
+        // Intro cerita sudah pernah dilihat (dipulihkan dari save): bila ya, Kampanye langsung ke Peta Waktu.
+        public bool IntroSudah { get; set; }
 
-        // Riwayat dunia yang sudah diselesaikan (id dunia), dipakai Expo untuk lanjut Present -> Past.
+        // Riwayat dunia yang sudah diselesaikan (id dunia), dunia berikutnya terbuka berurutan.
         public List<string> DuniaSelesai { get; } = new List<string>();
     }
 }

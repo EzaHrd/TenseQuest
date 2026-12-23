@@ -2,6 +2,8 @@
 
 Diselaraskan bersama berdasarkan konsep utama **Tense Quest — Expo Edition (v2.0)** ([GDD_Tense_Quest_Expo_Edition.md](GDD_Tense_Quest_Expo_Edition.md)). Dokumen ini menggantikan draf PRD/GDD lama yang sempat menyimpang ke konsep 16 tense / *side-view* / panggung pidato.
 
+> **Usulan versi penuh (branch `full-version`, belum disepakati tim).** Empat dunia, 16 tense, mantra kalimat utuh, dan rapor dari permainan menggantikan bagian 1, 2, dan 3 di bawah. Lihat [rencana-full-build.md](rencana-full-build.md). Isi dokumen ini tetap keputusan resmi untuk `main` sampai Julfikar dan Bunga menyetujui perubahannya.
+
 ---
 
 ## 1. Cakupan Dunia & Cerita Inti

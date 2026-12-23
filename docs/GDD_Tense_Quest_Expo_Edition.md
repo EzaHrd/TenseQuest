@@ -2,6 +2,8 @@
 
 ## Game Concept Document — Expo Edition (v2.0)
 
+> **Catatan branch `full-version`:** ada usulan versi penuh (4 dunia, 16 tense, sistem mantra) di [rencana-full-build.md](rencana-full-build.md). Dokumen ini tetap acuan resmi sampai tim menyetujuinya.
+
 **Tagline:** Restore Time. Master English.  
 **Genre:** 2D Top-Down Educational Adventure / Linguistic Puzzle RPG  
 **Visual Style:** 2D Pixel Art (Vibrant Restored vs. Desaturated Glitch Aesthetics)  

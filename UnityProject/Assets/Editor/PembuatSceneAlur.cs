@@ -23,14 +23,11 @@ namespace TenseQuest.EditorTools
             foreach (TujuanScene tujuan in new[]
             {
                 TujuanScene.MenuUtama, TujuanScene.Intro, TujuanScene.PetaWaktu,
-                TujuanScene.DuniaPresent, TujuanScene.DuniaPast, TujuanScene.Ending
+                TujuanScene.DuniaPresent, TujuanScene.Ending
             })
             {
                 daftar.Add(BuatScene(SceneLoaderView.NamaScene(tujuan), tujuan));
             }
-
-            // Misi.unity tetap di build sebagai scene uji misi tunggal.
-            daftar.Add(Folder + "/Misi.unity");
 
             var pengaturan = new List<EditorBuildSettingsScene>();
             foreach (string path in daftar)
@@ -40,6 +37,23 @@ namespace TenseQuest.EditorTools
 
             EditorBuildSettings.scenes = pengaturan.ToArray();
             return "Scene alur siap: " + string.Join(", ", daftar);
+        }
+
+        // Material sprite disimpan sebagai aset agar shader-nya ikut di dalam build.
+        [MenuItem("TenseQuest/Buat Material Sprite")]
+        public static string BuatMaterial()
+        {
+            const string folder = "Assets/Resources/Material32";
+            System.IO.Directory.CreateDirectory(folder);
+            foreach (string jenis in new[] { "Lit", "Unlit" })
+            {
+                string path = $"{folder}/Sprite{jenis}.mat";
+                if (AssetDatabase.LoadAssetAtPath<Material>(path) != null) continue;
+                AssetDatabase.CreateAsset(new Material(Shader.Find($"Universal Render Pipeline/2D/Sprite-{jenis}-Default")), path);
+            }
+
+            AssetDatabase.SaveAssets();
+            return "Material sprite siap";
         }
 
         private static string BuatScene(string nama, TujuanScene? tujuan)
@@ -60,7 +74,12 @@ namespace TenseQuest.EditorTools
             kamera.transform.position = new Vector3(0f, 0f, -10f);
 
             var penjaga = new GameObject(tujuan.HasValue ? "Layar" : "Boot");
-            if (tujuan.HasValue)
+            if (nama == "Dunia")
+            {
+                penjaga.name = "Dunia";
+                penjaga.AddComponent<DuniaView>();
+            }
+            else if (tujuan.HasValue)
             {
                 var layar = penjaga.AddComponent<LayarSementaraView>();
                 var so = new SerializedObject(layar);

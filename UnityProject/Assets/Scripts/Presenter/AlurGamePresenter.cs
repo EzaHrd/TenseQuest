@@ -5,8 +5,8 @@ using TenseQuest.Model;
 namespace TenseQuest.Presenter
 {
     // Satu-satunya tempat aturan perpindahan scene. View hanya memuat scene yang diminta presenter.
-    // Alur Kampanye: Menu -> Peta Waktu -> Dunia -> Peta Waktu -> ... -> Ending.
-    // Alur Expo: Menu -> Intro -> Present -> Past -> Ending (tanpa Peta Waktu).
+    // Alur Kampanye: Menu -> Intro (sekali) -> Peta Waktu -> Dunia -> Peta Waktu -> ... -> Ending setelah 4 dunia.
+    // Alur Expo: Menu -> Intro -> Present (satu misi + Lyra) -> Ending (tanpa Peta Waktu).
     public class AlurGamePresenter
     {
         public const string DuniaPresent = "PRESENT";
@@ -51,35 +51,28 @@ namespace TenseQuest.Presenter
             model.Mode = mode;
             model.DuniaAktif = null;
             model.DuniaSelesai.Clear();
-            model.PreTestSelesai = false;
+            model.IntroSudah = false;
             ModeDipilih?.Invoke(mode);
-
-            // Kampanye: Pre-Test (di scene Intro) dulu, kecuali sudah dikerjakan pada save yang dilanjutkan.
-            bool keIntro = mode == ModePermainan.Expo || (AturanMode.PakaiPreDanPostTest(mode) && !model.PreTestSelesai);
-            Pindah(keIntro ? TujuanScene.Intro : TujuanScene.PetaWaktu);
+            Pindah(model.IntroSudah ? TujuanScene.PetaWaktu : TujuanScene.Intro);
         }
 
-        // Pre-Test Kampanye selesai: lanjut ke Peta Waktu.
-        public void KalibrasiSelesai()
-        {
-            if (model.SceneSaatIni != TujuanScene.Intro || !AturanMode.PakaiPreDanPostTest(model.Mode))
-            {
-                return;
-            }
-
-            model.PreTestSelesai = true;
-            Pindah(TujuanScene.PetaWaktu);
-        }
-
-        // Intro Expo selesai atau dilewati: langsung ke dunia pertama.
+        // Intro selesai atau dilewati: Expo langsung ke dunia demo, Kampanye ke Peta Waktu.
         public void IntroSelesai()
         {
-            if (model.SceneSaatIni != TujuanScene.Intro || model.Mode != ModePermainan.Expo)
+            if (model.SceneSaatIni != TujuanScene.Intro)
             {
                 return;
             }
 
-            MasukDunia(DuniaPresent);
+            model.IntroSudah = true;
+            if (AturanMode.PakaiPetaWaktu(model.Mode))
+            {
+                Pindah(TujuanScene.PetaWaktu);
+            }
+            else
+            {
+                MasukDunia(AturanMode.DuniaExpo);
+            }
         }
 
         // Dari Peta Waktu (Kampanye). Dunia terkunci atau yang belum waktunya hanya memberi pesan.
@@ -91,17 +84,21 @@ namespace TenseQuest.Presenter
             }
 
             DuniaData data = Cari(idDunia);
-            if (data == null || !data.BisaDimainkan || PetaWaktuModel.TerkunciPermanenKah(idDunia))
+            if (data == null || !data.BisaDimainkan)
             {
                 view.TampilkanPesan(data != null && !string.IsNullOrEmpty(data.PesanTerkunci) ? data.PesanTerkunci : PesanDuniaTerkunci);
                 return;
             }
 
-            // Past baru terbuka setelah Present selesai.
-            if (idDunia == DuniaPast && !model.DuniaSelesai.Contains(DuniaPresent))
+            // Dunia terbuka berurutan: semua dunia sebelumnya harus sudah selesai.
+            foreach (string sebelum in InfoTense.UrutanDunia)
             {
-                view.TampilkanPesan(PesanDuniaBelumTerbuka);
-                return;
+                if (sebelum == idDunia) break;
+                if (!model.DuniaSelesai.Contains(sebelum))
+                {
+                    view.TampilkanPesan(PesanDuniaBelumTerbuka);
+                    return;
+                }
             }
 
             MasukDunia(idDunia);
@@ -137,24 +134,34 @@ namespace TenseQuest.Presenter
                 model.DuniaSelesai.Add(model.DuniaAktif);
             }
 
-            string selesai = model.DuniaAktif;
             model.DuniaAktif = null;
-            if (model.Mode == ModePermainan.Expo)
+            if (model.Mode == ModePermainan.Expo || SemuaSelesai())
             {
-                if (selesai == DuniaPresent)
-                {
-                    MasukDunia(DuniaPast);
-                }
-                else
-                {
-                    Pindah(TujuanScene.Ending);
-                }
-
+                Pindah(TujuanScene.Ending);
                 return;
             }
 
-            bool semuaSelesai = model.DuniaSelesai.Contains(DuniaPresent) && model.DuniaSelesai.Contains(DuniaPast);
-            Pindah(semuaSelesai ? TujuanScene.Ending : TujuanScene.PetaWaktu);
+            Pindah(TujuanScene.PetaWaktu);
+        }
+
+        // Semua dunia yang bisa dimainkan sudah selesai.
+        public bool SemuaSelesai()
+        {
+            foreach (DuniaData d in dunia)
+            {
+                if (d.BisaDimainkan && !model.DuniaSelesai.Contains(d.IdDunia)) return false;
+            }
+
+            return true;
+        }
+
+        // Rapor bisa dibuka lagi dari Peta Waktu setelah tamat.
+        public void BukaRapor()
+        {
+            if (model.SceneSaatIni == TujuanScene.PetaWaktu)
+            {
+                Pindah(TujuanScene.Ending);
+            }
         }
 
         // Kembali ke Peta Waktu tanpa menyelesaikan dunia (hanya Kampanye).
@@ -192,7 +199,8 @@ namespace TenseQuest.Presenter
         }
 
         private bool SedangDiDunia() =>
-            model.SceneSaatIni == TujuanScene.DuniaPresent || model.SceneSaatIni == TujuanScene.DuniaPast;
+            model.SceneSaatIni == TujuanScene.DuniaPresent || model.SceneSaatIni == TujuanScene.DuniaPast ||
+            model.SceneSaatIni == TujuanScene.DuniaFuture || model.SceneSaatIni == TujuanScene.DuniaLost;
 
         private DuniaData Cari(string id)
         {
@@ -210,7 +218,18 @@ namespace TenseQuest.Presenter
         private void MasukDunia(string idDunia)
         {
             model.DuniaAktif = idDunia;
-            Pindah(idDunia == DuniaPast ? TujuanScene.DuniaPast : TujuanScene.DuniaPresent);
+            Pindah(SceneDunia(idDunia));
+        }
+
+        public static TujuanScene SceneDunia(string idDunia)
+        {
+            switch (idDunia)
+            {
+                case "PAST": return TujuanScene.DuniaPast;
+                case "FUTURE": return TujuanScene.DuniaFuture;
+                case "LOST": return TujuanScene.DuniaLost;
+                default: return TujuanScene.DuniaPresent;
+            }
         }
 
         private void Pindah(TujuanScene tujuan)

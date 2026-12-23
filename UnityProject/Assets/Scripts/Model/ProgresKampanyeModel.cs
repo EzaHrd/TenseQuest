@@ -33,7 +33,31 @@ namespace TenseQuest.Model
 
         public IReadOnlyCollection<string> Kristal => kristal;
 
-        public HasilKalibrasi Kalibrasi { get; } = new HasilKalibrasi();
+        // Setiap kalimat yang berhasil disusun, urut waktu; bahan rapor.
+        public List<CatatanLatihan> Catatan { get; } = new List<CatatanLatihan>();
+
+        public HashSet<string> Pecahan { get; } = new HashSet<string>();
+        public HashSet<string> Tantangan { get; } = new HashSet<string>();
+        public HashSet<string> Teleport { get; } = new HashSet<string>();
+        public string Kostum { get; set; } = "biru";
+        public string Jejak { get; set; } = "cahaya";
+        public bool IntroSudah { get; set; }
+
+        public const int XpPecahan = 5;
+
+        // true hanya saat pecahan itu baru pertama ditemukan.
+        public bool AmbilPecahan(string id)
+        {
+            if (string.IsNullOrEmpty(id) || !Pecahan.Add(id)) return false;
+            Xp += XpPecahan;
+            return true;
+        }
+
+        public void CatatLatihan(CatatanLatihan c)
+        {
+            Catatan.Add(c);
+            CatatSoalMisi(c.Percobaan == 1);
+        }
 
         public void CatatSoalMisi(bool percobaanPertama)
         {

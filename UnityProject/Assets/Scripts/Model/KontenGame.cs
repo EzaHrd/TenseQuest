@@ -9,7 +9,24 @@ namespace TenseQuest.Model
         public List<MisiData> Misi { get; } = new List<MisiData>();
         public List<SoalData> Soal { get; } = new List<SoalData>();
         public List<MoveAndChangeStep> LangkahBoss { get; } = new List<MoveAndChangeStep>();
-        public List<KalibrasiData> Kalibrasi { get; } = new List<KalibrasiData>();
+        public List<MantraData> Mantra { get; } = new List<MantraData>();
+        public List<WargaData> Warga { get; } = new List<WargaData>();
+        public List<PecahanData> Pecahan { get; } = new List<PecahanData>();
+
+        public List<MisiData> MisiUntukDunia(string idDunia)
+        {
+            List<MisiData> hasil = Misi.FindAll(m => m.IdDunia == idDunia);
+            hasil.Sort((a, b) => a.Urutan.CompareTo(b.Urutan));
+            return hasil;
+        }
+
+        // Tiga mantra satu misi, urut: dituntun, dengan petunjuk, mandiri.
+        public List<MantraData> MantraUntukMisi(string idMisi)
+        {
+            List<MantraData> hasil = Mantra.FindAll(m => m.IdMisi == idMisi);
+            hasil.Sort((a, b) => a.Urutan.CompareTo(b.Urutan));
+            return hasil;
+        }
 
         // Mengembalikan null bila id tidak ada.
         public MisiData CariMisi(string idMisi)

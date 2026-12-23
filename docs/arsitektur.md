@@ -40,3 +40,25 @@ Contoh pada **Duel Wizard Move & Change**:
 
 - `TenseQuest.Core` **tidak memiliki referensi** ke `TenseQuest.View` maupun `UnityEngine.UI`, sehingga pelanggaran arah ketergantungan langsung tertangkap oleh compiler.
 - `TenseQuest.View` mengacu ke `TenseQuest.Core`, `Unity.InputSystem`, dan `Unity.TextMeshPro` (`com.unity.ugui`).
+
+## Tambahan di branch `full-version`
+
+### Core
+| Kelas | Tugas |
+| :--- | :--- |
+| `MantraData`, `PenilaiMantra` | Data satu mantra dan penilaiannya: tepat, tense lain (benar tetapi berakibat lain), atau pudar |
+| `MisiMantraPresenter` & `IMisiMantraView` | Alur misi: NPC, 2 petunjuk, 3 kristal kata, kartu Tuner, 3 mantra, zona pulih |
+| `TantanganPresenter` | Papan tantangan sampingan memakai `soal.csv` |
+| `FisikaWaktu` | Rumus gerak murni: bandul, roda gigi, parabola, tumbang, GLBB, gelombang, pengisian |
+| `PetaDunia`, `PembangkitPeta`, `KatalogDekor` | Peta 256 x 192 tile per dunia. Hasilnya selalu sama untuk dunia yang sama, dan semua titik penting dijamin bisa dijangkau |
+| `RaporTense` | Catatan percobaan per tense dan ekspor CSV anonim |
+| `Kosmetik` | Daftar kostum dan jejak mantra beserta syaratnya |
+
+### View
+- **Satu scene `Dunia.unity`** berisi kamera dan `DuniaView`. Dunia yang dimuat ditentukan `SesiGame.Alur.Model.DuniaAktif`.
+- `PetaView` menggambar peta ke 4 Tilemap; `AnomaliView` menyusun objek tiap misi dari potongan `BagianAnomali`.
+- `PanelDunia` menyimpan tumpukan panel. Hanya panel teratas yang menerima tombol, dan pemain terkunci selama ada panel.
+- `SkalaPiksel` menjaga UI pada kelipatan bulat: 1 piksel seni = 3 satuan kanvas.
+- `DuniaView.Otomatis.cs` (hanya di Editor) memainkan satu dunia dari awal sampai kristal didapat, untuk uji menyeluruh.
+
+Scene lama (`DuniaPresent`, `DuniaPast`, `Misi`) dan View-nya masih disimpan sebagai rujukan, tetapi tidak ikut di build.

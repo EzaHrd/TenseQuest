@@ -159,23 +159,43 @@ namespace TenseQuest.Tests
         }
 
         [Test]
-        public void SimpanLaluMuat_MembawaHasilPreDanPostTest()
+        public void SimpanLaluMuat_MembawaCatatanLatihanDanKoleksi()
         {
             var berkas = new FakeBerkas();
             var kodek = new FakeKodek();
-            var k = new ProgresKampanyeModel();
-            k.Kalibrasi.Catat(false, "simple_past", true);
-            k.Kalibrasi.Catat(false, "past_perfect", false);
-            k.Kalibrasi.PreSelesai = true;
+            var k = new ProgresKampanyeModel { Kostum = "merah", Jejak = "daun", IntroSudah = true };
+            k.CatatLatihan(new CatatanLatihan { Tense = "simple_past", Pola = "?", Percobaan = 2, PakaiBantuan = true });
+            k.AmbilPecahan("PRESENT_P1");
+            k.Tantangan.Add("PRESENT_M1");
+            k.Teleport.Add("PRESENT:ALTAR");
             new PenyimpananProgres(berkas, kodek).Simpan(k, new ProgresDuniaModel(), new List<string>());
 
             var baru = new ProgresKampanyeModel();
             new PenyimpananProgres(berkas, kodek).Muat(baru, out _);
 
-            Assert.IsTrue(baru.Kalibrasi.PreSelesai);
-            Assert.IsFalse(baru.Kalibrasi.PostSelesai);
-            Assert.IsTrue(baru.Kalibrasi.Pre["simple_past"]);
-            Assert.IsFalse(baru.Kalibrasi.Pre["past_perfect"]);
+            Assert.AreEqual(1, baru.Catatan.Count);
+            Assert.AreEqual("simple_past", baru.Catatan[0].Tense);
+            Assert.AreEqual(60, baru.Catatan[0].Skor);
+            Assert.AreEqual("merah", baru.Kostum);
+            Assert.AreEqual("daun", baru.Jejak);
+            Assert.IsTrue(baru.IntroSudah);
+            CollectionAssert.Contains(baru.Pecahan, "PRESENT_P1");
+            CollectionAssert.Contains(baru.Tantangan, "PRESENT_M1");
+            CollectionAssert.Contains(baru.Teleport, "PRESENT:ALTAR");
+        }
+
+        [Test]
+        public void Pecahan_XpHanyaSekali_DanKosmetikMengikutiSyarat()
+        {
+            var k = new ProgresKampanyeModel();
+            Assert.IsTrue(k.AmbilPecahan("A"));
+            int xp = k.Xp;
+            Assert.IsFalse(k.AmbilPecahan("A"));
+            Assert.AreEqual(xp, k.Xp);
+            Assert.IsTrue(Kosmetik.Terbuka(Kosmetik.Cari("biru"), k));
+            Assert.IsFalse(Kosmetik.Terbuka(Kosmetik.Cari("hijau"), k));
+            foreach (string id in new[] { "B", "C", "D" }) k.AmbilPecahan(id);
+            Assert.IsTrue(Kosmetik.Terbuka(Kosmetik.Cari("hijau"), k));
         }
 
         [Test]
