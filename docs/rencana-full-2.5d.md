@@ -1,0 +1,26 @@
+# Rencana Tense Quest Full 2,5D
+
+Cabang `full-2.5d`, dikerjakan dari `main` (setelah Clockwork Town 2,5D buatan Julfikar). Hasilnya diajukan sebagai **PR draf dan tidak digabung otomatis**.
+
+> **Perlu persetujuan Julfikar dan Bunga.** Cabang ini membuka empat dunia, memakai dunia 3D, dan mengganti Pre/Post-Test dengan rapor dari permainan. Itu berbeda dari `CLAUDE.md` dan `keputusan.md`. Dokumen inti di `main` belum diubah; ubah hanya bila tim setuju.
+
+## Keputusan
+
+| Hal | Keputusan |
+| :--- | :--- |
+| Gaya gambar | Satu gaya ilustrasi halus untuk semua: tokoh 2D di dunia 3D. Aset piksel dan font piksel lama tidak dipakai di jalur ini |
+| Isi | 4 dunia, 16 tense, 16 misi, 4 boss. Kalimat pemain mengubah dunia (mantra) |
+| Pertarungan | Makhluk glitch berkeliaran. Hindari, tembak sampai pusing, lalu pulihkan dengan kalimat yang tepat. Pemain tidak bisa mati |
+| Luas | 256 x 192 meter per dunia. Clockwork Town menjadi pusat Present World |
+| Zona | 12 zona per dunia: sarang glitch, teka-teki fisika, balapan waktu, reruntuhan rahasia, dan permainan kata bahasa Inggris. Semua bisa diulang |
+| Cahaya | Present: siang dan malam berputar. Past: senja. Future: malam neon. Lost: matahari bergerak mundur |
+| Fisika | Dipakai saat menjelaskan tense atau menjadi tantangan: jatuh, bandul, dorongan, lontaran, timbangan |
+| Font | Judul Risque, teks baca Andika (SIL OFL) |
+
+## Susunan kode
+
+- `Scripts/Model`: aturan murni C# (peta, mantra, duel, zona, progres) dan diuji di `Tests/EditMode`.
+- `Scripts/Presenter`: alur soal dan duel.
+- `Scripts/View/Dunia`: dunia 3D, pemain, sihir, makhluk, cahaya, HUD, panel.
+- `Editor/PembuatDekor`, `PembuatKota`, `PembuatMaterialHD`: menu `TenseQuest/HD` untuk membangun ulang prefab dunia.
+- `Assets/Scenes/Dunia.unity`: satu scene untuk empat dunia. `DuniaPresent.unity` milik Julfikar tidak diubah; kotanya dibaca lalu disalin menjadi prefab `HD/Dekor/Kota`.

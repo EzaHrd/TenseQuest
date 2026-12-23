@@ -13,7 +13,7 @@ namespace TenseQuest.Data
         public bool Berhasil => Galat.Count == 0;
     }
 
-    // Memuat lima CSV dan menolak isi yang tidak sesuai docs/format-konten.md.
+    // Memuat semua CSV dan menolak isi yang tidak sesuai docs/format-konten.md.
     // Setiap pesan galat menyebut nama file dan nomor baris.
     public static class KontenLoader
     {
@@ -31,7 +31,10 @@ namespace TenseQuest.Data
         private const string HeaderMisi = "id_misi,id_dunia,urutan,tense,zona,npc,dialog_en,dialog_id,petunjuk_1,petunjuk_2,judul_kartu,garis_waktu,penjelasan_id,rumus_positif,rumus_negatif,rumus_tanya";
         private const string HeaderSoal = "id_soal,id_misi,urutan,tipe_soal,tense,kalimat_soal,opsi_atau_token,jawaban_benar,bantuan_id,penjelasan_id";
         private const string HeaderBoss = "id_langkah,id_dunia,urutan,nama_boss,kalimat_awal,label_awal,jenis_perintah,instruksi_target,kumpulan_rune,jawaban_token,tips_oliver_id";
-        private const string HeaderKalibrasi = "id_tes,jenis_tes,urutan,tense,kalimat_soal,pilihan_1,pilihan_2,pilihan_3,pilihan_4,jawaban_benar,penjelasan_id";
+        private const string HeaderMantra = "id_mantra,id_misi,urutan,tahap,pola,situasi_id,keping,jawaban_token,efek,akibat_id,bantuan_id";
+        private const string HeaderVarian = "id_mantra,jawaban_token,tense,efek,akibat_id";
+        private const string HeaderWarga = "id_warga,id_dunia,tense,kalimat_en,arti_id";
+        private const string HeaderPecahan = "id_pecahan,id_dunia,urutan,judul_en,judul_id,isi_id";
 
         private const int SoalPerMisi = 3;
 
@@ -47,13 +50,18 @@ namespace TenseQuest.Data
             Tabel misi = Baca(folder, "misi.csv", HeaderMisi, hasil, tolakDummy);
             Tabel soal = Baca(folder, "soal.csv", HeaderSoal, hasil, tolakDummy);
             Tabel boss = Baca(folder, "wizard_boss.csv", HeaderBoss, hasil, tolakDummy);
-            Tabel kalibrasi = Baca(folder, "kalibrasi_tes.csv", HeaderKalibrasi, hasil, tolakDummy);
+            Tabel mantra = Baca(folder, "mantra.csv", HeaderMantra, hasil, tolakDummy);
+            Tabel varian = Baca(folder, "mantra_varian.csv", HeaderVarian, hasil, tolakDummy);
+            Tabel warga = Baca(folder, "warga.csv", HeaderWarga, hasil, tolakDummy);
+            Tabel pecahan = Baca(folder, "pecahan.csv", HeaderPecahan, hasil, tolakDummy);
 
             MuatDunia(dunia, konten);
             MuatMisi(misi, konten, dunia.Terbaca);
             MuatSoal(soal, konten, misi.Terbaca);
             MuatBoss(boss, konten, dunia.Terbaca);
-            MuatKalibrasi(kalibrasi, konten);
+            MuatMantra(mantra, varian, konten, misi.Terbaca);
+            MuatWargaDanPecahan(warga, pecahan, konten);
+            CekJumlahMantra(misi, konten, mantra.Terbaca);
             CekJumlahSoal(misi, konten, soal.Terbaca);
 
             if (hasil.Berhasil)
@@ -245,35 +253,114 @@ namespace TenseQuest.Data
             }
         }
 
-        private static void MuatKalibrasi(Tabel t, KontenGame konten)
+        private static void MuatMantra(Tabel t, Tabel varian, KontenGame konten, bool misiTerbaca)
         {
             var ids = new HashSet<string>();
             foreach (Baris b in t.Baris)
             {
-                b.Unik("id_tes", ids);
-                b.CekTense();
-                if (b["jenis_tes"] != "PRE" && b["jenis_tes"] != "POST")
+                b.Unik("id_mantra", ids);
+                if (misiTerbaca && konten.CariMisi(b["id_misi"]) == null)
                 {
-                    b.Galat("jenis_tes harus PRE atau POST");
+                    b.Galat($"id_misi '{b["id_misi"]}' tidak ada di misi.csv");
                 }
 
-                int jawaban = b.Angka("jawaban_benar");
-                if (b["jawaban_benar"].Length > 0 && (jawaban < 1 || jawaban > 4))
+                if (b["pola"] != "+" && b["pola"] != "-" && b["pola"] != "?")
                 {
-                    b.Galat("jawaban_benar harus angka 1 sampai 4");
+                    b.Galat("pola harus +, -, atau ?");
                 }
 
-                konten.Kalibrasi.Add(new KalibrasiData
+                string[] keping = Pecah(b["keping"]);
+                if (keping.Length < 7 || keping.Length > 9)
                 {
-                    IdTes = b["id_tes"],
-                    PostTest = b["jenis_tes"] == "POST",
+                    b.Galat($"keping harus 7-9 buah, ditemukan {keping.Length}");
+                }
+
+                string[] jawaban = Pecah(b["jawaban_token"]);
+                CekDariKeping(b, jawaban, keping);
+                konten.Mantra.Add(new MantraData
+                {
+                    IdMantra = b["id_mantra"],
+                    IdMisi = b["id_misi"],
                     Urutan = b.Angka("urutan"),
-                    Tense = b["tense"],
-                    KalimatSoal = b["kalimat_soal"],
-                    Pilihan = new[] { b["pilihan_1"], b["pilihan_2"], b["pilihan_3"], b["pilihan_4"] },
-                    JawabanBenar = jawaban,
-                    PenjelasanId = b["penjelasan_id"]
+                    Tahap = b.Pilihan<TahapMantra>("tahap"),
+                    Pola = b["pola"],
+                    SituasiId = b["situasi_id"],
+                    Keping = keping,
+                    Jawaban = jawaban,
+                    Efek = b.Pilihan<EfekWaktu>("efek"),
+                    AkibatId = b["akibat_id"],
+                    BantuanId = b["bantuan_id"]
                 });
+            }
+
+            foreach (Baris b in varian.Baris)
+            {
+                MantraData m = konten.Mantra.Find(x => x.IdMantra == b["id_mantra"]);
+                b.CekTense();
+                if (m == null)
+                {
+                    if (t.Terbaca) b.Galat($"id_mantra '{b["id_mantra"]}' tidak ada di mantra.csv");
+                    continue;
+                }
+
+                string[] token = Pecah(b["jawaban_token"]);
+                CekDariKeping(b, token, m.Keping);
+                if (string.Join("|", token) == string.Join("|", m.Jawaban))
+                {
+                    b.Galat("varian sama dengan jawaban yang tepat");
+                }
+
+                m.Varian.Add(new VarianMantra
+                {
+                    IdMantra = m.IdMantra, Token = token, Tense = b["tense"], Efek = b.Pilihan<EfekWaktu>("efek"), AkibatId = b["akibat_id"]
+                });
+            }
+        }
+
+        private static void CekDariKeping(Baris b, string[] token, string[] keping)
+        {
+            var sisa = new List<string>(keping);
+            foreach (string x in token)
+            {
+                if (!sisa.Remove(x)) b.Galat($"kepingan '{x}' tidak ada di kolom keping");
+            }
+        }
+
+        private static void MuatWargaDanPecahan(Tabel warga, Tabel pecahan, KontenGame konten)
+        {
+            var ids = new HashSet<string>();
+            foreach (Baris b in warga.Baris)
+            {
+                b.Unik("id_warga", ids);
+                b.CekTense();
+                konten.Warga.Add(new WargaData
+                {
+                    IdWarga = b["id_warga"], IdDunia = b["id_dunia"], Tense = b["tense"], KalimatEn = b["kalimat_en"], ArtiId = b["arti_id"]
+                });
+            }
+
+            foreach (Baris b in pecahan.Baris)
+            {
+                b.Unik("id_pecahan", ids);
+                konten.Pecahan.Add(new PecahanData
+                {
+                    IdPecahan = b["id_pecahan"], IdDunia = b["id_dunia"], Urutan = b.Angka("urutan"),
+                    JudulEn = b["judul_en"], JudulId = b["judul_id"], IsiId = b["isi_id"]
+                });
+            }
+        }
+
+        // Setiap misi wajib punya tepat 3 mantra berurutan 1, 2, 3.
+        private static void CekJumlahMantra(Tabel tabelMisi, KontenGame konten, bool mantraTerbaca)
+        {
+            if (!mantraTerbaca) return;
+            foreach (Baris b in tabelMisi.Baris)
+            {
+                List<MantraData> m = konten.MantraUntukMisi(b["id_misi"]);
+                if (m.Count != MisiMantraModel.JumlahMantra || m[0].Urutan != 1 || m[1].Urutan != 2 || m[2].Urutan != 3)
+                {
+                    b.Galat($"misi '{b["id_misi"]}' harus punya 3 mantra berurutan 1, 2, 3 di mantra.csv, ditemukan {m.Count}");
+                }
             }
         }
 
@@ -473,6 +560,14 @@ namespace TenseQuest.Data
                 {
                     Galat($"tense '{this["tense"]}' tidak ada di daftar kode resmi");
                 }
+            }
+
+            // Nilai enum ditulis huruf besar di CSV.
+            public T Pilihan<T>(string nama) where T : struct
+            {
+                if (Enum.TryParse(this[nama], true, out T nilai) && !int.TryParse(this[nama], out _)) return nilai;
+                if (this[nama].Length > 0) Galat($"{nama} '{this[nama]}' tidak dikenal");
+                return default;
             }
 
             public int Angka(string nama)

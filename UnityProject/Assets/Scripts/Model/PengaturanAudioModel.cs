@@ -44,7 +44,15 @@ namespace TenseQuest.Model
         KristalDidapat,
         ChronosMenyatu,
         ResetCepat,
-        Mekar
+        Mekar,
+        Teleport,
+        PecahanWaktu,
+        PerisaiRetak,
+        BossSerang,
+        Lonceng,
+        Air,
+        Benturan,
+        Kosmetik
     }
 
     // Musik latar. Nama enum = nama file di Resources/Audio/Musik.
@@ -59,7 +67,11 @@ namespace TenseQuest.Model
         EksplorasiPast,
         DuelMalakor,
         DuelMalakorFase2,
-        Ending
+        Ending,
+        EksplorasiFuture,
+        EksplorasiLost,
+        DuelVega,
+        DuelParadox
     }
 
     // Volume per kelompok (0..1). Core murni: tidak tahu soal Unity, bisa diserialisasi ke teks untuk penyimpanan.

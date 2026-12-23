@@ -18,6 +18,8 @@ namespace TenseQuest.EditorTools
 
         private static bool DiFolderSeni(string path)
         {
+            // Tekstur tanah dunia 2,5D halus, bukan piksel: diatur PresetImporHD.
+            if (path.StartsWith("Assets/Art/Tanah/", System.StringComparison.OrdinalIgnoreCase)) return false;
             foreach (string f in FolderSeni)
             {
                 if (path.StartsWith(f, System.StringComparison.OrdinalIgnoreCase))

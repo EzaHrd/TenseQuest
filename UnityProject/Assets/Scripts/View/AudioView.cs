@@ -115,6 +115,7 @@ namespace TenseQuest.View
                 kolamBerikut = (kolamBerikut + 1) % kolamSfx.Length;
             }
 
+            if (sumber == null) return; // aplikasi sedang ditutup
             sumber.pitch = 1f;
             sumber.PlayOneShot(klip);
         }

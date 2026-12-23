@@ -53,10 +53,13 @@ namespace TenseQuest.Presenter
                 jawabanBenar = kampanye.JawabanBenar,
                 benarPertama = kampanye.BenarPercobaanPertama,
                 kristal = new List<string>(kampanye.Kristal),
-                hasilPre = kampanye.Kalibrasi.Serialisasi(false),
-                hasilPost = kampanye.Kalibrasi.Serialisasi(true),
-                preSelesai = kampanye.Kalibrasi.PreSelesai,
-                postSelesai = kampanye.Kalibrasi.PostSelesai,
+                catatan = kampanye.Catatan.ConvertAll(c => c.KeTeks()),
+                pecahan = new List<string>(kampanye.Pecahan),
+                tantangan = new List<string>(kampanye.Tantangan),
+                teleport = new List<string>(kampanye.Teleport),
+                kostum = kampanye.Kostum,
+                jejak = kampanye.Jejak,
+                introSudah = kampanye.IntroSudah,
                 kartuCodex = new List<string>(dunia.KartuCodex),
                 misiSelesai = new List<string>(misiSelesai),
                 pengaturanAudio = PengaturanAudio ?? string.Empty,
@@ -116,12 +119,31 @@ namespace TenseQuest.Presenter
             baca.kartuCodex = baca.kartuCodex ?? new List<string>();
             baca.kristal = baca.kristal ?? new List<string>();
             kampanye.Pulihkan(baca.xp, baca.jawabanBenar, baca.benarPertama, baca.kristal);
-            kampanye.Kalibrasi.Pulihkan(false, baca.hasilPre, baca.preSelesai);
-            kampanye.Kalibrasi.Pulihkan(true, baca.hasilPost, baca.postSelesai);
+            kampanye.Catatan.Clear();
+            foreach (string teksCatatan in baca.catatan ?? new List<string>())
+            {
+                if (CatatanLatihan.DariTeks(teksCatatan, out CatatanLatihan c)) kampanye.Catatan.Add(c);
+            }
+
+            Isi(kampanye.Pecahan, baca.pecahan);
+            Isi(kampanye.Tantangan, baca.tantangan);
+            Isi(kampanye.Teleport, baca.teleport);
+            kampanye.Kostum = Kosmetik.Cari(baca.kostum) != null ? baca.kostum : "biru";
+            kampanye.Jejak = Kosmetik.Cari(baca.jejak) != null ? baca.jejak : "cahaya";
+            kampanye.IntroSudah = baca.introSudah || baca.misiSelesai.Count > 0;
             PengaturanAudio = baca.pengaturanAudio ?? string.Empty;
             Bahasa = string.IsNullOrEmpty(baca.bahasa) ? "ID" : baca.bahasa;
             data = baca;
             return HasilMuatSave.Berhasil;
+        }
+
+        private static void Isi(HashSet<string> tujuan, List<string> asal)
+        {
+            tujuan.Clear();
+            foreach (string s in asal ?? new List<string>())
+            {
+                if (!string.IsNullOrEmpty(s)) tujuan.Add(s);
+            }
         }
     }
 }

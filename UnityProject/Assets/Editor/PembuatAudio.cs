@@ -219,6 +219,23 @@ namespace TenseQuest.EditorTools
                     b = Buf(0.35); Gelincir(b, 0, 0.3, 1000, 150, Gel.Kotak25, 0.3f, 2); return b;
                 case JenisSfx.Mekar:
                     b = Buf(1.2); Arpeggio(b, 0, 0.08, new double[] { 84, 88, 91, 96, 100 }, Gel.Sinus, 0.4f, 0.4, 3); Derau(b, 0, 0.5, 0.06f, 3, 51, true); return Gema(b, 0.12, 0.5f, 0.3f, 3);
+                case JenisSfx.Teleport:
+                    b = Buf(0.8); Gelincir(b, 0, 0.35, 250, 1500, Gel.Sinus, 0.4f, 1); Gelincir(b, 0.35, 0.35, 1500, 500, Gel.Segitiga, 0.3f, 1.5); Derau(b, 0.1, 0.5, 0.08f, 3, 61, true); return Gema(b, 0.09, 0.45f, 0.3f, 3);
+                case JenisSfx.PecahanWaktu:
+                    b = Buf(1.0); Arpeggio(b, 0, 0.12, new double[] { 76, 83, 88, 95 }, Gel.Segitiga, 0.4f, 0.45, 2.2); return Gema(b, 0.18, 0.5f, 0.35f, 3);
+                case JenisSfx.PerisaiRetak:
+                    b = Buf(0.6); Derau(b, 0, 0.12, 0.6f, 6, 71, true); Derau(b, 0.06, 0.2, 0.4f, 6, 72, true); Arpeggio(b, 0.02, 0.04, new double[] { 98, 93, 89, 84 }, Gel.Sinus, 0.4f, 0.18, 5); return b;
+                case JenisSfx.BossSerang:
+                    b = Buf(0.7); Gelincir(b, 0, 0.5, 90, 420, Gel.Gergaji, 0.3f, 0.8); Derau(b, 0.35, 0.3, 0.4f, 5, 81); return b;
+                case JenisSfx.Lonceng:
+                    // Lonceng: parsial tidak harmonis (0.5, 1, 1.2, 1.5, 2, 2.67) dengan peluruhan berbeda.
+                    b = Buf(2.2); double[] parsial = { 0.5, 1, 1.2, 1.5, 2, 2.67 }; for (int i = 0; i < parsial.Length; i++) Nota(b, 0, 2.1 / (1 + i * 0.35), 440 * parsial[i], Gel.Sinus, 0.4f / (1 + i * 0.4f), 3); return b;
+                case JenisSfx.Air:
+                    b = Buf(0.9); Derau(b, 0, 0.85, 0.3f, 1.8, 91); for (int i = 0; i < 9; i++) Gelincir(b, 0.05 + i * 0.08, 0.06, 500 + i * 331 % 700, 900 + i * 331 % 700, Gel.Sinus, 0.3f, 2); return b;
+                case JenisSfx.Benturan:
+                    b = Buf(0.5); Gelincir(b, 0, 0.3, 120, 40, Gel.Segitiga, 0.8f, 3); Derau(b, 0, 0.35, 0.5f, 7, 95); return b;
+                case JenisSfx.Kosmetik:
+                    b = Buf(0.5); Arpeggio(b, 0, 0.06, new double[] { 76, 81, 85, 88 }, Gel.Segitiga, 0.4f, 0.2, 2.5); return Gema(b, 0.09, 0.4f, 0.25f, 2);
                 default: // Menang
                     b = Buf(1.2); Arpeggio(b, 0, 0.13, new double[] { 72, 76, 79, 84 }, Gel.Kotak25, 0.3f, 0.5, 1.5); return Gema(b, 0.15, 0.4f, 0.25f, 2);
             }
@@ -318,6 +335,18 @@ namespace TenseQuest.EditorTools
                 case JenisMusik.Ending:
                     return RenderTrek(new Trek { Skala = Mayor, Tonik = 60, Bpm = 76, AkorDerajat = new[] { 0, 4, 5, 3 }, Lead = Gel.Sinus, Bass = Gel.Segitiga, Petik = true, VolLead = 0.55f,
                         Melodi = new[] { 7, R, 9, R, 11, R, 9, R, 8, R, 9, R, 10, R, 8, R, 7, R, 9, R, 11, R, 12, R, 11, R, 9, R, 7, R, R, R } }, 1);
+                case JenisMusik.EksplorasiFuture:
+                    return RenderTrek(new Trek { Skala = Mayor, Tonik = 65, Bpm = 112, AkorDerajat = new[] { 3, 4, 2, 5 }, Lead = Gel.Kotak50, Bass = Gel.Gergaji, Drum = true, Petik = true, VolLead = 0.4f,
+                        Melodi = new[] { 7, R, 11, 9, R, 7, 11, R, 8, R, 12, 10, R, 8, 12, R, 9, R, 13, 11, R, 9, 13, R, 14, 12, 11, R, 9, R, 11, R } }, 1);
+                case JenisMusik.EksplorasiLost:
+                    return RenderTrek(new Trek { Skala = Minor, Tonik = 59, Bpm = 66, AkorDerajat = new[] { 0, 2, 5, 3 }, Lead = Gel.Sinus, Bass = Gel.Segitiga, Petik = true, Tik = true, VolLead = 0.6f,
+                        Melodi = new[] { 11, R, R, 9, R, R, 7, R, 9, R, R, 6, R, R, 4, R, 12, R, R, 9, R, R, 7, R, 10, R, 8, R, 7, R, R, R } }, 1);
+                case JenisMusik.DuelVega:
+                    return RenderTrek(new Trek { Skala = Dorian, Tonik = 57, Bpm = 156, AkorDerajat = new[] { 0, 3, 5, 4 }, Lead = Gel.Kotak50, Bass = Gel.Gergaji, Drum = true, VolLead = 0.35f,
+                        Melodi = new[] { 7, 11, 9, 11, 7, 11, 9, 12, 10, 14, 12, 14, 10, 14, 12, 10, 9, 12, 11, 12, 9, 12, 14, 12, 11, 10, 9, 8, 7, 9, 11, R } }, 1);
+                case JenisMusik.DuelParadox:
+                    return RenderTrek(new Trek { Skala = Minor, Tonik = 53, Bpm = 144, AkorDerajat = new[] { 0, 1, 5, 4 }, Lead = Gel.Gergaji, Bass = Gel.Kotak50, Drum = true, Tik = true, VolLead = 0.35f,
+                        Melodi = new[] { 7, R, 8, 7, 11, R, 10, R, 8, R, 9, 8, 12, R, 11, R, 14, 13, 11, 10, 9, 8, 7, R, 11, 11, R, 8, 8, R, 7, R } }, 1);
                 default: // Kemenangan: fanfare pendek
                 {
                     var b = Buf(5.0);

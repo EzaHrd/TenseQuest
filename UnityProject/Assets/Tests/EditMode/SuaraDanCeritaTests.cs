@@ -32,6 +32,8 @@ namespace TenseQuest.Tests
         {
             Assert.AreEqual(JenisMusik.Eksplorasi, PemetaanSuara.MusikEksplorasi("PRESENT"));
             Assert.AreEqual(JenisMusik.EksplorasiPast, PemetaanSuara.MusikEksplorasi("PAST"));
+            Assert.AreEqual(JenisMusik.EksplorasiFuture, PemetaanSuara.MusikEksplorasi("FUTURE"));
+            Assert.AreEqual(JenisMusik.EksplorasiLost, PemetaanSuara.MusikEksplorasi("LOST"));
         }
 
         [Test]
@@ -44,9 +46,9 @@ namespace TenseQuest.Tests
         }
 
         [Test]
-        public void Intro_DuaPuluhDetik_DanTiapSlideTerisi()
+        public void Intro_SesuaiDurasiSinopsis_DanTiapSlideTerisi()
         {
-            Assert.AreEqual(NaskahCerita.DurasiIntro, NaskahCerita.TotalDurasi(NaskahCerita.Intro), 0.001f);
+            Assert.AreEqual(AturanMode.DurasiSinopsis, NaskahCerita.TotalDurasi(NaskahCerita.Intro), 0.001f);
             foreach (SlideCerita s in NaskahCerita.Intro)
             {
                 Assert.IsFalse(string.IsNullOrWhiteSpace(s.Judul));
@@ -59,9 +61,9 @@ namespace TenseQuest.Tests
         public void IndeksPadaWaktu_MenelusuriSlide()
         {
             Assert.AreEqual(0, NaskahCerita.IndeksPadaWaktu(NaskahCerita.Intro, 0f));
-            Assert.AreEqual(0, NaskahCerita.IndeksPadaWaktu(NaskahCerita.Intro, 3.9f));
-            Assert.AreEqual(1, NaskahCerita.IndeksPadaWaktu(NaskahCerita.Intro, 4f));
-            Assert.AreEqual(4, NaskahCerita.IndeksPadaWaktu(NaskahCerita.Intro, 19.9f));
+            Assert.AreEqual(0, NaskahCerita.IndeksPadaWaktu(NaskahCerita.Intro, 4.9f));
+            Assert.AreEqual(1, NaskahCerita.IndeksPadaWaktu(NaskahCerita.Intro, 5f));
+            Assert.AreEqual(4, NaskahCerita.IndeksPadaWaktu(NaskahCerita.Intro, 24.9f));
             Assert.AreEqual(4, NaskahCerita.IndeksPadaWaktu(NaskahCerita.Intro, 99f));
         }
 
