@@ -90,7 +90,7 @@ namespace TenseQuest.View
 
         // Hanya kain birunya yang berganti rona: (rona tujuan, kejenuhan, terang, aktif).
         private static Vector4 RonaKostum(string id) => id == "merah" ? new Vector4(0.99f, 1.15f, 0.95f, 1f) : id == "hijau" ? new Vector4(0.36f, 0.95f, 0.9f, 1f) :
-                id == "ungu" ? new Vector4(0.77f, 1f, 1f, 1f) : id == "emas" ? new Vector4(0.115f, 1.15f, 1.35f, 1f) : Vector4.zero;
+                id == "ungu" ? new Vector4(0.77f, 1f, 1f, 1f) : id == "fajar" ? new Vector4(0.91f, 0.95f, 1.15f, 1f) : id == "perak" ? new Vector4(0.6f, 0.12f, 1.45f, 1f) : id == "emas" ? new Vector4(0.115f, 1.15f, 1.35f, 1f) : Vector4.zero;
 
         public static Material BahanKostum(string id)
         {
@@ -370,7 +370,7 @@ namespace TenseQuest.View
             gambar.transform.localRotation = q;
             gambar.transform.localPosition = new Vector3(0f, naik + poros, 0f) - q * new Vector3(0f, poros, 0f);
             kilat = Mathf.MoveTowards(kilat, 0f, dt * 5f);
-            bahan.SetFloat(IdKilat, kilat);
+            bahan.SetFloat(IdKilat, kilat * kilat * 0.6f);
             gambar.color = new Color(1f, 1f, 1f, kebal > 0f && sisaTerpental <= 0f && Mathf.Sin(Time.time * 32f) > 0f ? 0.45f : 1f);
 
             Vector3 t = AtasTanah(Posisi);

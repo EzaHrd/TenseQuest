@@ -132,6 +132,48 @@ namespace TenseQuest.View
             Application.logMessageReceived -= CatatGalat;
         }
 
+        internal static IEnumerator TekanOtomatis(Key k) => Tombol(k);
+
+        // Kedua belas zona dunia ini dimainkan berurutan; tiap zona harus menang dalam 45 detik.
+        public void MainZona(string folder)
+        {
+            folderGambar = folder;
+            nomorGambar = 60;
+            Directory.CreateDirectory(folder);
+            CatatanOtomatis = "mulai zona " + idDunia;
+            Application.logMessageReceived += CatatGalat;
+            StartCoroutine(SemuaZona());
+        }
+
+        private IEnumerator SemuaZona()
+        {
+            yield return new WaitForSecondsRealtime(1f);
+            yield return TutupDialog();
+            foreach (ZonaView z in zona)
+            {
+                bool sudah = ZonaSelesai(z.Zona);
+                int xp = SesiGame.Kampanye.Xp;
+                pemain.Pindah(AlatDunia.V(z.Zona.Pusat) + new Vector2(0f, -4f));
+                yield return null;
+                z.Mulai();
+                yield return new WaitForSeconds(0.4f);
+                float awal = Time.time;
+                StartCoroutine(z.Otomatis());
+                yield return new WaitForSeconds(0.5f);
+                yield return Foto(z.Zona.Jenis.ToString());
+                while (z.Berjalan && Time.time < awal + 45f) yield return null;
+                if (z.Berjalan || !ZonaSelesai(z.Zona)) CatatanOtomatis += $"\nGAGAL {z.Zona.Id} {z.Zona.Jenis} tidak menang";
+                else CatatanOtomatis += $"\n{z.Zona.Jenis} menang {Time.time - awal:0.0} dtk, xp +{SesiGame.Kampanye.Xp - xp}{(sudah ? " (ulang)" : string.Empty)}";
+                z.Berhenti();
+                yield return TutupDialog();
+                if (PanelDunia.AdaTerbuka) CatatanOtomatis += "\nGAGAL panel tertinggal setelah " + z.Zona.Id;
+                yield return new WaitForSeconds(0.3f);
+            }
+
+            CatatanOtomatis += $"\nTAMAT zona {SesiGame.Kampanye.JumlahZona}, galat selesai";
+            Application.logMessageReceived -= CatatGalat;
+        }
+
         private IEnumerator Foto(string nama)
         {
             yield return new WaitForEndOfFrame();

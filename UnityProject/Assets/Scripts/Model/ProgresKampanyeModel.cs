@@ -53,6 +53,28 @@ namespace TenseQuest.Model
             return true;
         }
 
+        public const int XpZona = 25;
+
+        // Zona tantangan boleh diulang sepuasnya, tetapi hadiahnya sekali. true = baru pertama selesai.
+        public bool SelesaikanZona(string idDunia, string idZona)
+        {
+            if (!Tantangan.Add(idDunia + ":" + idZona)) return false;
+            Xp += XpZona;
+            return true;
+        }
+
+        public bool ZonaSelesai(string idDunia, string idZona) => Tantangan.Contains(idDunia + ":" + idZona);
+
+        public int JumlahZona
+        {
+            get
+            {
+                int n = 0;
+                foreach (string t in Tantangan) if (t.IndexOf(':') > 0) n++;
+                return n;
+            }
+        }
+
         public void CatatLatihan(CatatanLatihan c)
         {
             Catatan.Add(c);

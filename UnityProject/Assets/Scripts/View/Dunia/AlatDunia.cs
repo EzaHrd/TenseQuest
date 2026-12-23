@@ -9,6 +9,7 @@ namespace TenseQuest.View
     // Peta memakai (x, y) datar; di dunia 3D titik itu menjadi (x, tinggi, y).
     internal static class AlatDunia
     {
+        private static readonly int IdDasar = Shader.PropertyToID("_BaseColor");
         private static readonly int IdMain = Shader.PropertyToID("_MainTex");
         private static readonly int IdWarna = Shader.PropertyToID("_Warna");
 
@@ -131,6 +132,14 @@ namespace TenseQuest.View
             go.GetComponent<Renderer>().sharedMaterial = AsetHD.Bahan(bahan);
             if (!tabrakan) Object.Destroy(go.GetComponent<Collider>());
             return go;
+        }
+
+        // Mewarnai satu benda 3D tanpa membuat material baru.
+        public static void Cat(Renderer r, Color warna)
+        {
+            var b = new MaterialPropertyBlock();
+            b.SetColor(IdDasar, warna);
+            r.SetPropertyBlock(b);
         }
 
         public static void Tekstur(Renderer r, Texture t, Color warna)

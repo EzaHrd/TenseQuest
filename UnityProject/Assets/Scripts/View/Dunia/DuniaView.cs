@@ -59,6 +59,8 @@ namespace TenseQuest.View
         internal PanelMantra Mantra => mantra;
         internal HudDunia Hud => hud;
         internal KameraDunia Kamera => kamera;
+        internal Vector2? TujuanSementara { get; set; } // penunjuk peta kecil saat balapan
+        internal bool Sibuk { get => sibuk; set => sibuk = value; }
 
         private bool Expo => mode == ModePermainan.Expo;
 
@@ -100,6 +102,7 @@ namespace TenseQuest.View
             BuatPenghuni();
             BuatKoleksi();
             BuatAltar();
+            BuatPetualangan();
             SegarkanHud();
             StartCoroutine(Sambutan());
         }
@@ -246,22 +249,7 @@ namespace TenseQuest.View
 
             foreach (TitikTeleport tele in peta.Teleport)
             {
-                TitikTeleport t = tele;
-                Vector2 pos = AlatDunia.V(t.Posisi);
-                AlatDunia.Bayangan(transform, AlatDunia.D(pos), 1.6f);
-                AlatDunia.Gambar(transform, "Teleport", "Objek/Teleport", AlatDunia.D(pos, 1.15f));
-                SpriteRenderer lingkar = AlatDunia.Pendar(transform, "Efek/LingkaranSihir", AlatDunia.D(pos, 0.05f), warna * 0.8f, 3.4f, true);
-                lingkar.gameObject.AddComponent<Berputar>().Laju = 14f;
-                AlatDunia.Lampu(transform, AlatDunia.D(pos, 1.4f) + new Vector3(0f, 0f, -0.8f), warna, 6f, 2f);
-                Tambah(() => pos, 1.7f, 2.2f, () => "Jam teleport", () => petaBesar.Tampilkan(pemain.Posisi, TeleportTerbuka, NamaTeleport, true));
-                Tambah(() => pos, 2.4f, 0f, () => TeleportTerbuka(t) ? null : "Buka", () =>
-                {
-                    SesiGame.Kampanye.Teleport.Add(KunciTeleport(t));
-                    Suara.Sfx(JenisSfx.Teleport);
-                    Partikel.Pusaran(AlatDunia.D(pos), 22, warna);
-                    hud.Toast($"Jam teleport terbuka: {NamaTeleport(t)}");
-                    SesiGame.Simpan();
-                }, true);
+                BuatTeleport(tele);
             }
 
             if (Expo) return;
@@ -276,6 +264,25 @@ namespace TenseQuest.View
                 warnai();
                 Tambah(() => pos, 1.6f, 2.5f, () => "Papan tantangan", () => BukaTantangan(m, warnai));
             }
+        }
+
+        private void BuatTeleport(TitikTeleport t)
+        {
+            Vector2 pos = AlatDunia.V(t.Posisi);
+            AlatDunia.Bayangan(transform, AlatDunia.D(pos), 1.6f);
+            AlatDunia.Gambar(transform, "Teleport", "Objek/Teleport", AlatDunia.D(pos, 1.15f));
+            SpriteRenderer lingkar = AlatDunia.Pendar(transform, "Efek/LingkaranSihir", AlatDunia.D(pos, 0.05f), warna * 0.8f, 3.4f, true);
+            lingkar.gameObject.AddComponent<Berputar>().Laju = 14f;
+            AlatDunia.Lampu(transform, AlatDunia.D(pos, 1.4f) + new Vector3(0f, 0f, -0.8f), warna, 6f, 2f);
+            Tambah(() => pos, 1.7f, 2.2f, () => "Jam teleport", () => petaBesar.Tampilkan(pemain.Posisi, TeleportTerbuka, NamaTeleport, true));
+            Tambah(() => pos, 2.4f, 0f, () => TeleportTerbuka(t) ? null : "Buka", () =>
+            {
+                SesiGame.Kampanye.Teleport.Add(KunciTeleport(t));
+                Suara.Sfx(JenisSfx.Teleport);
+                Partikel.Pusaran(AlatDunia.D(pos), 22, warna);
+                hud.Toast($"Jam teleport terbuka: {NamaTeleport(t)}");
+                SesiGame.Simpan();
+            }, true);
         }
 
         private void BukaTantangan(MisiDuniaView m, Action warnai)
@@ -623,6 +630,8 @@ namespace TenseQuest.View
             if (!(PanelDunia.Teratas is PanelJeda) && EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
             duel?.Animasi();
             bool panel = PanelDunia.AdaTerbuka;
+            bool tadiSibuk = sibuk; // Esc yang menurunkan pemain dari ketapel tidak ikut membuka jeda
+            if (!panel) PerbaruiPetualangan();
             pemain.Dikunci = panel || sibuk;
             hud.Tampak(!(duel != null && duel.Terbuka));
             hud.TampakTombol(!panel);
@@ -634,7 +643,7 @@ namespace TenseQuest.View
             }
 
             Titik2 dekat = panel || sibuk ? null : Terdekat();
-            hud.Perbarui(pemain.Posisi, dekat?.Label(), dekat != null ? AlatDunia.D(dekat.Posisi(), dekat.TinggiLabel) : Vector3.zero, targetTujuan);
+            hud.Perbarui(pemain.Posisi, dekat?.Label(), dekat != null ? AlatDunia.D(dekat.Posisi(), dekat.TinggiLabel) : Vector3.zero, TujuanSementara ?? targetTujuan);
             if (panel)
             {
                 PanelDunia.Teratas.Perbarui();
@@ -642,7 +651,7 @@ namespace TenseQuest.View
             }
 
             Keyboard k = Keyboard.current;
-            if (sibuk || k == null) return;
+            if (sibuk || tadiSibuk || k == null) return;
             if (k.eKey.wasPressedThisFrame && dekat != null)
             {
                 Suara.Sfx(JenisSfx.Interaksi);
@@ -692,6 +701,7 @@ namespace TenseQuest.View
 
         private void Start()
         {
+            if (Target == null) Target = transform;
             awal = Target.localPosition;
             fase = transform.position.x;
         }

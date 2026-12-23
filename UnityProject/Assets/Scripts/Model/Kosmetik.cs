@@ -9,12 +9,14 @@ namespace TenseQuest.Model
         public bool Jejak;       // true: jejak mantra, false: kostum
         public int SyaratXp;
         public int SyaratPecahan;
+        public int SyaratZona;
         public string SyaratKristal; // id dunia, atau null
 
         public string TeksSyarat()
         {
             if (SyaratKristal != null) return $"Dapatkan kristal {InfoTense.Nama(SyaratKristal.ToLowerInvariant())}";
             if (SyaratPecahan > 0) return $"Temukan {SyaratPecahan} pecahan waktu";
+            if (SyaratZona > 0) return $"Selesaikan {SyaratZona} zona tantangan";
             return SyaratXp > 0 ? $"Kumpulkan {SyaratXp} XP" : string.Empty;
         }
     }
@@ -28,6 +30,8 @@ namespace TenseQuest.Model
             new ItemKosmetik { Id = "merah", Nama = "Jubah Bara", SyaratXp = 150 },
             new ItemKosmetik { Id = "hijau", Nama = "Jubah Rimba", SyaratPecahan = 4 },
             new ItemKosmetik { Id = "ungu", Nama = "Jubah Bintang", SyaratPecahan = 12 },
+            new ItemKosmetik { Id = "fajar", Nama = "Jubah Fajar", SyaratZona = 4 },
+            new ItemKosmetik { Id = "perak", Nama = "Jubah Perak", SyaratZona = 16 },
             new ItemKosmetik { Id = "emas", Nama = "Jubah Chronos", SyaratKristal = "LOST" },
             new ItemKosmetik { Id = "cahaya", Nama = "Jejak Cahaya", Jejak = true },
             new ItemKosmetik { Id = "bara", Nama = "Jejak Bara", Jejak = true, SyaratKristal = "PRESENT" },
@@ -43,7 +47,7 @@ namespace TenseQuest.Model
         }
 
         public static bool Terbuka(ItemKosmetik item, ProgresKampanyeModel progres) =>
-            item != null && progres.Xp >= item.SyaratXp && progres.Pecahan.Count >= item.SyaratPecahan &&
+            item != null && progres.Xp >= item.SyaratXp && progres.Pecahan.Count >= item.SyaratPecahan && progres.JumlahZona >= item.SyaratZona &&
             (item.SyaratKristal == null || progres.PunyaKristal(item.SyaratKristal));
     }
 }

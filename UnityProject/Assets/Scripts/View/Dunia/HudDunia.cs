@@ -26,6 +26,11 @@ namespace TenseQuest.View
         private readonly RectTransform titikTujuan;
         private readonly RectTransform panah;
         private readonly Canvas kanvas;
+        private readonly Image strip;
+        private readonly TMP_Text stripJudul;
+        private readonly TMP_Text stripIsi;
+        private readonly RectTransform stripBilah;
+        private readonly GameObject stripBingkai;
         private Vector2 posisiLalu;
         private float toastSampai;
 
@@ -64,6 +69,17 @@ namespace TenseQuest.View
             petunjukTombol.raycastTarget = false;
             UiKode.Teks(petunjukTombol.transform, "Isi", "[E] Periksa    [J] Sihir    [Spasi] Lompat    [Ctrl] Guling    [Shift] Lari    [Tab] Codex    [M] Peta", 24f, Vector2.zero, new Vector2(1270, 44), FontStyles.Normal, UiKode.Redup);
 
+            strip = UiKode.Jangkar(UiKode.Panel(akar, "Tantangan", new Vector2(0, 111), new Vector2(1410, 192), "PanelSihir"), 0.5f, 0f);
+            strip.raycastTarget = false;
+            stripJudul = UiKode.Teks(strip.transform, "Judul", string.Empty, UiKode.Kecil, new Vector2(0, 54), new Vector2(1240, 44), FontStyles.Normal, UiKode.Emas);
+            stripIsi = UiKode.Teks(strip.transform, "Isi", string.Empty, 36f, new Vector2(0, -4), new Vector2(1240, 92));
+            stripIsi.enableAutoSizing = true;
+            stripIsi.fontSizeMin = 26f;
+            stripIsi.fontSizeMax = 38f;
+            stripBilah = UiKode.Bilah(strip.transform, new Vector2(0, -66), 1080, UiKode.Emas);
+            stripBingkai = strip.transform.GetChild(strip.transform.childCount - 1).gameObject;
+            strip.gameObject.SetActive(false);
+
             Image pr = UiKode.Panel(akar, "Prompt", Vector2.zero, new Vector2(390, 66), "PanelTipis");
             pr.raycastTarget = false;
             prompt = pr.rectTransform;
@@ -78,6 +94,29 @@ namespace TenseQuest.View
             toast = UiKode.Teks(latarToast.transform, "Isi", string.Empty, UiKode.Kecil, Vector2.zero, new Vector2(1140, 72), FontStyles.Bold, UiKode.Emas);
             latarToast.gameObject.AddComponent<Muncul>();
             latarToast.gameObject.SetActive(false);
+        }
+
+        // Papan tantangan zona. bagian < 0 berarti tanpa batas waktu.
+        public void Strip(string judul, string isi, float bagian = -1f)
+        {
+            if (!strip.gameObject.activeSelf)
+            {
+                strip.gameObject.SetActive(true);
+                petunjukTombol.gameObject.SetActive(false);
+            }
+
+            if (stripJudul.text != judul) stripJudul.text = judul;
+            if (stripIsi.text != isi) stripIsi.text = isi;
+            stripBingkai.SetActive(bagian >= 0f);
+            if (bagian < 0f) return;
+            UiKode.IsiBilah(stripBilah, bagian);
+            stripBilah.GetComponent<Image>().color = bagian < 0.25f ? UiKode.Merah : UiKode.Emas;
+        }
+
+        public void TutupStrip()
+        {
+            strip.gameObject.SetActive(false);
+            petunjukTombol.gameObject.SetActive(true);
         }
 
         public void Tampak(bool ya) => akar.gameObject.SetActive(ya);
