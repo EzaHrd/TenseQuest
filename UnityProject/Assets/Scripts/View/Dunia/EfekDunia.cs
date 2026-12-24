@@ -62,6 +62,24 @@ namespace TenseQuest.View
             }
         }
 
+        // Tempat api (A), pancuran (P), atau air terjun (T) terdekat, untuk suaranya.
+        public static Vector3? Terdekat(char jenis, Vector3 p)
+        {
+            Vector3? hasil = null;
+            float d = float.MaxValue;
+            if (aktif != null)
+            {
+                foreach (Sumber s in aktif.dekat)
+                {
+                    if (s.Jenis != jenis || s.T == null || (s.T.position - p).sqrMagnitude >= d) continue;
+                    d = (s.T.position - p).sqrMagnitude;
+                    hasil = s.T.position;
+                }
+            }
+
+            return hasil;
+        }
+
         private static Vector3 KakiAirTerjun(Transform induk)
         {
             foreach (Renderer r in induk.GetComponentsInChildren<Renderer>())

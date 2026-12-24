@@ -31,6 +31,7 @@ namespace TenseQuest.View
         private float jari;
         private float jedaSuara;
         private bool basah;
+        private JenisSfx bunyi;
 
         private static Jenis J(string kunci, float massa, float pantul = 0.08f, float gesek = 0.6f) => new Jenis { Kunci = "Lepas/" + kunci, Massa = massa, Pantul = pantul, Gesek = gesek };
 
@@ -126,10 +127,27 @@ namespace TenseQuest.View
             b.badan.maxAngularVelocity = 22f;
             b.jari = (m.bounds.size.y - 0.3f) * 0.5f; // batas mesh dilebihkan 0,15 m di tiap sisi untuk goyangan
             b.asal = p;
+            b.bunyi = Bunyi(j.Kunci);
             b.asalPutar = go.transform.rotation;
             b.badan.Sleep();
             semua.Add(b);
             return b;
+        }
+
+        private static JenisSfx Bunyi(string kunci)
+        {
+            switch (kunci.Substring(6))
+            {
+                case "Tong":
+                case "Peti":
+                case "PetiTua":
+                case "Ember": return JenisSfx.BenturKayu;
+                case "KotakNeon":
+                case "Kapsul": return JenisSfx.BenturLogam;
+                case "Guci":
+                case "Bidak": return JenisSfx.BenturBatu;
+                default: return JenisSfx.BenturLembut;
+            }
         }
 
         // Ledakan kecil sihir mendorong semua benda di sekitarnya.
@@ -176,7 +194,7 @@ namespace TenseQuest.View
             var w = new Color(0.82f, 0.95f, 1f, 0.8f);
             Partikel.Ledak(q, 18, w, 3.4f, 9f, 0.8f, "Tetes", 0.22f);
             Partikel.Gelombang(q, w, 1.6f, 0.9f);
-            Suara.Sfx(JenisSfx.Air);
+            Suara.Di(JenisSfx.Air, q, 0.7f);
         }
 
         private void Update()
@@ -202,6 +220,7 @@ namespace TenseQuest.View
             float v = c.relativeVelocity.magnitude;
             if (v < 1.6f || jedaSuara > 0f || c.contactCount == 0) return;
             jedaSuara = 0.12f;
+            Suara.Di(bunyi, c.GetContact(0).point, Mathf.Clamp01(v / 7f), 22f);
             Partikel.Debu(c.GetContact(0).point, Mathf.Clamp((int)v, 1, 5), new Color(1f, 0.97f, 0.9f, 0.3f), 0.7f);
         }
 

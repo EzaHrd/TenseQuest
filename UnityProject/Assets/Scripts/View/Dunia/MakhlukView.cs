@@ -103,7 +103,8 @@ namespace TenseQuest.View
             gepeng = 0.35f;
             Vector2 d = AlatDunia.Datar(arah).normalized;
             laju = Vector2.ClampMagnitude(laju + d * 5.5f, 7f);
-            Suara.Sfx(JenisSfx.BossHit);
+            Suara.Di(JenisSfx.MantraKena, titik, 0.8f);
+            Suara.Di(Bunyi(JenisSfx.LendirSakit, JenisSfx.NgengatSakit, JenisSfx.WekerSakit), Pusat, 0.9f);
             Partikel.Ledak(titik, 10, Glitch, 4f, 6f, 0.5f, "Serpih", 0.24f);
             for (int i = 0; i < NyawaPenuh; i++)
             {
@@ -113,6 +114,19 @@ namespace TenseQuest.View
 
             if (nyawa <= 0) MulaiPusing();
             else if (keadaan == Keadaan.Santai) Ganti(Keadaan.Kejar);
+        }
+
+        private JenisSfx Bunyi(JenisSfx lendir, JenisSfx ngengat, JenisSfx weker) => jenis == JenisMakhluk.Lendir ? lendir : jenis == JenisMakhluk.Ngengat ? ngengat : weker;
+
+        // Musik pertarungan masuk selama ada makhluk yang memburu pemain.
+        public static bool AdaYangMengejar
+        {
+            get
+            {
+                foreach (Sasaran s in Semua)
+                    if (s is MakhlukView m && (m.keadaan == Keadaan.Kejar || m.keadaan == Keadaan.Ancang || m.keadaan == Keadaan.Serang || m.keadaan == Keadaan.Pulihkan)) return true;
+                return false;
+            }
         }
 
         private void MulaiPusing()
@@ -133,7 +147,7 @@ namespace TenseQuest.View
         {
             Ganti(Keadaan.Sembuh);
             bintang.gameObject.SetActive(false);
-            Suara.Sfx(JenisSfx.RetakanMemudar);
+            Suara.Di(JenisSfx.MakhlukPulih, Pusat);
             Partikel.Pusaran(transform.position, 40, UiKode.Cyan);
             Partikel.Ledak(Pusat, 30, Color.white, 5f, 2f);
         }
@@ -177,7 +191,7 @@ namespace TenseQuest.View
                         Ganti(Keadaan.Kejar);
                         jedaSerang = 0.8f;
                         gepeng = -0.25f;
-                        Suara.Sfx(JenisSfx.GlitchAcak);
+                        Suara.Di(Bunyi(JenisSfx.LendirSadar, JenisSfx.NgengatSadar, JenisSfx.WekerSadar), Pusat);
                         TeksMelayang.Tampil(Pusat + Vector3.up * 0.8f, "!", UiKode.Merah, 1.6f);
                     }
 
@@ -272,7 +286,7 @@ namespace TenseQuest.View
             Ganti(Keadaan.Ancang);
             arahSerang = arah;
             tembakan = 0;
-            if (jenis == JenisMakhluk.Weker) Suara.Sfx(JenisSfx.Lonceng);
+            if (jenis == JenisMakhluk.Weker) Suara.Di(JenisSfx.WekerDering, Pusat);
         }
 
         private float LamaAncang => jenis == JenisMakhluk.Weker ? 0.75f : 0.55f;
@@ -298,6 +312,7 @@ namespace TenseQuest.View
                 float lama = 2f * 7.2f / Gravitasi;
                 laju = ke.magnitude > 0.1f ? ke / lama : Vector2.zero;
                 lajuTinggi = 7.2f;
+                Suara.Di(JenisSfx.LendirLompat, Pusat);
             }
             else if (jenis == JenisMakhluk.Weker) laju = arahSerang * 11.5f;
         }
@@ -315,7 +330,7 @@ namespace TenseQuest.View
                     Vector3 arah = (pemain.Dada - dari).normalized;
                     arah = Quaternion.Euler(0f, (tembakan - 2) * 9f, 0f) * arah;
                     SihirView.Lepas(dari + arah * 0.4f, arah, true, Glitch, 8.5f);
-                    Suara.Sfx(JenisSfx.BossSerang);
+                    Suara.Di(JenisSfx.NgengatTembak, dari);
                     laju -= AlatDunia.Datar(arah) * 1.4f;
                 }
 
@@ -389,7 +404,7 @@ namespace TenseQuest.View
             if (!menyerang) return;
             Partikel.Gelombang(transform.position, Glitch, 2.3f, 0.4f);
             KameraDunia.Aktif?.Getar(0.13f);
-            Suara.Sfx(JenisSfx.Benturan);
+            Suara.Di(JenisSfx.Benturan, transform.position, 0.9f);
             if (Vector2.Distance(pemain.Posisi, posisi) < 2f && !pemain.DiUdara) pemain.Serang(transform.position, 8f);
             laju = Vector2.zero;
             jedaSerang = Random.Range(1.4f, 2.2f);

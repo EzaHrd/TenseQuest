@@ -44,6 +44,10 @@ namespace TenseQuest.Model
             : idDunia == "FUTURE" ? JenisMusik.EksplorasiFuture
             : idDunia == "LOST" ? JenisMusik.EksplorasiLost : JenisMusik.Eksplorasi;
 
+        // Serangan tiap Time Wizard punya bunyinya sendiri.
+        public static JenisSfx SeranganBoss(string idDunia) =>
+            idDunia == "PAST" ? JenisSfx.MalakorSerang : idDunia == "FUTURE" ? JenisSfx.VegaSerang : idDunia == "LOST" ? JenisSfx.ParadoxSerang : JenisSfx.LyraSerang;
+
         // tingkat: 0 (belum ada combo), 1 Good, 2 Great, 3 Perfect (lihat TingkatCombo).
         public static JenisSfx SfxMantraKena(int tingkatCombo)
         {

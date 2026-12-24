@@ -10,8 +10,8 @@ namespace TenseQuest.View
     // Semua kontrol bisa dipakai dengan mouse maupun keyboard (panah/Tab untuk pindah, Enter untuk memilih, panah kiri/kanan di slider, Esc menutup).
     public class PanelPengaturanView
     {
-        private static readonly KelompokAudio[] Grup = { KelompokAudio.Master, KelompokAudio.Musik, KelompokAudio.Sfx, KelompokAudio.Ui };
-        private static readonly string[] NamaGrup = { "Volume Utama", "Musik", "Efek Suara", "Suara UI" };
+        private static readonly KelompokAudio[] Grup = { KelompokAudio.Master, KelompokAudio.Musik, KelompokAudio.Bicara, KelompokAudio.Sfx, KelompokAudio.Ambience, KelompokAudio.Ui };
+        private static readonly string[] NamaGrup = { "Volume Utama", "Musik", "Suara Tokoh", "Efek Suara", "Suara Alam", "Suara UI" };
 
         private readonly GameObject akar;
         private readonly System.Action tutup;
@@ -23,7 +23,7 @@ namespace TenseQuest.View
         private TMP_Text catatan;
         private Button tombolGerak;
         private bool menungguKonfirmasi;
-        private const float Jarak = 53f;
+        private const float Jarak = 46f;
         private Button tombolGrafis;
         private Button tombolTetikus;
 
@@ -79,7 +79,7 @@ namespace TenseQuest.View
         private Button Baris(RectTransform rt, string nama, ref float y, System.Action klik)
         {
             UiKode.Teks(rt, "Nama" + nama, nama, 30, new Vector2(-300, y), new Vector2(480, 50), FontStyles.Normal, Color.white, TextAlignmentOptions.Left);
-            Button b = UiKode.BuatTombol(rt, string.Empty, new Vector2(300, y), new Vector2(420, 50), klik, UiKode.Tombol, 26);
+            Button b = UiKode.BuatTombol(rt, string.Empty, new Vector2(300, y), new Vector2(420, 44), klik, UiKode.Tombol, 24);
             y -= Jarak;
             return b;
         }

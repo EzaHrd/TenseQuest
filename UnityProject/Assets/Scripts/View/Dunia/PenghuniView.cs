@@ -76,6 +76,7 @@ namespace TenseQuest.View
             bool kabur = satwa != null && jarak < 1.9f;
             if (kabur)
             {
+                if (terjaga < 6f) Suara.Di(satwa.Jenis == "RoboAnjing" ? JenisSfx.RoboAnjing : satwa.Jenis.StartsWith("Kucing") ? JenisSfx.Kucing : satwa.Jenis == "Gagak" ? JenisSfx.Gagak : JenisSfx.LangkahRumput, transform.position, 0.8f, 18f);
                 tujuan = posisi + (posisi - p).normalized * 3.5f;
                 tunggu = 0f;
                 terjaga = 7f;

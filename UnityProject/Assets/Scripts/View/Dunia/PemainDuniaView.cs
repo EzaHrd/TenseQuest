@@ -260,7 +260,7 @@ namespace TenseQuest.View
                 tekanLompat = toleransi = 0f;
                 gepeng = -0.07f;
                 tokoh.Sekali("Jump_Start", 1.9f, 0.05f, 0.75f);
-                Suara.Sfx(JenisSfx.Langkah);
+                Pijak(transform.position, 0.8f);
                 Partikel.Debu(transform.position, 8, new Color(1f, 0.97f, 0.9f, 0.5f), 1.4f);
             }
 
@@ -277,7 +277,7 @@ namespace TenseQuest.View
                 tokoh.HentikanSekali();
                 if (!Bergerak) tokoh.Sekali("Jump_Land", 1.5f, 0.06f, 0.7f);
                 Partikel.Debu(transform.position, 12, new Color(1f, 0.97f, 0.9f, 0.55f), 1.8f);
-                Suara.Sfx(JenisSfx.Langkah);
+                Pijak(transform.position, 1f);
             }
 
             JagaPijakan(dt);
@@ -352,8 +352,32 @@ namespace TenseQuest.View
             if (diUdara || sisaGuling > 0f) return;
             float v = new Vector2(cc.velocity.x, cc.velocity.z).magnitude;
             if (v < 1f) return;
-            Suara.Sfx(JenisSfx.Langkah);
+            Pijak(kaki, v > 6f ? 0.75f : 0.5f);
             Partikel.Debu(kaki, v > 6f ? 4 : 2, new Color(1f, 0.97f, 0.9f, 0.4f), 0.8f);
+        }
+
+        // Bunyi pijakan menurut yang diinjak: rumput, pasir di tepi air, papan kayu, air dangkal, atau batu.
+        private static void Pijak(Vector3 p, float keras) => Suara.Di(Permukaan(p), p, keras, 16f);
+
+        internal static JenisSfx Permukaan(Vector3 p)
+        {
+            if (Physics.Raycast(p + Vector3.up * 0.5f, Vector3.down, out RaycastHit h, 1.6f, ~(1 << 2 | 1 << PetaView.LapisBatas), QueryTriggerInteraction.Ignore))
+            {
+                Renderer r = h.collider.GetComponent<Renderer>();
+                string n = h.collider.name + (r != null && r.sharedMaterial != null ? r.sharedMaterial.name : string.Empty);
+                if (n.Contains("Kayu") || n.Contains("Wood") || n.Contains("Dock") || n.Contains("Plank")) return JenisSfx.LangkahKayu;
+                if (n.StartsWith("Meadow")) return JenisSfx.LangkahRumput;
+                if (!n.StartsWith("Bidang")) return JenisSfx.Langkah;
+            }
+
+            PetaDunia peta = AlatDunia.Peta;
+            int x = Mathf.FloorToInt(p.x), y = Mathf.FloorToInt(p.z);
+            JenisTile t = peta.TileDi(x, y);
+            if (t == JenisTile.Lantai || t == JenisTile.Jalan && peta.IdDunia != "PAST") return JenisSfx.Langkah;
+            if (t == JenisTile.Jalan) return JenisSfx.LangkahPasir;
+            if (peta.AirDi(x, y)) return JenisSfx.LangkahAir;
+            bool tepi = peta.AirDi(x + 1, y) || peta.AirDi(x - 1, y) || peta.AirDi(x, y + 1) || peta.AirDi(x, y - 1);
+            return tepi || peta.IdDunia == "LOST" ? JenisSfx.LangkahPasir : JenisSfx.LangkahRumput;
         }
 
         private void Animasi(float dt)
@@ -361,6 +385,7 @@ namespace TenseQuest.View
             Vector3 v = new Vector3(cc.velocity.x, 0f, cc.velocity.z);
             float cepat = v.magnitude;
             sisaDorong -= dt;
+            tokoh.Bicara = Suara.Pembicara == NaskahSuara.Pemain;
             if (Bergerak && sisaGuling <= 0f) Palingkan(arah);
             hadap = Mathf.LerpAngle(hadap, hadapTuju, 1f - Mathf.Exp(-(Bergerak ? 13f : 10f) * dt));
 

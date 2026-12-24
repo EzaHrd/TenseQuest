@@ -96,6 +96,7 @@ namespace TenseQuest.View
                 huruf.RemoveAt(i);
                 if (ke < jawaban.Length) continue;
                 Benar(Pemain.transform.position, jawaban + "!");
+                Suara.Ucap(NaskahSuara.Narator, NaskahSuara.TigaBentuk(kata));
                 if (++nomor >= JumlahKata) Menang($"Ejaan sempurna! Kata terakhir: {jawaban}.");
                 else KataBaru();
                 return;

@@ -24,11 +24,14 @@ namespace TenseQuest.View
         private int fase = 1;
         private int sisaPerisai = 2;
         private bool menyerang;
+        private JenisSfx bunyiSerang;
         private Vector3 geserBoss;
+
+        public string NamaBoss { get; private set; }
 
         public Vector3 DadaBoss => boss.transform.position + new Vector3(0f, 1.05f * SkalaBoss, 0f);
 
-        public static ArenaDuel Buat(Transform induk, Vector2 altar, PemainDuniaView pemain, Tokoh3D boss, Color warna)
+        public static ArenaDuel Buat(Transform induk, Vector2 altar, PemainDuniaView pemain, Tokoh3D boss, Color warna, string idDunia)
         {
             var go = new GameObject("ArenaDuel");
             go.transform.SetParent(induk, false);
@@ -36,6 +39,8 @@ namespace TenseQuest.View
             a.pemain = pemain;
             a.boss = boss;
             a.warna = warna;
+            a.NamaBoss = NaskahSuara.NamaPembicara(RupaTokoh.Boss(idDunia));
+            a.bunyiSerang = PemetaanSuara.SeranganBoss(idDunia);
             a.rumahBoss = PemainDuniaView.AtasTanah(altar + new Vector2(3f, -3.1f));
             Vector2 p = altar + new Vector2(-3f, -3.1f);
             pemain.Pindah(p);
@@ -74,6 +79,7 @@ namespace TenseQuest.View
 
         private void Update()
         {
+            if (boss != null) boss.Bicara = Suara.Pembicara == NamaBoss;
             float t = Time.unscaledTime, laju = fase >= 2 ? 3.2f : 1.9f;
             lingkaran.transform.localRotation = Quaternion.Euler(90f, 0f, t * 20f * fase);
             lingkaran.color = warna * (0.75f + 0.25f * Mathf.Sin(t * laju));
@@ -145,7 +151,8 @@ namespace TenseQuest.View
         public IEnumerator SerangPemain(int sisa)
         {
             menyerang = true;
-            Suara.Sfx(JenisSfx.BossSerang);
+            Suara.HentiUcap();
+            Suara.Sfx(bunyiSerang);
             boss.AturEkspresi(Ekspresi.Marah, 2.4f);
             boss.Sekali("Spell_Simple_Enter", 1.4f, 0.1f);
             for (float t = 0f; t < 1f; t += Time.unscaledDeltaTime * 3f)
@@ -193,7 +200,7 @@ namespace TenseQuest.View
             fase = f;
             boss.AturEkspresi(Ekspresi.Marah);
             boss.Sekali("Spell_Simple_Enter", 0.9f, 0.15f);
-            Suara.Sfx(JenisSfx.GlitchAcak);
+            Suara.Sfx(JenisSfx.BossGeram);
             for (float u = 0f; u < 1.5f; u += Time.unscaledDeltaTime)
             {
                 KameraDunia.Aktif.Getar(0.12f);
@@ -209,7 +216,8 @@ namespace TenseQuest.View
             cahaya.intensity = 3f + fase;
         }
 
-        public IEnumerator Kalahkan(string idDunia)
+        // ucapan = dipanggil saat boss menyerah dan mulai bicara; sihirnya baru luruh setelah kalimatnya selesai.
+        public IEnumerator Kalahkan(Action ucapan)
         {
             menyerang = true;
             boss.AturEkspresi(Ekspresi.Kaget);
@@ -225,8 +233,14 @@ namespace TenseQuest.View
             }
 
             boss.Kilat = 0f;
-            boss.Sekali("Death01", 1f, 0.1f);
-            yield return new WaitForSecondsRealtime(0.7f);
+            boss.HentikanSekali();
+            boss.AturEkspresi(Ekspresi.Biasa);
+            boss.Gerak("Idle_Talking_Loop", 0.8f, 0.4f);
+            yield return new WaitForSecondsRealtime(0.4f);
+            ucapan?.Invoke();
+            yield return new WaitForSecondsRealtime(2.2f);
+            for (float t = 0f; t < 6f && Suara.Pembicara == NamaBoss; t += Time.unscaledDeltaTime) yield return null;
+            yield return new WaitForSecondsRealtime(0.3f);
             for (float u = 0f; u < 1f; u += Time.unscaledDeltaTime * 0.8f)
             {
                 boss.Larut = u;

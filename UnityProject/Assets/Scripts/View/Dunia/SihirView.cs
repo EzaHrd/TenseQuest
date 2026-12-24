@@ -121,6 +121,7 @@ namespace TenseQuest.View
                     if (h.rigidbody != null && !h.rigidbody.isKinematic) h.rigidbody.AddForceAtPosition(p.Arah * Mathf.Min(140f, h.rigidbody.mass * 7f), h.point, ForceMode.Impulse);
                     else EfekDunia.Guncang(h.point, p.Arah, 1f);
                     BendaLepas.Ledak(h.point, 1.8f, 3.5f);
+                    Suara.Di(JenisSfx.MantraKena, h.point, 0.7f);
                 }
 
                 Vector3 b = a + langkah;

@@ -143,7 +143,7 @@ namespace TenseQuest.View
             {
                 npcView.Bicara(true);
                 npcView.Tokoh.AturEkspresi(Ekspresi.Senang);
-                dunia.Dialog.Tampilkan(m.Npc, spriteNpc, "Everything is moving in its own time again. Thank you, traveler!", "Semuanya bergerak pada waktunya lagi. Terima kasih, penjelajah!", () => npcView.Bicara(false));
+                dunia.Dialog.Tampilkan(m.Npc, spriteNpc, NaskahCerita.TerimaKasih.En, NaskahCerita.TerimaKasih.Id, () => npcView.Bicara(false));
                 return;
             }
 

@@ -359,6 +359,7 @@ namespace TenseQuest.View
                 k.T = null;
                 if (++ke < 3) return;
                 TeksMelayang.Tampil(Pemain.Dada + Vector3.up * 1.4f, $"{kata.V1}, {kata.V2}, {kata.V3}", UiKode.Emas, 1.2f);
+                Suara.Ucap(NaskahSuara.Narator, NaskahSuara.TigaBentuk(kata));
                 if (++putaran >= Target) Menang($"Lolos! {kata.V1}, {kata.V2}, {kata.V3}.");
                 else Baru();
                 return;

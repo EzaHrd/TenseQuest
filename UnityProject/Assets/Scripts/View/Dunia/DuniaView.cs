@@ -97,6 +97,7 @@ namespace TenseQuest.View
             SihirView.Buat(transform, pemain);
             EfekDunia.Buat(transform, idDunia, pemain.transform, petaView.Pohon);
             BendaLepas.Buat(transform, peta);
+            SuaraAlam.Buat(transform, idDunia, pemain.transform);
             pemain.Tembak = () => Tembak();
 
             BuatUi();
@@ -384,30 +385,10 @@ namespace TenseQuest.View
 
         private void TampilkanBoss(string nama, Action lanjut)
         {
-            string en, id;
-            switch (idDunia)
-            {
-                case "PAST":
-                    en = "I ruled these ruins long before you came. If you know what had happened, change my words!";
-                    id = "Aku sudah menguasai reruntuhan ini jauh sebelum kau datang. Kalau kau tahu apa yang telah terjadi, ubah kalimatku!";
-                    break;
-                case "FUTURE":
-                    en = "By tonight I will have rewritten tomorrow. Will you be standing here then?";
-                    id = "Malam ini aku sudah akan selesai menulis ulang hari esok. Apakah kau masih akan berdiri di sini?";
-                    break;
-                case "LOST":
-                    en = "I would have been your teacher, if time had been kind. Show me the sentence that never was.";
-                    id = "Aku seharusnya menjadi gurumu, andai waktu berbaik hati. Tunjukkan kalimat yang tidak pernah ada itu.";
-                    break;
-                default:
-                    en = "I hold this moment still because I am afraid of losing it. Move my words, if you can.";
-                    id = "Aku menahan momen ini karena aku takut kehilangannya. Geser kalimatku, kalau kau bisa.";
-                    break;
-            }
-
+            DwiBahasa kata = NaskahCerita.BossBuka(idDunia);
             bossDiAltar.Bicara = true;
             bossDiAltar.Tatap = pemain.Dada;
-            dialog.Tampilkan(nama, AlatDunia.SpriteBoss(idDunia), en, id, () =>
+            dialog.Tampilkan(nama, AlatDunia.SpriteBoss(idDunia), kata.En, kata.Id, () =>
             {
                 bossDiAltar.Bicara = false;
                 lanjut();
@@ -423,7 +404,7 @@ namespace TenseQuest.View
             yield return new WaitForSeconds(0.7f);
             hud.Tampak(false);
             Destroy(bossDiAltar.GetComponent<NaikTurun>());
-            ArenaDuel arena = ArenaDuel.Buat(transform, AlatDunia.V(peta.Altar), pemain, bossDiAltar, warna);
+            ArenaDuel arena = ArenaDuel.Buat(transform, AlatDunia.V(peta.Altar), pemain, bossDiAltar, warna, idDunia);
             yield return new WaitForSeconds(0.6f);
             duel = new PanelDuel(kanvas, this, idDunia, arena) { BukaCodex = codex.Buka, Menang = DuelMenang };
             var p = new WizardDuelPresenter(duel, new WizardDuelModel(langkah));
@@ -462,28 +443,8 @@ namespace TenseQuest.View
             yield return new WaitForSeconds(0.9f);
             sibuk = false;
             if (progres.Stability > 0) yield break;
-            string en, id;
-            switch (idDunia)
-            {
-                case "PAST":
-                    en = "Welcome to the Past World. Old events are falling apart here. Your sentences must say WHEN they happened.";
-                    id = "Selamat datang di Past World. Kejadian lama di sini mulai runtuh. Kalimatmu harus menyatakan KAPAN semuanya terjadi.";
-                    break;
-                case "FUTURE":
-                    en = "This city has not been built yet. Plans, schedules, and deadlines: your words will decide them.";
-                    id = "Kota ini belum selesai dibangun. Rencana, jadwal, dan tenggat: kata-katamu yang akan menentukannya.";
-                    break;
-                case "LOST":
-                    en = "Here live the things that would have happened. Be careful: nothing here is real until you name it.";
-                    id = "Di sini tinggal hal-hal yang seharusnya terjadi. Hati-hati: tidak ada yang nyata sampai kamu menyebutnya.";
-                    break;
-                default:
-                    en = "Time is broken here. Talk to people, look for clues, and collect word crystals. Then cast a sentence, and the world will obey its tense!";
-                    id = "Waktu di sini rusak. Bicaralah dengan warga, cari petunjuk, dan kumpulkan kristal kata. Lalu rapalkan kalimat, dan dunia akan menuruti tense-nya!";
-                    break;
-            }
-
-            dialog.Tampilkan("Professor Oliver", "Tokoh/Oliver", en, id, () => hud.Toast("Ikuti titik emas di peta kecil.", 5f));
+            DwiBahasa kata = NaskahCerita.Sambutan(idDunia);
+            dialog.Tampilkan("Professor Oliver", "Tokoh/Oliver", kata.En, kata.Id, () => hud.Toast("Ikuti titik emas di peta kecil.", 5f));
         }
 
         internal void BukaPapan(MisiDuniaView v, MantraData m, int nomor, int total)
@@ -574,9 +535,7 @@ namespace TenseQuest.View
             pemain.AturPose(null);
             sibuk = false;
             if (progres.Stability < Ambang) yield break;
-            dialog.Tampilkan("Professor Oliver", "Tokoh/Oliver",
-                "The Crystal Altar is awake! The Time Wizard is waiting there. I will open a path for you.",
-                "Crystal Altar sudah bangun! Time Wizard menunggu di sana. Aku akan membukakan jalan untukmu.",
+            dialog.Tampilkan("Professor Oliver", "Tokoh/Oliver", NaskahCerita.AltarBangun.En, NaskahCerita.AltarBangun.Id,
                 () => StartCoroutine(Berpindah(peta.Teleport[0])));
         }
 

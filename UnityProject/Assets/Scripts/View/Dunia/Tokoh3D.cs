@@ -505,7 +505,13 @@ namespace TenseQuest.View
             Ekspresi m = ekspresi;
             if (kedip < 0f && m != Ekspresi.Tutup && m != Ekspresi.Senang) m = kedip < -0.04f && kedip > -0.10f ? Ekspresi.Tutup : Ekspresi.Separuh;
             int mulut = sisaEkspresi > 0f ? (ekspresi == Ekspresi.Marah ? 6 : ekspresi == Ekspresi.Senang ? 4 : ekspresi == Ekspresi.Kaget ? 3 : mulutDasar) : mulutDasar;
-            if (Bicara)
+            if (Bicara && Suara.AdaUcapan)
+            {
+                // Mulut mengikuti keras suara rekaman, dan menutup saat ucapannya habis.
+                float k = Suara.Mulut;
+                mulut = k < 0.05f ? mulutDasar : k < 0.32f ? 1 : k < 0.6f ? 2 : 3;
+            }
+            else if (Bicara)
             {
                 faseBicara += dt * 9.5f;
                 int f = Mathf.FloorToInt(faseBicara) * 7 % 11;
