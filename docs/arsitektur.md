@@ -26,7 +26,7 @@ Contoh pada **Duel Wizard Move & Change**:
    - `WizardDuelPresenter` & `IWizardDuelView` — rantai perintah *MOVE / CHANGE*, validasi kepingan *Word Runes*, *Spell Combo*, dan penyelamatan otomatis Professor Oliver.
    - `CalibrationPresenter` & `ICalibrationView` — alur 8 soal Pre-Test, 8 soal Post-Test, dan perhitungan *Mastery Report Card*.
 4. **View (`Scripts/View/`):** Komponen `MonoBehaviour` di scene dan prefab UI (`TopDownPlayerView`, `AnomalyZoneView`, `ChronosTunerView`, `WizardDuelView`, `TimeMapView`, `SceneBootstrap`).
-   - Gerak karakter **2D Top-Down** (`Rigidbody2D` + `Collider2D`) dan deteksi jarak tombol `E` adalah urusan fisik/visual dunia, sehingga berada di `View` dan memberi tahu `Presenter` saat pemain berinteraksi.
+   - Gerak karakter 3D (`PemainDuniaView` dengan `CharacterController`), kamera, fisika, dan deteksi jarak tombol `E` adalah urusan fisik/visual dunia, sehingga berada di `View` dan memberi tahu `Presenter` saat pemain berinteraksi.
 
 ## Struktur Folder & Assembly Definition
 

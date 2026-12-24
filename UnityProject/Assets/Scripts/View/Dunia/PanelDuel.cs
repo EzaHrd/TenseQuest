@@ -214,6 +214,7 @@ namespace TenseQuest.View
         }
 
         private bool siapSelesai;
+        public bool SiapSelesai => siapSelesai;
 
         private void Selesai()
         {

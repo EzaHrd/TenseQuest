@@ -70,13 +70,14 @@ namespace TenseQuest.View
         }
 
         // Gambar judul: pemain di tebing, jam Chronos di langit, dan empat pulau dunia. Kolom menu di kiri sengaja dibiarkan langit.
-        public void BuatJudul(string berkas, float jam)
+        // penutup = true: tanpa jam dan tanpa pemain, pulau di keempat sudut, dipakai sebagai latar Ending.
+        public void BuatJudul(string berkas, float jam, bool penutup = false)
         {
             CatatanStudio = "mulai";
-            StartCoroutine(Judul(berkas, jam));
+            StartCoroutine(Judul(berkas, jam, penutup));
         }
 
-        private IEnumerator Judul(string berkas, float jam)
+        private IEnumerator Judul(string berkas, float jam, bool penutup)
         {
             Transform akar = new GameObject("AdeganJudul").transform;
             akar.SetParent(transform, false);
@@ -87,31 +88,35 @@ namespace TenseQuest.View
             k.farClipPlane = 900f;
             k.transform.SetPositionAndRotation(Panggung + new Vector3(0f, 2.5f, -7.2f), Quaternion.Euler(-5f, 0f, 0f));
 
-            Pulau(akar, "Pulau_kini", new Vector3(9f, 15.5f, 72f), -14f, "Kota/Akademi 0 2 0 .72", "Kota/KincirAngin -6 0 -20 .55", "Kota/Rumah1 5.4 -2.6 24 .55", "Prop/Present_Pohon -4.4 -4 0 .5", "Prop/Present_Pohon2 2.2 -5.4 0 .45", "Prop/Present_AirMancur -1 -4.4 0 .7");
-            Pulau(akar, "Pulau_lama", new Vector3(43.5f, 17f, 78f), 14f, "Bangunan/Past_Gerbang 0 -1 0 .8", "Bangunan/Past_Mercusuar 4.6 3.4 0 .8", "Bangunan/Past_Menara -5 2.6 12 .8", "Bangunan/Past_Rumah 5.4 -3.6 -30 .5", "Prop/Past_Pohon -5.2 -4 0 .5", "Prop/Past_Pohon 1.6 -6 0 .4");
-            Pulau(akar, "Pulau_depan", new Vector3(7.5f, -3.2f, 60f), -10f, "Bangunan/Future_Gedung 1 2.6 0 .7", "Bangunan/Future_Gedung2 -4 2 14 .7", "Bangunan/Future_Gedung2 5 .6 -10 .55", "Bangunan/Future_MenaraSurya -1.2 -3.4 0 .5", "Bangunan/Future_Stasiun 3.8 -4.6 -16 .45", "Prop/Future_Pohon -5.6 -3.2 0 .5");
-            Pulau(akar, "Pulau_hilang", new Vector3(35f, -2f, 60f), 14f, "Bangunan/Lost_Kapel 0 1 0 .85", "Bangunan/Lost_MenaraJam 4.8 2 -10 .75", "Bangunan/Lost_Pondok -5 -.6 24 .6", "Prop/Lost_Pohon 4 -4.4 0 .5", "Prop/Lost_Pohon -2.6 -5.4 0 .4", "Prop/Lost_Kristal 1.4 -5.6 0 1");
+            Pulau(akar, "Pulau_kini", penutup ? new Vector3(-30f, 20f, 72f) : new Vector3(9f, 15.5f, 72f), -14f, "Kota/Akademi 0 2 0 .72", "Kota/KincirAngin -6 0 -20 .55", "Kota/Rumah1 5.4 -2.6 24 .55", "Prop/Present_Pohon -4.4 -4 0 .5", "Prop/Present_Pohon2 2.2 -5.4 0 .45", "Prop/Present_AirMancur -1 -4.4 0 .7");
+            Pulau(akar, "Pulau_lama", penutup ? new Vector3(33f, 21f, 78f) : new Vector3(43.5f, 17f, 78f), 14f, "Bangunan/Past_Gerbang 0 -1 0 .8", "Bangunan/Past_Mercusuar 4.6 3.4 0 .8", "Bangunan/Past_Menara -5 2.6 12 .8", "Bangunan/Past_Rumah 5.4 -3.6 -30 .5", "Prop/Past_Pohon -5.2 -4 0 .5", "Prop/Past_Pohon 1.6 -6 0 .4");
+            Pulau(akar, "Pulau_depan", penutup ? new Vector3(-31f, -5.5f, 60f) : new Vector3(7.5f, -3.2f, 60f), -10f, "Bangunan/Future_Gedung 1 2.6 0 .7", "Bangunan/Future_Gedung2 -4 2 14 .7", "Bangunan/Future_Gedung2 5 .6 -10 .55", "Bangunan/Future_MenaraSurya -1.2 -3.4 0 .5", "Bangunan/Future_Stasiun 3.8 -4.6 -16 .45", "Prop/Future_Pohon -5.6 -3.2 0 .5");
+            Pulau(akar, "Pulau_hilang", penutup ? new Vector3(31f, -4f, 60f) : new Vector3(35f, -2f, 60f), 14f, "Bangunan/Lost_Kapel 0 1 0 .85", "Bangunan/Lost_MenaraJam 4.8 2 -10 .75", "Bangunan/Lost_Pondok -5 -.6 24 .6", "Prop/Lost_Pohon 4 -4.4 0 .5", "Prop/Lost_Pohon -2.6 -5.4 0 .4", "Prop/Lost_Kristal 1.4 -5.6 0 1");
 
-            var pusatJam = new Vector3(12.6f, 7.4f, 30f);
-            Transform muka = AlatDunia.Model(akar, "Objek/MukaJam", pusatJam, 0f, 4.6f).transform;
-            AlatDunia.Model(muka, "Objek/JarumJam", new Vector3(0f, 0f, -0.06f)).transform.localRotation = Quaternion.Euler(0f, 0f, 58f);
-            AlatDunia.Model(muka, "Objek/JarumMenit", new Vector3(0f, 0f, -0.09f)).transform.localRotation = Quaternion.Euler(0f, 0f, -62f);
-            AlatDunia.Model(akar, "Objek/Roda", pusatJam + new Vector3(-4.6f, -3.6f, 1.6f), 0f, 1.7f);
-            AlatDunia.Model(akar, "Objek/Roda", pusatJam + new Vector3(5f, 3.4f, 2f), 0f, 1.3f);
-            for (int i = 0; i < 14; i++)
+            if (!penutup)
             {
-                float a = i * 2.4f, r = 6.4f + 2.6f * Mathf.Repeat(i * 0.37f, 1f);
-                GameObject g = AlatDunia.Model(akar, "Objek/Kristal", pusatJam + new Vector3(Mathf.Cos(a) * r, Mathf.Sin(a) * r * 0.8f, -2f + 3f * Mathf.Repeat(i * 0.61f, 1f)), i * 40f, 0.5f + 0.5f * Mathf.Repeat(i * 0.23f, 1f));
-                g.transform.localRotation = Quaternion.Euler(i * 17f, i * 40f, i * 31f);
-                AlatDunia.WarnaiKristal(g, UiKode.WarnaDunia(new[] { "PRESENT", "PAST", "FUTURE", "LOST" }[i % 4]));
+                var pusatJam = new Vector3(12.6f, 7.4f, 30f);
+                Transform muka = AlatDunia.Model(akar, "Objek/MukaJam", pusatJam, 0f, 4.6f).transform;
+                AlatDunia.Model(muka, "Objek/JarumJam", new Vector3(0f, 0f, -0.06f)).transform.localRotation = Quaternion.Euler(0f, 0f, 58f);
+                AlatDunia.Model(muka, "Objek/JarumMenit", new Vector3(0f, 0f, -0.09f)).transform.localRotation = Quaternion.Euler(0f, 0f, -62f);
+                AlatDunia.Model(akar, "Objek/Roda", pusatJam + new Vector3(-4.6f, -3.6f, 1.6f), 0f, 1.7f);
+                AlatDunia.Model(akar, "Objek/Roda", pusatJam + new Vector3(5f, 3.4f, 2f), 0f, 1.3f);
+                for (int i = 0; i < 14; i++)
+                {
+                    float a = i * 2.4f, r = 6.4f + 2.6f * Mathf.Repeat(i * 0.37f, 1f);
+                    GameObject g = AlatDunia.Model(akar, "Objek/Kristal", pusatJam + new Vector3(Mathf.Cos(a) * r, Mathf.Sin(a) * r * 0.8f, -2f + 3f * Mathf.Repeat(i * 0.61f, 1f)), i * 40f, 0.5f + 0.5f * Mathf.Repeat(i * 0.23f, 1f));
+                    g.transform.localRotation = Quaternion.Euler(i * 17f, i * 40f, i * 31f);
+                    AlatDunia.WarnaiKristal(g, UiKode.WarnaDunia(new[] { "PRESENT", "PAST", "FUTURE", "LOST" }[i % 4]));
+                }
+
+                Pulau(akar, "Tebing", new Vector3(4.6f, -0.05f, 3.4f), 0f);
+                Tokoh3D t = Tokoh3D.Buat(akar, "Tokoh/Pemain", new Vector3(3.9f, -0.05f, 2.4f), 1.25f);
+                t.transform.localRotation = Quaternion.Euler(0f, 22f, 0f);
+                t.Gerak("Idle_Loop");
+                t.Tatap = Panggung + pusatJam;
+                AlatDunia.Lampu(akar, new Vector3(4.4f, 2.2f, 1.6f), UiKode.Emas, 7f, 2.4f);
             }
 
-            Pulau(akar, "Tebing", new Vector3(4.6f, -0.05f, 3.4f), 0f);
-            Tokoh3D t = Tokoh3D.Buat(akar, "Tokoh/Pemain", new Vector3(3.9f, -0.05f, 2.4f), 1.25f);
-            t.transform.localRotation = Quaternion.Euler(0f, 22f, 0f);
-            t.Gerak("Idle_Loop");
-            t.Tatap = Panggung + pusatJam;
-            AlatDunia.Lampu(akar, new Vector3(4.4f, 2.2f, 1.6f), UiKode.Emas, 7f, 2.4f);
             CahayaDunia.Aktif.Jam = jam;
             CahayaDunia.Aktif.Pulih = 1f;
             yield return new WaitForSeconds(4.5f);

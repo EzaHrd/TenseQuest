@@ -1,5 +1,7 @@
 # Rencana Tense Quest Full 2,5D
 
+> **Sudah digantikan** oleh versi full 3D: [versi-3d.md](versi-3d.md). Berkas ini disimpan sebagai riwayat.
+
 Cabang `full-2.5d`, dikerjakan dari `main` (setelah Clockwork Town 2,5D buatan Julfikar). Hasilnya diajukan sebagai **PR draf dan tidak digabung otomatis**.
 
 > **Perlu persetujuan Julfikar dan Bunga.** Cabang ini membuka empat dunia, memakai dunia 3D, dan mengganti Pre/Post-Test dengan rapor dari permainan. Itu berbeda dari `CLAUDE.md` dan `keputusan.md`. Dokumen inti di `main` belum diubah; ubah hanya bila tim setuju.
