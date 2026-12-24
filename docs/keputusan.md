@@ -4,6 +4,18 @@ Diselaraskan bersama berdasarkan konsep utama **Tense Quest — Expo Edition (v2
 
 ---
 
+## 0. Versi Full 3D (Desember 2026)
+
+Bagian ini **menggantikan** bagian 1 sampai 3 di bawah bila isinya berbeda. Rinciannya ada di [versi-3d.md](versi-3d.md).
+
+1. **Empat dunia dibuka:** 16 tense, 16 misi, 4 Time Wizard (Lyra, Malakor, Vega, Paradox), dan 48 zona tantangan.
+2. **Full 3D:** tokoh, makhluk, bangunan, dan benda dibuat di Blender dengan gaya anime ringkas. Kamera berada di belakang pemain.
+3. **Pre/Post-Test diganti rapor** yang dihitung dari jawaban selama bermain.
+4. **Yang tidak berubah:** cerita Chronos Core, urutan misi, isi soal, aturan duel *Move & Change*, bantuan tanpa hukuman, Mode Expo, arsitektur MVP, dan data CSV.
+5. **Semua tokoh bersuara** dalam bahasa Inggris, dibuat tanpa internet, supaya pemain ikut belajar pengucapan.
+
+---
+
 ## 1. Cakupan Dunia & Cerita Inti
 
 1. **Cerita Chronos Core:** Inti waktu (**Chronos Core**) pecah menjadi **4 Time Crystals**. Dipandu **Professor Oliver**, pemain menjelajahi lini waktu yang rusak untuk memulihkan anomali, mengalahkan penjaga **Time Wizard**, dan mengumpulkan kristal waktu.

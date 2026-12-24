@@ -16,6 +16,9 @@ Shader "TenseQuest/Dunia"
         _Salju ("Lumut Atas", Color) = (0.4,0.55,0.25,0)
         _Rona ("Rona (alfa = titik tembus)", Color) = (1,1,1,1)
         _Pudar ("Pudarkan Warna Tekstur", Range(0,1)) = 0
+        _Detail ("Tekstur Netral (kelabu tengah = tetap)", Range(0,1)) = 0
+        _EmisiWarna ("Emisi Memakai Warna Titik", Range(0,1)) = 0
+        _Pantul ("Pantulan Langit", Range(0,1)) = 0
         [Toggle(_CUTOUT)] _PakaiAlfa ("Pakai Alfa", Float) = 0
         [Enum(UnityEngine.Rendering.CullMode)] _Cull ("Cull", Float) = 2
     }
@@ -27,17 +30,25 @@ Shader "TenseQuest/Dunia"
         #include "DuniaBersama.hlsl"
         #pragma shader_feature_local _CUTOUT
         #pragma multi_compile_instancing
+        #pragma multi_compile_fragment _ LOD_FADE_CROSSFADE
+        #ifdef LOD_FADE_CROSSFADE
+        #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/LODCrossFade.hlsl"
+        #endif
         TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
         TEXTURE2D(_BumpMap); SAMPLER(sampler_BumpMap);
         TEXTURE2D(_EmisiMap); SAMPLER(sampler_EmisiMap);
         CBUFFER_START(UnityPerMaterial)
             float4 _BaseMap_ST; half4 _BaseColor; half _BumpScale; half _Cutoff; half4 _Emisi; half _EmisiMalam;
-            half _Goyang; half _Kilap; half _Tembus; half4 _Salju; half4 _Rona; half _Pudar; half _PakaiAlfa; half _Cull;
+            half _Goyang; half _Kilap; half _Tembus; half4 _Salju; half4 _Rona; half _Pudar; half _PakaiAlfa; half _Cull; half _Detail; half _EmisiWarna; half _Pantul;
         CBUFFER_END
-        struct A { float4 p:POSITION; float3 n:NORMAL; float4 t:TANGENT; float2 uv:TEXCOORD0; half4 c:COLOR; UNITY_VERTEX_INPUT_INSTANCE_ID };
-        float3 PosisiTQ(float4 p)
+        struct A { float4 p:POSITION; float3 n:NORMAL; float4 t:TANGENT; float2 uv:TEXCOORD0; half4 c:COLOR; float4 b:TEXCOORD1; UNITY_VERTEX_INPUT_INSTANCE_ID };
+        // b (UV1) hanya diisi mesh .benda: x = kelenturan titik itu dalam 0,255 m, z = 1 sebagai penanda
+        // (mesh tanpa UV1 menerima UV0 dengan z = 0, jadi penandanya tidak boleh di x atau y).
+        // Pada mesh itu warna titik tersimpan sebagai sRGB dan alfanya adalah teduh celah (AO).
+        float3 PosisiTQ(float4 p, float4 b)
         {
             float3 ws = TransformObjectToWorld(p.xyz);
+            if (b.z > 0.5) return b.x > 0.001 ? Goyang(ws, 0.75, b.x) : ws;
             if (_Goyang > 0.001)
             {
                 float y = max(0, ws.y - TransformObjectToWorld(float3(0,0,0)).y);
@@ -49,6 +60,9 @@ Shader "TenseQuest/Dunia"
         {
             #ifdef _CUTOUT
             clip(SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uv).a * _BaseColor.a - _Cutoff);
+            #endif
+            #ifdef LOD_FADE_CROSSFADE
+            LODFadeCrossFade(cs);
             #endif
             if (_Rona.a < 0.98) clip(_Rona.a - DitherTQ(cs.xy));
             if (lubang) LubangPandang(cs, wsY, _Tembus);
@@ -65,19 +79,19 @@ Shader "TenseQuest/Dunia"
             #pragma multi_compile _ _ADDITIONAL_LIGHTS
             #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
             #pragma multi_compile_fog
-            struct V { float4 cs:SV_POSITION; float2 uv:TEXCOORD0; float3 ws:TEXCOORD1; half3 n:TEXCOORD2; half4 t:TEXCOORD3; half fog:TEXCOORD4; half4 c:COLOR; UNITY_VERTEX_INPUT_INSTANCE_ID };
+            struct V { float4 cs:SV_POSITION; float2 uv:TEXCOORD0; float3 ws:TEXCOORD1; half3 n:TEXCOORD2; half4 t:TEXCOORD3; half2 fog:TEXCOORD4; half4 c:COLOR; UNITY_VERTEX_INPUT_INSTANCE_ID };
             V vert(A i)
             {
                 V o; UNITY_SETUP_INSTANCE_ID(i); UNITY_TRANSFER_INSTANCE_ID(i, o);
-                o.ws = PosisiTQ(i.p); o.cs = TransformWorldToHClip(o.ws); o.uv = TRANSFORM_TEX(i.uv, _BaseMap);
+                o.ws = PosisiTQ(i.p, i.b); o.cs = TransformWorldToHClip(o.ws); o.uv = TRANSFORM_TEX(i.uv, _BaseMap);
                 o.n = TransformObjectToWorldNormal(i.n); o.t = half4(TransformObjectToWorldDir(i.t.xyz), i.t.w * GetOddNegativeScale());
-                o.fog = ComputeFogFactor(o.cs.z); o.c = i.c; return o;
+                o.fog = half2(ComputeFogFactor(o.cs.z), i.b.z); o.c = i.b.z > 0.5 ? half4(SRGBToLinear(i.c.rgb), i.c.a) : half4(i.c.rgb, 1); return o;
             }
             half4 frag(V i, bool depan : SV_IsFrontFace) : SV_Target
             {
                 UNITY_SETUP_INSTANCE_ID(i);
                 Potong(i.uv, i.cs, i.ws.y, true);
-                half3 alb = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, i.uv).rgb;
+                half3 alb = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, i.uv).rgb * (1 + _Detail);
                 alb = lerp(alb, dot(alb, half3(0.35, 0.5, 0.15)).xxx * 2.0, _Pudar) * _BaseColor.rgb * i.c.rgb;
                 half3 n = normalize(i.n);
                 #ifndef _CUTOUT
@@ -87,18 +101,34 @@ Shader "TenseQuest/Dunia"
                     half3 b = cross(i.n, i.t.xyz) * i.t.w;
                     n = normalize(tn.x * i.t.xyz + tn.y * b + tn.z * i.n);
                 }
+                else if (i.fog.y > 0.5)
+                {
+                    // Tanpa tangen: kerangka dihitung dari perubahan posisi dan UV antarpiksel.
+                    float3 px = ddx(i.ws), py = ddy(i.ws); float2 ux = ddx(i.uv), uy = ddy(i.uv);
+                    float3 a = cross(py, n), c2 = cross(n, px);
+                    float3 tx = a * ux.x + c2 * uy.x, ty = a * ux.y + c2 * uy.y;
+                    float k = rsqrt(max(1e-12, max(dot(tx, tx), dot(ty, ty))));
+                    n = normalize(tn.x * tx * k + tn.y * ty * k + tn.z * n);
+                }
                 #endif
                 if (!depan) n = -n;
                 if (_Goyang > 0.001) n = normalize(lerp(n, half3(0, 1, -0.25), 0.62)); // dedaunan menerima cahaya merata
                 alb = lerp(alb, alb * 0.35 + _Salju.rgb * 0.65, _Salju.a * smoothstep(0.55, 0.9, n.y));
-                half b0; half3 l = CahayaTQ(i.ws, n, _Goyang > 0.001 ? 0.4 : 0.18, b0);
+                half b0; half3 l = CahayaAoTQ(i.ws, n, _Goyang > 0.001 ? 0.4 : 0.18, i.c.a, b0);
                 half3 v = GetWorldSpaceNormalizeViewDir(i.ws);
                 half3 h = normalize(v + _MainLightPosition.xyz);
                 half spek = pow(saturate(dot(n, h)), 8 + _Kilap * 90) * _Kilap * b0;
                 half3 c = alb * l + _MainLightColor.rgb * spek + alb * _MainLightColor.rgb * pow(1 - saturate(dot(n, v)), 4) * 0.22;
+                if (_Pantul > 0.001)
+                {
+                    half3 r = reflect(-v, n);
+                    half3 langit = lerp(_TQ_AmbienBawah.rgb, _TQ_AmbienAtas.rgb * 1.5, smoothstep(-0.25, 0.7, r.y + 0.12 * sin(r.x * 5 + r.z * 3)));
+                    half fr = lerp(0.35, 1, pow(1 - saturate(dot(n, v)), 4)) * _Pantul * i.c.a;
+                    c = lerp(c, langit * lerp(1, alb * 1.6, 0.4 + 0.55 * _Detail), fr); // logam memantulkan warnanya sendiri, kaca memantulkan langit
+                }
                 c = WarnaZona(c * _Rona.rgb, i.ws);
-                c += _Emisi.rgb * SAMPLE_TEXTURE2D(_EmisiMap, sampler_EmisiMap, i.uv).rgb * lerp(1, _TQ_Malam, _EmisiMalam) * _Rona.rgb;
-                return half4(MixFog(c, i.fog), 1);
+                c += _Emisi.rgb * lerp(1, i.c.rgb, _EmisiWarna) * SAMPLE_TEXTURE2D(_EmisiMap, sampler_EmisiMap, i.uv).rgb * lerp(1, _TQ_Malam, _EmisiMalam) * _Rona.rgb;
+                return half4(MixFog(c, i.fog.x), 1);
             }
             ENDHLSL
         }
@@ -116,7 +146,7 @@ Shader "TenseQuest/Dunia"
             V vert(A i)
             {
                 V o; UNITY_SETUP_INSTANCE_ID(i);
-                o.cs = ApplyShadowClamping(TransformWorldToHClip(ApplyShadowBias(PosisiTQ(i.p), TransformObjectToWorldNormal(i.n), _LightDirection)));
+                o.cs = ApplyShadowClamping(TransformWorldToHClip(ApplyShadowBias(PosisiTQ(i.p, i.b), TransformObjectToWorldNormal(i.n), _LightDirection)));
                 o.uv = TRANSFORM_TEX(i.uv, _BaseMap); return o;
             }
             half4 frag(V i) : SV_Target { Potong(i.uv, i.cs, 0, false); return 0; }
@@ -131,7 +161,7 @@ Shader "TenseQuest/Dunia"
             #pragma vertex vert
             #pragma fragment frag
             struct V { float4 cs:SV_POSITION; float2 uv:TEXCOORD0; float3 ws:TEXCOORD2; };
-            V vert(A i) { V o; UNITY_SETUP_INSTANCE_ID(i); o.ws = PosisiTQ(i.p); o.cs = TransformWorldToHClip(o.ws); o.uv = TRANSFORM_TEX(i.uv, _BaseMap); return o; }
+            V vert(A i) { V o; UNITY_SETUP_INSTANCE_ID(i); o.ws = PosisiTQ(i.p, i.b); o.cs = TransformWorldToHClip(o.ws); o.uv = TRANSFORM_TEX(i.uv, _BaseMap); return o; }
             half4 frag(V i) : SV_Target { Potong(i.uv, i.cs, i.ws.y, true); return i.cs.z; }
             ENDHLSL
         }
@@ -143,7 +173,7 @@ Shader "TenseQuest/Dunia"
             #pragma vertex vert
             #pragma fragment frag
             struct V { float4 cs:SV_POSITION; float2 uv:TEXCOORD0; float3 ws:TEXCOORD2; half3 n:TEXCOORD1; };
-            V vert(A i) { V o; UNITY_SETUP_INSTANCE_ID(i); o.ws = PosisiTQ(i.p); o.cs = TransformWorldToHClip(o.ws); o.uv = TRANSFORM_TEX(i.uv, _BaseMap); o.n = TransformObjectToWorldNormal(i.n); return o; }
+            V vert(A i) { V o; UNITY_SETUP_INSTANCE_ID(i); o.ws = PosisiTQ(i.p, i.b); o.cs = TransformWorldToHClip(o.ws); o.uv = TRANSFORM_TEX(i.uv, _BaseMap); o.n = TransformObjectToWorldNormal(i.n); return o; }
             half4 frag(V i) : SV_Target { Potong(i.uv, i.cs, i.ws.y, true); return half4(normalize(i.n), 0); }
             ENDHLSL
         }

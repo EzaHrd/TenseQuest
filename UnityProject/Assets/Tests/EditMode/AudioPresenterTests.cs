@@ -86,7 +86,7 @@ namespace TenseQuest.Tests
         public void Mulai_MenerapkanSemuaKelompok()
         {
             presenter.Mulai();
-            Assert.AreEqual(5, view.Db.Count);
+            Assert.AreEqual(6, view.Db.Count);
         }
 
         [Test]

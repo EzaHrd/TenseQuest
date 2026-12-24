@@ -40,10 +40,13 @@ Material:
     - _BumpScale: 1
     - _Cull: 2
     - _Cutoff: 0.4
+    - _Detail: 0
     - _EmisiMalam: 0
+    - _EmisiWarna: 0
     - _Goyang: 0
     - _Kilap: 0.05
     - _PakaiAlfa: 0
+    - _Pantul: 0
     - _Pudar: 0
     - _Tembus: 1
     m_Colors:

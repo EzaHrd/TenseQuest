@@ -52,7 +52,7 @@ namespace TenseQuest.View
             tirai = UiKode.Gambar(kanvas, "Tirai", new Color(0.07f, 0.06f, 0.12f, 0f));
             tirai.raycastTarget = false;
             UiKode.Penuhi(tirai.rectTransform);
-            jam = UiKode.Sprite(kanvas, "Roda", "Objek/Roda", Vector2.zero, 150f);
+            jam = UiKode.Sprite(kanvas, "Roda", "Potret/Roda", Vector2.zero, 150f);
             jam.color = Color.clear;
             latarPesan = UiKode.Jangkar(UiKode.Panel(kanvas, "LatarPesan", new Vector2(0, 150), new Vector2(1200, 90), "PanelTipis"), 0.5f, 0f);
             latarPesan.raycastTarget = false;

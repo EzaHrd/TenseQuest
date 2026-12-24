@@ -2,12 +2,12 @@
 
 **Tagline:** *Restore Time. Master English.*
 
-Game petualangan edukasi **2D Top-Down Pixel Art** (Unity `6000.6.7f1`, Windows PC, offline) untuk memulihkan **Chronos Core** yang pecah dengan menguasai penggunaan *tenses* bahasa Inggris lewat investigasi anomali waktu, **Chronos Tuner**, dan duel boss **Time Wizard ("Move & Change")**.
+Game petualangan edukasi **3D bergaya anime ringkas** (Unity `6000.6.7f1`, Windows PC, offline) untuk memulihkan **Chronos Core** yang pecah dengan menguasai penggunaan *tenses* bahasa Inggris lewat investigasi anomali waktu, **Chronos Tuner**, dan duel boss **Time Wizard ("Move & Change")**.
 
 Proyek akhir mata kuliah *Game Development*.
 
-- **Cakupan Expo Edition:** **2 Dunia dimainkan penuh** (*Present World* & *Past World* = **8 tense**) + **2 Dunia ditampilkan terkunci** di Peta Waktu (*Future World* & *Lost Timeline*) sebagai lanjutan pasca-expo.
-- **Mode Masuk Ganda:** **Expo Showcase Mode** (5–7 menit langsung main untuk pengunjung booth, tombol reset `F5`) & **Full Campaign Mode** (25–35 menit lengkap dengan *Pre-Test*, 8 Misi, 2 Boss Wizard, *Post-Test*, dan *Mastery Report Card*).
+- **Isi:** 4 dunia (*Present*, *Past*, *Future*, *Lost Timeline*), 16 tense, 16 misi, 4 duel boss, dan 48 zona tantangan.
+- **Mode Masuk Ganda:** **Expo Showcase Mode** (5–7 menit untuk pengunjung booth, reset `F5`) dan **Full Campaign Mode** (tersimpan otomatis, ditutup rapor per tense).
 - **Target Sprint 1 (8 Desember 2026):** Satu misi *Simple Present* utuh berjalan dari eksplorasi *top-down*, cek 2 petunjuk anomali, kartu *Chronos Tuner*, 3 soal kontekstual, hingga pemulihan visual zona.
 
 ## Tim Pengembang
@@ -21,6 +21,9 @@ Proyek akhir mata kuliah *Game Development*.
 | :--- | :--- |
 | `UnityProject/` | Proyek Unity 6 (`6000.6.7f1`) dengan arsitektur MVP (`TenseQuest.Core` & `TenseQuest.View`) |
 | `UnityProject/Assets/StreamingAssets/` | Data konten CSV (`dunia.csv`, `misi.csv`, `soal.csv`, `wizard_boss.csv`, `kalibrasi_tes.csv`) |
+| `Blender/` | Resep pembuat model 3D (tokoh, bangunan, benda) |
+| `Suara/` | Skrip pembuat musik, efek, dan suara tokoh |
+| `docs/versi-3d.md` | **Acuan versi 3D:** kontrol, dunia, fisika, suara, dan cara uji |
 | `docs/GDD_Tense_Quest_Expo_Edition.md` | **Dokumen Konsep & GDD Utama (v2.0)** — acuan utama desain game |
 | `docs/keputusan.md` | Ringkasan keputusan resmi tim (bahasa Indonesia) |
 | `docs/arsitektur.md` | Aturan arsitektur Model-View-Presenter (MVP) |

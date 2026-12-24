@@ -38,8 +38,10 @@ namespace TenseQuest.View
             k.serpih = new Transform[14];
             for (int i = 0; i < k.serpih.Length; i++)
             {
-                float s = 0.12f + i % 4 * 0.09f;
-                k.serpih[i] = AlatDunia.Bentuk(go.transform, PrimitiveType.Cube, Vector3.zero, Vector3.one * s, (i % 3 == 0 ? "Pijar_" : "Batu_") + d).transform;
+                // Keping batu besar dan pecahan pijar yang ramping, melayang di atas kepala supaya tidak menutupi pandangan.
+                float s = 0.12f + i % 4 * 0.07f;
+                bool pijar = i % 3 == 0;
+                k.serpih[i] = AlatDunia.Bentuk(go.transform, PrimitiveType.Cube, Vector3.zero, pijar ? new Vector3(0.05f, 0.24f, 0.05f) : Vector3.one * s, (pijar ? "Pijar_" : "Batu_") + d).transform;
             }
 
             CahayaDunia.AturZona(nomor, pusat, Jari, 1f);
@@ -63,10 +65,10 @@ namespace TenseQuest.View
             float t = Time.time;
             for (int i = 0; i < serpih.Length; i++)
             {
-                float a = i * 2.4f + t * 0.12f, r = 4.5f + i % 5 * 1.05f;
+                float a = i * 2.4f + t * 0.12f, r = 5.6f + i % 5 * 0.8f;
                 // Waktu rusak: serpihan melompat, bukan meluncur halus.
                 float lompat = Mathf.Floor(t * 3f + i * 0.37f) * 0.7f;
-                serpih[i].localPosition = new Vector3(Mathf.Cos(a) * r, 1.2f + i % 4 * 0.8f + 0.25f * Mathf.Sin(lompat), Mathf.Sin(a) * r);
+                serpih[i].localPosition = new Vector3(Mathf.Cos(a) * r, 2.6f + i % 4 * 0.7f + 0.25f * Mathf.Sin(lompat), Mathf.Sin(a) * r);
                 serpih[i].localRotation = Quaternion.Euler(lompat * 40f, i * 50f, lompat * 25f);
             }
 

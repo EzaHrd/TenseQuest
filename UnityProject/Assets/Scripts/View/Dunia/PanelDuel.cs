@@ -141,6 +141,7 @@ namespace TenseQuest.View
             perintah.text = $"{jenis}  <color=#ffffff>{l.InstruksiTarget}</color>";
             asal.text = $"<color=#b9c0d6>{l.LabelAwal}:</color>  {l.KalimatAwal}";
             papan.Mulai(PapanKata.Acak(l.KumpulanRune, l.IdLangkah), null);
+            Suara.Ucap(arena.NamaBoss, l.KalimatAwal, true);
             yield return null;
         }
 
@@ -148,6 +149,7 @@ namespace TenseQuest.View
         {
             int tingkat = TingkatCombo.Hitung(k);
             papanInduk.gameObject.SetActive(false);
+            Suara.Ucap(NaskahSuara.Pemain, kalimat);
             yield return arena.SerangBoss(tingkat, SesiGame.Kampanye.Jejak);
             papanInduk.gameObject.SetActive(true);
             combo.text = tingkat > 0 ? $"{TingkatCombo.Nama(tingkat).ToUpperInvariant()} X{k}" : string.Empty;
@@ -171,6 +173,7 @@ namespace TenseQuest.View
         {
             yield return AnimSalah(0, null);
             GameObject oliver = arena.PanggilOliver();
+            Suara.Ucap(NaskahSuara.Oliver, kalimat);
             Pesan($"Oliver: \"{kalimat}\"\n{tips}  <color=#7fe3ff><nobr>[E] Lanjut</nobr></color>", UiKode.Emas);
             menungguLanjut = true;
             while (menungguLanjut) yield return null;
@@ -195,7 +198,13 @@ namespace TenseQuest.View
             combo.text = string.Empty;
             kotakPesan.gameObject.SetActive(false);
             UiKode.IsiBilah(nyawa, 0f);
-            yield return arena.Kalahkan(idDunia);
+            DwiBahasa akhir = NaskahCerita.BossKalah(idDunia);
+            yield return arena.Kalahkan(() =>
+            {
+                Pesan($"{namaBoss.text}: \"{akhir.En}\"\n<color=#b9c0d6>{akhir.Id}</color>", Color.white);
+                Suara.Ucap(arena.NamaBoss, akhir.En);
+            });
+            kotakPesan.gameObject.SetActive(false);
             RectTransform kotak = UiKode.Panel(Akar, "Hasil", new Vector2(0, -225), new Vector2(1140, 510), "PanelSihir").rectTransform;
             UiKode.TeksJudul(kotak, "KRISTAL WAKTU PULIH", new Vector2(0, 174), new Vector2(1080, 90), warna);
             UiKode.Teks(kotak, "Isi", $"Kalimat yang kamu ubah sendiri: {benar} dari {total}\nCombo terbaik: {maxCombo}", UiKode.Kecil, new Vector2(0, 33), new Vector2(1020, 120));
@@ -205,6 +214,7 @@ namespace TenseQuest.View
         }
 
         private bool siapSelesai;
+        public bool SiapSelesai => siapSelesai;
 
         private void Selesai()
         {

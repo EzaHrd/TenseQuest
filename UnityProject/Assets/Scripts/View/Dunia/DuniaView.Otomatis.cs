@@ -375,7 +375,10 @@ namespace TenseQuest.View
                 if (i == 3) { yield return new WaitForSeconds(0.65f); yield return Foto("duel_kena"); }
             }
 
-            yield return new WaitForSecondsRealtime(5f);
+            // Boss mengucapkan salam penutup dulu, baru tombol "Ambil kristal" muncul.
+            for (float s = 0f; s < 30f && !duel.SiapSelesai; s += Time.unscaledDeltaTime) yield return null;
+            if (!duel.SiapSelesai) CatatanOtomatis += "\nGAGAL panel kristal tidak muncul";
+            yield return new WaitForSecondsRealtime(0.5f);
             yield return Foto("menang");
             CatatanOtomatis += $"\nduel selesai; kampanye benar={SesiGame.Kampanye.JawabanBenar} pertama={SesiGame.Kampanye.BenarPercobaanPertama} xp={SesiGame.Kampanye.Xp}";
             Time.timeScale = 1f;

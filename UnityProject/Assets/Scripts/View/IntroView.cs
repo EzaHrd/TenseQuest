@@ -10,8 +10,8 @@ namespace TenseQuest.View
     // Cerita pembuka "Chronos Shatter". Slide menurut naskah Core; bisa dimajukan atau dilewati kapan saja.
     public class IntroView : MonoBehaviour
     {
-        private static readonly string[] Latar = { "Latar/Judul", "Latar/LOST", "Latar/PRESENT", "Latar/PAST", "Latar/Judul" };
-        private static readonly string[] Tokoh = { "Objek/MukaJam", "Boss/Paradox", "Boss/Lyra", "Tokoh/Oliver", "Tokoh/Pemain_Depan_0" };
+        private static readonly string[] Latar = { "Latar/Judul", "Latar/LOST", "Latar/PRESENT", "Latar/PAST", "Latar/PRESENT" };
+        private static readonly string[] Tokoh = { null, "Potret/Penuh_Paradox", "Potret/Penuh_Lyra", "Potret/Penuh_Oliver", "Potret/Penuh_Pemain" };
 
         private float berjalan;
         private bool aktif;
@@ -46,7 +46,7 @@ namespace TenseQuest.View
             latar = UiKode.GambarLatar(kanvas, Latar[0]);
             latar.color = new Color(0.72f, 0.72f, 0.86f);
             SerpihanLatar.Buat(kanvas, 30, UiKode.Cyan);
-            tokoh = UiKode.Sprite(kanvas, "Tokoh", Tokoh[0], new Vector2(0, 130), 520f);
+            tokoh = UiKode.Sprite(kanvas, "Tokoh", Tokoh[1], new Vector2(0, 130), 520f);
             Image panel = UiKode.Jangkar(UiKode.Panel(kanvas, "Panel", new Vector2(0, 210), new Vector2(1560, 306)), 0.5f, 0f);
             judul = UiKode.TeksJudul(panel.transform, string.Empty, new Vector2(0, 84), new Vector2(1480, 90));
             isi = UiKode.Teks(panel.transform, "Isi", string.Empty, UiKode.Kecil, new Vector2(0, -24), new Vector2(1440, 150));
@@ -97,7 +97,9 @@ namespace TenseQuest.View
             judul.text = s.Judul.ToUpperInvariant();
             isi.text = s.Isi;
             latar.sprite = AsetHD.Gambar(Latar[i % Latar.Length]);
-            UiKode.GantiSprite(tokoh, Tokoh[i % Tokoh.Length], i == 0 ? 420f : 560f);
+            string rupa = Tokoh[i % Tokoh.Length]; // slide pertama: gambar latarnya sudah memuat jam Chronos
+            tokoh.enabled = rupa != null;
+            if (rupa != null) UiKode.GantiSprite(tokoh, rupa, 560f);
             kilat.color = new Color(1, 1, 1, 0.7f);
             Suara.Sfx(i == 1 ? JenisSfx.GlitchAcak : i == NaskahCerita.Intro.Count - 1 ? JenisSfx.ZonaPulih : JenisSfx.Mekar);
         }

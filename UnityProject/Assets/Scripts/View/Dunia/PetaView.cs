@@ -10,6 +10,7 @@ namespace TenseQuest.View
     {
         public const int LapisKecil = 20;
         public const int LapisSedang = 21;
+        public const int LapisBatas = 22; // dinding tak terlihat: menahan pemain, tidak menahan kamera
         private const int Potongan = 32;
 
         private PetaDunia peta;
@@ -17,6 +18,7 @@ namespace TenseQuest.View
         private Transform tabrakan;
 
         public IReadOnlyList<Vector3> TitikLampu => lampu;
+        public List<Transform> Pohon { get; } = new List<Transform>();
 
         public static PetaView Buat(Transform induk, PetaDunia peta)
         {
@@ -262,13 +264,14 @@ namespace TenseQuest.View
                 acak ^= acak >> 13;
                 bool alam = p.Kunci.Contains("Pohon") || p.Kunci.Contains("Pinus") || p.Kunci.Contains("Semak") || p.Kunci.Contains("Bunga") || p.Kunci.Contains("Batu") || p.Kunci.Contains("Jamur");
                 bool bangunan = p.Kunci.StartsWith("Bangunan/");
-                float skala = alam ? 0.82f + acak % 100 / 100f * 0.42f : 1f, putar = alam ? acak % 360 : bangunan ? 0f : (acak % 17) - 8f;
+                float skala = alam ? 0.82f + acak % 100 / 100f * 0.42f : 1f, putar = alam ? acak % 360 : p.Hadap + (bangunan ? 0f : (acak % 17) - 8f);
                 bool melayang = p.LebarTabrak <= 0f && peta.IdDunia == "LOST" && peta.AirMenghalangi(Mathf.FloorToInt(p.X), Mathf.FloorToInt(p.Y));
                 // Titik model ada di tengah dasar; (X, Y) pada data adalah tepi depannya.
                 var datar = new Vector2(p.X, alam || p.LebarTabrak < 1f ? p.Y + 0.3f : p.Y + d / 2f);
                 float y = melayang ? -3f + acak % 60 / 10f : Mathf.Min(AlatDunia.Tanah(datar), Mathf.Min(AlatDunia.Tanah(datar + new Vector2(w * 0.3f, 0f)), AlatDunia.Tanah(datar - new Vector2(w * 0.3f, 0f))));
                 GameObject go = AlatDunia.Model(induk, p.Kunci, new Vector3(datar.x, y, datar.y), putar, skala);
                 AturLapis(go.transform, t < 1.9f ? LapisKecil : bangunan ? 0 : LapisSedang);
+                if (p.Kunci.Contains("Pohon") || p.Kunci.Contains("Pinus")) Pohon.Add(go.transform);
                 if (melayang) go.AddComponent<Mengapung>().Fase = acak % 100;
                 Transform titikLampu = go.transform.Find("Lampu");
                 if (titikLampu != null) lampu.Add(titikLampu.position);
@@ -291,13 +294,16 @@ namespace TenseQuest.View
             {
                 if (p.LebarTabrak <= 0f) continue;
                 bool pohon = p.LebarTabrak < 1f;
-                float d = pohon ? 0.6f : p.TinggiTabrak, w = pohon ? 0.6f : p.LebarTabrak, t = Mathf.Max(2.4f, KatalogDekor.Tinggi(p.Kunci));
+                float d = pohon ? 0.6f : p.TinggiTabrak, w = pohon ? 0.6f : p.LebarTabrak, t = Mathf.Max(0.9f, KatalogDekor.Tinggi(p.Kunci));
                 float py = pohon ? p.Y + 0.3f : p.Y + KatalogDekor.Dalam(p.Kunci) / 2f;
                 Kotak(new Vector3(p.X, AlatDunia.Tanah(new Vector2(p.X, py)) + t / 2f - 0.5f, py), new Vector3(w, t + 1f, d));
             }
 
             foreach (SitusMisi m in peta.Misi) Kotak(new Vector3(m.Pusat.X, AlatDunia.Tanah(AlatDunia.V(m.Pusat)) + 1f, m.Pusat.Y + 1.4f), new Vector3(3.2f, 2.4f, 1.4f));
             if (peta.IdDunia != "PRESENT") Kotak(new Vector3(peta.Altar.X, 1f, peta.Altar.Y + 0.8f), new Vector3(3.2f, 2.4f, 1.6f));
+
+            tabrakan = new GameObject("Batas") { layer = LapisBatas }.transform;
+            tabrakan.SetParent(transform, false);
 
             // Petak air dan tepi peta digabung menjadi balok besar supaya jumlah collider kecil.
             var sudah = new bool[PetaDunia.Lebar, PetaDunia.Tinggi];
@@ -411,6 +417,7 @@ namespace TenseQuest.View
             foreach (Transform t in kota.GetComponentsInChildren<Transform>())
             {
                 if (t.name == "Lampu") lampu.Add(t.position);
+                else if (t.name.StartsWith("Present_Pohon") || t.name.StartsWith("Present_Pinus")) Pohon.Add(t);
             }
 
             foreach (Renderer r in kota.GetComponentsInChildren<Renderer>())

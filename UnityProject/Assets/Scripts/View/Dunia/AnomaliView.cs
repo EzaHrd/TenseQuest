@@ -59,24 +59,23 @@ namespace TenseQuest.View
             switch (id)
             {
                 case "PRESENT_M1": // lonceng, roda gigi, jam
-                    Latar("Prop/Tiang", -3.4f);
-                    Tambah(0, new Bandul("Objek/Lonceng", 1.3f, true), -3.4f, 2.85f);
-                    Tambah(1, new RodaGigi(2), 2.5f, 1.1f);
-                    Tambah(2, new JamBesar(), -0.2f, 2.6f, 0.4f);
+                    Latar("Objek/Gantungan", -3.5f, -1.9f);
+                    Tambah(0, new Bandul("Objek/Lonceng", 1.3f, true), -3.5f, 2.85f, -1.9f);
+                    Tambah(1, new RodaGigi(2), 2f, 1.1f, -2.2f);
+                    Tambah(2, new JamBesar(), -0.6f, 2.6f, -2.1f);
                     break;
-                case "PRESENT_M2": // air mancur, merpati, penari
-                    Latar("Prop/Present_AirMancur", 0f, 0f, 1.15f);
-                    Tambah(0, new Pancuran(44, 1.6f, 1.7f, "Tetes", air), 0f, 2.9f);
-                    Tambah(1, new Rombongan(new[] { "Hewan/Merpati_Diam", "Hewan/Merpati_Diam", "Hewan/Merpati_Diam", "Hewan/Merpati_Diam" }, 0.7f, 0f, new[] { "Hewan/Merpati_A", "Hewan/Merpati_B" }, true), -4f, 0f, -1f);
-                    Tambah(2, new Rombongan(new[] { "Tokoh/Petani", "Tokoh/Present_Clara", "Tokoh/Anak" }, 1.2f, 0.45f), 4.4f, 0f, -0.8f);
+                case "PRESENT_M2": // air mancur kota yang sudah ada di pelataran, merpati, penari
+                    Tambah(0, new Pancuran(44, 1.6f, 1.7f, "Tetes", air), -2f, 2.55f, -0.9f);
+                    Tambah(1, new Rombongan(new[] { "Satwa/Merpati", "Satwa/Merpati", "Satwa/Merpati", "Satwa/Merpati", "Satwa/Merpati" }, 0.7f, null, true), -2.4f, 0f, -3.1f);
+                    Tambah(2, new Rombongan(new[] { "Tokoh/Petani", "Tokoh/Present_Clara", "Tokoh/Anak" }, 1.2f), 1.2f, 0f, -2.6f);
                     break;
                 case "PRESENT_M3": // adonan jadi roti, oven, pembeli
-                    Latar("Prop/Oven", -2.6f, 0.4f, 1.1f);
-                    Latar("Prop/Present_Bangku", 0.9f, -0.1f, 1.2f);
-                    Tambah(0, new Jadi("Objek/Adonan", "Objek/Roti", 3, 0.75f), 0.9f, 0.9f, -0.15f);
-                    Tambah(1, new Cuaca(P(1.2f, 2.4f), P(0f, 1.4f), new Color(0.2f, 0.18f, 0.22f, 0.8f), "Asap", true), -2.6f, 3.2f, 0.6f);
-                    Tambah(1, new Nyala(api, 5f, true, P(0f, 0f)), -2.6f, 1.05f, -0.9f);
-                    Tambah(2, new Rombongan(new[] { "Tokoh/Anak", "Tokoh/Petani" }, 1.2f, 0.4f), 4.2f, 0f, -0.4f);
+                    Latar("Prop/Oven", 4.8f, 0.5f, 1.1f);
+                    Latar("Prop/Present_Bangku", 0.6f, -3.1f, 1.2f);
+                    Tambah(0, new Jadi("Objek/Adonan", "Objek/Roti", 3, 0.75f), 0.6f, 0.9f, -3.15f);
+                    Tambah(1, new Cuaca(P(1.2f, 2.4f), P(0f, 1.4f), new Color(0.2f, 0.18f, 0.22f, 0.8f), "Asap", true), 4.8f, 3.2f, 0.7f);
+                    Tambah(1, new Nyala(api, 5f, true, P(0f, 0f)), 4.8f, 1.05f, -0.8f);
+                    Tambah(2, new Rombongan(new[] { "Tokoh/Anak", "Tokoh/Petani" }, 1.2f, "Idle_Talking_Loop"), -2f, 0f, -3f);
                     break;
                 case "PRESENT_M4": // jam stasiun, roda, kereta uap
                     Tambah(0, new JamBesar(), -4.6f, 2.8f, -0.6f);
@@ -85,18 +84,18 @@ namespace TenseQuest.View
                     break;
                 case "PAST_M5": // panji tumbang, pencuri, lapak berdiri lagi
                     Tambah(0, new Tumbang("Prop/Past_Panji"), -4.4f, 0f);
-                    Tambah(1, new Lintasan("Tokoh/Pertapa", 3.4f, 0f, 2.2f), 4f, 0f, -1.4f);
+                    Tambah(1, new Lintasan("Tokoh/Pertapa", 3.4f, 0f, 3.4f), 4f, 0f, -1.4f);
                     Tambah(2, new Jadi("Prop/Past_Peti", "Bangunan/Past_Lapak"), 0.6f, 0f, 0.3f);
                     break;
                 case "PAST_M6": // lentera berayun lalu meteor lewat, tamu, semua lentera
-                    Latar("Prop/Tiang", 0f);
+                    Latar("Objek/Gantungan", 0f);
                     Tambah(0, new Bandul("Objek/Lentera", 1.2f, false), 0f, 2.85f);
                     Tambah(0, new Lintasan("Objek/Meteor", 9f, 0f, 5f, 1.8f), 0f, 5.2f, 3f);
-                    Tambah(1, new Rombongan(new[] { "Tokoh/Isolde", "Tokoh/Doran", "Tokoh/Anak", "Tokoh/Corvin" }, 1.1f, 0.4f), 4f, 0f, -0.8f);
+                    Tambah(1, new Rombongan(new[] { "Tokoh/Isolde", "Tokoh/Doran", "Tokoh/Anak", "Tokoh/Corvin" }, 1.1f), 4f, 0f, -0.8f);
                     Tambah(2, new Nyala(api, 6f, true, P(-4.6f, 2.2f, 0.2f), P(-2.4f, 2.2f, 1f), P(2.4f, 2.2f, 1.2f), P(6.4f, 2.2f, 0.4f)) { Rupa = "Prop/Past_Obor" }, 0f, 0f);
                     break;
                 case "PAST_M7": // murid pergi sebelum rak roboh, pintu, rak
-                    Tambah(0, new Lintasan("Tokoh/Anak", 3.4f, 0f, 2.6f), -3.4f, 0f, -1.6f);
+                    Tambah(0, new Lintasan("Tokoh/Anak", 3.4f, 0f, 3.6f), -3.4f, 0f, -1.6f);
                     Tambah(0, new Tumbang("Prop/Past_Rak"), 0f, 0f);
                     Tambah(1, new Jadi("Prop/Past_Peti", "Prop/Past_Lengkung"), -3.8f, 0f, 0.6f);
                     Tambah(2, new Jadi("Prop/Past_Tong", "Prop/Past_Rak", 2, 1.8f), 4.2f, 0f, 0.4f);
@@ -111,12 +110,12 @@ namespace TenseQuest.View
                     Tambah(0, new Jadi(null, "Prop/Future_Pagar", 3, 3.9f), 0f, 0f, 1.4f);
                     Tambah(0, new Jadi(null, "Prop/Future_Panel", 2, 8.4f), 0f, 0f, 0.6f);
                     Tambah(1, new Nyala(listrik, 6f, false, P(-3.8f, 3.4f), P(-1.3f, 3.4f), P(1.3f, 3.4f), P(3.8f, 3.4f)) { Rupa = "Prop/Future_Lampu" }, 0f, 0f, 0.8f);
-                    Tambah(2, new Rombongan(new[] { "Tokoh/Robo", "Hewan/Robo_A", "Tokoh/Robo", "Hewan/Robo_B" }, 1.4f, 0.3f), 0f, 0f, -0.4f);
+                    Tambah(2, new Rombongan(new[] { "Tokoh/Robo", "Satwa/RoboAnjing", "Tokoh/Robo", "Satwa/RoboAnjing" }, 1.4f, "TreeChopping_Loop"), 0f, 0f, -0.4f);
                     break;
                 case "FUTURE_M10": // trem, jam papan, bel trem
                     Tambah(0, new Lintasan("Prop/Future_Trem", 6.5f, 0f, 4.4f), 0f, 0.15f, 1f);
                     Tambah(1, new JamBesar(), -4f, 2.8f, -0.8f);
-                    Latar("Prop/Tiang", 4.2f, -0.9f);
+                    Latar("Objek/Gantungan", 4.2f, -0.9f);
                     Tambah(2, new Bandul("Objek/Lonceng", 1.3f, true), 4.2f, 2.85f, -0.9f);
                     break;
                 case "FUTURE_M11": // baterai, daya kota, lampu
@@ -145,12 +144,12 @@ namespace TenseQuest.View
                 case "LOST_M15": // jembatan yang tidak pernah ada
                     Tambah(0, new Jadi(null, "Prop/Lost_Jembatan", 5, 1.98f, 0.32f), 0f, 0.4f, 1f);
                     Tambah(1, new Tumbang("Prop/Lost_Pilar"), -5f, 0f, -0.8f);
-                    Tambah(2, new Rombongan(new[] { "Tokoh/Dirigen", "Tokoh/Kesatria", "Tokoh/Pertapa" }, 1.4f, 0.3f), 3f, 0f, -1.2f);
+                    Tambah(2, new Rombongan(new[] { "Tokoh/Dirigen", "Tokoh/Kesatria", "Tokoh/Pertapa" }, 1.4f, "TreeChopping_Loop"), 3f, 0f, -1.2f);
                     break;
                 default: // LOST_M16: paduan suara
                     Latar("Bangunan/Lost_Panggung", 0f, 1.6f);
                     Tambah(0, new Gelombang("Efek/Nada", 16, 10f), 0f, 5.4f, -0.4f);
-                    Tambah(1, new Rombongan(new[] { "Tokoh/Penyanyi_0", "Tokoh/Penyanyi_1", "Tokoh/Penyanyi_2" }, 1.8f, 0.25f), 0f, 0.55f, 1.2f);
+                    Tambah(1, new Rombongan(new[] { "Tokoh/Penyanyi_0", "Tokoh/Penyanyi_1", "Tokoh/Penyanyi_2" }, 1.8f, "Idle_Talking_Loop") { Bernyanyi = true }, 0f, 0.55f, 1.2f);
                     Tambah(2, new Nyala(sihir, 6f, true, P(-4f, 1f), P(-2f, 0.8f), P(2f, 0.8f), P(4f, 1f)), 0f, 0f, -0.8f);
                     break;
             }

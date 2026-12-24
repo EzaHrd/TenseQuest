@@ -4,27 +4,28 @@ using UnityEngine;
 
 namespace TenseQuest.EditorTools
 {
-    // Aturan impor tunggal untuk gambar ilustrasi HD dan model CC0, supaya semua aset memakai gaya halus yang sama.
+    // Aturan impor tunggal untuk gambar ilustrasi HD, supaya semua aset memakai gaya halus yang sama.
     public class PresetImporHD : AssetPostprocessor
     {
         public const string Folder = "Assets/Resources/HD/";
-        public const string FolderModel = "Assets/Models/Quaternius/";
         public const int Ppu = 256; // tokoh setinggi sekitar 450 piksel menjadi 1,75 meter
 
         private void OnPreprocessTexture()
         {
             var imp = (TextureImporter)assetImporter;
-            if (assetPath.StartsWith(FolderModel))
+            if (assetPath.StartsWith("Assets/Art/Bahan/"))
             {
-                bool normal = assetPath.Contains("_Normal");
+                bool normal = assetPath.Contains("_Normal"), daun = assetPath.Contains("Daun") || assetPath.Contains("Pinus");
                 imp.textureType = normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
-                imp.maxTextureSize = 1024;
+                imp.sRGBTexture = false; // kelabu tengah berarti warna titik tidak berubah
+                imp.wrapMode = daun ? TextureWrapMode.Clamp : TextureWrapMode.Repeat;
+                imp.filterMode = FilterMode.Trilinear;
                 imp.mipmapEnabled = true;
                 imp.anisoLevel = 4;
-                imp.textureCompression = TextureImporterCompression.Compressed;
-                imp.alphaIsTransparency = !normal;
-                imp.mipMapsPreserveCoverage = !normal && imp.DoesSourceTextureHaveAlpha();
+                imp.alphaIsTransparency = daun;
+                imp.mipMapsPreserveCoverage = daun;
                 imp.alphaTestReferenceValue = 0.4f;
+                imp.textureCompression = TextureImporterCompression.CompressedHQ;
                 return;
             }
 
@@ -39,7 +40,7 @@ namespace TenseQuest.EditorTools
                 return;
             }
 
-            if (!assetPath.StartsWith(Folder)) return;
+            if (!assetPath.StartsWith(Folder) || assetPath.StartsWith(PresetImporTokoh.Folder)) return;
             string kelompok = assetPath.Substring(Folder.Length).Split('/')[0];
             string nama = Path.GetFileNameWithoutExtension(assetPath);
             if (nama == "Derau")
@@ -68,8 +69,7 @@ namespace TenseQuest.EditorTools
 
             var atur = new TextureImporterSettings();
             imp.ReadTextureSettings(atur);
-            bool berdiri = kelompok == "Tokoh" || kelompok == "Boss" || kelompok == "Hewan" || kelompok == "Glitch" || nama.StartsWith("Jarum") || nama == "Patung" || nama == "Penunjuk";
-            atur.spriteAlignment = (int)(berdiri ? SpriteAlignment.BottomCenter : SpriteAlignment.Center);
+            atur.spriteAlignment = (int)SpriteAlignment.Center;
             atur.spriteMeshType = SpriteMeshType.FullRect;
             atur.spriteGenerateFallbackPhysicsShape = false;
             atur.spriteBorder = kelompok == "UI" ? Batas(nama) : Vector4.zero;
@@ -91,20 +91,6 @@ namespace TenseQuest.EditorTools
             }
 
             return nama.StartsWith("Panel") ? Vector4.one * 66 : nama.StartsWith("Tombol") ? new Vector4(64, 62, 64, 62) : Vector4.zero;
-        }
-
-        private void OnPreprocessModel()
-        {
-            if (!assetPath.StartsWith(FolderModel)) return;
-            var imp = (ModelImporter)assetImporter;
-            imp.importAnimation = false;
-            imp.animationType = ModelImporterAnimationType.None;
-            imp.importBlendShapes = false;
-            imp.importCameras = false;
-            imp.importLights = false;
-            imp.isReadable = true;
-            imp.materialImportMode = ModelImporterMaterialImportMode.ImportStandard;
-            imp.meshCompression = ModelImporterMeshCompression.Off;
         }
     }
 }

@@ -15,6 +15,7 @@ namespace TenseQuest.Model
             public string[] Semak;
             public string[] Kecil;
             public string[] Reruntuk; // pusat pelataran
+            public string Penanda;
             public string Lapak;
             public string Lampu;
             public string Bangku;
@@ -70,7 +71,7 @@ namespace TenseQuest.Model
                         Semak = K("Prop/Past_", "Semak Semak Batu"),
                         Kecil = K("Prop/Past_", "Tong Peti Gerobak Sumur Pagar"),
                         Reruntuk = K("Prop/Past_", "Patung Lengkung Kolom Sumur"),
-                        Lapak = "Bangunan/Past_Lapak", Lampu = "Prop/Past_Obor", Bangku = "Prop/Past_Peti"
+                        Penanda = "Bangunan/Past_Menara", Lapak = "Bangunan/Past_Lapak", Lampu = "Prop/Past_Obor", Bangku = "Prop/Past_Peti"
                     };
                 case "FUTURE":
                     return new Gaya
@@ -82,7 +83,7 @@ namespace TenseQuest.Model
                         Kecil = K("Prop/Future_", "Mesin Panel Kontainer Pagar"),
                         Tepi = K("Bangunan/Future_", "Gedung Gedung2 Gedung2"),
                         Reruntuk = K("Prop/Future_", "Kristal Hologram Baterai"),
-                        Lapak = "Bangunan/Future_Kios", Lampu = "Prop/Future_Lampu", Bangku = "Prop/Future_Bangku"
+                        Penanda = "Bangunan/Future_Gedung", Lapak = "Bangunan/Future_Kios", Lampu = "Prop/Future_Lampu", Bangku = "Prop/Future_Bangku"
                     };
                 case "LOST":
                     return new Gaya
@@ -93,7 +94,7 @@ namespace TenseQuest.Model
                         Semak = K("Prop/Lost_", "Jamur Kristal Batu"),
                         Kecil = K("Prop/Lost_", "Jam Pilar Surat Jamur"),
                         Reruntuk = K("Prop/Lost_", "Patung Pilar Jam"),
-                        Lapak = "Bangunan/Lost_Cermin", Lampu = "Prop/Lost_Lampu", Bangku = "Prop/Lost_Bangku"
+                        Penanda = "Bangunan/Lost_MenaraJam", Lapak = "Bangunan/Lost_Cermin", Lampu = "Prop/Lost_Lampu", Bangku = "Prop/Lost_Bangku"
                     };
                 default:
                     return new Gaya
@@ -104,7 +105,7 @@ namespace TenseQuest.Model
                         Semak = K("Prop/Present_", "Semak Bunga Bunga Batu"),
                         Kecil = K("Prop/Present_", "Pagar Tong Penunjuk Bangku Gerobak Jerami Kebun"),
                         Reruntuk = K("Prop/Present_", "Kristal Penunjuk AirMancur"),
-                        Lapak = "Bangunan/Present_Lapak", Lampu = "Prop/Present_Lampu", Bangku = "Prop/Present_Bangku"
+                        Penanda = "Bangunan/Present_RumahTinggi", Lapak = "Bangunan/Present_Lapak", Lampu = "Prop/Present_Lampu", Bangku = "Prop/Present_Bangku"
                     };
             }
         }

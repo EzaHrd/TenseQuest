@@ -47,7 +47,7 @@ namespace TenseQuest.View
         {
             UiKode.Kosongkan(transform);
             kanvas = UiKode.BuatKanvas(transform);
-            UiKode.GambarLatar(kanvas, "Latar/Judul").color = new Color(0.6f, 0.6f, 0.78f);
+            UiKode.GambarLatar(kanvas, "Latar/Penutup").color = new Color(0.6f, 0.6f, 0.78f);
             SerpihanLatar.Buat(kanvas, 34, UiKode.Emas);
         }
 
@@ -78,9 +78,12 @@ namespace TenseQuest.View
 
             Suara.Sfx(JenisSfx.ChronosMenyatu);
             foreach (RectTransform k in kristal) Destroy(k.gameObject);
-            Image cincinGambar = UiKode.Sprite(kanvas, "Cincin", "Efek/LingkaranSihir", new Vector2(0, 130), 620f);
-            UiKode.Sprite(kanvas, "Core", "Objek/MukaJam", new Vector2(0, 130), 330f);
-            UiKode.TeksJudul(kanvas, expo ? "PRESENT WORLD PULIH!" : "CHRONOS CORE PULIH!", new Vector2(0, 405), new Vector2(1700, 120));
+            Image cincinGambar = UiKode.Sprite(kanvas, "Cincin", "Efek/LingkaranSihir", new Vector2(0, 142), 480f);
+            Image core = UiKode.Sprite(kanvas, "Core", "Potret/MukaJam", new Vector2(0, 142), 270f);
+            Image jarum = UiKode.Sprite(core.transform, "Jarum", "Potret/JarumMenit", Vector2.zero, 120f);
+            jarum.rectTransform.pivot = new Vector2(0.5f, 0.15f);
+            jarum.rectTransform.anchoredPosition = Vector2.zero;
+            UiKode.TeksJudul(kanvas, expo ? "PRESENT WORLD PULIH!" : "CHRONOS CORE PULIH!", new Vector2(0, 450), new Vector2(1700, 120));
             Image kilat = UiKode.Gambar(kanvas, "Kilat", Color.white);
             UiKode.Penuhi(kilat.rectTransform);
             kilat.raycastTarget = false;
@@ -102,6 +105,7 @@ namespace TenseQuest.View
             {
                 cincinGambar.color = new Color(1f, 0.9f, 0.55f, 0.6f + 0.3f * Mathf.Sin(Time.unscaledTime * 2f));
                 cincinGambar.rectTransform.localRotation = Quaternion.Euler(0f, 0f, Time.unscaledTime * 14f);
+                jarum.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -Time.unscaledTime * 30f);
                 yield return null;
             }
         }

@@ -12,7 +12,8 @@ namespace TenseQuest.Model
         Musik,
         Sfx,
         Ui,
-        Ambience
+        Ambience,
+        Bicara
     }
 
     // Efek suara yang dipakai game. Nama enum = nama file di Resources/Audio/Sfx.
@@ -52,7 +53,34 @@ namespace TenseQuest.Model
         Lonceng,
         Air,
         Benturan,
-        Kosmetik
+        Kosmetik,
+        LangkahRumput,
+        LangkahPasir,
+        LangkahKayu,
+        LangkahAir,
+        BenturKayu,
+        BenturLogam,
+        BenturBatu,
+        BenturLembut,
+        MantraKena,
+        LendirSadar,
+        LendirLompat,
+        LendirSakit,
+        NgengatSadar,
+        NgengatTembak,
+        NgengatSakit,
+        WekerSadar,
+        WekerDering,
+        WekerSakit,
+        MakhlukPulih,
+        Gagak,
+        Kucing,
+        RoboAnjing,
+        LyraSerang,
+        MalakorSerang,
+        VegaSerang,
+        ParadoxSerang,
+        BossGeram
     }
 
     // Musik latar. Nama enum = nama file di Resources/Audio/Musik.

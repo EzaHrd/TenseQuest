@@ -84,6 +84,7 @@ namespace TenseQuest.View
         private bool indonesia;
         private float huruf;
         private Action selesai;
+        private string siapa, tanda;
 
         public PanelDialog(RectTransform kanvas) : base(kanvas, "Dialog", false)
         {
@@ -93,13 +94,13 @@ namespace TenseQuest.View
             jendela.offsetMin = new Vector2(12, 12);
             jendela.offsetMax = new Vector2(-12, -12);
             jendela.gameObject.AddComponent<RectMask2D>();
-            potret = UiKode.Sprite(jendela, "Gambar", "Tokoh/Oliver", Vector2.zero);
+            potret = UiKode.Sprite(jendela, "Gambar", "Potret/Oliver", Vector2.zero);
             potret.rectTransform.anchorMin = potret.rectTransform.anchorMax = potret.rectTransform.pivot = new Vector2(0.5f, 1f);
             nama = UiKode.Teks(p.transform, "Nama", string.Empty, UiKode.Kecil, new Vector2(-180, 105), new Vector2(720, 48), FontStyles.Normal, UiKode.Emas, TextAlignmentOptions.Left);
             isi = UiKode.Teks(p.transform, "Isi", string.Empty, UiKode.Kecil, new Vector2(126, 0), new Vector2(1332, 150), FontStyles.Normal, Color.white, TextAlignmentOptions.TopLeft);
             bahasa = UiKode.BuatTombol(p.transform, "EN / ID", new Vector2(657, 99), new Vector2(210, 60), GantiBahasa);
             bahasa.navigation = new Navigation { mode = Navigation.Mode.None };
-            label = UiKode.Teks(p.transform, "Lanjut", "[E] Lanjut", UiKode.Kecil, new Vector2(612, -105), new Vector2(300, 48), FontStyles.Normal, UiKode.Cyan, TextAlignmentOptions.Right);
+            label = UiKode.Teks(p.transform, "Lanjut", "[E] Lanjut", UiKode.Kecil, new Vector2(522, -105), new Vector2(480, 48), FontStyles.Normal, UiKode.Cyan, TextAlignmentOptions.Right);
             Button klik = p.gameObject.AddComponent<Button>();
             klik.transition = Selectable.Transition.None;
             klik.navigation = new Navigation { mode = Navigation.Mode.None };
@@ -110,17 +111,28 @@ namespace TenseQuest.View
         public void Tampilkan(string pembicara, string sprite, string teksEn, string teksId, Action selesai = null)
         {
             nama.text = pembicara;
-            // Potret setengah badan: kepala selalu di atas, kaki terpotong bingkai.
-            bool kecil = sprite.StartsWith("Tokoh/Robo") || sprite.StartsWith("Objek/");
-            UiKode.GantiSprite(potret, sprite, kecil ? 220f : sprite.StartsWith("Boss/") ? 520f : 420f);
-            potret.rectTransform.anchoredPosition = new Vector2(0f, kecil ? -6f : 4f);
+            // Potret tokoh memenuhi bingkai, benda diberi jarak dari tepinya.
+            bool objek = sprite.StartsWith("Objek/");
+            UiKode.GantiSprite(potret, "Potret/" + Tokoh3D.Kunci(sprite), objek ? 168f : 228f);
+            potret.rectTransform.anchoredPosition = new Vector2(0f, objek ? -30f : 0f);
             en = teksEn;
             id = teksId;
             indonesia = teksId != null && SesiGame.Pengaturan.DialogBahasaIndonesia;
             this.selesai = selesai;
             bahasa.gameObject.SetActive(teksId != null);
+            // Petunjuk dibaca pemain, surat dibaca pencerita, sisanya oleh tokohnya sendiri.
+            siapa = sprite == "Objek/Surat" ? NaskahSuara.Narator : sprite.StartsWith("Objek/") ? NaskahSuara.Pemain : NaskahSuara.NamaPembicara(sprite);
+            Suara.Ucap(siapa, en);
+            tanda = (Suara.AdaUcapan ? "[R] Dengar lagi   " : string.Empty) + "[E] Lanjut";
+            label.text = tanda;
             Isi();
             Buka();
+        }
+
+        public override void Tutup()
+        {
+            if (Terbuka) Suara.HentiUcap();
+            base.Tutup();
         }
 
         private void Isi()
@@ -143,6 +155,7 @@ namespace TenseQuest.View
             isi.maxVisibleCharacters = Mathf.FloorToInt(huruf);
             label.enabled = isi.maxVisibleCharacters >= isi.text.Length;
             if (Tekan(Key.T) && id != null) GantiBahasa();
+            if (Tekan(Key.R)) Suara.Ucap(siapa, en);
             if (TekanLanjut || Tekan(Key.Escape)) Maju();
         }
 
@@ -297,6 +310,7 @@ namespace TenseQuest.View
             }
 
             // Papan disembunyikan supaya pemain melihat akibat kalimatnya di dunia.
+            Suara.Ucap(NaskahSuara.Pemain, h.Kalimat);
             melihat = true;
             tepat = h.Jenis == JenisHasil.Tepat;
             papan.Aktif = false;
@@ -564,7 +578,7 @@ namespace TenseQuest.View
 
             PecahanData p = semua[pecahanAktif];
             bool punya = SesiGame.Kampanye.Pecahan.Contains(p.IdPecahan);
-            UiKode.Sprite(rincian, "Pecahan", "Objek/Pecahan", new Vector2(0, 270), 170f).color = punya ? Color.white : new Color(0.2f, 0.2f, 0.3f);
+            UiKode.Sprite(rincian, "Pecahan", "Potret/Pecahan", new Vector2(0, 270), 170f).color = punya ? Color.white : new Color(0.2f, 0.2f, 0.3f);
             UiKode.Teks(rincian, "Judul", punya ? $"{p.JudulEn}\n<color=#b9c0d6>{p.JudulId}</color>" : "Pecahan waktu ini belum ditemukan.", UiKode.Kecil, new Vector2(0, 135), new Vector2(1080, 96), FontStyles.Normal, UiKode.Emas);
             if (punya) UiKode.Teks(rincian, "Isi", p.IsiId, UiKode.Kecil, new Vector2(0, -60), new Vector2(1020, 240));
         }
@@ -754,7 +768,7 @@ namespace TenseQuest.View
                     BukaKostum();
                 }, null, UiKode.Kecil, pakai ? "TombolHijau" : buka ? "Tombol" : "TombolMati");
                 b.GetComponentInChildren<TMP_Text>().color = buka ? Color.white : UiKode.Redup;
-                Image g = i.Jejak ? UiKode.Sprite(kostum, "Contoh", "Efek/Bintang", new Vector2(x - 294, y), 76f) : UiKode.Sprite(kostum, "Contoh", "Tokoh/Pemain_Depan_0", new Vector2(x - 294, y), 88f);
+                Image g = i.Jejak ? UiKode.Sprite(kostum, "Contoh", "Efek/Bintang", new Vector2(x - 294, y), 76f) : UiKode.Sprite(kostum, "Contoh", "Potret/Pemain", new Vector2(x - 294, y), 84f);
                 if (!i.Jejak) g.material = PemainDuniaView.BahanKostum(i.Id);
                 if (i.Jejak) g.color = JejakMantra.Warna(i.Id, 0);
                 if (!buka) g.color = new Color(0.15f, 0.15f, 0.22f);

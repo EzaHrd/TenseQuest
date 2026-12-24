@@ -33,6 +33,7 @@ namespace TenseQuest.Model
         public float LebarTabrak;
         public float TinggiTabrak;
         public bool Terang;
+        public float Hadap; // derajat: 0 = muka ke selatan, 180 = muka ke utara
     }
 
     public class SitusMisi

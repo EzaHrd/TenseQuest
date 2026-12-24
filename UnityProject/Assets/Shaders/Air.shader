@@ -39,18 +39,25 @@ Shader "TenseQuest/Air"
                 float t = _TQ_Angin.w; float2 p = i.ws.xz;
                 half3 a = SAMPLE_TEXTURE2D(_Derau, sampler_Derau, p * 0.09 + _Alir.xy * t * 0.06).rgb;
                 half3 b = SAMPLE_TEXTURE2D(_Derau, sampler_Derau, p.yx * 0.13 - _Alir.xy * t * 0.045).rgb;
-                half3 n = normalize(half3((a.r + b.b - 1) * 0.55, 1, (a.b + b.r - 1) * 0.55));
+                half3 e = SAMPLE_TEXTURE2D(_Derau, sampler_Derau, p * 0.31 + float2(t * 0.022, -t * 0.03)).rgb;
+                half3 n = normalize(half3((a.r + b.b - 1) * 0.42 + (e.r - 0.5) * 0.3, 1, (a.b + b.r - 1) * 0.42 + (e.b - 0.5) * 0.3));
                 half jarak = SAMPLE_TEXTURE2D(_Tepi, sampler_Tepi, (p + (a.rb - 0.5) * 0.6 + float2(128, 96)) / float2(256, 192)).a;
                 half3 alb = lerp(_Dangkal.rgb, _Dalam.rgb, smoothstep(0.1, 0.9, jarak));
                 half b0; half3 l = CahayaTQ(i.ws, n, 0.5, b0);
                 half3 v = GetWorldSpaceNormalizeViewDir(i.ws);
                 half fr = pow(1 - saturate(dot(n, v)), 3);
-                half3 c = alb * l; c = lerp(c, _TQ_AmbienAtas.rgb * 1.5, fr * 0.55);
+                half3 c = alb * l; 
+                // Pantulan langit: makin miring pandangan, makin seperti cermin.
+                half3 r = reflect(-v, n); half3 langit = lerp(_TQ_LangitUfuk.rgb, _TQ_LangitAtas.rgb, saturate(r.y * 1.5));
+                c = lerp(c, langit, saturate(0.12 + fr * 0.75));
                 half3 h = normalize(v + _MainLightPosition.xyz);
                 c += _MainLightColor.rgb * (pow(saturate(dot(n, h)), 220) * 3.0 * b0);
-                half pola = a.g * b.g;
-                half buih = smoothstep(0.385, 0.45, pola + (1 - smoothstep(0.0, 0.34, jarak + 0.05 * sin(t * 1.4 + p.x))) * 0.42);
-                c = lerp(c, _Buih.rgb * l, buih * 0.6);
+                half pola = a.g * b.g, tepi = 1 - smoothstep(0.05, 0.5, jarak), dekat = saturate(1.6 - length(i.ws - _WorldSpaceCameraPos) * 0.028);
+                // Jaring cahaya tipis di permukaan dan cincin buih yang merayap ke tepi.
+                half jaring = (1 - smoothstep(0.0, 0.03 + 0.05 * tepi, abs(a.g - b.g))) * lerp(0.22, 0.5, 1 - smoothstep(0.2, 0.9, jarak)) * dekat;
+                half gel = frac(jarak * 3.2 + t * 0.16 + (e.g - 0.5) * 0.5);
+                half buih = max(tepi * tepi * smoothstep(0.5, 0.62, e.g * 0.5 + tepi * 0.52), smoothstep(0.80, 0.90, gel) * (1 - smoothstep(0.93, 1.0, gel)) * tepi * 0.8);
+                c = lerp(c, _Buih.rgb * l, saturate(buih * 0.75 + jaring));
                 c = WarnaZona(c, i.ws) + _Pijar.rgb * (0.35 + pola * 1.6) * lerp(0.5, 1, _TQ_Malam);
                 return half4(MixFog(c, i.fog), 1);
             }

@@ -65,6 +65,8 @@ AudioMixerController:
   m_ExposedParameters:
   - guid: 108d72d1cd2e3ca4f89d2baa53911c8b
     name: VolAmbience
+  - guid: 29f741bf15675909ade01bb5e2de8870
+    name: VolBicara
   - guid: 9f3f4f47ecfc8d3488a070f7a05a67e6
     name: VolMaster
   - guid: b173fc1dd895a3b4b8c843fe53f68ef2
@@ -90,6 +92,7 @@ AudioMixerGroupController:
   - {fileID: 3781957787630774374}
   - {fileID: 2952335324536320520}
   - {fileID: -5331979449299202832}
+  - {fileID: 6120034411873355201}
   m_Volume: 9f3f4f47ecfc8d3488a070f7a05a67e6
   m_Pitch: fbad9854301b19740a8140813813c4f1
   m_Send: 00000000000000000000000000000000
@@ -209,3 +212,36 @@ AudioMixerGroupController:
   m_Mute: 0
   m_Solo: 0
   m_BypassEffects: 0
+--- !u!243 &6120034411873355201
+AudioMixerGroupController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Bicara
+  m_AudioMixer: {fileID: 24100000}
+  m_GroupID: 4ef7c730c27d56cb88942f9b7f7bd19f
+  m_Children: []
+  m_Volume: 29f741bf15675909ade01bb5e2de8870
+  m_Pitch: faeafc6e067f5ec3afbc93824b50e17c
+  m_Send: 00000000000000000000000000000000
+  m_Effects:
+  - {fileID: 6120034411873355202}
+  m_UserColorIndex: 0
+  m_Mute: 0
+  m_Solo: 0
+  m_BypassEffects: 0
+--- !u!244 &6120034411873355202
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: 888442505d6a58d48bc72ab03109d644
+  m_EffectName: Attenuation
+  m_MixLevel: d9b146fad37e5d47accaed53e6ba142c
+  m_Parameters: []
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
