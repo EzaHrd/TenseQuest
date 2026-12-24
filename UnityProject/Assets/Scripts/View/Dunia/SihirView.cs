@@ -118,7 +118,9 @@ namespace TenseQuest.View
                 {
                     langkah = h.point - a;
                     habis = kena = true;
-                    if (h.rigidbody != null && !h.rigidbody.isKinematic) h.rigidbody.AddForceAtPosition(p.Arah * 140f, h.point, ForceMode.Impulse);
+                    if (h.rigidbody != null && !h.rigidbody.isKinematic) h.rigidbody.AddForceAtPosition(p.Arah * Mathf.Min(140f, h.rigidbody.mass * 7f), h.point, ForceMode.Impulse);
+                    else EfekDunia.Guncang(h.point, p.Arah, 1f);
+                    BendaLepas.Ledak(h.point, 1.8f, 3.5f);
                 }
 
                 Vector3 b = a + langkah;

@@ -13,7 +13,7 @@ namespace TenseQuest.EditorTools
 {
     // Membaca berkas .benda buatan Blender/cetak.py: dua tingkat rincian, bagian yang berputar, dan titik lampu/asap.
     // Hasilnya langsung menjadi GameObject, jadi tidak perlu prefab terpisah.
-    [ScriptedImporter(5, "benda")]
+    [ScriptedImporter(6, "benda")]
     public class ImporterBenda : ScriptedImporter
     {
         [Serializable] private class Bagian { public string bahan; public int nv; public int ni; }
@@ -144,7 +144,7 @@ namespace TenseQuest.EditorTools
                         U = Mathf.FloatToHalf(BitConverter.ToSingle(data, pu + i * 8)),
                         V = Mathf.FloatToHalf(BitConverter.ToSingle(data, pu + i * 8 + 4)),
                         G = data[pg + i],
-                        Tanda = 255
+                        Tanda = 255, B2 = 255
                     };
                 }
 

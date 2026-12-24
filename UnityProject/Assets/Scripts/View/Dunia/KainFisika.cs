@@ -127,7 +127,7 @@ namespace TenseQuest.View
             tempat = transform.position;
             Vector4 a = Shader.GetGlobalVector(IdAngin);
             float w = Time.time;
-            Vector3 angin = new Vector3(a.x, 0f, a.y) * (a.z * (2.2f + 1.8f * Mathf.Sin(w * 1.7f + fase) + 1.1f * Mathf.Sin(w * 4.1f + fase * 2f))) + Tiupan;
+            Vector3 angin = new Vector3(a.x, 0f, a.y) * (a.z * (2.2f + 1.8f * Mathf.Sin(w * 1.7f + fase) + 1.1f * Mathf.Sin(w * 4.1f + fase * 2f)) * (1f + 1.4f * CahayaDunia.Hembusan(tempat))) + Tiupan;
             Tiupan = Vector3.Lerp(Tiupan, Vector3.zero, 1f - Mathf.Exp(-5f * dt));
             int n = Mathf.Min(kapsul.Count, pa.Length);
             for (int i = 0; i < n; i++)

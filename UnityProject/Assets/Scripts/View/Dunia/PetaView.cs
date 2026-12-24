@@ -18,6 +18,7 @@ namespace TenseQuest.View
         private Transform tabrakan;
 
         public IReadOnlyList<Vector3> TitikLampu => lampu;
+        public List<Transform> Pohon { get; } = new List<Transform>();
 
         public static PetaView Buat(Transform induk, PetaDunia peta)
         {
@@ -270,6 +271,7 @@ namespace TenseQuest.View
                 float y = melayang ? -3f + acak % 60 / 10f : Mathf.Min(AlatDunia.Tanah(datar), Mathf.Min(AlatDunia.Tanah(datar + new Vector2(w * 0.3f, 0f)), AlatDunia.Tanah(datar - new Vector2(w * 0.3f, 0f))));
                 GameObject go = AlatDunia.Model(induk, p.Kunci, new Vector3(datar.x, y, datar.y), putar, skala);
                 AturLapis(go.transform, t < 1.9f ? LapisKecil : bangunan ? 0 : LapisSedang);
+                if (p.Kunci.Contains("Pohon") || p.Kunci.Contains("Pinus")) Pohon.Add(go.transform);
                 if (melayang) go.AddComponent<Mengapung>().Fase = acak % 100;
                 Transform titikLampu = go.transform.Find("Lampu");
                 if (titikLampu != null) lampu.Add(titikLampu.position);
@@ -415,6 +417,7 @@ namespace TenseQuest.View
             foreach (Transform t in kota.GetComponentsInChildren<Transform>())
             {
                 if (t.name == "Lampu") lampu.Add(t.position);
+                else if (t.name.StartsWith("Present_Pohon") || t.name.StartsWith("Present_Pinus")) Pohon.Add(t);
             }
 
             foreach (Renderer r in kota.GetComponentsInChildren<Renderer>())

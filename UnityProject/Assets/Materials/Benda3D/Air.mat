@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Air
-  m_Shader: {fileID: 4800000, guid: a3c6385f45938104c8c18808e5184ab5, type: 3}
+  m_Shader: {fileID: 4800000, guid: 5b4e9090a127d9b48a4763ad1f2cea41, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -22,13 +22,21 @@ Material:
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
-    m_TexEnvs: []
+    m_TexEnvs:
+    - _Derau:
+        m_Texture: {fileID: 2800000, guid: 79793642d24c0d6459ed06db8d56e45e, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
     - _Alir: 0.7
+    - _Laju: 0.9
+    - _Pekat: 0.62
     - _Titik: 1
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 0.72}
+    - _Buih: {r: 1, g: 1, b: 1, a: 1}
     - _Emisi: {r: 0.07058824, g: 0.22745098, b: 0.3137255, a: 1}
+    - _Warna: {r: 0.34999996, g: 0.72, b: 0.85, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

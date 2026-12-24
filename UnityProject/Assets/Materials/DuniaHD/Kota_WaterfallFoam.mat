@@ -8,13 +8,13 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Kota_WaterfallFoam
-  m_Shader: {fileID: 4800000, guid: 76dc9dc99b71e1d428158c93f7ef495f, type: 3}
+  m_Shader: {fileID: 4800000, guid: 5b4e9090a127d9b48a4763ad1f2cea41, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
   m_InvalidKeywords: []
   m_LightmapFlags: 4
-  m_EnableInstancingVariants: 1
+  m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
   stringTagMap: {}
@@ -31,6 +31,10 @@ Material:
         m_Texture: {fileID: 2800000, guid: 3e321be3465449146bfe22059343fffc, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _Derau:
+        m_Texture: {fileID: 2800000, guid: 79793642d24c0d6459ed06db8d56e45e, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _EmisiMap:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
@@ -45,14 +49,18 @@ Material:
     - _EmisiWarna: 0
     - _Goyang: 0
     - _Kilap: 0.06
+    - _Laju: 0.9
     - _PakaiAlfa: 0
     - _Pantul: 0
+    - _Pekat: 0.78
     - _Pudar: 0
     - _Tembus: 1
     m_Colors:
     - _BaseColor: {r: 0.9856, g: 1.0863999, b: 1.12, a: 1.12}
+    - _Buih: {r: 1, g: 1, b: 1, a: 1}
     - _Emisi: {r: 0.13039216, g: 0.23058824, b: 0.26352942, a: 1}
     - _Rona: {r: 1, g: 1, b: 1, a: 1}
     - _Salju: {r: 0.39999998, g: 0.54999995, b: 0.24999997, a: 0}
+    - _Warna: {r: 0.34999996, g: 0.72, b: 0.85, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

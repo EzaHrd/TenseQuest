@@ -54,6 +54,7 @@ namespace TenseQuest.View
             data.renderShadows = true;
             var batas = new float[32];
             batas[PetaView.LapisKecil] = 46f;
+            batas[BendaLepas.Lapis] = 46f;
             batas[PetaView.LapisSedang] = 105f;
             kamera.layerCullDistances = batas;
             kamera.layerCullSpherical = true;
@@ -207,7 +208,7 @@ namespace TenseQuest.View
         private float Halang(Vector3 dari, Vector3 arah, float jauh)
         {
             if (fokus.HasValue) return jauh;
-            int n = Physics.SphereCastNonAlloc(dari, JariKamera, arah, kena, jauh, ~(1 << 2 | 1 << PetaView.LapisBatas), QueryTriggerInteraction.Ignore);
+            int n = Physics.SphereCastNonAlloc(dari, JariKamera, arah, kena, jauh, ~(1 << 2 | 1 << PetaView.LapisBatas | 1 << BendaLepas.Lapis), QueryTriggerInteraction.Ignore);
             float hasil = jauh;
             for (int i = 0; i < n; i++)
             {

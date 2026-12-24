@@ -329,7 +329,14 @@ namespace TenseQuest.View
         // Balok teka-teki terdorong: massa besar bergerak lebih lambat.
         private void OnControllerColliderHit(ControllerColliderHit h)
         {
+            if (sisaGuling > 0f && h.normal.y < 0.4f && jedaGuncang <= Time.time && EfekDunia.Guncang(h.point, h.moveDirection, 0.6f)) jedaGuncang = Time.time + 0.4f;
             Rigidbody b = h.rigidbody;
+            if (b != null && h.moveDirection.y > -0.4f && b.TryGetComponent(out BendaLepas lepas))
+            {
+                lepas.Dorong(h.moveDirection, Mathf.Max(1.6f, new Vector2(cc.velocity.x, cc.velocity.z).magnitude) * (sisaGuling > 0f ? 1.5f : 1f), h.point);
+                return;
+            }
+
             if (b == null || b.isKinematic || h.moveDirection.y < -0.4f) return;
             Vector3 d = Mathf.Abs(h.moveDirection.x) > Mathf.Abs(h.moveDirection.z) ? new Vector3(Mathf.Sign(h.moveDirection.x), 0f, 0f) : new Vector3(0f, 0f, Mathf.Sign(h.moveDirection.z));
             Vector3 v = d * Mathf.Min(3f, 46f / b.mass);
@@ -337,7 +344,7 @@ namespace TenseQuest.View
             sisaDorong = 0.15f;
         }
 
-        private float sisaDorong;
+        private float sisaDorong, jedaGuncang;
 
         // Dipanggil saat telapak kaki menyentuh tanah pada siklus langkah.
         private void Jejak(Vector3 kaki)

@@ -95,6 +95,8 @@ namespace TenseQuest.View
             cahaya = CahayaDunia.Buat(transform, idDunia, pemain.transform, petaView.TitikLampu);
             RumputView.Buat(transform, peta, pemain.transform);
             SihirView.Buat(transform, pemain);
+            EfekDunia.Buat(transform, idDunia, pemain.transform, petaView.Pohon);
+            BendaLepas.Buat(transform, peta);
             pemain.Tembak = () => Tembak();
 
             BuatUi();

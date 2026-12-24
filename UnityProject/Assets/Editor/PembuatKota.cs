@@ -114,7 +114,7 @@ namespace TenseQuest.EditorTools
                     {
                         if (SudahDiganti(r.transform)) continue;
                         var f = r.GetComponent<MeshFilter>();
-                        if (f == null || f.sharedMesh == null || r.GetComponent<TMPro.TMP_Text>() != null || r.name.Contains("TimeCrystal") || r.name == "FountainStoneBasin" || r.name == "FountainWaterPool") continue; // altarnya dibangun ulang oleh DuniaView
+                        if (f == null || f.sharedMesh == null || r.GetComponent<TMPro.TMP_Text>() != null || r.name == "Waterfall_Cascade" || r.name.Contains("TimeCrystal") || r.name == "FountainStoneBasin" || r.name == "FountainWaterPool") continue; // altarnya dibangun ulang oleh DuniaView
                         for (int i = 0; i < f.sharedMesh.subMeshCount; i++)
                         {
                             Material asal = r.sharedMaterials[Mathf.Min(i, r.sharedMaterials.Length - 1)];
@@ -159,6 +159,13 @@ namespace TenseQuest.EditorTools
                 if (bahan[k.Key].name.StartsWith("Air")) go.GetComponent<MeshRenderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             }
 
+            var terjun = new GameObject("Kota_WaterfallFoam", typeof(MeshFilter), typeof(MeshRenderer));
+            terjun.transform.SetParent(hasil.transform, false);
+            terjun.GetComponent<MeshFilter>().sharedMesh = AirTerjun();
+            var rt = terjun.GetComponent<MeshRenderer>();
+            rt.sharedMaterial = AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/DuniaHD/Kota_WaterfallFoam.mat");
+            rt.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+
             string[] rupa = KatalogDekor.Untuk("PRESENT").Pohon;
             int n = 0;
             for (int i = 0; i < pohon.Count; i++)
@@ -190,6 +197,49 @@ namespace TenseQuest.EditorTools
         private static readonly Dictionary<Mesh, Mesh> putih = new Dictionary<Mesh, Mesh>();
 
         // Mesh tanpa warna titik diberi putih, karena shader dunia mengalikan warna titik.
+        // Lembar air yang meluap dari sungai teras (y 2,4), melewati bibir tembok (y 2,66), lalu jatuh melengkung ke kanal (y -0,45).
+        private static Mesh AirTerjun()
+        {
+            string path = FolderMesh + "Kota_AirTerjun.asset";
+            var m = AssetDatabase.LoadAssetAtPath<Mesh>(path);
+            bool baru = m == null;
+            if (baru) m = new Mesh();
+            m.Clear();
+            m.name = "Kota_AirTerjun";
+            var jalur = new List<Vector2> { new Vector2(17.5f, 2.43f), new Vector2(17.1f, 2.6f), new Vector2(16.8f, 2.71f), new Vector2(16.4f, 2.72f) };
+            for (int i = 1; i <= 14; i++)
+            {
+                float t = i / 14f * 0.805f; // jatuh bebas 3,17 m = 0,8 detik
+                jalur.Add(new Vector2(16.2f - 0.75f * t, 2.7f - 4.9f * t * t));
+            }
+
+            const int kolom = 8;
+            var v = new List<Vector3>();
+            var uv = new List<Vector2>();
+            var tri = new List<int>();
+            for (int i = 0; i < jalur.Count; i++)
+            {
+                for (int k = 0; k <= kolom; k++)
+                {
+                    float u = k / (float)kolom;
+                    v.Add(new Vector3(Mathf.Lerp(-20.46f, -17.14f, u), jalur[i].y, jalur[i].x - Mathf.Sin(u * 11f) * 0.05f * Mathf.Min(1f, i / 5f)));
+                    uv.Add(new Vector2(u, i / (float)jalur.Count));
+                    if (i == 0 || k == 0) continue;
+                    int a = v.Count - 1, b = a - 1, c = a - kolom - 1, d = c - 1;
+                    tri.AddRange(new[] { a, b, c, b, d, c });
+                }
+            }
+
+            m.SetVertices(v);
+            m.SetUVs(0, uv);
+            m.SetTriangles(tri, 0);
+            m.RecalculateNormals();
+            m.RecalculateBounds();
+            if (baru) AssetDatabase.CreateAsset(m, path);
+            else EditorUtility.SetDirty(m);
+            return m;
+        }
+
         private static Mesh Putihkan(Mesh a)
         {
             if (putih.TryGetValue(a, out Mesh m) && m != null) return m;

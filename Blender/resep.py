@@ -2,7 +2,7 @@
 import resep_kini
 SEMUA = {}
 SEMUA.update(resep_kini.SEMUA)
-for _m in ('resep_lama', 'resep_depan', 'resep_hilang', 'resep_objek'):
+for _m in ('resep_lama', 'resep_depan', 'resep_hilang', 'resep_objek', 'resep_lepas'):
     try:
         SEMUA.update(__import__(_m).SEMUA)
     except ModuleNotFoundError:

@@ -45,8 +45,14 @@ Shader "TenseQuest/Langit"
                 half n1 = SAMPLE_TEXTURE2D_LOD(_Derau, sampler_Derau, uv * 0.09 + _TQ_Angin.w * _Laju, 0).b;
                 half n2 = SAMPLE_TEXTURE2D_LOD(_Derau, sampler_Derau, uv * 0.23 - _TQ_Angin.w * _Laju * 0.6, 0).r;
                 c += _Nebula.rgb * (pow(n1, 2.2) * n2 * 2.6) * smoothstep(-0.05, 0.3, y);
-                half a = smoothstep(0.50, 0.72, n1 * 0.68 + n2 * 0.38) * smoothstep(0.0, 0.16, y);
-                half3 aw = lerp(_AwanGelap.rgb, _Awan.rgb, smoothstep(0.48, 0.8, n1 * 0.5 + n2 * 0.5 + s * 0.12));
+                half n3 = SAMPLE_TEXTURE2D_LOD(_Derau, sampler_Derau, uv * 0.61 + _TQ_Angin.w * _Laju * 1.3, 0).g;
+                half pd = n1 * 0.7 + n2 * 0.27 + n3 * 0.09;
+                half a = smoothstep(0.52, 0.63, pd) * smoothstep(0.0, 0.16, y);
+                // Sisi awan yang menghadap matahari terang, perutnya teduh, tepi tipisnya menyala saat matahari di baliknya.
+                float2 ks = normalize(_TQ_ArahSurya.xz + 1e-3) * 0.16;
+                half m1 = SAMPLE_TEXTURE2D_LOD(_Derau, sampler_Derau, (uv + ks) * 0.09 + _TQ_Angin.w * _Laju, 0).b, m2 = SAMPLE_TEXTURE2D_LOD(_Derau, sampler_Derau, (uv + ks) * 0.23 - _TQ_Angin.w * _Laju * 0.6, 0).r;
+                half terang = saturate(0.62 + (pd - (m1 * 0.7 + m2 * 0.27 + n3 * 0.09)) * 5.5 - smoothstep(0.62, 0.9, pd) * 0.3);
+                half3 aw = lerp(_AwanGelap.rgb, _Awan.rgb, terang) + _Surya.rgb * (pow(saturate(s), 14) * 0.16 * (1 - smoothstep(0.1, 0.8, a)));
                 c = lerp(c, aw, a * _Awan.a);
                 return half4(c, 1);
             }

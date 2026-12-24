@@ -29,7 +29,8 @@ namespace TenseQuest.View
 
         private static readonly int IdPemain = Shader.PropertyToID("_TQ_Pemain"), IdAngin = Shader.PropertyToID("_TQ_Angin"), IdMalam = Shader.PropertyToID("_TQ_Malam"),
             IdZona = Shader.PropertyToID("_TQ_Zona"), IdRusak = Shader.PropertyToID("_TQ_WarnaRusak"), IdAtas = Shader.PropertyToID("_TQ_AmbienAtas"),
-            IdBawah = Shader.PropertyToID("_TQ_AmbienBawah"), IdSurya = Shader.PropertyToID("_TQ_ArahSurya");
+            IdBawah = Shader.PropertyToID("_TQ_AmbienBawah"), IdSurya = Shader.PropertyToID("_TQ_ArahSurya"),
+            IdLangitAtas = Shader.PropertyToID("_TQ_LangitAtas"), IdLangitUfuk = Shader.PropertyToID("_TQ_LangitUfuk"), IdAwan = Shader.PropertyToID("_TQ_AwanSet"), IdAwanTex = Shader.PropertyToID("_TQ_AwanTex");
 
         private static readonly Vector4[] zona = new Vector4[4];
         private readonly Light[] lampu = new Light[JumlahLampu];
@@ -90,6 +91,7 @@ namespace TenseQuest.View
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.Linear;
             RenderSettings.ambientMode = AmbientMode.Trilight;
+            Shader.SetGlobalTexture(IdAwanTex, c.langit.GetTexture("_Derau"));
             c.BuatVolume();
             Aktif = c;
             c.Terapkan();
@@ -119,7 +121,7 @@ namespace TenseQuest.View
             vin.smoothness.Override(0.55f);
             vin.color.Override(new Color(0.05f, 0.03f, 0.12f));
             var dof = p.Add<DepthOfField>();
-            dof.mode.Override(DepthOfFieldMode.Gaussian);
+            dof.mode.Override(MutuGambar.Ringan ? DepthOfFieldMode.Off : DepthOfFieldMode.Gaussian);
             dof.gaussianStart.Override(48f);
             dof.gaussianEnd.Override(135f);
             dof.gaussianMaxRadius.Override(1f);
@@ -134,6 +136,13 @@ namespace TenseQuest.View
         private static readonly Suasana Purba = new Suasana { Surya = C("#ffa65e"), Kuat = 1.65f, AmbienAtas = C("#8d7da6"), AmbienBawah = C("#7a5a48"), Kabut = C("#dba27c"), Atas = C("#5b5c96"), Tengah = C("#c98a86"), Ufuk = C("#ffc78c"), Awan = C("#ffd2a6"), AwanGelap = C("#8a6380"), Malam = 0.6f, Bintang = 0.1f };
         private static readonly Suasana Neon = new Suasana { Surya = C("#92aef5"), Kuat = 0.75f, AmbienAtas = C("#56689f"), AmbienBawah = C("#3b4674"), Kabut = C("#2a3f78"), Atas = C("#0b1238"), Tengah = C("#24377c"), Ufuk = C("#6a62b0"), Awan = C("#6a7cc4"), AwanGelap = C("#2a3268"), Malam = 1f, Bintang = 0.9f };
         private static readonly Suasana Mimpi = new Suasana { Surya = C("#f3d0ff"), Kuat = 1.2f, AmbienAtas = C("#8a86cf"), AmbienBawah = C("#6a5a94"), Kabut = C("#8d7fc4"), Atas = C("#231d5c"), Tengah = C("#6f5fb4"), Ufuk = C("#f0b8d4"), Awan = C("#e6c6f2"), AwanGelap = C("#6a5ba6"), Malam = 0.7f, Bintang = 0.85f };
+
+        // Hembusan yang sama dengan HembusTQ di shader, supaya kain, daun, dan rumput bergerak bersamaan.
+        public static float Hembusan(Vector3 p)
+        {
+            float h = 0.5f + 0.5f * Mathf.Sin((p.x * 0.9f + p.z * 0.42f) * 0.11f - Time.time * 0.85f);
+            return h * h * h * h;
+        }
 
         private Suasana Sekarang(out float tinggiSurya, out float arahSurya)
         {
@@ -185,6 +194,10 @@ namespace TenseQuest.View
             Shader.SetGlobalColor(IdBawah, bawah);
             Shader.SetGlobalFloat(IdMalam, s.Malam);
             Shader.SetGlobalVector(IdSurya, -surya.transform.forward);
+            Shader.SetGlobalColor(IdLangitAtas, Color.Lerp(s.Tengah, s.Atas, 0.6f).linear);
+            Shader.SetGlobalColor(IdLangitUfuk, Color.Lerp(s.Ufuk, s.Tengah, 0.45f).linear);
+            // Future penuh lampu dan tanpa awan rendah; di dunia lain bayangan awan melintas perlahan.
+            Shader.SetGlobalVector(IdAwan, new Vector4(0.0075f, 0.012f, MutuGambar.Ringan || dunia == "FUTURE" ? 0f : Mathf.Lerp(0.5f, 0.22f, s.Malam), 0f));
             Shader.SetGlobalVector(IdAngin, new Vector4(0.9f, 0.42f, dunia == "LOST" ? 0.5f : 0.8f + 0.35f * Mathf.Sin(Time.time * 0.23f), Time.time));
             Vector3 p = pemain != null ? pemain.position : Vector3.zero;
             Shader.SetGlobalVector(IdPemain, new Vector4(p.x, p.y + 0.95f, p.z, 1f));
@@ -224,11 +237,12 @@ namespace TenseQuest.View
                 PilihLampu();
             }
 
+            int batasLampu = MutuGambar.Ringan ? 3 : JumlahLampu;
             for (int i = 0; i < JumlahLampu; i++)
             {
                 bool pas = (lampu[i].transform.position - tempat[i]).sqrMagnitude < 0.01f;
                 float kedip = dunia == "PAST" || dunia == "PRESENT" ? 0.92f + 0.08f * Mathf.PerlinNoise(Time.time * 6f, i * 7.3f) : 1f;
-                lampu[i].intensity = Mathf.MoveTowards(lampu[i].intensity, pas ? kuat * kedip : 0f, Time.deltaTime * 9f);
+                lampu[i].intensity = Mathf.MoveTowards(lampu[i].intensity, pas && i < batasLampu ? kuat * kedip : 0f, Time.deltaTime * 9f);
                 if (!pas && lampu[i].intensity < 0.02f) lampu[i].transform.position = tempat[i];
             }
         }
@@ -277,7 +291,7 @@ namespace TenseQuest.View
     // Rumput dan bunga di sekitar pemain. Letaknya pasti (dihitung dari koordinat), jadi tidak berkedip saat pemain bergerak.
     internal class RumputView : MonoBehaviour
     {
-        private const int Jari = 30;
+        private static int Jari => MutuGambar.Ringan ? 17 : 30;
         private PetaDunia peta;
         private Transform pemain;
         private readonly List<Matrix4x4>[] isi = { new List<Matrix4x4>(), new List<Matrix4x4>(), new List<Matrix4x4>() };
@@ -300,6 +314,36 @@ namespace TenseQuest.View
                 v.mesh[i] = m.GetComponent<MeshFilter>().sharedMesh;
                 v.bahan[i] = m.GetComponent<MeshRenderer>().sharedMaterial;
             }
+
+            if (peta.IdDunia == "PRESENT") v.CatatBatu(induk);
+        }
+
+        // Jalan, tangga, dan jembatan kota adalah mesh, bukan jenis tile; petak setengah meter yang tertutup batu dicatat supaya tidak ditumbuhi rumput.
+        private readonly HashSet<int> batu = new HashSet<int>();
+        private static int Petak(float x, float y) => Mathf.FloorToInt(x * 2f) * 4096 + Mathf.FloorToInt(y * 2f);
+
+        private void CatatBatu(Transform induk)
+        {
+            foreach (MeshFilter f in induk.GetComponentsInChildren<MeshFilter>())
+            {
+                if (!f.name.StartsWith("Kota_Cobble") && !f.name.StartsWith("Kota_Stone") || f.sharedMesh == null || !f.sharedMesh.isReadable) continue;
+                Vector3[] p = f.sharedMesh.vertices;
+                int[] t = f.sharedMesh.triangles;
+                for (int i = 0; i < t.Length; i += 3)
+                {
+                    Vector3 a = p[t[i]], b = p[t[i + 1]], c = p[t[i + 2]], n = Vector3.Cross(b - a, c - a);
+                    if (n.y < 0.3f * n.magnitude || Mathf.Max(a.y, Mathf.Max(b.y, c.y)) < -0.3f) continue; // hanya permukaan yang menghadap ke atas
+                    int na = Mathf.Clamp(Mathf.CeilToInt(Mathf.Sqrt(Mathf.Max((b - a).sqrMagnitude, (c - a).sqrMagnitude)) * 3f), 1, 400);
+                    for (int s = 0; s <= na; s++)
+                    {
+                        for (int u = 0; u + s <= na; u++)
+                        {
+                            Vector3 q = a + (b - a) * (s / (float)na) + (c - a) * (u / (float)na);
+                            batu.Add(Petak(q.x, q.z));
+                        }
+                    }
+                }
+            }
         }
 
         private static float Acak(int x, int y, int k)
@@ -318,11 +362,14 @@ namespace TenseQuest.View
                 for (int y = cy - 22; y <= cy + Jari; y++)
                 {
                     if (!PetaDunia.Dalam(x, y) || peta.TileDi(x, y) != JenisTile.Dasar || peta.AirDi(x, y) || peta.PadatDi(x, y)) continue;
+                    float t0 = peta.TinggiDi(x + 0.5f, y - 0.5f), t1 = peta.TinggiDi(x + 0.5f, y + 1.5f), t2 = peta.TinggiDi(x - 0.5f, y + 0.5f), t3 = peta.TinggiDi(x + 1.5f, y + 0.5f);
+                    if (Mathf.Abs(t1 - t0) > 1.1f || Mathf.Abs(t3 - t2) > 1.1f) continue; // tebing dan tembok tidak ditumbuhi rumput
                     float rimbun = Mathf.PerlinNoise(x * 0.11f + 50f, y * 0.11f + 50f);
                     int n = rimbun > 0.62f ? 3 : rimbun > 0.42f ? 2 : rimbun > 0.28f ? 1 : 0;
                     for (int k = 0; k < n; k++)
                     {
                         float px = x + Acak(x, y, k), py = y + Acak(x, y, k + 9), u = Acak(x, y, k + 20);
+                        if (batu.Count > 0 && batu.Contains(Petak(px, py))) continue;
                         int jenis = u < 0.055f ? 2 : u < 0.4f ? 1 : 0;
                         float s = (jenis == 2 ? 0.8f : 0.75f) + 0.5f * Acak(x, y, k + 30);
                         isi[jenis].Add(Matrix4x4.TRS(new Vector3(px, peta.TinggiDi(px, py) - 0.03f, py), Quaternion.Euler(0f, u * 3600f, 0f), Vector3.one * s));

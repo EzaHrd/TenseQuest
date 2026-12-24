@@ -48,6 +48,7 @@ namespace TenseQuest.View
         public static void TerapkanTampilan()
         {
             Resolusi r = Pengaturan.ResolusiDipilih;
+            MutuGambar.Terapkan();
             Screen.SetResolution(r.Lebar, r.Tinggi, Pengaturan.LayarPenuh ? FullScreenMode.FullScreenWindow : FullScreenMode.Windowed);
         }
 

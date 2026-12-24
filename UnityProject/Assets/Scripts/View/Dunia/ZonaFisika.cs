@@ -60,8 +60,17 @@ namespace TenseQuest.View
                 var tulis = new GameObject("Tulisan").transform;
                 tulis.SetParent(g.transform, false);
                 tulis.localScale = new Vector3(1f / 2.1f, 1f / 1.15f, 1f / 1.25f);
-                Tulisan(tulis, new Vector3(0f, 0f, -0.64f), isi, Color.white, new Vector2(1.95f, 0.95f), 5f);
-                Tulisan(tulis, new Vector3(0f, 0.59f, 0f), isi, Color.white, new Vector2(1.95f, 1.1f), 5f).transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+                // Rupa peti memakai model 3D; kubus aslinya tinggal menjadi badan tabrakan.
+                g.GetComponent<MeshRenderer>().enabled = false;
+                GameObject peti = AlatDunia.Model(tulis, Dunia.IdDunia == "PAST" ? "Lepas/PetiTua" : Dunia.IdDunia == "FUTURE" ? "Lepas/KotakNeon" : "Lepas/Peti", Vector3.zero);
+                Bounds bp = peti.transform.Find("Rinci").GetComponent<MeshFilter>().sharedMesh.bounds;
+                Vector3 up = bp.size - Vector3.one * 0.3f; // batas mesh dilebihkan 0,15 m untuk goyangan
+                peti.transform.localRotation = Quaternion.identity;
+                peti.transform.localScale = new Vector3(2.1f / up.x, 1.15f / up.y, 1.25f / up.z);
+                peti.transform.localPosition = Vector3.down * 0.575f;
+                AlatDunia.Bentuk(tulis, PrimitiveType.Cube, new Vector3(0f, 0f, -0.62f), new Vector3(1.8f, 0.62f, 0.06f), "Biru" + Akhiran);
+                Tulisan(tulis, new Vector3(0f, 0f, -0.67f), isi, Color.white, new Vector2(1.95f, 0.95f), 5f);
+                Tulisan(tulis, new Vector3(0f, 0.62f, 0f), isi, Color.white, new Vector2(1.95f, 1.1f), 5f).transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
                 balok.Add(new Balok { Badan = b, Asal = asal, Tempat = kata });
             }
         }

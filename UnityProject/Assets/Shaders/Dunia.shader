@@ -42,12 +42,13 @@ Shader "TenseQuest/Dunia"
             half _Goyang; half _Kilap; half _Tembus; half4 _Salju; half4 _Rona; half _Pudar; half _PakaiAlfa; half _Cull; half _Detail; half _EmisiWarna; half _Pantul;
         CBUFFER_END
         struct A { float4 p:POSITION; float3 n:NORMAL; float4 t:TANGENT; float2 uv:TEXCOORD0; half4 c:COLOR; float4 b:TEXCOORD1; UNITY_VERTEX_INPUT_INSTANCE_ID };
-        // b (UV1) hanya diisi mesh .benda: x = kelenturan titik itu dalam 0,255 m, y = 1 sebagai penanda.
+        // b (UV1) hanya diisi mesh .benda: x = kelenturan titik itu dalam 0,255 m, z = 1 sebagai penanda
+        // (mesh tanpa UV1 menerima UV0 dengan z = 0, jadi penandanya tidak boleh di x atau y).
         // Pada mesh itu warna titik tersimpan sebagai sRGB dan alfanya adalah teduh celah (AO).
         float3 PosisiTQ(float4 p, float4 b)
         {
             float3 ws = TransformObjectToWorld(p.xyz);
-            if (b.y > 0.5) return b.x > 0.001 ? Goyang(ws, 0.75, b.x) : ws;
+            if (b.z > 0.5) return b.x > 0.001 ? Goyang(ws, 0.75, b.x) : ws;
             if (_Goyang > 0.001)
             {
                 float y = max(0, ws.y - TransformObjectToWorld(float3(0,0,0)).y);
@@ -84,7 +85,7 @@ Shader "TenseQuest/Dunia"
                 V o; UNITY_SETUP_INSTANCE_ID(i); UNITY_TRANSFER_INSTANCE_ID(i, o);
                 o.ws = PosisiTQ(i.p, i.b); o.cs = TransformWorldToHClip(o.ws); o.uv = TRANSFORM_TEX(i.uv, _BaseMap);
                 o.n = TransformObjectToWorldNormal(i.n); o.t = half4(TransformObjectToWorldDir(i.t.xyz), i.t.w * GetOddNegativeScale());
-                o.fog = half2(ComputeFogFactor(o.cs.z), i.b.y); o.c = i.b.y > 0.5 ? half4(SRGBToLinear(i.c.rgb), i.c.a) : half4(i.c.rgb, 1); return o;
+                o.fog = half2(ComputeFogFactor(o.cs.z), i.b.z); o.c = i.b.z > 0.5 ? half4(SRGBToLinear(i.c.rgb), i.c.a) : half4(i.c.rgb, 1); return o;
             }
             half4 frag(V i, bool depan : SV_IsFrontFace) : SV_Target
             {

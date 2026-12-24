@@ -129,6 +129,11 @@ namespace TenseQuest.EditorTools
                 case "Mat3D_MeadowGrass": return Umum("Tanah_PRESENT");
                 case "Mat3D_CanalWater": return Umum("AirKota");
                 case "Mat3D_FoliageBush": return AssetDatabase.LoadAssetAtPath<Material>(FolderBenda + "Daun.mat");
+                case "Mat3D_WaterfallFoam":
+                    Material terjun = Baru(Folder, "Kota_WaterfallFoam", "TenseQuest/AirTerjun");
+                    terjun.SetTexture("_Derau", T("Assets/Resources/HD/Efek/Derau.png"));
+                    terjun.SetFloat("_Pekat", 0.78f);
+                    return terjun;
                 case "Mat3D_GlassConservatory": return Kaca("Kota_Kaca", C("#a5e0e4"), C("#ffb45a", 1.1f));
             }
 
@@ -147,7 +152,6 @@ namespace TenseQuest.EditorTools
             if (a.name == "Mat3D_WarmWindow") Pijar(m, C("#ffb45a", 1.8f), 1f, AssetDatabase.GetAssetPath(tex));
             if (a.name == "Mat3D_LanternHdr") Pijar(m, C("#ffb860", 2.4f), 0.75f);
             if (a.name == "Mat3D_CrystalHdr") Pijar(m, C("#58e6ff", 1.4f));
-            if (a.name == "Mat3D_WaterfallFoam") Pijar(m, C("#5fa8c0", 0.35f));
             return m;
         }
 
@@ -185,13 +189,11 @@ namespace TenseQuest.EditorTools
             Padat("Jendela", null, 1f, 0.8f, 1f, 0.5f);
             Padat("Kristal", null, 1f, 0.9f, 1f, 0.3f);
             Padat("Pijar", null, 1f, 0f);
-            Padat("Api", null, 1f, 0f);
             Material K(string n) => AssetDatabase.LoadAssetAtPath<Material>(FolderBenda + n + ".mat");
             K("Kain").SetFloat("_Cull", 0f);
             Pijar(K("Jendela"), C("#ffb45a", 1.5f), 1f);
             Pijar(K("Kristal"), Color.white * 0.55f).SetFloat("_EmisiWarna", 1f);
             Pijar(K("Pijar"), Color.white * 1.5f).SetFloat("_EmisiWarna", 1f);
-            Pijar(K("Api"), Color.white * 2.6f).SetFloat("_EmisiWarna", 1f);
             foreach (string n in new[] { "Daun", "Pinus" })
             {
                 Padat(n, null, 1f, 0f);
@@ -204,14 +206,14 @@ namespace TenseQuest.EditorTools
                 m.SetFloat("_Cutoff", 0.4f);
             }
 
-            foreach (string n in new[] { "Kaca", "Air" })
-            {
-                Material m = Baru(FolderBenda, n, "TenseQuest/Kaca");
-                m.SetColor("_BaseColor", new Color(1f, 1f, 1f, n == "Air" ? 0.72f : 0.24f));
-                m.SetColor("_Emisi", n == "Air" ? C("#123a50") : C("#ffb45a", 0.7f));
-                m.SetFloat("_Titik", 1f);
-                m.SetFloat("_Alir", n == "Air" ? 0.7f : 0f);
-            }
+            Material kaca = Baru(FolderBenda, "Kaca", "TenseQuest/Kaca");
+            kaca.SetColor("_BaseColor", new Color(1f, 1f, 1f, 0.24f));
+            kaca.SetColor("_Emisi", C("#ffb45a", 0.7f));
+            kaca.SetFloat("_Titik", 1f);
+            kaca.SetFloat("_Alir", 0f);
+            Texture derau = T("Assets/Resources/HD/Efek/Derau.png");
+            Baru(FolderBenda, "Air", "TenseQuest/AirTerjun").SetTexture("_Derau", derau);
+            Baru(FolderBenda, "Api", "TenseQuest/Api").SetTexture("_Derau", derau);
         }
 
         public static Material Umum(string nama) => AssetDatabase.LoadAssetAtPath<Material>(FolderUmum + nama + ".mat");
