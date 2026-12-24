@@ -15,7 +15,7 @@ namespace TenseQuest.View
         private readonly GameObject[] kristal = new GameObject[MisiMantraModel.JumlahKristal];
         private readonly SpriteRenderer[] tandaPetunjuk = new SpriteRenderer[MisiMantraModel.JumlahPetunjuk];
         private readonly SpriteRenderer tandaNpc;
-        private readonly SpriteRenderer gambarNpc;
+        private readonly NpcView npcView;
         private readonly string spriteNpc;
 
         public MisiData Data { get; }
@@ -37,10 +37,8 @@ namespace TenseQuest.View
 
             Vector2 npc = AlatDunia.V(situs.Npc);
             spriteNpc = AlatDunia.SpriteNpc(data.Npc);
-            AlatDunia.Bayangan(induk, AlatDunia.D(npc));
-            gambarNpc = AlatDunia.Gambar(induk, data.Npc, spriteNpc, AlatDunia.D(npc));
-            gambarNpc.gameObject.AddComponent<Bernapas>();
-            tandaNpc = Tanda(induk, "UI/Ikon_Tanda", AlatDunia.D(npc, gambarNpc.bounds.size.y + 0.45f));
+            npcView = NpcView.Buat(induk, spriteNpc, npc, dunia.Pemain.transform);
+            tandaNpc = Tanda(induk, "UI/Ikon_Tanda", AlatDunia.D(npc, npcView.Tokoh.Tinggi + 0.45f));
             tandaNpc.gameObject.AddComponent<NaikTurun>().Target = tandaNpc.transform;
 
             if (sudahSelesai)
@@ -57,7 +55,6 @@ namespace TenseQuest.View
             dunia.TambahTitik(npc, 1.8f, 2.3f, () => data.Npc, () =>
             {
                 dunia.Pemain.Hadap(npc);
-                gambarNpc.flipX = dunia.Pemain.Posisi.x < npc.x;
                 if (Aktif) Presenter.Bicara();
                 else dunia.Hud.Toast("Zona ini dimainkan di Full Campaign Mode.");
             });
@@ -71,8 +68,7 @@ namespace TenseQuest.View
             {
                 int n = i;
                 Vector2 p = AlatDunia.V(situs.Petunjuk[i]);
-                AlatDunia.Bayangan(induk, AlatDunia.D(p));
-                AlatDunia.Gambar(induk, "Petunjuk", "Objek/Penunjuk", AlatDunia.D(p));
+                AlatDunia.Model(induk, "Objek/Penunjuk", AlatDunia.D(p));
                 tandaPetunjuk[i] = Tanda(induk, "UI/Ikon_Tanya", AlatDunia.D(p, 2f));
                 tandaPetunjuk[i].gameObject.AddComponent<NaikTurun>().Target = tandaPetunjuk[i].transform;
                 tandaPetunjuk[i].enabled = Aktif && !sudahSelesai;
@@ -134,6 +130,9 @@ namespace TenseQuest.View
             anomali.Pulihkan(langsung);
             if (kabut != null) kabut.Pulihkan();
             tandaNpc.enabled = false;
+            if (langsung) return;
+            npcView.Tokoh.AturEkspresi(Ekspresi.Senang, 4f);
+            npcView.Tokoh.Sekali("Yes", 1f, 0.2f);
         }
 
         // ---------- IMisiMantraView ----------
@@ -142,11 +141,14 @@ namespace TenseQuest.View
             tandaNpc.enabled = false;
             if (sudahPulih)
             {
-                dunia.Dialog.Tampilkan(m.Npc, spriteNpc, "Everything is moving in its own time again. Thank you, traveler!", "Semuanya bergerak pada waktunya lagi. Terima kasih, penjelajah!");
+                npcView.Bicara(true);
+                npcView.Tokoh.AturEkspresi(Ekspresi.Senang);
+                dunia.Dialog.Tampilkan(m.Npc, spriteNpc, "Everything is moving in its own time again. Thank you, traveler!", "Semuanya bergerak pada waktunya lagi. Terima kasih, penjelajah!", () => npcView.Bicara(false));
                 return;
             }
 
-            dunia.Dialog.Tampilkan(m.Npc, spriteNpc, m.DialogEn, m.DialogId);
+            npcView.Bicara(true);
+            dunia.Dialog.Tampilkan(m.Npc, spriteNpc, m.DialogEn, m.DialogId, () => npcView.Bicara(false));
         }
 
         public void TampilkanPetunjuk(int nomor, string teks)
@@ -193,17 +195,49 @@ namespace TenseQuest.View
         public void SegarkanTujuan() => dunia.SegarkanHud();
     }
 
-    // Napas halus supaya tokoh yang diam tetap terasa hidup.
-    internal class Bernapas : MonoBehaviour
+    // Tokoh misi: berdiri di tempatnya, menoleh ke pemain yang mendekat, dan berputar menghadap saat diajak bicara.
+    internal class NpcView : MonoBehaviour
     {
-        private Vector3 dasar;
+        private Transform pemain;
+        private float hadapAwal;
+        private float hadap;
+        private float gantiGaya;
+        private string gaya = "Idle_Loop";
+        private bool bicara;
 
-        private void Start() => dasar = transform.localScale;
+        public Tokoh3D Tokoh { get; private set; }
+
+        public static NpcView Buat(Transform induk, string path, Vector2 posisi, Transform pemain)
+        {
+            Tokoh3D t = Tokoh3D.Buat(induk, path, AlatDunia.D(posisi));
+            var n = t.gameObject.AddComponent<NpcView>();
+            n.Tokoh = t;
+            n.pemain = pemain;
+            n.hadap = n.hadapAwal = 180f;
+            t.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
+            return n;
+        }
+
+        public void Bicara(bool ya) => bicara = Tokoh.Bicara = ya;
 
         private void Update()
         {
-            float n = Mathf.Sin(Time.time * 2.1f + transform.position.x) * 0.012f;
-            transform.localScale = new Vector3(dasar.x * (1f - n), dasar.y * (1f + n), dasar.z);
+            Vector3 d = pemain.position - transform.position;
+            d.y = 0f;
+            float jarak = d.magnitude;
+            if (jarak > 40f) return;
+            float tujuan = jarak < 3.2f || bicara ? Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg : hadapAwal;
+            hadap = Mathf.LerpAngle(hadap, tujuan, 1f - Mathf.Exp(-4f * Time.deltaTime));
+            transform.localRotation = Quaternion.Euler(0f, hadap, 0f);
+            Tokoh.Tatap = jarak < 7f ? pemain.position + Vector3.up * 1.35f : (Vector3?)null;
+            gantiGaya -= Time.deltaTime;
+            if (gantiGaya <= 0f)
+            {
+                gantiGaya = Random.Range(5f, 11f);
+                gaya = Random.value < 0.35f ? "Idle_FoldArms_Loop" : "Idle_Loop";
+            }
+
+            Tokoh.Gerak(bicara ? "Idle_Talking_Loop" : gaya, 1f, 0.35f);
         }
     }
 }

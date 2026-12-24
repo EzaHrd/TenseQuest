@@ -324,7 +324,7 @@ namespace TenseQuest.View
                     k.T.SetParent(Isi, false);
                     k.T.position = P(s == 0 ? -2.6f : 2.6f, BarisKristal[b]);
                     AlatDunia.Bayangan(k.T, Vector3.zero, 0.9f);
-                    AlatDunia.Gambar(k.T, "Kristal", "Objek/KristalKata", new Vector3(0f, 0.25f, 0f), true, 1.1f);
+                    AlatDunia.Kristal(k.T, new Vector3(0f, 0.85f, 0f), UiKode.Cyan, 1.2f);
                     Tulisan(k.T, new Vector3(0f, 1.75f, 0f), tepat ? benar[b] : salah[b], Color.white, new Vector2(2.6f, 0.8f), 5f);
                     kristal.Add(k);
                 }

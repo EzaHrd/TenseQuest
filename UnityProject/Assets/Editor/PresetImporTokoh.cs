@@ -10,6 +10,7 @@ namespace TenseQuest.EditorTools
     public class PresetImporTokoh : AssetPostprocessor
     {
         public const string Folder = "Assets/Resources/HD/Tokoh3D/";
+        private const string FolderSatwa = "Assets/Resources/HD/Satwa/";
         private const string BerkasGerak = Folder + "Gerak.fbx";
 
         private static readonly Dictionary<string, string> PetaGerak = new Dictionary<string, string>
@@ -23,7 +24,8 @@ namespace TenseQuest.EditorTools
 
         private void OnPreprocessModel()
         {
-            if (!assetPath.StartsWith(Folder)) return;
+            bool satwa = assetPath.StartsWith(FolderSatwa);
+            if (!assetPath.StartsWith(Folder) && !satwa) return;
             var imp = (ModelImporter)assetImporter;
             imp.importBlendShapes = false;
             imp.importCameras = false;
@@ -34,6 +36,14 @@ namespace TenseQuest.EditorTools
             imp.importTangents = ModelImporterTangents.None;
             imp.meshCompression = ModelImporterMeshCompression.Off;
             imp.isReadable = false;
+            if (satwa)
+            {
+                // Hewan dan makhluk glitch digerakkan lewat kode (Satwa.cs), tanpa Animator.
+                imp.animationType = ModelImporterAnimationType.None;
+                imp.importAnimation = false;
+                return;
+            }
+
             imp.animationType = ModelImporterAnimationType.Human;
             imp.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
             bool gerak = assetPath == BerkasGerak;
@@ -55,6 +65,7 @@ namespace TenseQuest.EditorTools
 
             HumanDescription d = imp.humanDescription;
             d.human = tulang.ToArray();
+            d.skeleton = new SkeletonBone[0];     // selalu dihitung ulang dari berkas, supaya semua tokoh menghadap arah yang sama
             d.upperArmTwist = d.lowerArmTwist = d.upperLegTwist = d.lowerLegTwist = 0.5f;
             d.armStretch = d.legStretch = 0.05f;
             d.feetSpacing = 0f;

@@ -14,7 +14,7 @@ namespace TenseQuest.View
     [DefaultExecutionOrder(50)]
     internal class Tokoh3D : MonoBehaviour
     {
-        private const string Folder = "HD/Tokoh3D/";
+        private const string Folder = "HD/Tokoh3D/", FolderSatwa = "HD/Satwa/";
         private const int JumlahSlot = 3;
 
         private static readonly int IdWajah = Shader.PropertyToID("_Wajah");
@@ -28,13 +28,22 @@ namespace TenseQuest.View
         private static readonly int IdPijar = Shader.PropertyToID("_Pijar");
         private static readonly int IdTepiLarut = Shader.PropertyToID("_TepiLarut");
         private static Dictionary<string, AnimationClip> klip;
-        private static AvatarMask topengAtas;
+        private static AvatarMask topengAtas, topengKanan, topengKiri;
 
         private struct Slot
         {
             public AnimationClipPlayable Main;
             public string Nama;
             public float Bobot;
+        }
+
+        // Benda di tangan. Tongkat selalu tegak; lentera dan jam berayun sebagai bandul teredam.
+        private class Pegangan
+        {
+            public Transform T;
+            public Quaternion Diam;
+            public bool Gantung;
+            public Vector3 Lalu, Laju, Miring, LajuMiring;
         }
 
         private readonly Slot[] slot = new Slot[JumlahSlot];
@@ -59,6 +68,12 @@ namespace TenseQuest.View
 
         private Transform tulangKepala, tulangLeher, kakiKiri, kakiKanan;
         private readonly Transform[] punggung = new Transform[3];
+        private readonly List<Pegangan> pegangan = new List<Pegangan>();
+        private readonly List<Transform> orbit = new List<Transform>();
+        private readonly List<Vector3> letakOrbit = new List<Vector3>();
+        private Transform dadaOrbit;
+        private readonly bool[] genggam = new bool[2];
+        private float bobotGenggam = 1f;
         private float putarKini, tatapYaw, tatapPitch, tinggiKiri, tinggiKanan;
         private bool pijakKiri, pijakKanan;
 
@@ -71,6 +86,7 @@ namespace TenseQuest.View
         public KainFisika Kain { get; private set; }
         public float Tinggi { get; private set; } = 1.6f;
         public bool Bicara { get; set; }
+        public bool BebasTangan { get; set; }     // menurunkan lengan yang biasanya mengangkat tongkat
         public string KlipKini => kini < 0 ? null : slot[kini].Nama;
 
         public static string Kunci(string path)
@@ -85,16 +101,16 @@ namespace TenseQuest.View
         public static Tokoh3D Buat(Transform induk, string path, Vector3 posisi, float skala = 1f, bool fisika = true)
         {
             string nama = Kunci(path);
-            var asal = Resources.Load<GameObject>(Folder + nama);
+            var asal = Resources.Load<GameObject>((path.StartsWith("Satwa/") ? FolderSatwa : Folder) + nama);
             if (asal == null) Debug.LogError("Tokoh 3D tidak ada: " + nama);
             var go = new GameObject("Tokoh3D_" + nama);
             go.transform.SetParent(induk, false);
             if (asal != null)
             {
-                // Model dari Blender menghadap -Z; di permainan depan berarti +Z.
+                // Gerakan Humanoid menghadap -Z; di permainan depan berarti +Z.
                 GameObject isi = Instantiate(asal, go.transform, false);
                 isi.name = nama;
-                isi.transform.localRotation = Quaternion.Euler(0f, 180f, 0f) * isi.transform.localRotation;
+                if (!path.StartsWith("Satwa/")) isi.transform.localRotation = Quaternion.Euler(0f, 180f, 0f) * isi.transform.localRotation;
             }
 
             go.transform.localPosition = posisi;
@@ -137,11 +153,15 @@ namespace TenseQuest.View
                 animator.cullingMode = AnimatorCullingMode.CullCompletely;
                 graf = PlayableGraph.Create("Gerak " + nama);
                 graf.SetTimeUpdateMode(DirectorUpdateMode.GameTime);
-                lapis = AnimationLayerMixerPlayable.Create(graf, 2);
+                lapis = AnimationLayerMixerPlayable.Create(graf, 4);
                 campur = AnimationMixerPlayable.Create(graf, JumlahSlot);
                 graf.Connect(campur, 0, lapis, 0);
                 lapis.SetInputWeight(0, 1f);
-                lapis.SetLayerMaskFromAvatarMask(1, TopengAtas());
+                CariPegangan();
+                Genggam(1, genggam[0], "Idle_Lantern_Loop", topengKanan ??= Topeng(AvatarMaskBodyPart.RightArm, AvatarMaskBodyPart.RightFingers));
+                Genggam(2, genggam[1], "Idle_Torch_Loop", topengKiri ??= Topeng(AvatarMaskBodyPart.LeftArm, AvatarMaskBodyPart.LeftFingers));
+                lapis.SetLayerMaskFromAvatarMask((uint)LapisAtas, topengAtas ??= Topeng(AvatarMaskBodyPart.Body, AvatarMaskBodyPart.Head, AvatarMaskBodyPart.LeftArm,
+                    AvatarMaskBodyPart.RightArm, AvatarMaskBodyPart.LeftFingers, AvatarMaskBodyPart.RightFingers));
                 AnimationPlayableOutput.Create(graf, "Keluaran", animator).SetSourcePlayable(lapis);
                 graf.Play();
                 Gerak("Idle_Loop", 1f, 0f);
@@ -157,14 +177,69 @@ namespace TenseQuest.View
             if (fisika) Kain = KainFisika.Pasang(this);
         }
 
-        private static AvatarMask TopengAtas()
+        private const int LapisAtas = 3;
+
+        private static AvatarMask Topeng(params AvatarMaskBodyPart[] bagian)
         {
-            if (topengAtas != null) return topengAtas;
-            topengAtas = new AvatarMask();
-            for (var b = AvatarMaskBodyPart.Root; b < AvatarMaskBodyPart.LastBodyPart; b++)
-                topengAtas.SetHumanoidBodyPartActive(b, b == AvatarMaskBodyPart.Body || b == AvatarMaskBodyPart.Head || b == AvatarMaskBodyPart.LeftArm || b == AvatarMaskBodyPart.RightArm ||
-                    b == AvatarMaskBodyPart.LeftFingers || b == AvatarMaskBodyPart.RightFingers);
-            return topengAtas;
+            var m = new AvatarMask();
+            for (var b = AvatarMaskBodyPart.Root; b < AvatarMaskBodyPart.LastBodyPart; b++) m.SetHumanoidBodyPartActive(b, Array.IndexOf(bagian, b) >= 0);
+            return m;
+        }
+
+        private void CariPegangan()
+        {
+            foreach (Transform t in GetComponentsInChildren<Transform>())
+            {
+                bool tegak = t.name.StartsWith("Tegak_"), gantung = t.name.StartsWith("Gantung_");
+                if (tegak || gantung)
+                {
+                    pegangan.Add(new Pegangan { T = t, Diam = Quaternion.Inverse(transform.rotation) * t.rotation, Gantung = gantung, Lalu = t.position });
+                    if (tegak) genggam[t.name.EndsWith("R") ? 0 : 1] = true;
+                }
+                else if (t.name.StartsWith("Orbit_"))
+                {
+                    orbit.Add(t);
+                    dadaOrbit = t.parent;
+                    letakOrbit.Add(transform.InverseTransformVector(t.position - t.parent.position));
+                }
+            }
+        }
+
+        private void Genggam(int ke, bool pakai, string nama, AvatarMask topeng)
+        {
+            if (!pakai) return;
+            AnimationClipPlayable p = AnimationClipPlayable.Create(graf, Klip(nama));
+            graf.Connect(p, 0, lapis, ke);
+            lapis.SetLayerMaskFromAvatarMask((uint)ke, topeng);
+            lapis.SetInputWeight(ke, 1f);
+        }
+
+        private void PerbaruiPegangan(float dt)
+        {
+            foreach (Pegangan g in pegangan)
+            {
+                Quaternion q = transform.rotation * g.Diam;
+                if (g.Gantung && dt > 0.0001f)
+                {
+                    // Bandul: percepatan tangan membuat benda tertinggal, gravitasi menariknya kembali.
+                    Vector3 v = (g.T.position - g.Lalu) / dt, a = Vector3.ClampMagnitude((v - g.Laju) / dt, 60f);
+                    g.Lalu = g.T.position;
+                    g.Laju = Vector3.Lerp(g.Laju, v, 0.35f);
+                    g.LajuMiring += (-new Vector3(a.x, 0f, a.z) * 1.1f - g.Miring * 58f - g.LajuMiring * 2.4f) * dt;
+                    g.Miring = Vector3.ClampMagnitude(g.Miring + g.LajuMiring * dt, 0.8f);
+                    q = Quaternion.FromToRotation(Vector3.down, new Vector3(g.Miring.x, -1f, g.Miring.z)) * q;
+                }
+
+                g.T.rotation = q;
+            }
+
+            for (int i = 0; i < orbit.Count; i++)
+            {
+                Vector3 p = Quaternion.AngleAxis(Time.time * (i % 2 == 0 ? 46f : 34f), Vector3.up) * letakOrbit[i];
+                p.y += Mathf.Sin(Time.time * 1.9f + i * 1.3f) * 0.05f;
+                orbit[i].position = dadaOrbit.position + transform.TransformVector(p);
+                orbit[i].rotation = Quaternion.AngleAxis(Time.time * 60f + i * 45f, transform.up) * transform.rotation;
+            }
         }
 
         private static AnimationClip Klip(string nama)
@@ -250,15 +325,15 @@ namespace TenseQuest.View
             if (k == null) return;
             if (atas.IsValid())
             {
-                graf.Disconnect(lapis, 1);
+                graf.Disconnect(lapis, LapisAtas);
                 atas.Destroy();
             }
 
             atas = AnimationClipPlayable.Create(graf, k);
             atas.SetSpeed(laju);
             atas.SetTime(mulai);
-            graf.Connect(atas, 0, lapis, 1);
-            lapis.SetInputWeight(1, bobotAtas);
+            graf.Connect(atas, 0, lapis, LapisAtas);
+            lapis.SetInputWeight(LapisAtas, bobotAtas);
             sisaAtas = lama;
             tujuanAtas = 1f;
         }
@@ -325,7 +400,10 @@ namespace TenseQuest.View
                 sisaAtas -= dt;
                 if (sisaAtas <= 0f) tujuanAtas = 0f;
                 bobotAtas = Mathf.MoveTowards(bobotAtas, tujuanAtas, dt / (tujuanAtas > 0f ? 0.07f : 0.22f));
-                if (atas.IsValid()) lapis.SetInputWeight(1, bobotAtas);
+                if (atas.IsValid()) lapis.SetInputWeight(LapisAtas, bobotAtas);
+                // Lengan yang memegang tongkat ikut bebas selama gerakan penuh badan.
+                bobotGenggam = Mathf.MoveTowards(bobotGenggam, sisaSekali > 0f || BebasTangan ? 0f : 1f, dt * 6f);
+                for (int i = 0; i < 2; i++) if (genggam[i]) lapis.SetInputWeight(i + 1, bobotGenggam);
             }
 
             Wajah(dt);
@@ -366,6 +444,7 @@ namespace TenseQuest.View
                 tulangKepala.rotation = q * tulangKepala.rotation;
             }
 
+            PerbaruiPegangan(Mathf.Min(dt, 0.034f));
             if (Langkah == null) return;
             Pijak(kakiKiri, ref tinggiKiri, ref pijakKiri);
             Pijak(kakiKanan, ref tinggiKanan, ref pijakKanan);

@@ -112,7 +112,8 @@ namespace TenseQuest.View
         protected Rupa Gambar(string path, Vector3 lokal, Transform induk = null, bool terang = false, float skala = 1f)
         {
             Transform t = induk != null ? induk : Akar;
-            GameObject go = path.StartsWith("Prop/") || path.StartsWith("Bangunan/") ? AlatDunia.Model(t, path, lokal, 0f, skala) : AlatDunia.Gambar(t, "G", path, lokal, terang, skala).gameObject;
+            GameObject go = AlatDunia.Benda(t, path, lokal, skala, terang);
+            if (go.GetComponent<Tokoh3D>() != null) go.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
             return Daftarkan(go);
         }
 
@@ -156,10 +157,10 @@ namespace TenseQuest.View
         protected override void Bangun()
         {
             poros = Poros(Vector2.zero);
-            SpriteRenderer s = AlatDunia.Gambar(poros, "Beban", path, new Vector3(0f, -panjang, -0.05f));
-            float tali = Mathf.Max(0.1f, panjang - s.bounds.size.y * 0.45f);
-            Daftarkan(AlatDunia.Bentuk(poros, PrimitiveType.Cylinder, new Vector3(0f, -tali / 2f, 0f), new Vector3(0.05f, tali / 2f, 0.05f), "Besi_P"));
-            Daftarkan(s.gameObject);
+            // Model menggantung dari titik nolnya; sumbu putar sampai pusat massanya = panjang bandul.
+            float tali = Mathf.Max(0.05f, panjang - 0.45f);
+            Gambar(path, new Vector3(0f, -tali, 0f), poros);
+            Daftarkan(AlatDunia.Bentuk(poros, PrimitiveType.Cylinder, new Vector3(0f, -tali / 2f, 0f), new Vector3(0.035f, tali / 2f, 0.035f), "Besi_P"));
         }
 
         protected override void Mulai() => dentang = 0f;
@@ -195,7 +196,9 @@ namespace TenseQuest.View
         protected override void Bangun()
         {
             roda = new Transform[jumlah];
-            for (int i = 0; i < jumlah; i++) roda[i] = Gambar("Objek/Roda", new Vector3(i * 1.62f, i % 2 == 0 ? 0f : 0.35f, i * 0.04f)).T;
+            float kaki = Akar.position.y - AlatDunia.Tanah(AlatDunia.Datar(Akar.position));
+            Gambar("Objek/DudukanRoda", new Vector3(0f, -kaki, 0f));
+            for (int i = 0; i < jumlah; i++) roda[i] = Gambar("Objek/Roda", new Vector3(i * 1.55f, i % 2 == 0 ? 0f : 0.35f, 0f)).T;
         }
 
         protected override void Gerak(float dt)
@@ -220,10 +223,11 @@ namespace TenseQuest.View
         protected override void Bangun()
         {
             float kaki = Akar.position.y - AlatDunia.Tanah(AlatDunia.Datar(Akar.position));
-            Daftarkan(AlatDunia.Bentuk(Akar, PrimitiveType.Cylinder, new Vector3(0f, -kaki / 2f - 0.4f, 0.12f), new Vector3(0.2f, kaki / 2f, 0.2f), "Kayu_" + AlatDunia.Huruf(SesiGame.Alur.Model.DuniaAktif)));
+            Transform tiang = Gambar("Objek/TiangJam", new Vector3(0f, -kaki, 0.05f)).T;
+            tiang.localScale = new Vector3(1.15f, (kaki - 0.68f) / 2f, 1.15f);
             Gambar("Objek/MukaJam", Vector3.zero);
-            jam = Gambar("Objek/JarumJam", new Vector3(0f, 0f, -0.05f)).T;
-            menit = Gambar("Objek/JarumMenit", new Vector3(0f, 0f, -0.07f)).T;
+            jam = Gambar("Objek/JarumJam", Vector3.zero).T;
+            menit = Gambar("Objek/JarumMenit", Vector3.zero).T;
             Putar();
         }
 
@@ -299,25 +303,27 @@ namespace TenseQuest.View
         }
     }
 
-    // Tokoh atau hewan yang melompat di tempat (menari, bekerja, terbang rendah).
+    // Tokoh atau hewan yang melakukan sesuatu bersama: menari, bekerja, bernyanyi, atau terbang rendah.
+    // Laju mengatur jam gerakannya, sehingga saat waktu beku mereka diam di tengah gerakan.
     internal class Rombongan : BagianAnomali
     {
         private readonly string[] path;
-        private readonly string[] pathB;
         private readonly float jarak;
-        private readonly float loncat;
+        private readonly string gerakan;
         private readonly bool terbang;
         private Rupa[] orang;
         private float fase;
 
-        public Rombongan(string[] path, float jarak, float loncat, string[] pathB = null, bool terbang = false)
+        public Rombongan(string[] path, float jarak, string gerakan = "Dance_Loop", bool terbang = false)
         {
             this.path = path;
-            this.pathB = pathB;
             this.jarak = jarak;
-            this.loncat = loncat;
+            this.gerakan = gerakan;
             this.terbang = terbang;
         }
+
+        // Paduan suara: mulut ikut bergerak selama waktu berjalan.
+        public bool Bernyanyi { get; set; }
 
         protected override void Bangun()
         {
@@ -325,7 +331,8 @@ namespace TenseQuest.View
             for (int i = 0; i < path.Length; i++)
             {
                 orang[i] = Gambar(path[i], Tempat(i));
-                AlatDunia.Bayangan(Akar, Tempat(i), 0.8f);
+                if (orang[i].Satwa != null) orang[i].T.localRotation = Quaternion.Euler(0f, 150f + 47f * i, 0f);
+                else orang[i].Tokoh.Gerak(gerakan, 0f, 0f, true);
             }
         }
 
@@ -336,26 +343,24 @@ namespace TenseQuest.View
             fase += dt * Laju;
             for (int i = 0; i < orang.Length; i++)
             {
-                float f = fase * 1.6f + i * 0.31f;
-                Vector3 p = Tempat(i);
-                if (terbang)
+                Rupa o = orang[i];
+                if (o.Satwa == null)
                 {
-                    // Terbang mengitari pusat; ketinggian mengikuti Maju.
-                    float a = f * 1.1f + i * 1.3f;
-                    p += new Vector3(Mathf.Cos(a) * 2.2f, 1.9f + Mathf.Sin(a * 1.7f) * 0.5f, Mathf.Sin(a) * 1.4f) * Maju;
-                    orang[i].Balik = Mathf.Sin(a) > 0f;
-                    if (Maju > 0.1f && pathB != null) orang[i].Sprite = AsetHD.Gambar(Mathf.FloorToInt(f * 5f) % 2 == 0 ? pathB[0] : pathB[1]);
-                    else orang[i].Sprite = AsetHD.Gambar(path[i]);
-                }
-                else
-                {
-                    // Lompatan parabola: h = 4 H u (1 - u).
-                    float u = Mathf.Repeat(f, 1f);
-                    p.y += loncat * 4f * u * (1f - u) * Laju;
-                    if (Laju > 0.1f) orang[i].Balik = Mathf.FloorToInt(f) % 2 == 0;
+                    o.Tokoh.Gerak(gerakan, Laju * (0.95f + 0.05f * i), 0.2f);
+                    o.Tokoh.Bicara = Bernyanyi && Laju > 0.2f;
+                    if (Laju > 0.5f) o.Tokoh.AturEkspresi(Ekspresi.Senang, 0.3f);
+                    continue;
                 }
 
-                orang[i].T.localPosition = (p);
+                o.Satwa.Kecepatan = terbang ? Mathf.Max(Laju, 0.02f) : Laju;
+                o.Satwa.Terbang = terbang && Maju > 0.05f;
+                o.Satwa.Duduk = !terbang;
+                if (!terbang) continue;
+                // Terbang mengitari pusat; ketinggian mengikuti Maju.
+                float a = (fase * 1.6f + i * 0.31f) * 1.1f + i * 1.3f;
+                Vector3 lalu = o.T.localPosition;
+                o.T.localPosition = Tempat(i) + new Vector3(Mathf.Cos(a) * 2.2f, 1.9f + Mathf.Sin(a * 1.7f) * 0.5f, Mathf.Sin(a) * 1.4f) * Maju;
+                if (Maju > 0.05f) o.Hadap(o.T.localPosition - lalu, dt, 12f);
             }
         }
     }
@@ -434,7 +439,13 @@ namespace TenseQuest.View
             this.asap = asap;
         }
 
-        protected override void Bangun() => g = Gambar(path, Vector3.zero);
+        protected override void Bangun()
+        {
+            g = Gambar(path, Vector3.zero);
+            if (g.Tokoh == null) return;
+            g.T.localRotation = Quaternion.Euler(0f, 90f, 0f);
+            g.Tokoh.Gerak("Jog_Fwd_Loop", 0f, 0f, true);
+        }
 
         protected override void Gerak(float dt)
         {
@@ -453,6 +464,8 @@ namespace TenseQuest.View
             float goyang = percepatan > 0f && Laju > 0.1f ? Mathf.Abs(Mathf.Sin(waktu * 14f)) * 0.03f : 0f;
             g.T.localPosition = new Vector3(x, y + goyang, 0f);
             if (busur > 0f && Laju > 0.1f && tepi > 0.3f) Partikel.Pancar(g.T.position, Random.insideUnitSphere * 0.4f, 0f, 0.7f, new Color(1f, 0.6f, 0.25f, 0.8f), "Pendar", 0.9f);
+            if (g.Tokoh != null) g.Tokoh.Gerak("Jog_Fwd_Loop", Laju * Mathf.Max(0.62f, laju / Tokoh3D.LajuJog), 0.2f);
+            else if (busur > 0f) g.T.localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(-2f * busur * x, jarak * jarak) * Mathf.Rad2Deg);
             alfa = tepi;
             hitungAsap -= dt * Laju;
             if (asap && hitungAsap <= 0f && Laju > 0.1f)
@@ -749,6 +762,7 @@ namespace TenseQuest.View
         {
             g = new Transform[jumlah];
             for (int i = 0; i < jumlah; i++) g[i] = Gambar(path, Vector3.zero, null, true, path.StartsWith("Efek/") ? 0.42f / AsetHD.Gambar(path).bounds.size.x : path.StartsWith("UI/") ? 0.5f / AsetHD.Gambar(path).bounds.size.x : 1f).T;
+            if (path.StartsWith("Objek/")) foreach (Transform t in g) t.gameObject.AddComponent<Berputar>().Sumbu = Vector3.up;
             Gerak(0f);
         }
 

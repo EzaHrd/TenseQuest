@@ -45,8 +45,8 @@ namespace TenseQuest.View
         private PanelDuel duel;
         private RectTransform kanvas;
         private CahayaDunia cahaya;
-        private SpriteRenderer kristalAltar;
-        private SpriteRenderer bossDiAltar;
+        private GameObject kristalAltar;
+        private Tokoh3D bossDiAltar;
         private MisiDuniaView misiAktif;
         private bool sibuk;
         private float hitungTujuan;
@@ -203,19 +203,19 @@ namespace TenseQuest.View
             {
                 WargaData w = warga[i % warga.Count];
                 string sprite = rupa[i % rupa.Length];
-                PenghuniView p = PenghuniView.Buat(transform, peta, pemain.transform, AlatDunia.V(peta.Warga[i]), new[] { sprite }, 1.1f, false);
+                PenghuniView p = PenghuniView.BuatWarga(transform, peta, pemain.transform, AlatDunia.V(peta.Warga[i]), sprite, 1.05f);
                 Tambah(() => p.Posisi, 1.5f, 2.1f, () => "Sapa", () =>
                 {
-                    p.Berhenti = true;
+                    p.Berhenti = p.Tokoh.Bicara = true;
                     pemain.Hadap(p.Posisi);
-                    dialog.Tampilkan($"Warga  <color=#b9c0d6>{InfoTense.Nama(w.Tense)}</color>", sprite, w.KalimatEn, w.ArtiId, () => p.Berhenti = false);
+                    dialog.Tampilkan($"Warga  <color=#b9c0d6>{InfoTense.Nama(w.Tense)}</color>", sprite, w.KalimatEn, w.ArtiId, () => p.Berhenti = p.Tokoh.Bicara = false);
                 });
             }
 
-            List<string[]> hewan = AlatDunia.Hewan(idDunia);
+            string[] hewan = AlatDunia.Hewan(idDunia);
             for (int i = 0; i < peta.Hewan.Count; i++)
             {
-                PenghuniView.Buat(transform, peta, pemain.transform, AlatDunia.V(peta.Hewan[i]), hewan[i % hewan.Count], 0.8f, true);
+                PenghuniView.BuatHewan(transform, peta, pemain.transform, AlatDunia.V(peta.Hewan[i]), hewan[i % hewan.Length], 0.8f);
             }
         }
 
@@ -269,8 +269,7 @@ namespace TenseQuest.View
         private void BuatTeleport(TitikTeleport t)
         {
             Vector2 pos = AlatDunia.V(t.Posisi);
-            AlatDunia.Bayangan(transform, AlatDunia.D(pos), 1.6f);
-            AlatDunia.Gambar(transform, "Teleport", "Objek/Teleport", AlatDunia.D(pos, 1.15f));
+            AlatDunia.Model(transform, "Objek/Teleport", AlatDunia.D(pos));
             SpriteRenderer lingkar = AlatDunia.Pendar(transform, "Efek/LingkaranSihir", AlatDunia.D(pos, 0.05f), warna * 0.8f, 3.4f, true);
             lingkar.gameObject.AddComponent<Berputar>().Laju = 14f;
             AlatDunia.Lampu(transform, AlatDunia.D(pos, 1.4f) + new Vector3(0f, 0f, -0.8f), warna, 6f, 2f);
@@ -318,9 +317,13 @@ namespace TenseQuest.View
             go.transform.SetParent(transform, false);
             go.transform.position = AlatDunia.D(pos);
             AlatDunia.Bayangan(go.transform, Vector3.zero, 0.7f);
-            SpriteRenderer g = AlatDunia.Gambar(go.transform, "Gambar", path, new Vector3(0f, 1f, 0f));
-            AlatDunia.Pendar(g.transform, "Efek/Pendar", new Vector3(0f, 0f, 0.05f), cahaya * 0.7f, 3f);
-            go.AddComponent<NaikTurun>().Target = g.transform;
+            var isi = new GameObject("Isi").transform;
+            isi.SetParent(go.transform, false);
+            isi.localPosition = new Vector3(0f, 1f, 0f);
+            if (path == "Objek/KristalKata") AlatDunia.Kristal(isi, Vector3.zero, cahaya, 1.05f);
+            else AlatDunia.Benda(isi, path, Vector3.zero, 1.05f).AddComponent<Berputar>().Sumbu = Vector3.up;
+            AlatDunia.Pendar(isi, "Efek/Pendar", Vector3.zero, cahaya * 0.55f, 2.4f);
+            go.AddComponent<NaikTurun>().Target = isi;
             go.AddComponent<Berkilau>().Warna = cahaya;
             return go;
         }
@@ -332,11 +335,16 @@ namespace TenseQuest.View
             Vector2 tengah = a + new Vector2(0f, peta.DalamAltar);
             AlatDunia.Model(transform, "Prop/Altar", AlatDunia.D(tengah), 0f, 1.25f);
             Vector3 puncak = AlatDunia.D(tengah, 3.6f);
-            kristalAltar = AlatDunia.Gambar(transform, "KristalAltar", "UI/Kristal_KOSONG", puncak, true, 1.5f);
-            kristalAltar.gameObject.AddComponent<NaikTurun>().Target = kristalAltar.transform;
-            AlatDunia.Pendar(kristalAltar.transform, "Efek/Pendar", new Vector3(0f, 0f, 0.05f), warna * 0.7f, 3.5f);
+            kristalAltar = new GameObject("KristalAltar");
+            kristalAltar.transform.SetParent(transform, false);
+            kristalAltar.transform.localPosition = puncak;
+            AlatDunia.Kristal(kristalAltar.transform, Vector3.zero, Color.white, 1.15f, "Objek/Kristal");
+            kristalAltar.AddComponent<NaikTurun>().Target = kristalAltar.transform;
+            AlatDunia.Pendar(kristalAltar.transform, "Efek/Pendar", Vector3.zero, warna * 0.6f, 3.5f);
             AlatDunia.Lampu(transform, puncak + new Vector3(0f, 0f, -1.2f), warna, 11f, 3.4f);
-            bossDiAltar = AlatDunia.Gambar(transform, "Boss", AlatDunia.SpriteBoss(idDunia), AlatDunia.D(a + new Vector2(0f, -0.4f), 0.3f));
+            bossDiAltar = Tokoh3D.Buat(transform, AlatDunia.SpriteBoss(idDunia), AlatDunia.D(a + new Vector2(0f, -0.4f), 0.35f), ArenaDuel.SkalaBoss);
+            bossDiAltar.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
+            bossDiAltar.AturEkspresi(Ekspresi.Marah);
             bossDiAltar.gameObject.AddComponent<NaikTurun>().Target = bossDiAltar.transform;
             SegarkanAltar();
             Tambah(() => a + new Vector2(0f, -0.6f), 2.6f, 2.4f, () => "Crystal Altar", PeriksaAltar);
@@ -346,10 +354,10 @@ namespace TenseQuest.View
 
         private void SegarkanAltar()
         {
-            kristalAltar.sprite = AsetHD.Gambar("UI/Kristal_" + (progres.KristalDidapat ? idDunia : "KOSONG"));
+            AlatDunia.WarnaiKristal(kristalAltar, progres.KristalDidapat ? warna : new Color(0.16f, 0.17f, 0.24f));
             bool bangun = !progres.KristalDidapat && progres.Stability >= Ambang;
             bossDiAltar.gameObject.SetActive(bangun);
-            kristalAltar.enabled = !bangun;
+            kristalAltar.SetActive(!bangun);
             cahaya.Pulih = progres.Stability / 100f;
         }
 
@@ -395,7 +403,13 @@ namespace TenseQuest.View
                     break;
             }
 
-            dialog.Tampilkan(nama, "Boss/" + bossDiAltar.sprite.name, en, id, lanjut);
+            bossDiAltar.Bicara = true;
+            bossDiAltar.Tatap = pemain.Dada;
+            dialog.Tampilkan(nama, AlatDunia.SpriteBoss(idDunia), en, id, () =>
+            {
+                bossDiAltar.Bicara = false;
+                lanjut();
+            });
         }
 
         private IEnumerator MulaiDuel(List<MoveAndChangeStep> langkah)
@@ -407,8 +421,7 @@ namespace TenseQuest.View
             yield return new WaitForSeconds(0.7f);
             hud.Tampak(false);
             Destroy(bossDiAltar.GetComponent<NaikTurun>());
-            string rupa = AlatDunia.SpriteBoss(idDunia).Substring(5);
-            ArenaDuel arena = ArenaDuel.Buat(transform, AlatDunia.V(peta.Altar), pemain, bossDiAltar, rupa, warna);
+            ArenaDuel arena = ArenaDuel.Buat(transform, AlatDunia.V(peta.Altar), pemain, bossDiAltar, warna);
             yield return new WaitForSeconds(0.6f);
             duel = new PanelDuel(kanvas, this, idDunia, arena) { BukaCodex = codex.Buka, Menang = DuelMenang };
             var p = new WizardDuelPresenter(duel, new WizardDuelModel(langkah));
@@ -712,7 +725,8 @@ namespace TenseQuest.View
     internal class Berputar : MonoBehaviour
     {
         public float Laju = 20f;
-        private void Update() => transform.Rotate(0f, 0f, Laju * Time.deltaTime, Space.Self);
+        public Vector3 Sumbu = Vector3.forward;
+        private void Update() => transform.Rotate(Sumbu, Laju * Time.deltaTime, Space.Self);
     }
 
     // Sesekali memercikkan bintang supaya benda yang bisa diambil mudah terlihat dari jauh.

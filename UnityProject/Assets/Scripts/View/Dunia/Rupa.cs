@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace TenseQuest.View
 {
-    // Satu benda di dunia, entah ilustrasi 2D atau model 3D. Warna, tembus pandang, dan arah hadap diatur dengan cara yang sama.
+    // Satu benda di dunia: ilustrasi datar, model 3D, atau tokoh. Warna, tembus pandang, dan arah hadap diatur dengan cara yang sama.
     internal class Rupa
     {
         private static readonly int IdRona = Shader.PropertyToID("_Rona");
@@ -10,14 +10,19 @@ namespace TenseQuest.View
         private readonly Renderer[] model;
         private MaterialPropertyBlock blok;
         private Color warna = Color.white;
+        private bool tampak = true;
 
         public Transform T { get; }
+        public Tokoh3D Tokoh { get; }
+        public Satwa Satwa { get; }
 
         public Rupa(GameObject go)
         {
             T = go.transform;
+            Tokoh = go.GetComponent<Tokoh3D>();
+            Satwa = go.GetComponent<Satwa>();
             gambar = go.GetComponent<SpriteRenderer>();
-            if (gambar == null) model = go.GetComponentsInChildren<Renderer>();
+            if (gambar == null && Tokoh == null) model = go.GetComponentsInChildren<Renderer>();
         }
 
         public Color Warna
@@ -33,35 +38,37 @@ namespace TenseQuest.View
                     return;
                 }
 
+                if (Tokoh != null)
+                {
+                    RonaTokoh();
+                    return;
+                }
+
                 blok ??= new MaterialPropertyBlock();
                 blok.SetColor(IdRona, value);
                 foreach (Renderer r in model) r.SetPropertyBlock(value == Color.white ? null : blok);
             }
         }
 
+        // Tokoh tidak dimatikan, hanya disembunyikan, supaya gerakan dan kainnya tidak terputus.
+        private void RonaTokoh() => Tokoh.Rona = tampak ? warna : Color.clear;
+
         public bool Tampak
         {
             set
             {
-                if (T.gameObject.activeSelf != value) T.gameObject.SetActive(value);
+                if (tampak == value) return;
+                tampak = value;
+                if (Tokoh != null) RonaTokoh();
+                else T.gameObject.SetActive(value);
             }
         }
 
-        public bool Balik
+        // Berputar halus ke arah gerak pada bidang tanah.
+        public void Hadap(Vector3 arah, float dt, float cepat = 9f)
         {
-            set
-            {
-                if (gambar != null) gambar.flipX = value;
-                else T.localRotation = Quaternion.Euler(0f, value ? 180f : 0f, 0f);
-            }
-        }
-
-        public Sprite Sprite
-        {
-            set
-            {
-                if (gambar != null) gambar.sprite = value;
-            }
+            arah.y = 0f;
+            if (arah.sqrMagnitude > 0.0001f) T.rotation = Quaternion.Slerp(T.rotation, Quaternion.LookRotation(arah), 1f - Mathf.Exp(-cepat * dt));
         }
     }
 }

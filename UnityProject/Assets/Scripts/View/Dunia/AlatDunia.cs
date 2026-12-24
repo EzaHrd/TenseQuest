@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using TenseQuest.Model;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -12,6 +11,7 @@ namespace TenseQuest.View
         private static readonly int IdDasar = Shader.PropertyToID("_BaseColor");
         private static readonly int IdMain = Shader.PropertyToID("_MainTex");
         private static readonly int IdWarna = Shader.PropertyToID("_Warna");
+        private static readonly int IdRona = Shader.PropertyToID("_Rona");
 
         public static PetaDunia Peta { get; set; }
 
@@ -26,41 +26,13 @@ namespace TenseQuest.View
 
         public static char Huruf(string idDunia) => idDunia == "PAST" ? 'A' : string.IsNullOrEmpty(idDunia) ? 'P' : idDunia[0];
 
-        // Ukuran nyata tiap ilustrasi; gambar asalnya dibuat sama besar supaya tajam.
-        private static float Skala(string path)
-        {
-            switch (path)
-            {
-                case "Objek/MukaJam":
-                case "Objek/JarumJam":
-                case "Objek/JarumMenit":
-                case "Objek/Roda": return 1.65f;
-                case "Objek/Lonceng": return 0.95f;
-                case "Objek/Lentera": return 0.62f;
-                case "Objek/Pecahan": return 0.62f;
-                case "Objek/KristalKata": return 0.78f;
-                case "Objek/Teleport": return 1.7f;
-                case "Objek/Meteor": return 1.3f;
-                case "Objek/Adonan":
-                case "Objek/Roti": return 0.75f;
-                case "Objek/Penunjuk": return 1.15f;
-            }
-
-            if (path.StartsWith("Boss/")) return 1.4f;
-            if (path.StartsWith("Hewan/Merpati")) return 0.4f;
-            if (path.StartsWith("Hewan/Gagak")) return 0.5f;
-            if (path.StartsWith("Hewan/Kucing")) return 0.52f;
-            if (path.StartsWith("Hewan/")) return 0.68f;
-            return 1f;
-        }
-
-        // Ilustrasi 2D yang berdiri tegak di dunia 3D dan ikut menjatuhkan bayangan.
+        // Gambar datar yang menghadap kamera: tanda, ikon, dan pendar.
         public static SpriteRenderer Gambar(Transform induk, string nama, string path, Vector3 posisi, bool terang = false, float skala = 1f)
         {
             var go = new GameObject(nama);
             go.transform.SetParent(induk, false);
             go.transform.localPosition = posisi;
-            go.transform.localScale = Vector3.one * (skala * Skala(path));
+            go.transform.localScale = Vector3.one * skala;
             var sr = go.AddComponent<SpriteRenderer>();
             sr.sprite = AsetHD.Gambar(path);
             sr.sharedMaterial = AsetHD.Bahan(terang ? "SpriteTerang" : "Sprite");
@@ -110,11 +82,34 @@ namespace TenseQuest.View
             return go;
         }
 
-        // Benda kecil bisa berupa model 3D atau ilustrasi; pemanggil tidak perlu tahu bedanya.
-        public static GameObject Benda(Transform induk, string path, Vector3 posisi, float skala = 1f)
+        // Semua isi dunia dibuat lewat sini: "Tokoh/" dan "Boss/" menjadi tokoh, "Satwa/" menjadi hewan,
+        // "Bangunan/", "Prop/", dan "Objek/" menjadi model, sisanya gambar datar.
+        public static GameObject Benda(Transform induk, string path, Vector3 posisi, float skala = 1f, bool terang = false)
         {
-            if (path.StartsWith("Bangunan/") || path.StartsWith("Prop/")) return Model(induk, path, posisi, 0f, skala);
-            return Gambar(induk, path, path, posisi, false, skala).gameObject;
+            if (path.StartsWith("Bangunan/") || path.StartsWith("Prop/") || path.StartsWith("Objek/")) return Model(induk, path, posisi, 0f, skala);
+            if (path.StartsWith("Tokoh/") || path.StartsWith("Boss/")) return Tokoh3D.Buat(induk, path, posisi, skala).gameObject;
+            if (path.StartsWith("Satwa/")) return Satwa.Buat(induk, path.Substring(6), posisi, skala).gameObject;
+            return Gambar(induk, path, path, posisi, terang, skala).gameObject;
+        }
+
+        // Kristal kata: badannya berwarna, pita emasnya tetap.
+        public static GameObject Kristal(Transform induk, Vector3 posisi, Color warna, float skala = 1f, string kunci = "Objek/KristalKata")
+        {
+            GameObject go = Model(induk, kunci, posisi, 0f, skala);
+            WarnaiKristal(go, warna);
+            go.AddComponent<Berputar>().Sumbu = Vector3.up;
+            return go;
+        }
+
+        public static void WarnaiKristal(GameObject go, Color warna)
+        {
+            var b = new MaterialPropertyBlock();
+            b.SetColor(IdRona, new Color(warna.r, warna.g, warna.b, 1f));
+            foreach (Renderer r in go.GetComponentsInChildren<Renderer>())
+            {
+                Material[] m = r.sharedMaterials;
+                for (int i = 0; i < m.Length; i++) if (m[i] != null && m[i].name.Contains("Kristal")) r.SetPropertyBlock(b, i);
+            }
         }
 
         public static Light Lampu(Transform induk, Vector3 posisi, Color warna, float radius, float kuat)
@@ -198,21 +193,15 @@ namespace TenseQuest.View
         public static string SpriteBoss(string idDunia) =>
             "Boss/" + (idDunia == "PAST" ? "Malakor" : idDunia == "FUTURE" ? "Vega" : idDunia == "LOST" ? "Paradox" : "Lyra");
 
-        // Jenis hewan per dunia: {diam, langkah A, langkah B}.
-        public static List<string[]> Hewan(string idDunia)
+        // Hewan yang tinggal di tiap dunia.
+        public static string[] Hewan(string idDunia)
         {
-            var kucing = new[] { "Hewan/Kucing_Duduk", "Hewan/Kucing_A", "Hewan/Kucing_B" };
-            var tidur = new[] { "Hewan/Kucing_Tidur", "Hewan/Kucing_A", "Hewan/Kucing_B" };
-            var merpati = new[] { "Hewan/Merpati_Diam", "Hewan/Merpati_A", "Hewan/Merpati_B" };
-            var robo = new[] { "Hewan/Robo_A", "Hewan/Robo_A", "Hewan/Robo_B" };
-            var rubah = new[] { "Hewan/Rubah_A", "Hewan/Rubah_A", "Hewan/Rubah_B" };
-            var gagak = new[] { "Hewan/Gagak", "Hewan/Gagak", "Hewan/Gagak" };
             switch (idDunia)
             {
-                case "PAST": return new List<string[]> { gagak, kucing, rubah };
-                case "FUTURE": return new List<string[]> { robo, robo, tidur };
-                case "LOST": return new List<string[]> { rubah, gagak, tidur };
-                default: return new List<string[]> { kucing, merpati, merpati, tidur };
+                case "PAST": return new[] { "Gagak", "Kucing", "Rubah" };
+                case "FUTURE": return new[] { "RoboAnjing", "RoboAnjing", "KucingTidur" };
+                case "LOST": return new[] { "Rubah", "Gagak", "KucingTidur" };
+                default: return new[] { "Kucing", "Merpati", "Merpati", "KucingTidur" };
             }
         }
     }

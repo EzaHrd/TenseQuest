@@ -174,7 +174,7 @@ def bahan_garis():
 
 def pratinjau(path, ob, rangka, sudut=(0, 32, 90, 180), wajah=None, tinggi=1.6, dekat_z=1.35, pose=True, garis=0.0016, dekat=True):
     """Dua render: badan dari empat arah, dan kepala dari tiga arah."""
-    from mathutils import Quaternion
+    from mathutils import Matrix, Quaternion
     sc = bpy.context.scene
     sc.render.engine = 'BLENDER_EEVEE'
     sc.view_settings.view_transform = 'Standard'
@@ -192,6 +192,14 @@ def pratinjau(path, ob, rangka, sudut=(0, 32, 90, 180), wajah=None, tinggi=1.6, 
                 q = pb.bone.matrix_local.to_quaternion()
                 pb.rotation_mode = 'QUATERNION'
                 pb.rotation_quaternion = q.inverted() @ Quaternion((0, 1, 0), math.radians(r * s)) @ q
+            if rangka.pose.bones.get('Tegak_' + n[0]):
+                pb = rangka.pose.bones[f'{n}LowerArm']
+                q = pb.bone.matrix_local.to_quaternion()
+                pb.rotation_quaternion = q.inverted() @ Quaternion((0, 0, 1), math.radians(-88 * s)) @ q
+        bpy.context.view_layer.update()
+        for pb in rangka.pose.bones:   # benda di tangan tetap tegak, seperti di Unity
+            if pb.name.startswith(('Tegak_', 'Gantung_')):
+                pb.matrix = Matrix.Translation(pb.head) @ pb.bone.matrix_local.to_quaternion().to_matrix().to_4x4()
     bpy.context.view_layer.update()
     me = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get()))
     ob.hide_render = True

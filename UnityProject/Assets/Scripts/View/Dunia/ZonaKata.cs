@@ -28,7 +28,7 @@ namespace TenseQuest.View
         private int salah;
 
         protected override string Petunjuk => "Eja kata kerjanya: sentuh kristal huruf sesuai urutan.";
-        protected override string Ikon => "Objek/KristalKata";
+        protected override string Ikon => "UI/Rune";
 
         protected override void Hias(Transform induk) => Keliling(induk, AwalanProp + (Dunia.IdDunia == "PRESENT" ? "Bunga" : Dunia.IdDunia == "LOST" ? "Jamur" : "Semak"), 7, 10f, 170f, 8.4f, 6.3f);
 
@@ -60,8 +60,8 @@ namespace TenseQuest.View
                 h.T = new GameObject("Huruf").transform;
                 h.T.SetParent(Isi, false);
                 AlatDunia.Bayangan(h.T, Vector3.zero, 0.8f);
-                AlatDunia.Gambar(h.T, "Kristal", "Objek/KristalKata", new Vector3(0f, 0.35f, 0f), true, 1.1f);
-                h.Teks = Tulisan(h.T, new Vector3(0f, 1.05f, -0.15f), semua[i].ToString(), Color.white, new Vector2(1.4f, 1.2f), 8f, false);
+                AlatDunia.Kristal(h.T, new Vector3(0f, 0.75f, 0f), UiKode.Cyan, 1.25f);
+                h.Teks = Tulisan(h.T, new Vector3(0f, 1.62f, 0f), semua[i].ToString(), Color.white, new Vector2(1.4f, 1.2f), 8f, false);
                 h.Teks.fontStyle = FontStyles.Bold;
                 huruf.Add(h);
             }

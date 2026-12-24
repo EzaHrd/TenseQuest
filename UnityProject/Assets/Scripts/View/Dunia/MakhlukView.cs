@@ -24,12 +24,13 @@ namespace TenseQuest.View
         private PemainDuniaView pemain;
         private JenisMakhluk jenis;
         private Keadaan keadaan;
-        private SpriteRenderer gambar;
-        private SpriteRenderer bayangan;
+        private Satwa wujud;
         private SpriteRenderer tandaBahaya;
         private readonly SpriteRenderer[] nyawaTitik = new SpriteRenderer[4];
         private Transform bintang;
-        private Vector3 dasar;
+        private float skala = 1f;
+        private float hadap;
+        private float ancang;
         private Vector2 rumah;
         private Vector2 posisi;
         private Vector2 laju;
@@ -71,9 +72,10 @@ namespace TenseQuest.View
             m.rumah = m.posisi = posisi;
             m.nyawa = m.NyawaPenuh;
             m.fase = Random.value * 10f;
-            m.bayangan = AlatDunia.Bayangan(go.transform, Vector3.zero, 1.1f);
-            m.gambar = AlatDunia.Gambar(go.transform, "Gambar", $"Glitch/{jenis}_Diam", Vector3.zero, false, jenis == JenisMakhluk.Weker ? 1.15f : 1.05f);
-            m.dasar = m.gambar.transform.localScale;
+            m.skala = jenis == JenisMakhluk.Weker ? 1.05f : 1.15f;
+            m.wujud = Satwa.Buat(go.transform, jenis.ToString(), Vector3.zero, m.skala);
+            m.hadap = Random.Range(0f, 360f);
+            m.wujud.Rupa.TepiLarut = new Color(0.35f, 1.6f, 2f);
             m.tandaBahaya = AlatDunia.Pendar(go.transform, "Efek/Cincin", new Vector3(0f, 0.06f, 0f), Color.white, 1f, true);
             m.tandaBahaya.enabled = false;
             for (int i = 0; i < m.NyawaPenuh; i++)
@@ -92,12 +94,6 @@ namespace TenseQuest.View
 
             m.bintang.gameObject.SetActive(false);
             return m;
-        }
-
-        private void Pose(string nama)
-        {
-            Sprite s = AsetHD.Gambar($"Glitch/{jenis}_{nama}");
-            if (gambar.sprite != s) gambar.sprite = s;
         }
 
         public override void Kena(Vector3 arah, Vector3 titik)
@@ -402,24 +398,29 @@ namespace TenseQuest.View
 
         private bool Padat(Vector2 p) => peta.PadatDi(Mathf.FloorToInt(p.x), Mathf.FloorToInt(p.y));
 
+        // Menerjemahkan keadaan menjadi gerak tubuh: arah hadap, ancang-ancang, gepeng saat mendarat, dan larut saat pulih.
         private void Gambar(Vector2 kePemain)
         {
-            bool gerak = laju.sqrMagnitude > 0.4f || tinggi > 0.05f;
-            Pose(keadaan == Keadaan.Pusing ? "Pusing" : keadaan == Keadaan.Serang || keadaan == Keadaan.Ancang ? "Serang"
-                : gerak && (jenis == JenisMakhluk.Ngengat ? Mathf.FloorToInt(fase * 9f) % 2 == 0 : jenis == JenisMakhluk.Lendir || Mathf.FloorToInt(fase * 6f) % 2 == 0) ? "Gerak" : "Diam");
-            float hadap = keadaan == Keadaan.Santai ? laju.x : kePemain.x;
-            if (Mathf.Abs(hadap) > 0.2f && keadaan != Keadaan.Pusing) gambar.flipX = hadap < 0f;
+            float dt = Time.deltaTime;
+            Vector2 arah = keadaan == Keadaan.Santai ? laju : keadaan == Keadaan.Serang ? arahSerang : kePemain;
+            if (arah.sqrMagnitude > 0.04f && keadaan != Keadaan.Pusing && keadaan != Keadaan.Sembuh)
+                hadap = Mathf.LerpAngle(hadap, Mathf.Atan2(arah.x, arah.y) * Mathf.Rad2Deg, 1f - Mathf.Exp(-(keadaan == Keadaan.Santai ? 3f : 11f) * dt));
+            ancang = keadaan == Keadaan.Ancang ? Mathf.Clamp01(waktu / LamaAncang) * 0.8f : keadaan == Keadaan.Serang ? 1f : 0f;
+            wujud.Laju = tinggi > 0.05f ? 0f : laju.magnitude;
+            wujud.Serang = ancang;
+            wujud.Pusing = keadaan == Keadaan.Pusing;
+
             float geser = keadaan == Keadaan.Ancang && jenis == JenisMakhluk.Weker ? Mathf.Sin(Time.time * 70f) * 0.05f : kilat * Mathf.Sin(Time.time * 90f) * 0.07f;
-            gambar.transform.localPosition = new Vector3(geser, tinggi, 0f);
-            float sembuh = keadaan == Keadaan.Sembuh ? Mathf.Clamp01(waktu / 0.55f) : 0f, napas = 0.03f * Mathf.Sin(fase * 4f);
-            float g = gepeng + napas;
-            gambar.transform.localScale = new Vector3(dasar.x * (1f + g) * (1f - sembuh * 0.6f), dasar.y * (1f - g) * (1f + sembuh * 0.5f), 1f);
-            float miring = keadaan == Keadaan.Pusing ? Mathf.Sin(waktu * 5f) * 8f : keadaan == Keadaan.Serang && jenis == JenisMakhluk.Weker ? -Mathf.Sign(laju.x) * 16f : -laju.x * 1.5f;
-            gambar.transform.localRotation = Quaternion.Euler(0f, 0f, miring);
-            Color c = Color.Lerp(Color.white, new Color(2.2f, 1.6f, 2.2f), kilat);
-            c.a = 1f - sembuh;
-            gambar.color = c;
-            bayangan.transform.localScale = Vector3.one * (Mathf.Lerp(1.1f, 0.6f, tinggi / 2f) / AsetHD.Gambar("Efek/Bayangan").bounds.size.x);
+            Transform t = wujud.transform;
+            float dasar = jenis == JenisMakhluk.Ngengat ? tinggi - 0.35f * Mathf.Clamp01(tinggi) : tinggi;
+            t.localRotation = Quaternion.Euler(0f, hadap, 0f);
+            t.localPosition = new Vector3(0f, dasar, 0f) + t.localRotation * new Vector3(geser, 0f, 0f);
+            float sembuh = keadaan == Keadaan.Sembuh ? Mathf.Clamp01(waktu / 0.55f) : 0f;
+            // Volume tetap: memendek berarti melebar.
+            float tegak = Mathf.Max(0.3f, 1f - gepeng), lebar = 1f / Mathf.Sqrt(tegak);
+            t.localScale = new Vector3(lebar, tegak * (1f + sembuh * 0.35f), lebar) * skala;
+            wujud.Rupa.Kilat = kilat * 0.8f;
+            wujud.Rupa.Larut = sembuh;
             if (keadaan == Keadaan.Pusing || Random.value > 0.06f) return;
             Partikel.Pancar(Pusat + Random.insideUnitSphere * 0.5f, Vector3.up * 0.6f, 0f, 0.5f, Random.value < 0.5f ? Glitch : UiKode.Cyan, "Serpih", 0.16f, -1f, float.NaN, 0f, 4f);
         }

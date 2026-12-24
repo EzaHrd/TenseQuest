@@ -113,8 +113,8 @@ namespace TenseQuest.View
         private void Sembuhkan(Vector2 p)
         {
             if (this == null || !isActiveAndEnabled) return;
-            List<string[]> hewan = AlatDunia.Hewan(idDunia);
-            PenghuniView.Buat(transform, peta, pemain.transform, p, hewan[Random.Range(0, hewan.Count)], 1f, true);
+            string[] hewan = AlatDunia.Hewan(idDunia);
+            PenghuniView.BuatHewan(transform, peta, pemain.transform, p, hewan[Random.Range(0, hewan.Length)], 1f);
             Partikel.Ledak(AlatDunia.D(p, 0.6f), 16, UiKode.Hijau, 3f, 1f, 1.2f, idDunia == "FUTURE" ? "Bintang" : "Daun", 0.3f);
         }
 

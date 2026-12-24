@@ -178,7 +178,8 @@ namespace TenseQuest.View
         private const float LajuKabur = 6.1f;
         private readonly List<Vector2> jalur = new List<Vector2>();
         private Transform pencuri;
-        private SpriteRenderer gambar;
+        private Satwa wujud;
+        private float hadap;
         private SoalKilat soal;
         private float jarak;
         private float panjang;
@@ -186,7 +187,7 @@ namespace TenseQuest.View
         private bool tertangkap;
 
         protected override string Petunjuk => "Weker itu mencuri kata kerja! Tahan [Shift] untuk mengejar. Sihir membuatnya terpeleset.";
-        protected override string Ikon => "Glitch/Weker_Gerak";
+        protected override string Ikon => "UI/Ikon_Panah";
         protected override bool TerlaluJauh(float d) => false;
 
         protected override void Hias(Transform induk) => Keliling(induk, AwalanProp + (Dunia.IdDunia == "LOST" ? "Jamur" : "Semak"), 5, 20f, 160f, 8f, 5.9f);
@@ -204,8 +205,7 @@ namespace TenseQuest.View
             soal = KalimatKilat.Buat(Dunia.TenseLatihan(), Acak);
             pencuri = new GameObject("Pencuri").transform;
             pencuri.SetParent(Isi, false);
-            AlatDunia.Bayangan(pencuri, Vector3.zero, 1.1f);
-            gambar = AlatDunia.Gambar(pencuri, "Gambar", "Glitch/Weker_Gerak", Vector3.zero, false, 1.2f);
+            wujud = Satwa.Buat(pencuri, "Weker", Vector3.zero, 1.1f);
             Tulisan(pencuri, new Vector3(0f, 2.1f, 0f), soal.Jawaban, UiKode.Emas, new Vector2(4f, 0.8f), 5f);
             pencuri.gameObject.AddComponent<SasaranUmum>().Saat = (_, titikKena) =>
             {
@@ -239,10 +239,11 @@ namespace TenseQuest.View
             jarak += laju * dt;
             Vector2 p = Letak(jarak);
             pencuri.position = AlatDunia.D(p);
-            float f = Time.time * 14f;
-            gambar.transform.localPosition = new Vector3(0f, laju > 0f ? Mathf.Abs(Mathf.Sin(f)) * 0.35f : 0f, 0f);
-            gambar.transform.localRotation = Quaternion.Euler(0f, 0f, laju > 0f ? Mathf.Sin(f) * 8f : 70f);
-            if (Mathf.Abs(p.x - lama.x) > 0.001f) gambar.flipX = p.x < lama.x;
+            wujud.Laju = laju;
+            wujud.Pusing = laju <= 0f;
+            Vector2 arah = p - lama;
+            if (arah.sqrMagnitude > 0.000001f) hadap = Mathf.LerpAngle(hadap, Mathf.Atan2(arah.x, arah.y) * Mathf.Rad2Deg, 1f - Mathf.Exp(-10f * dt));
+            wujud.transform.localRotation = Quaternion.Euler(laju > 0f ? 0f : -62f, hadap, 0f);
             if (Time.frameCount % 4 == 0) Partikel.Debu(pencuri.position, 1, new Color(1f, 0.95f, 0.85f, 0.5f));
             Dunia.TujuanSementara = p;
             Strip($"Kejar! Kata yang dicuri: <color=#ffd76a>{soal.Jawaban}</color>", 1f - jarak / panjang);
@@ -256,8 +257,9 @@ namespace TenseQuest.View
             tertangkap = true;
             Partikel.Ledak(pencuri.position + Vector3.up, 24, UiKode.Emas, 5f);
             Jeda.Henti(0.08f);
-            gambar.sprite = AsetHD.Gambar("Glitch/Weker_Pusing");
-            gambar.transform.localRotation = Quaternion.identity;
+            wujud.Pusing = true;
+            wujud.Laju = 0f;
+            wujud.transform.localRotation = Quaternion.Euler(0f, hadap, 0f);
             Tanya();
         }
 
@@ -345,7 +347,7 @@ namespace TenseQuest.View
             Suara.Sfx(JenisSfx.Gembok);
             KameraDunia.Aktif?.Getar(0.2f);
             Partikel.Pusaran(P(0f, 4.4f, 1.2f), 40, UiKode.Emas);
-            AlatDunia.Gambar(Isi, "Kisah", "Objek/Surat", P(0f, 4.4f, 2f), true, 1.2f).gameObject.AddComponent<NaikTurun>();
+            AlatDunia.Model(Isi, "Objek/Surat", P(0f, 4.4f, 2f), 0f, 1.5f).AddComponent<NaikTurun>();
             Titik(() => Q(0f, 4f), 3f, 2.8f, () => dibaca ? null : "Baca kisah", Baca);
         }
 

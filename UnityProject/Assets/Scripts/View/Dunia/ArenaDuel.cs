@@ -9,46 +9,43 @@ namespace TenseQuest.View
     // Panggung duel di pelataran altar: pemain di kiri, Time Wizard di kanan, langsung di dunia 3D.
     internal class ArenaDuel : MonoBehaviour
     {
-        private static readonly int IdKilat = Shader.PropertyToID("_Kilat");
-        private static readonly int IdLarut = Shader.PropertyToID("_Larut");
+        public const float SkalaBoss = 1.3f;
         private static readonly int IdWarna = Shader.PropertyToID("_Warna");
 
         private PemainDuniaView pemain;
-        private SpriteRenderer boss;
-        private Material bahanBoss;
+        private Tokoh3D boss;
         private Material[] bahanPerisai;
         private Transform[] perisai;
         private SpriteRenderer lingkaran;
         private Light cahaya;
         private Vector3 rumahBoss;
         private Vector3 rumahPemain;
-        private string sprite;
         private Color warna;
         private int fase = 1;
         private int sisaPerisai = 2;
         private bool menyerang;
         private Vector3 geserBoss;
 
-        public Vector3 DadaBoss => boss.transform.position + new Vector3(0f, 1.5f, -0.1f);
+        public Vector3 DadaBoss => boss.transform.position + new Vector3(0f, 1.05f * SkalaBoss, 0f);
 
-        public static ArenaDuel Buat(Transform induk, Vector2 altar, PemainDuniaView pemain, SpriteRenderer boss, string sprite, Color warna)
+        public static ArenaDuel Buat(Transform induk, Vector2 altar, PemainDuniaView pemain, Tokoh3D boss, Color warna)
         {
             var go = new GameObject("ArenaDuel");
             go.transform.SetParent(induk, false);
             var a = go.AddComponent<ArenaDuel>();
             a.pemain = pemain;
             a.boss = boss;
-            a.sprite = sprite;
             a.warna = warna;
             a.rumahBoss = PemainDuniaView.AtasTanah(altar + new Vector2(3.6f, -3.1f));
             Vector2 p = altar + new Vector2(-3.6f, -3.1f);
             pemain.Pindah(p);
             pemain.Hadap(p + Vector2.right);
             a.rumahPemain = pemain.transform.position;
-            a.bahanBoss = new Material(boss.sharedMaterial);
-            boss.sharedMaterial = a.bahanBoss;
             boss.transform.position = a.rumahBoss;
-            boss.flipX = true;
+            boss.transform.rotation = Quaternion.LookRotation(a.rumahPemain - a.rumahBoss);
+            boss.Tatap = pemain.Dada;
+            boss.TepiLarut = new Color(warna.r, warna.g, warna.b, 1f) * 2f;
+            boss.Gerak(GayaSiap, 1f, 0.4f);
             a.lingkaran = AlatDunia.Pendar(go.transform, "Efek/LingkaranSihir", a.rumahBoss + Vector3.up * 0.06f, warna, 5f, true);
             a.cahaya = AlatDunia.Lampu(go.transform, a.rumahBoss + new Vector3(0f, 2f, -1.5f), warna, 9f, 3f);
             a.perisai = new Transform[2];
@@ -63,6 +60,14 @@ namespace TenseQuest.View
 
             KameraDunia.Aktif.Fokus(altar + new Vector2(0f, -3f), -0.55f, 17f, 20f);
             return a;
+        }
+
+        private const string GayaSiap = "Spell_Simple_Idle_Loop";
+
+        // Kain dan rambut terdorong oleh ledakan.
+        private static void Tiup(Tokoh3D t, Vector3 dorong)
+        {
+            if (t.Kain != null) t.Kain.Tiupan = dorong;
         }
 
         public void AturPerisai(int sisa) => sisaPerisai = sisa;
@@ -121,16 +126,19 @@ namespace TenseQuest.View
             Partikel.Gelombang(rumahBoss, JejakMantra.Warna(jejak, 0), 4f + tingkat);
             KameraDunia.Aktif.Getar(0.22f + tingkat * 0.08f);
             KameraDunia.Aktif.Hentak(new Vector3(3f, 0f, 0f));
+            boss.Sekali(tingkat >= 2 ? "Hit_Head" : "Hit_Chest", 1.1f, 0.05f);
+            boss.AturEkspresi(Ekspresi.Kaget, 0.9f);
+            Tiup(boss, new Vector3(60f, 18f, 0f));
             Jeda.Henti(0.07f);
             for (float t = 0f; t < 1f; t += Time.unscaledDeltaTime * 2.6f)
             {
-                bahanBoss.SetFloat(IdKilat, Mathf.Clamp01(1f - t * 2.2f));
+                boss.Kilat = Mathf.Clamp01(1f - t * 2.2f);
                 geserBoss = new Vector3(0.7f * Mathf.Exp(-3f * t) * Mathf.Cos(t * 16f), 0f, 0f);
                 cahaya.intensity = 3f + 6f * (1f - t);
                 yield return null;
             }
 
-            bahanBoss.SetFloat(IdKilat, 0f);
+            boss.Kilat = 0f;
             geserBoss = Vector3.zero;
         }
 
@@ -138,14 +146,17 @@ namespace TenseQuest.View
         {
             menyerang = true;
             Suara.Sfx(JenisSfx.BossSerang);
-            boss.sprite = AsetHD.Gambar("Boss/" + sprite + "_Serang");
+            boss.AturEkspresi(Ekspresi.Marah, 2.4f);
+            boss.Sekali("Spell_Simple_Enter", 1.4f, 0.1f);
             for (float t = 0f; t < 1f; t += Time.unscaledDeltaTime * 3f)
             {
                 boss.transform.position = rumahBoss + new Vector3(0.5f * Mathf.Sin(t * Mathf.PI), 0.3f + 0.8f * Mathf.Sin(t * Mathf.PI / 2f), 0f);
-                Partikel.Pancar(DadaBoss + Random.onUnitSphere * 1.6f, (DadaBoss - boss.transform.position) * 0f, 0f, 0.3f, warna, "Pendar", 0.6f);
+                Partikel.Pancar(DadaBoss + Random.onUnitSphere * 1.6f, Vector3.zero, 0f, 0.3f, warna, "Pendar", 0.6f);
+                Tiup(boss, new Vector3(0f, 26f, 0f));
                 yield return null;
             }
 
+            boss.Sekali("Spell_Simple_Shoot", 1.2f, 0.05f);
             yield return Terbang(DadaBoss + new Vector3(-0.8f, 0.4f, 0f), pemain.Dada + new Vector3(0.9f, 0f, 0f), 0.5f, i => i % 3 == 0 ? Color.white : warna, 1.2f, 0.4f);
             Suara.Sfx(JenisSfx.PerisaiRetak);
             Partikel.Ledak(pemain.Dada, 40, UiKode.Cyan, 6f, 6f, 0.9f, "Serpih", 0.4f);
@@ -155,18 +166,22 @@ namespace TenseQuest.View
             Jeda.Henti(0.08f);
             AturPerisai(sisa);
             pemain.AturPose("Terpental");
+            Tiup(pemain.Tokoh, new Vector3(-55f, 14f, 0f));
             yield return new WaitForSecondsRealtime(0.45f);
             pemain.AturPose(null);
             pemain.Hadap(AlatDunia.Datar(rumahBoss));
-            boss.sprite = AsetHD.Gambar("Boss/" + sprite);
+            boss.Gerak(GayaSiap, 1f, 0.3f);
             menyerang = false;
         }
 
         public GameObject PanggilOliver()
         {
             Vector3 p = rumahPemain + new Vector3(-1.7f, 0f, 0.3f);
-            SpriteRenderer o = AlatDunia.Gambar(transform, "Oliver", "Tokoh/Oliver", p);
-            AlatDunia.Bayangan(o.transform, Vector3.zero);
+            Tokoh3D o = Tokoh3D.Buat(transform, "Tokoh/Oliver", p);
+            o.transform.rotation = Quaternion.LookRotation(rumahBoss - rumahPemain);
+            o.Tatap = DadaBoss;
+            o.Gerak("Idle_Talking_Loop", 1f, 0f);
+            o.Bicara = true;
             Suara.Sfx(JenisSfx.OliverSelamat);
             Partikel.Pusaran(p, 30, UiKode.Emas);
             AturPerisai(2);
@@ -176,37 +191,45 @@ namespace TenseQuest.View
         public IEnumerator FaseBaru(int f)
         {
             fase = f;
+            boss.AturEkspresi(Ekspresi.Marah);
+            boss.Sekali("Spell_Simple_Enter", 0.9f, 0.15f);
             Suara.Sfx(JenisSfx.GlitchAcak);
             for (float u = 0f; u < 1.5f; u += Time.unscaledDeltaTime)
             {
                 KameraDunia.Aktif.Getar(0.12f);
-                bahanBoss.SetFloat(IdKilat, 0.4f + 0.4f * Mathf.Sin(u * 30f));
+                boss.Kilat = 0.4f + 0.4f * Mathf.Sin(u * 30f);
+                Tiup(boss, new Vector3(Mathf.Sin(u * 9f) * 20f, 34f, 0f));
                 cahaya.intensity = 6f + 3f * Mathf.Sin(u * 24f);
                 if (Random.value < 0.35f) Partikel.Ledak(rumahBoss + new Vector3(Random.Range(-1f, 1f), Random.Range(0.3f, 2.6f), 0f), 6, warna);
                 yield return null;
             }
 
             Partikel.Gelombang(rumahBoss, warna, 8f, 0.9f);
-            bahanBoss.SetFloat(IdKilat, 0f);
+            boss.Kilat = 0f;
             cahaya.intensity = 3f + fase;
         }
 
         public IEnumerator Kalahkan(string idDunia)
         {
             menyerang = true;
+            boss.AturEkspresi(Ekspresi.Kaget);
             for (int i = 0; i < 7; i++)
             {
                 Partikel.Ledak(rumahBoss + new Vector3(Random.Range(-0.9f, 0.9f), Random.Range(0.4f, 2.6f), -0.1f), 22, i % 2 == 0 ? warna : Color.white, 6f);
                 Suara.Sfx(JenisSfx.BossHit);
                 KameraDunia.Aktif.Getar(0.2f);
-                bahanBoss.SetFloat(IdKilat, i % 2);
+                boss.Kilat = i % 2;
+                boss.Sekali(i % 2 == 0 ? "Hit_Chest" : "Hit_Head", 1.6f, 0.04f, 0.6f);
+                Tiup(boss, new Vector3(i % 2 == 0 ? 60f : -40f, 20f, 0f));
                 yield return new WaitForSecondsRealtime(0.16f);
             }
 
-            bahanBoss.SetFloat(IdKilat, 0f);
+            boss.Kilat = 0f;
+            boss.Sekali("Death01", 1f, 0.1f);
+            yield return new WaitForSecondsRealtime(0.7f);
             for (float u = 0f; u < 1f; u += Time.unscaledDeltaTime * 0.8f)
             {
-                bahanBoss.SetFloat(IdLarut, u);
+                boss.Larut = u;
                 Partikel.Pancar(rumahBoss + new Vector3(Random.Range(-0.8f, 0.8f), Random.Range(0.2f, 2.6f), 0f), new Vector3(0f, 2f, 0f), -1f, 1.2f, warna, "Bintang", 0.4f);
                 yield return null;
             }
@@ -215,8 +238,8 @@ namespace TenseQuest.View
             lingkaran.enabled = false;
             Suara.Sfx(JenisSfx.Menang);
             pemain.AturPose("Sorak");
-            SpriteRenderer kristal = AlatDunia.Gambar(transform, "Kristal", "UI/Kristal_" + idDunia, DadaBoss, true, 1.1f);
-            AlatDunia.Pendar(kristal.transform, "Efek/Pendar", new Vector3(0f, 0f, 0.05f), warna, 4f);
+            GameObject kristal = AlatDunia.Kristal(transform, DadaBoss, warna, 1f, "Objek/Kristal");
+            AlatDunia.Pendar(kristal.transform, "Efek/Pendar", Vector3.zero, warna, 4f);
             AlatDunia.Lampu(kristal.transform, new Vector3(0f, 0f, -0.8f), warna, 12f, 6f);
             Vector3 dari = DadaBoss, ke = rumahPemain + new Vector3(3.6f, 3.1f, 0f);
             for (float u = 0f; u < 1f; u += Time.unscaledDeltaTime * 0.9f)

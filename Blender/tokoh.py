@@ -19,7 +19,7 @@ class Tokoh(Rakit):
         super().__init__()
         self.nama, self.d = nama, d
         self.rng = np.random.default_rng(abs(hash_tetap(nama)) % 2 ** 32)
-        p = dict(kaki=1.0, badan=1.0, bahu=1.0, lebar=1.0, pinggang=1.0, dada=0.0, pinggul=1.0, lengan=1.0, tebal_kaki=1.0, kepala=1.0, perut=0.0, tebal_lengan=1.0)
+        p = dict(kaki=1.0, badan=1.0, bahu=1.0, lebar=1.0, pinggang=1.0, dada=0.0, pinggul=1.0, lengan=1.0, tebal_kaki=1.0, kepala=1.0, perut=0.0, tebal_lengan=1.0, rahang=0.0, leher=0.0)
         if d.get('jenis') == 'P':
             p.update(bahu=0.90, lebar=0.94, pinggang=0.88, dada=1.0, pinggul=1.05, tebal_lengan=0.86)
         p.update(d.get('badan', {}))
@@ -33,7 +33,8 @@ class Tokoh(Rakit):
         self.zt = lambda z: (z - 0.690) * b + 0.690 + o    # ketinggian badan baku -> tokoh ini
         self.z_bahu, self.z_leher = self.zt(1.121), self.zt(1.180)
         self.H = 0.322 * p['kepala']
-        self.z_dagu = self.zt(1.235)
+        self.z_dagu = self.zt(1.235 + p['leher'])
+        self.batas_topi = None
         self.x_bahu = 0.140 * p['bahu'] * (0.5 + 0.5 * p['lebar'])
         self.x_siku = self.x_bahu + 0.205 * p['lengan']
         self.x_tangan = self.x_siku + 0.195 * p['lengan']
@@ -76,6 +77,8 @@ class Tokoh(Rakit):
         t = np.arcsin(np.clip(zn, 0, 1) * 2 - 1)      # lebih rapat di ujung supaya ubun-ubun bulat
         tk = np.arcsin(self.KEPALA[:, 0] * 2 - 1)
         F, S, B = np.moveaxis(pchip(tk, self.KEPALA[:, 1:], t), -1, 0)
+        if self.p['rahang']:
+            S = S * (1 + self.p['rahang'] * np.exp(-((zn - 0.09) / 0.12) ** 2))
         c, s = np.cos(az), np.sin(az)
         e = 2 / 2.15
         x = S * np.sign(s) * np.abs(s) ** e
@@ -469,7 +472,7 @@ class Tokoh(Rakit):
         ry = p0[2] + 0.026 * halus(0, 0.3, tz) + mekar * tz ** 1.1
         Bw = np.stack([zp + (z1 - zp) * tz, rx, ry, np.full(8, p0[3] + 0.004)], 1)
         bk = np.interp(np.linspace(0, 1, 17), np.linspace(0, 1, len(buka)), buka)
-        rs = self.rantai_melingkar(nama, np.vstack([A[-1:], Bw]), bk[8:], n_rantai, segmen, belah)
+        rs = self.rk = self.rantai_melingkar(nama, np.vstack([A[-1:], Bw]), bk[8:], n_rantai, segmen, belah)
         f = self.bobot_rantai(rs, self.bobot_badan, 0.06)
 
         def b(p):
@@ -505,13 +508,14 @@ class Tokoh(Rakit):
             rs.append(self.rantai(f'{nama}{i}', T, induk))
         return rs
 
-    def rok(self, warna, bawah=0.06, mekar=0.16, tepi=None, lipat=0.07, n_lipat=11, dari=0.83, tebal=0.012, nama='Rok', n_rantai=9, segmen=3, lebar_tepi=0.022, bentuk=0.8, dalam=None, atas=None, alfa=0.0):
+    def rok(self, warna, bawah=0.06, mekar=0.16, tepi=None, lipat=0.07, n_lipat=11, dari=0.83, tebal=0.012, nama='Rok', n_rantai=9, segmen=3, lebar_tepi=0.022, bentuk=0.8, dalam=None, atas=None, alfa=0.0, gembung=0.030):
         z1 = bawah * self.p['kaki']
         p0 = self.baris_torso([dari], tebal)[0]
         t = np.linspace(0, 1, 9)
-        B = np.stack([p0[0] + (z1 - p0[0]) * t, p0[1] + 0.030 * halus(0, .25, t) + mekar * t ** bentuk, p0[2] + 0.036 * halus(0, .25, t) + mekar * t ** bentuk, np.full(9, p0[3])], 1)
-        rs = self.rantai_melingkar(nama, B, 0, n_rantai, segmen, penuh=True)
+        B = np.stack([p0[0] + (z1 - p0[0]) * t, p0[1] + gembung * halus(0, .25, t) + mekar * t ** bentuk, p0[2] + gembung * 1.2 * halus(0, .25, t) + mekar * t ** bentuk, np.full(9, p0[3])], 1)
+        rs = self.rk = self.rantai_melingkar(nama, B, 0, n_rantai, segmen, penuh=True)
         c = hexa(warna)
+        self.baris_rok = B
         self.selubung(B, -180, 180, np.append(c[:3], alfa), KAIN, self.bobot_rantai(rs, self.bobot_badan, 0.07), 56, 18, 0.006, tepi and hexa(tepi), lebar_tepi, 'b', lipat, n_lipat, 0.0, dalam and hexa(dalam), penuh=True)
         return B
 
@@ -529,6 +533,7 @@ class Tokoh(Rakit):
             ang = math.radians(az * lebar)
             T = [(q[1] * math.sin(ang), q[3] - q[2] * math.cos(ang), q[0]) for q in np.vstack([A[-1:], Bw])[[0, 3, 6]]]
             rs.append(self.rantai(f'{nama}{i}', T, 'Hips'))
+        self.rk = rs
         f = self.bobot_rantai(rs, self.bobot_badan, 0.07)
         self.selubung(np.vstack([A, Bw]), -a, a, hexa(warna), KAIN, lambda p: self.bobot_badan(p) if p[2] > self.zt(0.80) + 0.004 else f(p), 22, 20, 0.005, tepi and hexa(tepi), 0.008, 'lrb')
         if dada:
@@ -576,6 +581,23 @@ class Tokoh(Rakit):
                 c = hexa(warna)
                 self.tabung(T, [(0.020, 0.008), (0.027, 0.007), (0.031, 0.006), (0.034, 0.004)], [c, c, c, hexa(tepi) if tepi else c * [.9, .9, .9, 1]], KAIN, self.bobot_rantai([r], self.bobot_badan, 0.03), 8, (0, -1, 0), 12)
 
+    def ratakan_rambut(self, a0):
+        """Rambut di dalam topi atau tudung dirapatkan ke kepala supaya tidak menembus."""
+        z0, o = self.batas_topi
+        V = np.concatenate(self.V)
+        S = V[a0:]
+        zn = np.clip((S[:, 2] - self.z_dagu) / self.H, 0, 0.985)
+        F, Sp, B = np.moveaxis(pchip(self.KEPALA[:, 0], self.KEPALA[:, 1:], zn) * self.H, -1, 0)
+        rx, ry, cy = Sp + o, (F + B) / 2 + o, 0.004 + (B - F) / 2
+        d = np.sqrt((S[:, 0] / rx) ** 2 + ((S[:, 1] - cy) / ry) ** 2)
+        k = np.where(d > 1, 1 / np.maximum(d, 1e-6), 1)
+        k = 1 + (k - 1) * halus(z0 - 0.07, z0, (S[:, 2] - self.z_dagu) / self.H)
+        S[:, 0] *= k
+        S[:, 1] = cy + (S[:, 1] - cy) * k
+        S[:, 2] = np.minimum(S[:, 2], self.z_dagu + self.H + o * 0.6)
+        V[a0:] = S
+        self.V = [V]
+
     # -- benda di tangan, dipegang tangan kanan (-X) ------------------------------------------
     def titik_tangan(self, sisi='Right'):
         s = 1 if sisi == 'Left' else -1
@@ -598,7 +620,10 @@ def rakit(nama):
     t.buat_kepala()
     g = d['rambut']['gaya']
     if g:
+        a = t.n
         rambut.GAYA[g](t)
+        if t.batas_topi:
+            t.ratakan_rambut(a)
     return t
 
 
@@ -614,7 +639,6 @@ if __name__ == '__main__':
         t = rakit(nama)
         ob = susun.buat_mesh(t, nama)
         ar = susun.buat_tulang(t, ob)
-        s = TOKOH[nama].get('tinggi', 1.0)
         os.makedirs(df, exist_ok=True)
         susun.ekspor(f'{df}/{nama}.fbx', [ar, ob])
         tg = t.z_dagu + t.H
