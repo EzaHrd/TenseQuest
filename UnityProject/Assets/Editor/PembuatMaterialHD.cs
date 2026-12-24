@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.IO;
 using UnityEditor;
 using UnityEngine;
 
@@ -9,7 +10,6 @@ namespace TenseQuest.EditorTools
     {
         public const string Folder = "Assets/Materials/DuniaHD/";
         public const string FolderUmum = "Assets/Resources/HD/Material/";
-        private const string Kit = "Assets/Models/Quaternius/";
         private const string Tanah = "Assets/Art/Tanah/";
         private static readonly Dictionary<string, Material> ada = new Dictionary<string, Material>();
 
@@ -71,17 +71,6 @@ namespace TenseQuest.EditorTools
             return m;
         }
 
-        private static Material Daun(string nama, Color warna, string tekstur, float goyang)
-        {
-            Material m = Benda(nama, warna, tekstur, null, 0f);
-            m.EnableKeyword("_CUTOUT");
-            m.SetFloat("_PakaiAlfa", 1f);
-            m.SetFloat("_Cull", 0f);
-            m.SetFloat("_Goyang", goyang);
-            m.SetFloat("_Cutoff", 0.4f);
-            return m;
-        }
-
         private static Material Pijar(Material m, Color warna, float malam = 0f, string peta = null)
         {
             m.SetColor("_Emisi", warna);
@@ -98,60 +87,6 @@ namespace TenseQuest.EditorTools
             m.SetColor("_Emisi", malam);
             m.renderQueue = -1;
             return m;
-        }
-
-        // Material bawaan FBX diganti material gaya game. null = bagian itu dibuang (stiker transparan).
-        public static Material DariKit(string kit, string nama, char dunia)
-        {
-            Palet p = palet[dunia];
-            string n = nama + "_" + dunia;
-            string d = Kit + kit + "/Tekstur/";
-            switch (nama)
-            {
-                case "MI_WoodTrim":
-                case "MI_WoodTrim_Wear": return Benda("MI_WoodTrim_" + dunia, p.Kayu, d + "T_WoodTrim_BaseColor.png", d + "T_WoodTrim_Normal.png", 0.05f, dunia == 'P' || dunia == 'A' ? 0f : 0.7f);
-                case "MI_Plaster": return Benda(n, p.Dinding, d + "T_Plaster_BaseColor.png", d + "T_Plaster_Normal.png", 0.02f, 0.45f);
-                case "MI_RockTrim": return Benda(n, p.Batu, d + "T_RockTrim_BaseColor.png", d + "T_RockTrim_Normal.png", 0.05f, 0.3f);
-                case "MI_RoundTiles": return Benda(n, p.Atap * 1.25f, d + "T_RoundTiles_BaseColor.png", d + "T_RoundTiles_Normal.png", 0.2f, 1f);
-                case "MI_Brick": return Benda(n, p.Batu, d + "T_Brick_BaseColor.png", d + "T_Brick_Normal.png", 0.05f, 0.3f);
-                case "MI_UnevenBrick": return Benda(n, p.Batu * 1.1f, d + "T_UnevenBrick_BaseColor.png", d + "T_UnevenBrick_Normal.png", 0.05f, 0.3f);
-                case "MI_MetalOrnaments": return Benda(n, new Color(0.22f, 0.23f, 0.28f), null, null, 0.5f);
-                case "MI_Vine": return Daun(n, p.Semak, d + "T_VineLeaf.png", 0.1f);
-                case "MI_WindowGlass": return Pijar(Benda(n, new Color(0.2f, 0.32f, 0.45f), null, null, 0.8f), p.Pijar * 0.8f, 1f);
-                case "Bark_NormalTree": return Benda(n, p.Kayu * 1.05f, d + "Bark_NormalTree.png", d + "Bark_NormalTree_Normal.png", 0f, 0.3f);
-                case "Bark_TwistedTree": return Benda(n, p.Kayu * 1.6f, d + "Bark_TwistedTree.png", d + "Bark_TwistedTree_Normal.png");
-                case "Bark_DeadTree": return Benda(n, p.Batu * 1.4f, d + "Bark_DeadTree.png", d + "Bark_DeadTree_Normal.png");
-                case "Leaves_NormalTree": return Daun(n, p.Daun, d + "Leaves_NormalTree.png", 0.35f);
-                case "Leaves_TwistedTree": return Daun(n, dunia == 'L' ? C("#b06ae0") : p.Semak, d + "Leaves_TwistedTree.png", 0.3f);
-                case "Leaves_Pine": return Daun(n, p.Pinus, d + "Leaf_Pine.png", 0.18f);
-                case "Leaves": return Daun(n, dunia == 'P' ? Color.white : Color.Lerp(Color.white, p.Semak * 1.5f, 0.6f), d + "Leaves.png", 0.3f);
-                case "Flowers": return Daun(n, Color.white, d + "Flowers.png", 0.3f);
-                case "Mushrooms": return Benda(n, dunia == 'L' ? C("#c9a0ff", 1.3f) : Color.white, d + "Mushrooms.png", null, 0.1f, dunia == 'L' ? 0.6f : 0f);
-                case "PathRocks": return Benda(n, p.Batu, d + "PathRocks_Diffuse.png");
-                case "Rocks": return Benda(n, p.Batu * 1.25f, d + (dunia == 'A' ? "Rocks_Desert_Diffuse.png" : "Rocks_Diffuse.png"), null, 0.05f, dunia == 'P' ? 0.25f : 0.75f);
-                case "MI_Trim_Furniture": return Benda(n, dunia == 'P' || dunia == 'A' ? Color.white : p.Kayu, d + "T_Trim_Furniture_BaseColor.png", d + "T_Trim_Furniture_Normal.png");
-                case "MI_Trim_Metal":
-                case "MI_Trim_Metal_Vertex": return Benda(n, Color.white, d + "T_Trim_Metal_BaseColor.png", d + "T_Trim_Metal_Normal.png", 0.4f);
-                case "MI_Trim_Props":
-                case "MI_Trim_Props_Vertex": return Benda(n, Color.white, d + "T_Trim_Props_BaseColor.png", d + "T_Trim_Props_Normal.png");
-                case "MI_Banner": return Benda(n, p.Kain, d + "T_Trim_Cloth_BaseColor.png", d + "T_Trim_Cloth_Normal.png", 0f);
-                case "MI_Page_Empty": return Benda(n, new Color(0.95f, 0.9f, 0.78f));
-                case "MI_Trim_01": return Pijar(Benda(n, new Color(1.25f, 1.4f, 1.6f), d + "T_Trim_01_BaseColor.png", d + "T_Trim_01_Normal.png", 0.4f), new Color(3f, 3f, 3f), 0f, d + "T_Trim_01_Emissive.png");
-                case "MI_Trim_02":
-                case "MI_Trim_02_Floor":
-                case "MI_Trim_02_Rails": return Benda("MI_Trim_02_" + dunia, new Color(1.2f, 1.35f, 1.55f), d + "T_Trim_02_BaseColor.png", d + "T_Trim_02_Normal.png", 0.4f);
-                case "MI_Trim_02_Variation": return Benda(n, Color.white * 1.2f, d + "T_Trim_02_BaseColor_Blue.png", d + "T_Trim_02_Normal.png", 0.4f);
-                case "MI_Trim_03": return Benda(n, new Color(1.25f, 1.32f, 1.42f), d + "T_Trim_03_BaseColor.png", d + "T_Trim_03_Normal.png", 0.35f);
-                case "MI_Trim_03_Dark": return Benda(n, new Color(0.22f, 0.34f, 0.52f), d + "T_Trim_03_BaseColor.png", d + "T_Trim_03_Normal.png", 0.5f);
-                case "MI_Trim_03_Cables":
-                case "MI_Trim_03_Cables_Blue": return Benda("MI_Trim_03_Cables_" + dunia, new Color(0.5f, 0.8f, 1f), d + "T_Trim_03_Cables.png", null, 0.3f);
-                case "MI_PaddedWall": return Benda(n, new Color(0.9f, 1f, 1.15f), d + "T_PaddedWall_BaseColor.png", d + "T_PaddedWall_Normal.png", 0.2f, 0.9f);
-                case "M_Light": return Pijar(Benda(n, Color.white), p.Pijar);
-                case "M_Glass": return Pijar(Benda(n, new Color(0.14f, 0.36f, 0.52f), null, null, 1f), p.Pijar * 0.45f, 1f);
-                case "M_Decal_Screen": return Pijar(Benda(n, new Color(0.05f, 0.2f, 0.3f)), p.Pijar * 0.8f);
-                case "M_Black": return Benda(n, new Color(0.06f, 0.07f, 0.1f), null, null, 0.5f);
-                default: return null;
-            }
         }
 
         // Material sederhana untuk bentuk buatan sendiri.
@@ -193,8 +128,15 @@ namespace TenseQuest.EditorTools
             {
                 case "Mat3D_MeadowGrass": return Umum("Tanah_PRESENT");
                 case "Mat3D_CanalWater": return Umum("AirKota");
-                case "Mat3D_FoliageBush": return DariKit("Alam", "Leaves_NormalTree", 'P');
+                case "Mat3D_FoliageBush": return AssetDatabase.LoadAssetAtPath<Material>(FolderBenda + "Daun.mat");
                 case "Mat3D_GlassConservatory": return Kaca("Kota_Kaca", C("#a5e0e4"), C("#ffb45a", 1.1f));
+            }
+
+            if (a.name == "Mat3D_Cobblestone")
+            {
+                Material j = Benda(nama, C("#e6cfae", 1.15f), Tanah + "Batu.png", Tanah + "Batu_Normal.png", 0.08f);
+                j.SetTextureScale("_BaseMap", a.GetTextureScale("_BaseMap"));
+                return j;
             }
 
             Texture tex = a.HasProperty("_BaseMap") ? a.GetTexture("_BaseMap") : null, nrm = a.HasProperty("_BumpMap") ? a.GetTexture("_BumpMap") : null;
@@ -207,6 +149,69 @@ namespace TenseQuest.EditorTools
             if (a.name == "Mat3D_CrystalHdr") Pijar(m, C("#58e6ff", 1.4f));
             if (a.name == "Mat3D_WaterfallFoam") Pijar(m, C("#5fa8c0", 0.35f));
             return m;
+        }
+
+        // Material untuk berkas .benda dari Blender. Warna ada di titik mesh, jadi satu material dipakai keempat dunia.
+        public const string FolderBenda = "Assets/Materials/Benda3D/";
+
+        private static void BuatBenda3D()
+        {
+            Directory.CreateDirectory(FolderBenda);
+            const string B = "Assets/Art/Bahan/";
+            void Padat(string nama, string tekstur, float skala, float kilap, float normal = 1f, float pantul = 0f)
+            {
+                Material m = Baru(FolderBenda, nama, "TenseQuest/Dunia");
+                m.SetColor("_BaseColor", Color.white);
+                m.SetTexture("_BaseMap", tekstur != null ? T(B + tekstur + ".png") : null);
+                m.SetTexture("_BumpMap", tekstur != null ? T(B + tekstur + "_Normal.png") : null);
+                m.SetTextureScale("_BaseMap", Vector2.one * skala);
+                m.SetFloat("_Detail", tekstur != null ? 1f : 0f);
+                m.SetFloat("_BumpScale", normal);
+                m.SetFloat("_Kilap", kilap);
+                m.SetFloat("_Pantul", pantul);
+            }
+
+            Padat("Kayu", "Kayu", 0.7f, 0.06f, 0.9f);
+            Padat("Batu", "Batu", 0.5f, 0.05f, 0.8f);
+            Padat("Plester", "Plester", 0.4f, 0.02f, 0.7f);
+            Padat("Genteng", "Genteng", 0.8f, 0.14f, 0.6f);
+            Padat("Halus", null, 1f, 0.25f);
+            Padat("Logam", "Logam", 1f, 0.65f, 0.4f, 0.45f);
+            Padat("Kain", "Kain", 1.6f, 0f, 0.7f);
+            Padat("Kulit", "Kulit", 0.6f, 0.02f, 1.2f);
+            Padat("Jerami", "Jerami", 0.8f, 0.03f, 1f);
+            Padat("Panel", null, 1f, 0.9f, 1f, 0.35f);
+            Padat("Cermin", null, 1f, 1f, 1f, 0.95f);
+            Padat("Jendela", null, 1f, 0.8f, 1f, 0.5f);
+            Padat("Kristal", null, 1f, 0.9f, 1f, 0.3f);
+            Padat("Pijar", null, 1f, 0f);
+            Padat("Api", null, 1f, 0f);
+            Material K(string n) => AssetDatabase.LoadAssetAtPath<Material>(FolderBenda + n + ".mat");
+            K("Kain").SetFloat("_Cull", 0f);
+            Pijar(K("Jendela"), C("#ffb45a", 1.5f), 1f);
+            Pijar(K("Kristal"), Color.white * 0.55f).SetFloat("_EmisiWarna", 1f);
+            Pijar(K("Pijar"), Color.white * 1.5f).SetFloat("_EmisiWarna", 1f);
+            Pijar(K("Api"), Color.white * 2.6f).SetFloat("_EmisiWarna", 1f);
+            foreach (string n in new[] { "Daun", "Pinus" })
+            {
+                Padat(n, null, 1f, 0f);
+                Material m = K(n);
+                m.SetTexture("_BaseMap", T(B + n + ".png"));
+                m.EnableKeyword("_CUTOUT");
+                m.SetFloat("_PakaiAlfa", 1f);
+                m.SetFloat("_Cull", 0f);
+                m.SetFloat("_Goyang", 0.3f); // hanya penanda daun: gerak sebenarnya diatur UV1
+                m.SetFloat("_Cutoff", 0.4f);
+            }
+
+            foreach (string n in new[] { "Kaca", "Air" })
+            {
+                Material m = Baru(FolderBenda, n, "TenseQuest/Kaca");
+                m.SetColor("_BaseColor", new Color(1f, 1f, 1f, n == "Air" ? 0.72f : 0.24f));
+                m.SetColor("_Emisi", n == "Air" ? C("#123a50") : C("#ffb45a", 0.7f));
+                m.SetFloat("_Titik", 1f);
+                m.SetFloat("_Alir", n == "Air" ? 0.7f : 0f);
+            }
         }
 
         public static Material Umum(string nama) => AssetDatabase.LoadAssetAtPath<Material>(FolderUmum + nama + ".mat");
@@ -240,6 +245,7 @@ namespace TenseQuest.EditorTools
                 m.SetFloat("_Geser", 0.12f);
             }
 
+            BuatBenda3D();
             Baru(FolderUmum, "KostumUI", "TenseQuest/KostumUI");
             Material perisai = Baru(FolderUmum, "Perisai", "TenseQuest/Perisai");
             perisai.SetTexture("_Derau", derau);

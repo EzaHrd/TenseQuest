@@ -263,7 +263,7 @@ namespace TenseQuest.View
                 acak ^= acak >> 13;
                 bool alam = p.Kunci.Contains("Pohon") || p.Kunci.Contains("Pinus") || p.Kunci.Contains("Semak") || p.Kunci.Contains("Bunga") || p.Kunci.Contains("Batu") || p.Kunci.Contains("Jamur");
                 bool bangunan = p.Kunci.StartsWith("Bangunan/");
-                float skala = alam ? 0.82f + acak % 100 / 100f * 0.42f : 1f, putar = alam ? acak % 360 : bangunan ? 0f : (acak % 17) - 8f;
+                float skala = alam ? 0.82f + acak % 100 / 100f * 0.42f : 1f, putar = alam ? acak % 360 : p.Hadap + (bangunan ? 0f : (acak % 17) - 8f);
                 bool melayang = p.LebarTabrak <= 0f && peta.IdDunia == "LOST" && peta.AirMenghalangi(Mathf.FloorToInt(p.X), Mathf.FloorToInt(p.Y));
                 // Titik model ada di tengah dasar; (X, Y) pada data adalah tepi depannya.
                 var datar = new Vector2(p.X, alam || p.LebarTabrak < 1f ? p.Y + 0.3f : p.Y + d / 2f);

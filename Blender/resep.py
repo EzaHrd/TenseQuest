@@ -1,0 +1,10 @@
+"""Daftar semua resep benda dunia."""
+import resep_kini
+SEMUA = {}
+SEMUA.update(resep_kini.SEMUA)
+for _m in ('resep_lama', 'resep_depan', 'resep_hilang'):
+    try:
+        SEMUA.update(__import__(_m).SEMUA)
+    except ModuleNotFoundError:
+        pass
+MELAYANG = {'Bangunan/Lost_Pulau', 'Prop/Lost_Jembatan'}

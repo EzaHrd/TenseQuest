@@ -61,6 +61,7 @@ namespace TenseQuest.Model
             PilihVinyet(situs);
             BuatTitikPenting(situs);
             TaruhBangunanKhusus();
+            TaruhPenanda();
             HiasPelataran(situs);
             foreach (Sel s in sel) IsiVinyet(s);
             TaruhLampuJalan();
@@ -68,6 +69,7 @@ namespace TenseQuest.Model
             TaruhTepiAir();
             if (peta.IdDunia == "LOST") TaruhPulauMelayang();
             TaburTanaman();
+            IsiYangKosong();
             TandaiAirDanTepi();
             if (Kota) PetaKota.Terapkan(peta);
             PastikanTerjangkau();
@@ -305,8 +307,11 @@ namespace TenseQuest.Model
                     for (int i = 0; i < 5; i++) Coba(Pilih(gaya.Semak), x + Acak(-7f, 7f), y + (i % 2 == 0 ? 4f : -4f));
                     break;
                 case Vinyet.Desa:
+                    // Dua baris rumah saling berhadapan di sepanjang jalan desa.
                     Coba(gaya.Rumah[0], x - 4.6f, y + 1.2f);
                     Coba(Pilih(gaya.Rumah), x + 4.6f, y + 1.2f);
+                    CobaUtara(Pilih(gaya.Rumah), x - 4.8f, y - 4.3f);
+                    CobaUtara(gaya.Rumah[0], x + 4.2f, y - 4.3f);
                     Coba(Pilih(gaya.Kecil), x - 0.2f, y + 3f);
                     Coba(gaya.Lampu, x + 0.2f, y + 1.3f);
                     Coba(Pilih(gaya.Kecil), x - 4f, y - 4.6f);
@@ -336,6 +341,8 @@ namespace TenseQuest.Model
                     Coba(lapak, x - 5f, y + 1.5f);
                     Coba(lapak, x, y + 1.8f);
                     Coba(lapak, x + 5f, y + 1.5f);
+                    CobaUtara(lapak, x - 2.6f, y - 4.2f);
+                    CobaUtara(lapak, x + 2.6f, y - 4.2f);
                     Coba(Pilih(gaya.Kecil), x - 5.5f, y - 4.4f);
                     Coba(Pilih(gaya.Kecil), x + 5.5f, y - 4.4f);
                     Coba(gaya.Lampu, x + 0.5f, y - 4.3f);
@@ -354,6 +361,21 @@ namespace TenseQuest.Model
             Titik[] s = PusatSitus();
             Paksa(gaya.Khusus[1], s[2].X + 7f, s[2].Y + 8f);
             Paksa(gaya.Khusus[2], s[1].X - 7f, s[1].Y + 8f);
+        }
+
+        // Satu bangunan tinggi di belakang tiap desa bernama, supaya arahnya terlihat dari jauh.
+        private void TaruhPenanda()
+        {
+            for (int i = 0; i < 4; i++)
+            {
+                Titik d = Terdekat(desa, new Titik(i % 2 == 0 ? -82 : 82, i < 2 ? 56 : -56));
+                for (int k = 0; k < 9; k++)
+                {
+                    int ada = peta.Dekor.Count;
+                    Coba(gaya.Penanda, d.X + (k % 3 - 1) * 5f, d.Y + 9f + k / 3 * 2f);
+                    if (peta.Dekor.Count > ada) break;
+                }
+            }
         }
 
         private void TaruhLampuJalan()
@@ -432,7 +454,7 @@ namespace TenseQuest.Model
                 float d = 2.5f + baris * lebar;
                 for (float x = PetaDunia.X0 + 2; x < -PetaDunia.X0 - 1; x += lebar)
                 {
-                    if (baris == 0 || gaya.Tepi == null) Coba(Pilih(gaya.Pohon), x + Acak(-0.5f, 0.5f), PetaDunia.Y0 + d - 1.5f); // sisi selatan selalu rendah, dekat kamera
+                    Coba(Pilih(isiTepi), x + Acak(-0.5f, 0.5f), PetaDunia.Y0 + d - 1.5f);
                     Coba(Pilih(isiTepi), x + Acak(-0.5f, 0.5f), -PetaDunia.Y0 - d - (gaya.Tepi == null ? 0f : 4f));
                 }
 
@@ -452,6 +474,20 @@ namespace TenseQuest.Model
                 double rimbun = Derau((int)x, (int)y, 19, 7);
                 if (AcakSatu() > rimbun * rimbun * 1.4) continue;
                 Coba(AcakSatu() < 0.6 ? Pilih(gaya.Pohon) : Pilih(gaya.Semak), x, y);
+            }
+        }
+
+        // Setiap petak 12 x 12 yang masih gundul mendapat semak atau benda kecil.
+        private void IsiYangKosong()
+        {
+            for (int x = -114; x < 114; x += 12)
+            {
+                for (int y = -84; y < 84; y += 12)
+                {
+                    if (peta.Dekor.Exists(d => d.X >= x && d.X < x + 12 && d.Y >= y && d.Y < y + 12)) continue;
+                    int ada = peta.Dekor.Count;
+                    for (int k = 0; k < 24 && peta.Dekor.Count < ada + 3; k++) Coba(Pilih(k % 3 == 0 ? gaya.Kecil : gaya.Semak), x + Acak(0f, 12f), y + Acak(0f, 12f));
+                }
             }
         }
 
@@ -767,21 +803,27 @@ namespace TenseQuest.Model
         }
 
         // ---------- Alat ----------
-        // Kamera melihat dari selatan: tidak ada pohon atau rumah tepat di depan arena, supaya tokoh selalu terlihat.
+        // Kamera bisa berputar ke segala arah: tidak ada pohon atau rumah tinggi yang menempel di sekeliling arena.
         private void LapangkanPandangan(float x, float y)
         {
-            for (int cx = (int)x - 11; cx <= x + 11; cx++)
+            for (int cx = (int)x - 16; cx <= x + 16; cx++)
             {
-                for (int cy = (int)y - 21; cy <= y - 5; cy++)
+                for (int cy = (int)y - 19; cy <= y + 13; cy++)
                 {
                     if (PetaDunia.Dalam(cx, cy)) lapang[cx - PetaDunia.X0, cy - PetaDunia.Y0] = true;
                 }
             }
         }
 
-        private void Coba(string kunci, float x, float y)
+        // Bangunan yang mukanya ke utara; y = letak mukanya.
+        private void CobaUtara(string kunci, float x, float y) => Coba(kunci, x, y - KatalogDekor.Dalam(kunci), 180f);
+
+        private void Coba(string kunci, float x, float y, float hadap = 0f)
         {
             Penempatan p = KatalogDekor.Buat(kunci, x, y);
+            p.Hadap = hadap;
+            // Tajuk pohon tidak menaungi jalan, supaya kamera di belakang pemain tetap lega.
+            if (p.LebarTabrak == 0.9f && KatalogDekor.Tinggi(kunci) > 3.9f && AdaJalan(x, y, 2.6f, 2.6f)) return;
             float w = Math.Max(1f, p.LebarTabrak) + 0.5f, h = Math.Max(0.8f, p.TinggiTabrak) + 0.4f;
             int ax = (int)Math.Floor(x - w / 2), bx = (int)Math.Floor(x + w / 2), ay = (int)Math.Floor(y - 0.2f), by = (int)Math.Floor(y + h);
             for (int cx = ax; cx <= bx; cx++)
@@ -792,6 +834,8 @@ namespace TenseQuest.Model
                 }
             }
 
+            int px = (int)Math.Floor(x), py = (int)Math.Floor(y);
+            if (KatalogDekor.Tinggi(kunci) > 3.9f && lapang[px - PetaDunia.X0, py - PetaDunia.Y0]) return;
             Pasang(p);
         }
 
@@ -799,8 +843,6 @@ namespace TenseQuest.Model
 
         private void Pasang(Penempatan p)
         {
-            int px = (int)Math.Floor(p.X), py = (int)Math.Floor(p.Y);
-            if (KatalogDekor.Tinggi(p.Kunci) > 3.9f && PetaDunia.Dalam(px, py) && lapang[px - PetaDunia.X0, py - PetaDunia.Y0]) return;
             peta.Dekor.Add(p);
             for (int cx = (int)Math.Floor(p.X - Math.Max(1f, p.LebarTabrak) / 2); cx <= Math.Floor(p.X + Math.Max(1f, p.LebarTabrak) / 2); cx++)
             {

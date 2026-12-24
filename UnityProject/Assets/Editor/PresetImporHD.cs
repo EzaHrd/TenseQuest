@@ -28,6 +28,22 @@ namespace TenseQuest.EditorTools
                 return;
             }
 
+            if (assetPath.StartsWith("Assets/Art/Bahan/"))
+            {
+                bool normal = assetPath.Contains("_Normal"), daun = assetPath.Contains("Daun") || assetPath.Contains("Pinus");
+                imp.textureType = normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
+                imp.sRGBTexture = false; // kelabu tengah berarti warna titik tidak berubah
+                imp.wrapMode = daun ? TextureWrapMode.Clamp : TextureWrapMode.Repeat;
+                imp.filterMode = FilterMode.Trilinear;
+                imp.mipmapEnabled = true;
+                imp.anisoLevel = 4;
+                imp.alphaIsTransparency = daun;
+                imp.mipMapsPreserveCoverage = daun;
+                imp.alphaTestReferenceValue = 0.4f;
+                imp.textureCompression = TextureImporterCompression.CompressedHQ;
+                return;
+            }
+
             if (assetPath.StartsWith("Assets/Art/Tanah/"))
             {
                 imp.textureType = assetPath.Contains("_Normal") ? TextureImporterType.NormalMap : TextureImporterType.Default;

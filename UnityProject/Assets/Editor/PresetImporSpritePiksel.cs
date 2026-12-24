@@ -20,6 +20,7 @@ namespace TenseQuest.EditorTools
         {
             // Tekstur tanah dunia 2,5D halus, bukan piksel: diatur PresetImporHD.
             if (path.StartsWith("Assets/Art/Tanah/", System.StringComparison.OrdinalIgnoreCase)) return false;
+            if (path.StartsWith("Assets/Art/Bahan/", System.StringComparison.OrdinalIgnoreCase)) return false;
             foreach (string f in FolderSeni)
             {
                 if (path.StartsWith(f, System.StringComparison.OrdinalIgnoreCase))

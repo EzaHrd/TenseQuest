@@ -24,7 +24,7 @@ void LubangPandang(float4 positionCS, float wsY, float tembus)
 {
     if (tembus < 0.5 || _TQ_Pemain.w < 0.5) return;
     float jauh = LinearEyeDepth(positionCS.z, _ZBufferParams);
-    clip(smoothstep(0.7, 1.9, jauh) - DitherTQ(positionCS.xy)); // dedaunan yang menempel di lensa memudar
+    clip(smoothstep(1.1, 2.8, jauh) - DitherTQ(positionCS.xy)); // dedaunan yang menempel di lensa memudar
     float4 p = TransformWorldToHClip(_TQ_Pemain.xyz);
     float2 uvP = p.xy / p.w * 0.5 + 0.5;
     #if UNITY_UV_STARTS_AT_TOP
@@ -80,20 +80,23 @@ half3 GantiKostum(half3 c, half4 k)
 
 half3 AmbienTQ(half3 n) { return lerp(_TQ_AmbienBawah.rgb, _TQ_AmbienAtas.rgb, n.y * 0.5h + 0.5h); }
 
-half3 CahayaTQ(float3 ws, half3 n, half bungkus, out half bayang)
+// ao = teduh celah yang dipanggang di Blender: penuh pada cahaya langit, sebagian pada cahaya langsung.
+half3 CahayaAoTQ(float3 ws, half3 n, half bungkus, half ao, out half bayang)
 {
     Light m = GetMainLight(TransformWorldToShadowCoord(ws));
     half s = saturate((dot(n, m.direction) + bungkus) / (1.0h + bungkus));
     bayang = m.shadowAttenuation;
-    half3 l = AmbienTQ(n) + m.color * (s * m.shadowAttenuation);
+    half3 l = AmbienTQ(n) * ao + m.color * (s * m.shadowAttenuation * lerp(1.0h, ao, 0.35h));
     #ifdef _ADDITIONAL_LIGHTS
     uint jml = GetAdditionalLightsCount();
     for (uint i = 0u; i < jml; ++i)
     {
         Light a = GetAdditionalLight(i, ws);
-        l += a.color * (a.distanceAttenuation * saturate((dot(n, a.direction) + 0.45h) / 1.45h));
+        l += a.color * (lerp(1.0h, ao, 0.6h) * a.distanceAttenuation * saturate((dot(n, a.direction) + 0.45h) / 1.45h));
     }
     #endif
     return l;
 }
+
+half3 CahayaTQ(float3 ws, half3 n, half bungkus, out half bayang) { return CahayaAoTQ(ws, n, bungkus, 1.0h, bayang); }
 #endif
