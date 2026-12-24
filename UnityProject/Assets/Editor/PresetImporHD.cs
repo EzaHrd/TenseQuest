@@ -39,7 +39,7 @@ namespace TenseQuest.EditorTools
                 return;
             }
 
-            if (!assetPath.StartsWith(Folder)) return;
+            if (!assetPath.StartsWith(Folder) || assetPath.StartsWith(PresetImporTokoh.Folder)) return;
             string kelompok = assetPath.Substring(Folder.Length).Split('/')[0];
             string nama = Path.GetFileNameWithoutExtension(assetPath);
             if (nama == "Derau")

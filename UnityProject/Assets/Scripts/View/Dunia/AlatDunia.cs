@@ -66,6 +66,7 @@ namespace TenseQuest.View
             sr.sharedMaterial = AsetHD.Bahan(terang ? "SpriteTerang" : "Sprite");
             sr.shadowCastingMode = terang ? ShadowCastingMode.Off : ShadowCastingMode.On;
             sr.receiveShadows = !terang;
+            go.AddComponent<HadapKamera>();
             return sr;
         }
 
@@ -75,7 +76,8 @@ namespace TenseQuest.View
             SpriteRenderer sr = Gambar(induk, "Pendar", path, posisi, true, skala / AsetHD.Gambar(path).bounds.size.x);
             sr.sharedMaterial = AsetHD.Bahan("EfekTambah");
             sr.color = warna;
-            if (rebah) sr.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+            if (rebah) Rebahkan(sr);
+            else sr.GetComponent<HadapKamera>().Tegak = false;
             return sr;
         }
 
@@ -85,8 +87,15 @@ namespace TenseQuest.View
             SpriteRenderer sr = Gambar(induk, "Bayangan", "Efek/Bayangan", posisi + new Vector3(0f, 0.03f, 0f), true, lebar / AsetHD.Gambar("Efek/Bayangan").bounds.size.x);
             sr.sharedMaterial = AsetHD.Bahan("EfekBiasa");
             sr.color = new Color(0f, 0f, 0.05f, 0.5f);
-            sr.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+            Rebahkan(sr);
             return sr;
+        }
+
+        // Gambar yang rebah di tanah tidak ikut menghadap kamera.
+        public static void Rebahkan(SpriteRenderer sr)
+        {
+            Object.DestroyImmediate(sr.GetComponent<HadapKamera>());
+            sr.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
         }
 
         public static GameObject Model(Transform induk, string kunci, Vector3 posisi, float putar = 0f, float skala = 1f)

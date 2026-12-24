@@ -23,7 +23,9 @@ namespace TenseQuest.View
         private TMP_Text catatan;
         private Button tombolGerak;
         private bool menungguKonfirmasi;
-        private const float Jarak = 63f;
+        private const float Jarak = 53f;
+        private Button tombolGrafis;
+        private Button tombolTetikus;
 
         public bool Terbuka => akar.activeSelf;
 
@@ -37,7 +39,7 @@ namespace TenseQuest.View
 
             UiKode.TeksJudul(rt, "PENGATURAN", new Vector2(0, 405), new Vector2(900, 90));
 
-            float y = 312f;
+            float y = 326f;
             for (int i = 0; i < Grup.Length; i++)
             {
                 KelompokAudio k = Grup[i];
@@ -59,6 +61,9 @@ namespace TenseQuest.View
 
             tombolGerak = Baris(rt, "Guncangan dan kilatan", ref y, () => { SesiGame.Pengaturan.KurangiGerak = !SesiGame.Pengaturan.KurangiGerak; Terapkan(); });
 
+            tombolGrafis = Baris(rt, "Mutu gambar", ref y, () => { SesiGame.Pengaturan.GrafisRingan = !SesiGame.Pengaturan.GrafisRingan; Terapkan(); });
+            tombolTetikus = Baris(rt, "Kepekaan tetikus", ref y, () => { SesiGame.Pengaturan.KepekaanBerikut(); Terapkan(); });
+
             if (bolehHapusProgres)
             {
                 tombolHapus = UiKode.BuatTombol(rt, "Hapus Progres Kampanye", new Vector2(-270, -318), new Vector2(510, 84), KlikHapus, null, UiKode.Kecil, "TombolMerah");
@@ -74,7 +79,7 @@ namespace TenseQuest.View
         private Button Baris(RectTransform rt, string nama, ref float y, System.Action klik)
         {
             UiKode.Teks(rt, "Nama" + nama, nama, 30, new Vector2(-300, y), new Vector2(480, 50), FontStyles.Normal, Color.white, TextAlignmentOptions.Left);
-            Button b = UiKode.BuatTombol(rt, string.Empty, new Vector2(300, y), new Vector2(420, 58), klik, UiKode.Tombol, 28);
+            Button b = UiKode.BuatTombol(rt, string.Empty, new Vector2(300, y), new Vector2(420, 50), klik, UiKode.Tombol, 26);
             y -= Jarak;
             return b;
         }
@@ -93,6 +98,8 @@ namespace TenseQuest.View
             UiKode.UbahLabel(tombolResolusi, p.ResolusiDipilih.ToString());
             UiKode.UbahLabel(tombolTeks, p.Teks.ToString());
             UiKode.UbahLabel(tombolGerak, p.KurangiGerak ? "Dikurangi" : "Penuh");
+            UiKode.UbahLabel(tombolGrafis, p.GrafisRingan ? "Ringan" : "Tinggi");
+            UiKode.UbahLabel(tombolTetikus, Mathf.RoundToInt(p.KepekaanTetikus * 100f) + "%");
             UiKode.UbahLabel(tombolBahasa, p.DialogBahasaIndonesia ? "Indonesia" : "English");
         }
 

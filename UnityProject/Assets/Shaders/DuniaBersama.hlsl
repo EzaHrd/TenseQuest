@@ -24,7 +24,7 @@ void LubangPandang(float4 positionCS, float wsY, float tembus)
 {
     if (tembus < 0.5 || _TQ_Pemain.w < 0.5) return;
     float jauh = LinearEyeDepth(positionCS.z, _ZBufferParams);
-    clip(smoothstep(3.0, 6.5, jauh) - DitherTQ(positionCS.xy)); // dedaunan yang menempel di lensa memudar
+    clip(smoothstep(0.7, 1.9, jauh) - DitherTQ(positionCS.xy)); // dedaunan yang menempel di lensa memudar
     float4 p = TransformWorldToHClip(_TQ_Pemain.xyz);
     float2 uvP = p.xy / p.w * 0.5 + 0.5;
     #if UNITY_UV_STARTS_AT_TOP

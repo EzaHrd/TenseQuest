@@ -226,6 +226,9 @@ namespace TenseQuest.EditorTools
                 m.SetFloat("_Pijar", n == "Sprite" ? 0f : 1f);
             }
 
+            Material tokoh = Baru(FolderUmum, "Tokoh3D", "TenseQuest/Tokoh");
+            tokoh.SetTexture("_Derau", derau);
+
             foreach (string n in new[] { "EfekTambah", "EfekBiasa", "EfekDepan" })
             {
                 Material m = Baru(FolderUmum, n, "TenseQuest/Efek");

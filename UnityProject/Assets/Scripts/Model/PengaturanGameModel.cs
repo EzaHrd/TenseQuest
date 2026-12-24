@@ -50,6 +50,14 @@ namespace TenseQuest.Model
 
         public bool KurangiGerak { get; set; } // guncangan kamera dan kilatan dikurangi
 
+        public bool GrafisRingan { get; set; } // untuk komputer tanpa kartu grafis terpisah
+
+        // Kepekaan tetikus memutar kamera: 1 = biasa.
+        public static readonly float[] DaftarKepekaan = { 0.5f, 0.75f, 1f, 1.35f, 1.8f };
+        public int IndeksKepekaan { get; private set; } = 2;
+        public float KepekaanTetikus => DaftarKepekaan[IndeksKepekaan];
+        public void KepekaanBerikut() => IndeksKepekaan = (IndeksKepekaan + 1) % DaftarKepekaan.Length;
+
         public Resolusi ResolusiDipilih => DaftarResolusi[IndeksResolusi];
         public bool DialogBahasaIndonesia => Bahasa == BahasaDialog.Indonesia;
 
@@ -83,7 +91,9 @@ namespace TenseQuest.Model
                 "res=" + IndeksResolusi.ToString(CultureInfo.InvariantCulture),
                 "teks=" + Teks,
                 "bahasa=" + Bahasa,
-                "gerak=" + (KurangiGerak ? "1" : "0"));
+                "gerak=" + (KurangiGerak ? "1" : "0"),
+                "grafis=" + (GrafisRingan ? "ringan" : "tinggi"),
+                "tetikus=" + IndeksKepekaan.ToString(CultureInfo.InvariantCulture));
 
         public void Muat(string teks)
         {
@@ -108,6 +118,16 @@ namespace TenseQuest.Model
                         break;
                     case "gerak":
                         KurangiGerak = nilai == "1";
+                        break;
+                    case "grafis":
+                        GrafisRingan = nilai == "ringan";
+                        break;
+                    case "tetikus":
+                        if (int.TryParse(nilai, NumberStyles.Integer, CultureInfo.InvariantCulture, out int peka) && peka >= 0 && peka < DaftarKepekaan.Length)
+                        {
+                            IndeksKepekaan = peka;
+                        }
+
                         break;
                     case "res":
                         if (int.TryParse(nilai, NumberStyles.Integer, CultureInfo.InvariantCulture, out int indeks))
