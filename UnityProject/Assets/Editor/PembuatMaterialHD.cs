@@ -90,7 +90,7 @@ namespace TenseQuest.EditorTools
         }
 
         // Material sederhana untuk bentuk buatan sendiri.
-        public static Material Sendiri(string nama, char dunia)
+        private static Material Sendiri(string nama, char dunia)
         {
             Palet p = palet[dunia];
             string n = "Bentuk_" + nama + "_" + dunia;
@@ -258,6 +258,7 @@ namespace TenseQuest.EditorTools
                 {
                     Material asal = Sendiri(n, d), m = Baru(FolderUmum, n + "_" + d, "TenseQuest/Dunia");
                     m.CopyPropertiesFromMaterial(asal);
+                    AssetDatabase.DeleteAsset(AssetDatabase.GetAssetPath(asal)); // hanya bahan antara
                 }
             }
 
@@ -277,7 +278,7 @@ namespace TenseQuest.EditorTools
             {
                 char k = d == "PAST" ? 'A' : d[0];
                 Material m = Baru(FolderUmum, "Tembok_" + d, "TenseQuest/Dunia");
-                m.CopyPropertiesFromMaterial(Sendiri(d == "FUTURE" ? "Putih" : "Batu", k));
+                m.CopyPropertiesFromMaterial(Umum((d == "FUTURE" ? "Putih_" : "Batu_") + k));
                 Material l = Baru(FolderUmum, "Langit_" + d, "TenseQuest/Langit");
                 l.SetTexture("_Derau", derau);
             }

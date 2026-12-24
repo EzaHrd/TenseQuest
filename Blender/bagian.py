@@ -304,7 +304,7 @@ def sulur(b, titik, p, r=0.03, banyak=26, ukuran=0.3, warna=None, warna2=None, b
 def semak(b, x, y, z, r, p, banyak=60, warna=None, warna2=None, ukuran=None):
     w1, w2 = warna or campur(p['daun'], '#000000', 0.12), warna2 or p['daun2']
     g = [(x, y, z + r * 0.62, r * 0.8, r * 0.72, r * 0.66), (x - r * 0.55, y + r * 0.1, z + r * 0.42, r * 0.5, r * 0.5, r * 0.46), (x + r * 0.55, y - r * 0.12, z + r * 0.45, r * 0.52, r * 0.5, r * 0.48)]
-    b.bola((x, y, z + r * 0.5), (r * 0.62, r * 0.55, r * 0.5), 'Halus', campur(w1, '#000000', 0.45), 10, 7)
+    b.bola((x, y, z + r * 0.46), (r * 0.5, r * 0.45, r * 0.42), 'Halus', campur(w1, '#000000', 0.22), 10, 7)
     b.tajuk(g, banyak, ukuran or r * 0.72, w1, w2, goyang=lambda q: 0.05 * max(0, q[2] - z) + 0.01, dasar=z)
 
 

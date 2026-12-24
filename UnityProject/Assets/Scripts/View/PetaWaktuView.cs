@@ -43,9 +43,9 @@ namespace TenseQuest.View
             latar.color = new Color(0.38f, 0.38f, 0.55f);
             SerpihanLatar.Buat(kanvas, 24, UiKode.Cyan);
             UiKode.Jangkar(UiKode.TeksJudul(kanvas, "PETA WAKTU", new Vector2(0, -66), new Vector2(1200, 90)), 0.5f, 1f);
-            Image jam = UiKode.Sprite(kanvas, "Jam", "Objek/MukaJam", new Vector2(0, 30), 430f);
-            jarum = UiKode.Sprite(jam.transform, "Jarum", "Objek/JarumMenit", Vector2.zero, 190f).rectTransform;
-            jarum.pivot = new Vector2(0.5f, 0f);
+            Image jam = UiKode.Sprite(kanvas, "Jam", "Potret/MukaJam", new Vector2(0, 30), 430f);
+            jarum = UiKode.Sprite(jam.transform, "Jarum", "Potret/JarumMenit", Vector2.zero, 190f).rectTransform;
+            jarum.pivot = new Vector2(0.5f, 0.15f);
             wadah = UiKode.WadahPenuh(kanvas, "Dunia");
             slot = UiKode.Wadah(kanvas, "Slot");
             slot.anchoredPosition = new Vector2(0, -210);

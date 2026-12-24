@@ -79,7 +79,7 @@ namespace TenseQuest.View
             Suara.Sfx(JenisSfx.ChronosMenyatu);
             foreach (RectTransform k in kristal) Destroy(k.gameObject);
             Image cincinGambar = UiKode.Sprite(kanvas, "Cincin", "Efek/LingkaranSihir", new Vector2(0, 130), 620f);
-            UiKode.Sprite(kanvas, "Core", "Objek/MukaJam", new Vector2(0, 130), 330f);
+            UiKode.Sprite(kanvas, "Core", "Potret/MukaJam", new Vector2(0, 130), 330f);
             UiKode.TeksJudul(kanvas, expo ? "PRESENT WORLD PULIH!" : "CHRONOS CORE PULIH!", new Vector2(0, 405), new Vector2(1700, 120));
             Image kilat = UiKode.Gambar(kanvas, "Kilat", Color.white);
             UiKode.Penuhi(kilat.rectTransform);

@@ -21,7 +21,7 @@ namespace TenseQuest.View
             for (int i = 0; i < jumlah; i++)
             {
                 Image g = i % 5 == 0
-                    ? UiKode.Sprite(akar, "Serpih", "Objek/Pecahan", Vector2.zero, 92f)
+                    ? UiKode.Sprite(akar, "Serpih", "Potret/Pecahan", Vector2.zero, 92f)
                     : UiKode.Sprite(akar, "Serpih", i % 2 == 0 ? "Efek/Bintang" : "Efek/Pendar", Vector2.zero, 20f + i % 4 * 9f);
                 if (i % 5 != 0) g.color = new Color(warna.r, warna.g, warna.b, 0.35f + (float)acak.NextDouble() * 0.5f);
                 s.serpihan[i] = g.rectTransform;

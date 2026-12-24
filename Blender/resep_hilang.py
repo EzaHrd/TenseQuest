@@ -18,7 +18,7 @@ def R(nama):
     return d
 
 
-def pulau(b, r, t, x=0, y=0, z=0, benih=0):
+def pulau(b, r, t, x=0, y=0, z=0, benih=0, p=P):
     """Bongkah tanah melayang: rumput di atas, batu meruncing di bawah."""
     m = 18 if b.rinci else 10
     n = 6 if b.rinci else 4
@@ -36,7 +36,7 @@ def pulau(b, r, t, x=0, y=0, z=0, benih=0):
         for i in range(m):
             j = (i + 1) % m
             F += [(k * m + i, (k + 1) * m + i, (k + 1) * m + j), (k * m + i, (k + 1) * m + j, k * m + j)]
-    b.sudutan(V, F, 'Batu', P['batu2'], batas=24)
+    b.sudutan(V, F, 'Batu', p['batu2'], batas=24)
     a = np.arange(m) * 2 * math.pi / m
     A = np.stack([x + np.cos(a) * r * tepi * 1.04, y + np.sin(a) * r * tepi * 1.04, np.full(m, z - 0.05)], 1)
     B = A * (1, 1, 1) + np.stack([np.cos(a) * 0.02, np.sin(a) * 0.02, np.full(m, -0.3 + 0.0)], 1) + np.stack([0 * a, 0 * a, rng.uniform(-0.18, 0.06, m)], 1)
@@ -48,7 +48,7 @@ def pulau(b, r, t, x=0, y=0, z=0, benih=0):
     for i in range(m):
         j = (i + 1) % m
         F += [(i, j, m + j, m + i), (m + i, m + j, 2 * m + j, 2 * m + i), (2 * m + i, 2 * m + j, 3 * m)]
-    b.tambah('Halus', V, N, F, P['lumut'], V[:, :2])
+    b.tambah('Halus', V, N, F, p['lumut'], V[:, :2])
 
 
 @R('Bangunan/Lost_Pondok')
@@ -352,3 +352,25 @@ def _(b):
         b.kotak((x, y, 0.0), (1.9, 0.74, 0.16), 'Batu', P['batu'], (0, 0, r), 0.05, ragam=0.1)
         b.batu((x, y, -0.2), (1.3, 0.5, 0.45), P['batu2'], benih=100 + i)
         b.kristal((x, y, -0.3), 0.08, 0.3, (180, 0, 0), UN)
+
+
+# Pulau melayang untuk gambar judul, dipakai studio foto di Editor (tidak ikut ke dalam permainan).
+for _nama, _palet in PALET.items():
+    def _(b, p=_palet, i=len(_nama)):
+        pulau(b, 9.0, 8.0, 0, 0, 0, i, p)
+        pulau(b, 1.7, 2.0, -11.0, -1.5, -2.6, i + 3, p)
+        pulau(b, 1.1, 1.4, 10.6, -2.0, -1.4, i + 5, p)
+        for k in range(16):
+            a = k * 2 * math.pi / 16
+            semak(b, math.cos(a) * 7.9, math.sin(a) * 7.9, 0, 0.55 + 0.25 * (k % 3), p, 26)
+    R('Studio/Pulau_' + _nama)(_)
+
+
+@R('Studio/Tebing')
+def _(b):
+    p = PALET['kini']
+    pulau(b, 3.0, 3.2, 0, 0, 0, 4, p)
+    pulau(b, 0.9, 1.1, -3.7, 0.5, -1.0, 6, p)
+    for x, y, r in ((1.9, 1.2, 0.34), (2.3, 0.3, 0.26), (-1.5, 1.7, 0.3), (-2.1, -0.4, 0.22)):
+        semak(b, x, y, 0, r, p, 26)
+    batu_tumpuk(b, p, 0.5)
