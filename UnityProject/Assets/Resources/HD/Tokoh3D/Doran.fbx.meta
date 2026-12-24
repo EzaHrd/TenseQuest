@@ -353,14 +353,6 @@ ModelImporter:
         value: {x: 0, y: 0, z: 0}
         length: 0
         modified: 0
-    - boneName: Tegak_R
-      humanName: Right Little Proximal
-      limit:
-        min: {x: 0, y: 0, z: 0}
-        max: {x: 0, y: 0, z: 0}
-        value: {x: 0, y: 0, z: 0}
-        length: 0
-        modified: 0
     - boneName: UpperChest
       humanName: UpperChest
       limit:
@@ -388,7 +380,7 @@ ModelImporter:
     - name: Hips
       parentName: Rangka
       position: {x: 0, y: 0, z: 0.8067}
-      rotation: {x: -0.00000006181724, y: -0.70710695, z: -0.7071066, w: 0.000000061817246}
+      rotation: {x: 0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 1, y: 1, z: 1}
     - name: Spine
       parentName: Hips
@@ -563,7 +555,7 @@ ModelImporter:
     - name: Kain_Jubah1_3
       parentName: Kain_Jubah1_2
       position: {x: -0.000000013969839, y: 0.25638312, z: 0.000000020489097}
-      rotation: {x: 0.0059738318, y: 0.0072449986, z: -0.008755908, w: 0.99991757}
+      rotation: {x: 0.0059738313, y: 0.0072449986, z: -0.008755907, w: 0.99991757}
       scale: {x: 1.0000001, y: 1, z: 0.99999994}
     - name: Kain_Jubah1_ujung
       parentName: Kain_Jubah1_3
@@ -663,7 +655,7 @@ ModelImporter:
     - name: Kain_Jubah5_3
       parentName: Kain_Jubah5_2
       position: {x: 0.000000013969839, y: 0.25638312, z: 0.000000020489097}
-      rotation: {x: 0.0059738318, y: -0.0072449986, z: 0.008755908, w: 0.99991757}
+      rotation: {x: 0.0059738313, y: -0.0072449986, z: 0.008755907, w: 0.99991757}
       scale: {x: 1.0000001, y: 1, z: 0.99999994}
     - name: Kain_Jubah5_ujung
       parentName: Kain_Jubah5_3

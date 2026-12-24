@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using UnityEditor;
 using UnityEngine;
 
@@ -65,12 +66,81 @@ namespace TenseQuest.EditorTools
 
             HumanDescription d = imp.humanDescription;
             d.human = tulang.ToArray();
-            d.skeleton = new SkeletonBone[0];     // selalu dihitung ulang dari berkas, supaya semua tokoh menghadap arah yang sama
             d.upperArmTwist = d.lowerArmTwist = d.upperLegTwist = d.lowerLegTwist = 0.5f;
             d.armStretch = d.legStretch = 0.05f;
             d.feetSpacing = 0f;
             d.hasTranslationDoF = false;
             imp.humanDescription = d;
+        }
+
+        // Unity menebak sendiri pasangan tulang bila daftar kerangka kosong, dan tebakannya memakai tulang kain sebagai kaki.
+        // Karena itu kerangka ditulis dari hierarki asli, lalu berkas diimpor sekali lagi.
+        private void OnPostprocessModel(GameObject g)
+        {
+            if (!assetPath.StartsWith(Folder)) return;
+            foreach (SkinnedMeshRenderer r in g.GetComponentsInChildren<SkinnedMeshRenderer>()) TandaiLapisDalam(r);
+            var imp = (ModelImporter)assetImporter;
+            SkeletonBone[] lama = imp.humanDescription.skeleton;
+            var baru = new List<SkeletonBone>();
+            Susun(g.transform, null, baru);
+            if (Sama(lama, baru)) return;
+            string jalur = assetPath;
+            EditorApplication.delayCall += () =>
+            {
+                var i = (ModelImporter)AssetImporter.GetAtPath(jalur);
+                HumanDescription d = i.humanDescription;
+                d.skeleton = baru.ToArray();
+                i.humanDescription = d;
+                i.SaveAndReimport();
+            };
+        }
+
+        // uv2.x = 1 untuk celana dan sepatu bagian atas, 0 di dekat tanah; dipakai Tokoh.shader agar kaki tidak menembus kain.
+        private static void TandaiLapisDalam(SkinnedMeshRenderer r)
+        {
+            Mesh m = r.sharedMesh;
+            string[] tulang = r.bones.Select(b => b == null ? "" : b.name).ToArray();
+            var uv = new Vector2[m.vertexCount];
+            BoneWeight[] bobot = m.boneWeights;
+            Vector3[] titik = m.vertices;
+            for (int i = 0; i < uv.Length; i++)
+            {
+                BoneWeight w = bobot[i];
+                float kaki = 0f, kain = 0f;
+                void T(int b, float n)
+                {
+                    if (tulang[b].StartsWith("Kain_")) kain += n;
+                    else if (tulang[b].EndsWith("Leg") || tulang[b].EndsWith("Foot") || tulang[b].EndsWith("Toes")) kaki += n;
+                }
+
+                T(w.boneIndex0, w.weight0);
+                T(w.boneIndex1, w.weight1);
+                T(w.boneIndex2, w.weight2);
+                T(w.boneIndex3, w.weight3);
+                float tinggi = r.transform.TransformPoint(titik[i]).y;
+                uv[i] = new Vector2(kain > 0.01f ? 0f : Mathf.Clamp01(kaki * 2f) * Mathf.InverseLerp(0.09f, 0.22f, tinggi), 0f);
+            }
+
+            m.uv3 = uv;
+        }
+
+        private static readonly FieldInfo NamaInduk = typeof(SkeletonBone).GetField("parentName", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
+
+        private static void Susun(Transform t, string induk, List<SkeletonBone> hasil)
+        {
+            string nama = induk == null ? t.name.Replace("(Clone)", "") + "(Clone)" : t.name;
+            object b = new SkeletonBone { name = nama, position = t.localPosition, rotation = t.localRotation, scale = t.localScale };
+            NamaInduk?.SetValue(b, induk ?? "");
+            hasil.Add((SkeletonBone)b);
+            foreach (Transform c in t) Susun(c, nama, hasil);
+        }
+
+        private static bool Sama(SkeletonBone[] a, List<SkeletonBone> b)
+        {
+            if (a == null || a.Length != b.Count) return false;
+            for (int i = 0; i < a.Length; i++)
+                if (a[i].name != b[i].name || (a[i].position - b[i].position).sqrMagnitude > 1e-6f || Quaternion.Angle(a[i].rotation, b[i].rotation) > 0.1f) return false;
+            return true;
         }
 
         private static bool Ada(string polos) => PetaGerak.ContainsKey(polos) ||

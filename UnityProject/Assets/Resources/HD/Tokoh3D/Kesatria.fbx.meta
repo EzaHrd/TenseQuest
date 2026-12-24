@@ -257,30 +257,6 @@ ModelImporter:
         value: {x: 0, y: 0, z: 0}
         length: 0
         modified: 0
-    - boneName: Kain_SampingL_1
-      humanName: LeftEye
-      limit:
-        min: {x: 0, y: 0, z: 0}
-        max: {x: 0, y: 0, z: 0}
-        value: {x: 0, y: 0, z: 0}
-        length: 0
-        modified: 0
-    - boneName: Kain_SampingR_1
-      humanName: RightEye
-      limit:
-        min: {x: 0, y: 0, z: 0}
-        max: {x: 0, y: 0, z: 0}
-        value: {x: 0, y: 0, z: 0}
-        length: 0
-        modified: 0
-    - boneName: Kain_Poni_0
-      humanName: Jaw
-      limit:
-        min: {x: 0, y: 0, z: 0}
-        max: {x: 0, y: 0, z: 0}
-        value: {x: 0, y: 0, z: 0}
-        length: 0
-        modified: 0
     - boneName: LeftThumbProximal
       humanName: Left Thumb Proximal
       limit:
@@ -404,7 +380,7 @@ ModelImporter:
     - name: Hips
       parentName: Rangka
       position: {x: 0, y: 0, z: 0.7902}
-      rotation: {x: -0.00000006181724, y: -0.70710695, z: -0.7071066, w: 0.000000061817246}
+      rotation: {x: 0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 1, y: 1, z: 1}
     - name: Spine
       parentName: Hips
@@ -684,7 +660,7 @@ ModelImporter:
     - name: Kain_Jubah2_3
       parentName: Kain_Jubah2_2
       position: {x: 0.000000008381903, y: 0.23929693, z: 0.0000000121071935}
-      rotation: {x: -0.000015917441, y: 0.004704481, z: -0.0053721303, w: 0.9999745}
+      rotation: {x: -0.00001591744, y: 0.004704481, z: -0.00537213, w: 0.9999745}
       scale: {x: 1, y: 0.99999976, z: 0.99999994}
     - name: Kain_Jubah2_ujung
       parentName: Kain_Jubah2_3
@@ -734,7 +710,7 @@ ModelImporter:
     - name: Kain_Jubah4_3
       parentName: Kain_Jubah4_2
       position: {x: -0.000000008381903, y: 0.23929693, z: 0.0000000121071935}
-      rotation: {x: -0.000015917441, y: -0.004704481, z: 0.0053721303, w: 0.9999745}
+      rotation: {x: -0.00001591744, y: -0.004704481, z: 0.00537213, w: 0.9999745}
       scale: {x: 1, y: 0.99999976, z: 0.99999994}
     - name: Kain_Jubah4_ujung
       parentName: Kain_Jubah4_3

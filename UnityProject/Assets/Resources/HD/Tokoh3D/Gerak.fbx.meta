@@ -18,7 +18,7 @@ ModelImporter:
     removeConstantScaleCurves: 0
     motionNodeName: 
     animationImportErrors: 
-    animationImportWarnings: "\nClip 'Rangka|Death01' has import animation warnings that might lower retargeting quality:\nNote: Activate translation DOF on avatar to improve retargeting quality.\n\t'ball_r' is inbetween humanoid transforms and has rotation animation that will be discarded.\n\nClip 'Rangka|Fixing_Kneeling' has import animation warnings that might lower retargeting quality:\nNote: Activate translation DOF on avatar to improve retargeting quality.\n\t'ball_r' is inbetween humanoid transforms and has rotation animation that will be discarded.\n\nClip 'Rangka|Idle_FoldArms_Loop' has import animation warnings that might lower retargeting quality:\nNote: Activate translation DOF on avatar to improve retargeting quality.\n\t'ball_l' is inbetween humanoid transforms and has rotation animation that will be discarded.\n\nClip 'Rangka|Jog_Fwd_Loop' has import animation warnings that might lower retargeting quality:\nNote: Activate translation DOF on avatar to improve retargeting quality.\n\t'ball_l' is inbetween humanoid transforms and has rotation animation that will be discarded.\n\t'ball_r' is inbetween humanoid transforms and has rotation animation that will be discarded.\n\nClip 'Rangka|Jump_Land' has import animation warnings that might lower retargeting quality:\nNote: Activate translation DOF on avatar to improve retargeting quality.\n\t'ball_l' is inbetween humanoid transforms and has rotation animation that will be discarded.\n\t'ball_r' is inbetween humanoid transforms and has rotation animation that will be discarded.\n\nClip 'Rangka|OverhandThrow' has import animation warnings that might lower retargeting quality:\nNote: Activate translation DOF on avatar to improve retargeting quality.\n\t'ball_r' is inbetween humanoid transforms and has rotation animation that will be discarded.\n\nClip 'Rangka|Push_Loop' has import animation warnings that might lower retargeting quality:\nNote: Activate translation DOF on avatar to improve retargeting quality.\n\t'ball_l' is inbetween humanoid transforms and has rotation animation that will be discarded.\n\t'ball_r' is inbetween humanoid transforms and has rotation animation that will be discarded.\n\nClip 'Rangka|Roll' has import animation warnings that might lower retargeting quality:\nNote: Activate translation DOF on avatar to improve retargeting quality.\n\t'ball_l' is inbetween humanoid transforms and has rotation animation that will be discarded.\n\t'ball_r' is inbetween humanoid transforms and has rotation animation that will be discarded.\n\nClip 'Rangka|Sprint_Loop' has import animation warnings that might lower retargeting quality:\nNote: Activate translation DOF on avatar to improve retargeting quality.\n\t'ball_l' is inbetween humanoid transforms and has rotation animation that will be discarded.\n\t'ball_r' is inbetween humanoid transforms and has rotation animation that will be discarded.\n\nClip 'Rangka|Walk_Carry_Loop' has import animation warnings that might lower retargeting quality:\nNote: Activate translation DOF on avatar to improve retargeting quality.\n\t'ball_l' is inbetween humanoid transforms and has rotation animation that will be discarded.\n\t'ball_r' is inbetween humanoid transforms and has rotation animation that will be discarded.\n\nClip 'Rangka|Walk_Formal_Loop' has import animation warnings that might lower retargeting quality:\nNote: Activate translation DOF on avatar to improve retargeting quality.\n\t'ball_l' is inbetween humanoid transforms and has rotation animation that will be discarded.\n\t'ball_r' is inbetween humanoid transforms and has rotation animation that will be discarded.\n\nClip 'Rangka|Walk_Loop' has import animation warnings that might lower retargeting quality:\nNote: Activate translation DOF on avatar to improve retargeting quality.\n\t'ball_l' is inbetween humanoid transforms and has rotation animation that will be discarded.\n\t'ball_r' is inbetween humanoid transforms and has rotation animation that will be discarded.\n"
+    animationImportWarnings: 
     animationRetargetingWarnings: 
     animationDoRetargetingWarnings: 0
     importAnimatedCustomProperties: 0
@@ -1285,7 +1285,7 @@ ModelImporter:
         value: {x: 0, y: 0, z: 0}
         length: 0
         modified: 0
-    - boneName: ball_leaf_l
+    - boneName: ball_l
       humanName: LeftToes
       limit:
         min: {x: 0, y: 0, z: 0}
@@ -1293,7 +1293,7 @@ ModelImporter:
         value: {x: 0, y: 0, z: 0}
         length: 0
         modified: 0
-    - boneName: ball_leaf_r
+    - boneName: ball_r
       humanName: RightToes
       limit:
         min: {x: 0, y: 0, z: 0}
@@ -1563,7 +1563,7 @@ ModelImporter:
     - name: pelvis
       parentName: root
       position: {x: 0, y: 0.05010003, z: 0.9167}
-      rotation: {x: -0.00000003650802, y: -0.7904686, z: -0.6125026, w: -0.0000000471156}
+      rotation: {x: 0.7904685, y: -0.000000036508027, z: -0.00000004711559, w: 0.6125027}
       scale: {x: 1, y: 0.99999994, z: 0.99999994}
     - name: spine_01
       parentName: pelvis
@@ -1593,17 +1593,17 @@ ModelImporter:
     - name: clavicle_l
       parentName: spine_03
       position: {x: -0.018799983, y: 0.14055344, z: 0.08089502}
-      rotation: {x: -0.5256953, y: 0.45975396, z: 0.44770706, w: 0.5584167}
+      rotation: {x: -0.60402054, y: 0.34510297, z: 0.35671785, w: 0.62355083}
       scale: {x: 1, y: 0.99999994, z: 0.99999994}
     - name: upperarm_l
       parentName: clavicle_l
       position: {x: 0.030072322, y: 0.21858174, z: -0.016968468}
-      rotation: {x: 0.07540217, y: -0.70478344, z: 0.098893106, w: 0.6984376}
+      rotation: {x: 0.1802674, y: -0.68385065, z: 0.17983425, w: 0.6837483}
       scale: {x: 1, y: 1.0000001, z: 0.9999999}
     - name: lowerarm_l
       parentName: upperarm_l
       position: {x: -0.0000001600742, y: 0.2744402, z: 0.0000000042346073}
-      rotation: {x: 0.0061181835, y: 0.0000037848936, z: 0.0009712052, w: 0.9999808}
+      rotation: {x: 0.017182188, y: 0.000020447718, z: -0.000000659096, w: 0.9998524}
       scale: {x: 1, y: 0.99999994, z: 1}
     - name: hand_l
       parentName: lowerarm_l
@@ -1693,7 +1693,7 @@ ModelImporter:
     - name: thumb_01_l
       parentName: hand_l
       position: {x: -0.022799984, y: 0.027300073, z: 0.033599973}
-      rotation: {x: -0.109407686, y: 0.92208993, z: 0.35106856, w: -0.12054424}
+      rotation: {x: -0.24741353, y: 0.9457944, z: 0.20344116, w: -0.053584486}
       scale: {x: 1, y: 0.99999976, z: 1}
     - name: thumb_02_l
       parentName: thumb_01_l
@@ -1713,17 +1713,17 @@ ModelImporter:
     - name: clavicle_r
       parentName: spine_03
       position: {x: 0.018800005, y: 0.14055344, z: 0.08089502}
-      rotation: {x: -0.5256952, y: -0.45975402, z: -0.44770688, w: 0.5584168}
+      rotation: {x: -0.6040206, y: -0.3451028, z: -0.35671768, w: 0.6235509}
       scale: {x: 1, y: 0.9999999, z: 0.9999998}
     - name: upperarm_r
       parentName: clavicle_r
       position: {x: -0.030072322, y: 0.2185817, z: -0.01696883}
-      rotation: {x: 0.07540098, y: 0.7047835, z: -0.09889312, w: 0.6984376}
+      rotation: {x: 0.1802723, y: 0.6838493, z: -0.17983902, w: 0.68374705}
       scale: {x: 0.99999994, y: 1.0000001, z: 0.9999999}
     - name: lowerarm_r
       parentName: upperarm_r
       position: {x: 0.00000009855282, y: 0.2744403, z: -0.000000007061317}
-      rotation: {x: 0.0061191507, y: -0.000003993511, z: -0.00097095594, w: 0.99998087}
+      rotation: {x: 0.017182253, y: -0.00002068702, z: 0.0000004973523, w: 0.9998524}
       scale: {x: 1, y: 1.0000001, z: 1}
     - name: hand_r
       parentName: lowerarm_r
@@ -1753,7 +1753,7 @@ ModelImporter:
     - name: middle_01_r
       parentName: hand_r
       position: {x: -0.0004001791, y: 0.121599905, z: 0.0052000005}
-      rotation: {x: -0.016702084, y: 0.70691216, z: -0.016702836, w: 0.7069068}
+      rotation: {x: -0.016702082, y: 0.70691216, z: -0.016702835, w: 0.7069068}
       scale: {x: 1.0000001, y: 0.99999994, z: 0.99999994}
     - name: middle_02_r
       parentName: middle_01_r
@@ -1813,7 +1813,7 @@ ModelImporter:
     - name: thumb_01_r
       parentName: hand_r
       position: {x: 0.022800012, y: 0.027299928, z: 0.03359998}
-      rotation: {x: 0.109407715, y: 0.9220906, z: 0.35106686, w: 0.120544575}
+      rotation: {x: 0.24741273, y: 0.94579446, z: 0.2034416, w: 0.05358471}
       scale: {x: 1, y: 0.99999976, z: 0.9999999}
     - name: thumb_02_r
       parentName: thumb_01_r

@@ -36,8 +36,8 @@ namespace TenseQuest.View
             a.pemain = pemain;
             a.boss = boss;
             a.warna = warna;
-            a.rumahBoss = PemainDuniaView.AtasTanah(altar + new Vector2(3.6f, -3.1f));
-            Vector2 p = altar + new Vector2(-3.6f, -3.1f);
+            a.rumahBoss = PemainDuniaView.AtasTanah(altar + new Vector2(3f, -3.1f));
+            Vector2 p = altar + new Vector2(-3f, -3.1f);
             pemain.Pindah(p);
             pemain.Hadap(p + Vector2.right);
             a.rumahPemain = pemain.transform.position;
@@ -58,7 +58,7 @@ namespace TenseQuest.View
                 a.perisai[i] = b.transform;
             }
 
-            KameraDunia.Aktif.Fokus(altar + new Vector2(0f, -3f), -0.55f, 17f, 20f);
+            KameraDunia.Aktif.Fokus(altar + new Vector2(0f, -3f), -0.35f, 12.2f, 15f);
             return a;
         }
 

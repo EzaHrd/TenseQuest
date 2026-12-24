@@ -71,7 +71,8 @@ namespace TenseQuest.View
         private readonly List<Pegangan> pegangan = new List<Pegangan>();
         private readonly List<Transform> orbit = new List<Transform>();
         private readonly List<Vector3> letakOrbit = new List<Vector3>();
-        private Transform dadaOrbit;
+        private Transform dadaOrbit, pahaKiri, pahaKanan, pinggul;
+        private float rapat;
         private readonly bool[] genggam = new bool[2];
         private float bobotGenggam = 1f;
         private float putarKini, tatapYaw, tatapPitch, tinggiKiri, tinggiKanan;
@@ -158,9 +159,9 @@ namespace TenseQuest.View
                 graf.Connect(campur, 0, lapis, 0);
                 lapis.SetInputWeight(0, 1f);
                 CariPegangan();
-                Genggam(1, genggam[0], "Idle_Lantern_Loop", topengKanan ??= Topeng(AvatarMaskBodyPart.RightArm, AvatarMaskBodyPart.RightFingers));
-                Genggam(2, genggam[1], "Idle_Torch_Loop", topengKiri ??= Topeng(AvatarMaskBodyPart.LeftArm, AvatarMaskBodyPart.LeftFingers));
-                lapis.SetLayerMaskFromAvatarMask((uint)LapisAtas, topengAtas ??= Topeng(AvatarMaskBodyPart.Body, AvatarMaskBodyPart.Head, AvatarMaskBodyPart.LeftArm,
+                Genggam(1, genggam[0], "Idle_Lantern_Loop", Topeng(ref topengKanan, AvatarMaskBodyPart.RightArm, AvatarMaskBodyPart.RightFingers));
+                Genggam(2, genggam[1], "Idle_Torch_Loop", Topeng(ref topengKiri, AvatarMaskBodyPart.LeftArm, AvatarMaskBodyPart.LeftFingers));
+                lapis.SetLayerMaskFromAvatarMask((uint)LapisAtas, Topeng(ref topengAtas, AvatarMaskBodyPart.Body, AvatarMaskBodyPart.Head, AvatarMaskBodyPart.LeftArm,
                     AvatarMaskBodyPart.RightArm, AvatarMaskBodyPart.LeftFingers, AvatarMaskBodyPart.RightFingers));
                 AnimationPlayableOutput.Create(graf, "Keluaran", animator).SetSourcePlayable(lapis);
                 graf.Play();
@@ -169,6 +170,9 @@ namespace TenseQuest.View
                 tulangLeher = animator.GetBoneTransform(HumanBodyBones.Neck);
                 kakiKiri = animator.GetBoneTransform(HumanBodyBones.LeftFoot);
                 kakiKanan = animator.GetBoneTransform(HumanBodyBones.RightFoot);
+                pahaKiri = animator.GetBoneTransform(HumanBodyBones.LeftUpperLeg);
+                pahaKanan = animator.GetBoneTransform(HumanBodyBones.RightUpperLeg);
+                pinggul = animator.GetBoneTransform(HumanBodyBones.Hips);
                 punggung[0] = animator.GetBoneTransform(HumanBodyBones.Spine);
                 punggung[1] = animator.GetBoneTransform(HumanBodyBones.Chest);
                 punggung[2] = animator.GetBoneTransform(HumanBodyBones.UpperChest);
@@ -179,9 +183,11 @@ namespace TenseQuest.View
 
         private const int LapisAtas = 3;
 
-        private static AvatarMask Topeng(params AvatarMaskBodyPart[] bagian)
+        // Dibandingkan dengan == null: Unity bisa menghapus objeknya saat pindah scene walau rujukan C#-nya masih ada.
+        private static AvatarMask Topeng(ref AvatarMask m, params AvatarMaskBodyPart[] bagian)
         {
-            var m = new AvatarMask();
+            if (m != null) return m;
+            m = new AvatarMask { hideFlags = HideFlags.DontSave };
             for (var b = AvatarMaskBodyPart.Root; b < AvatarMaskBodyPart.LastBodyPart; b++) m.SetHumanoidBodyPartActive(b, Array.IndexOf(bagian, b) >= 0);
             return m;
         }
@@ -421,6 +427,7 @@ namespace TenseQuest.View
                 foreach (Transform p in punggung) if (p != null) p.rotation = q * p.rotation;
             }
 
+            Rapatkan(dt);
             float ty = 0f, tp = 0f;
             if (Tatap.HasValue && sisaSekali <= 0f)
             {
@@ -448,6 +455,28 @@ namespace TenseQuest.View
             if (Langkah == null) return;
             Pijak(kakiKiri, ref tinggiKiri, ref pijakKiri);
             Pijak(kakiKanan, ref tinggiKanan, ref pijakKanan);
+        }
+
+        // Gerakan diam bawaan berdiri mengangkang seperti siap berkelahi. Kedua kaki dirapatkan dengan memutar paha,
+        // lalu pinggul diturunkan sebesar selisih tinggi telapak supaya kaki tetap menapak.
+        private void Rapatkan(float dt)
+        {
+            bool diam = sisaSekali <= 0f && kini >= 0 && slot[kini].Nama.StartsWith("Idle");
+            rapat = Mathf.MoveTowards(rapat, diam ? 0.6f : 0f, dt * 3.5f);
+            if (rapat < 0.01f) return;
+            float sebelum = Mathf.Min(kakiKiri.position.y, kakiKanan.position.y);
+            RapatkanKaki(pahaKiri, kakiKiri);
+            RapatkanKaki(pahaKanan, kakiKanan);
+            pinggul.position += Vector3.up * (sebelum - Mathf.Min(kakiKiri.position.y, kakiKanan.position.y));
+        }
+
+        private void RapatkanKaki(Transform paha, Transform kaki)
+        {
+            Vector3 d = transform.InverseTransformVector(kaki.position - paha.position);
+            float sudut = Mathf.Atan2(d.x, -d.y) * Mathf.Rad2Deg * rapat;
+            Quaternion telapak = kaki.rotation;
+            paha.rotation = Quaternion.AngleAxis(-sudut, transform.forward) * paha.rotation;
+            kaki.rotation = telapak;
         }
 
         private void Pijak(Transform kaki, ref float tadi, ref bool pijak)

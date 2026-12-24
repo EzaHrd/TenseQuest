@@ -257,30 +257,6 @@ ModelImporter:
         value: {x: 0, y: 0, z: 0}
         length: 0
         modified: 0
-    - boneName: Kain_SampingL_1
-      humanName: LeftEye
-      limit:
-        min: {x: 0, y: 0, z: 0}
-        max: {x: 0, y: 0, z: 0}
-        value: {x: 0, y: 0, z: 0}
-        length: 0
-        modified: 0
-    - boneName: Kain_SampingR_1
-      humanName: RightEye
-      limit:
-        min: {x: 0, y: 0, z: 0}
-        max: {x: 0, y: 0, z: 0}
-        value: {x: 0, y: 0, z: 0}
-        length: 0
-        modified: 0
-    - boneName: Kain_Poni_0
-      humanName: Jaw
-      limit:
-        min: {x: 0, y: 0, z: 0}
-        max: {x: 0, y: 0, z: 0}
-        value: {x: 0, y: 0, z: 0}
-        length: 0
-        modified: 0
     - boneName: LeftThumbProximal
       humanName: Left Thumb Proximal
       limit:
@@ -323,30 +299,6 @@ ModelImporter:
         modified: 0
     - boneName: LeftMiddleIntermediate
       humanName: Left Middle Intermediate
-      limit:
-        min: {x: 0, y: 0, z: 0}
-        max: {x: 0, y: 0, z: 0}
-        value: {x: 0, y: 0, z: 0}
-        length: 0
-        modified: 0
-    - boneName: Gantung_L
-      humanName: Left Ring Proximal
-      limit:
-        min: {x: 0, y: 0, z: 0}
-        max: {x: 0, y: 0, z: 0}
-        value: {x: 0, y: 0, z: 0}
-        length: 0
-        modified: 0
-    - boneName: Kain_LenteraL_0
-      humanName: Left Ring Intermediate
-      limit:
-        min: {x: 0, y: 0, z: 0}
-        max: {x: 0, y: 0, z: 0}
-        value: {x: 0, y: 0, z: 0}
-        length: 0
-        modified: 0
-    - boneName: Kain_LenteraL_1
-      humanName: Left Ring Distal
       limit:
         min: {x: 0, y: 0, z: 0}
         max: {x: 0, y: 0, z: 0}
@@ -401,14 +353,6 @@ ModelImporter:
         value: {x: 0, y: 0, z: 0}
         length: 0
         modified: 0
-    - boneName: Tegak_R
-      humanName: Right Little Proximal
-      limit:
-        min: {x: 0, y: 0, z: 0}
-        max: {x: 0, y: 0, z: 0}
-        value: {x: 0, y: 0, z: 0}
-        length: 0
-        modified: 0
     - boneName: UpperChest
       humanName: UpperChest
       limit:
@@ -436,7 +380,7 @@ ModelImporter:
     - name: Hips
       parentName: Rangka
       position: {x: 0, y: 0, z: 0.7488}
-      rotation: {x: -0.00000006181724, y: -0.70710695, z: -0.7071066, w: 0.000000061817246}
+      rotation: {x: 0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 1, y: 1, z: 1}
     - name: Spine
       parentName: Hips
@@ -481,7 +425,7 @@ ModelImporter:
     - name: Kain_SampingR_1
       parentName: Kain_SampingR_0
       position: {x: 0.000000010244548, y: 0.08955496, z: 0.0000000020954758}
-      rotation: {x: -0.028364068, y: 0.0376521, z: -0.036350287, w: 0.99822664}
+      rotation: {x: -0.028364066, y: 0.0376521, z: -0.036350284, w: 0.99822664}
       scale: {x: 1, y: 1, z: 0.9999999}
     - name: Kain_SampingR_ujung
       parentName: Kain_SampingR_1
@@ -496,7 +440,7 @@ ModelImporter:
     - name: Kain_SampingL_1
       parentName: Kain_SampingL_0
       position: {x: -0.000000010244548, y: 0.08955496, z: 0.0000000020954758}
-      rotation: {x: -0.028364068, y: -0.0376521, z: 0.036350287, w: 0.99822664}
+      rotation: {x: -0.028364066, y: -0.0376521, z: 0.036350284, w: 0.99822664}
       scale: {x: 1, y: 1, z: 0.9999999}
     - name: Kain_SampingL_ujung
       parentName: Kain_SampingL_1
@@ -561,7 +505,7 @@ ModelImporter:
     - name: Kain_LenteraL_0
       parentName: Gantung_L
       position: {x: 1.3558599e-10, y: -7.238654e-14, z: -1.6312287e-11}
-      rotation: {x: 0.71018535, y: -0.7040147, z: 0.00000029802325, w: -0.000000029802326}
+      rotation: {x: 1, y: -3.6523392e-11, z: -0.000000075497894, w: -0.00000004371139}
       scale: {x: 1, y: 0.99999976, z: 1}
     - name: Kain_LenteraL_1
       parentName: Kain_LenteraL_0
@@ -696,7 +640,7 @@ ModelImporter:
     - name: Kain_Mantel1_1
       parentName: Kain_Mantel1_0
       position: {x: -0.00000004284084, y: 0.18622608, z: 0}
-      rotation: {x: 0.03128413, y: 0.025750265, z: -0.03285328, w: 0.9986385}
+      rotation: {x: 0.031284127, y: 0.025750265, z: -0.032853276, w: 0.9986385}
       scale: {x: 0.99999994, y: 1, z: 0.99999994}
     - name: Kain_Mantel1_2
       parentName: Kain_Mantel1_1
@@ -711,7 +655,7 @@ ModelImporter:
     - name: Kain_Mantel2_0
       parentName: Hips
       position: {x: -0.10743203, y: 0.065, z: -0.0078109642}
-      rotation: {x: 0.97831106, y: -0.13829629, z: -0.13829604, w: -0.068233326}
+      rotation: {x: 0.97831106, y: -0.13829628, z: -0.13829604, w: -0.06823332}
       scale: {x: 0.99999803, y: 0.9999999, z: 0.99999976}
     - name: Kain_Mantel2_1
       parentName: Kain_Mantel2_0
@@ -791,7 +735,7 @@ ModelImporter:
     - name: Kain_Mantel6_0
       parentName: Hips
       position: {x: 0.10743203, y: 0.065, z: -0.0078109642}
-      rotation: {x: 0.97831106, y: 0.13829629, z: 0.13829604, w: -0.068233326}
+      rotation: {x: 0.97831106, y: 0.13829628, z: 0.13829604, w: -0.06823332}
       scale: {x: 0.99999803, y: 0.9999999, z: 0.99999976}
     - name: Kain_Mantel6_1
       parentName: Kain_Mantel6_0
@@ -816,7 +760,7 @@ ModelImporter:
     - name: Kain_Mantel7_1
       parentName: Kain_Mantel7_0
       position: {x: 0.00000004284084, y: 0.18622608, z: 0}
-      rotation: {x: 0.03128413, y: -0.025750265, z: 0.03285328, w: 0.9986385}
+      rotation: {x: 0.031284127, y: -0.025750265, z: 0.032853276, w: 0.9986385}
       scale: {x: 0.99999994, y: 1, z: 0.99999994}
     - name: Kain_Mantel7_2
       parentName: Kain_Mantel7_1

@@ -257,30 +257,6 @@ ModelImporter:
         value: {x: 0, y: 0, z: 0}
         length: 0
         modified: 0
-    - boneName: Kain_SampingL_1
-      humanName: LeftEye
-      limit:
-        min: {x: 0, y: 0, z: 0}
-        max: {x: 0, y: 0, z: 0}
-        value: {x: 0, y: 0, z: 0}
-        length: 0
-        modified: 0
-    - boneName: Kain_SampingR_1
-      humanName: RightEye
-      limit:
-        min: {x: 0, y: 0, z: 0}
-        max: {x: 0, y: 0, z: 0}
-        value: {x: 0, y: 0, z: 0}
-        length: 0
-        modified: 0
-    - boneName: Kain_Poni_0
-      humanName: Jaw
-      limit:
-        min: {x: 0, y: 0, z: 0}
-        max: {x: 0, y: 0, z: 0}
-        value: {x: 0, y: 0, z: 0}
-        length: 0
-        modified: 0
     - boneName: LeftThumbProximal
       humanName: Left Thumb Proximal
       limit:
@@ -377,14 +353,6 @@ ModelImporter:
         value: {x: 0, y: 0, z: 0}
         length: 0
         modified: 0
-    - boneName: Tegak_R
-      humanName: Right Little Proximal
-      limit:
-        min: {x: 0, y: 0, z: 0}
-        max: {x: 0, y: 0, z: 0}
-        value: {x: 0, y: 0, z: 0}
-        length: 0
-        modified: 0
     - boneName: UpperChest
       humanName: UpperChest
       limit:
@@ -412,7 +380,7 @@ ModelImporter:
     - name: Hips
       parentName: Rangka
       position: {x: 0, y: 0, z: 0.7902}
-      rotation: {x: -0.00000006181724, y: -0.70710695, z: -0.7071066, w: 0.000000061817246}
+      rotation: {x: 0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 1, y: 1, z: 1}
     - name: Spine
       parentName: Hips
@@ -862,7 +830,7 @@ ModelImporter:
     - name: Kain_Rok3_1
       parentName: Kain_Rok3_0
       position: {x: -0.0000000037252903, y: 0.2267439, z: -0.0000000018626451}
-      rotation: {x: -0.026301619, y: 0.052739006, z: -0.049612537, w: 0.9970283}
+      rotation: {x: -0.026301617, y: 0.052739006, z: -0.049612533, w: 0.9970283}
       scale: {x: 1, y: 1.0000001, z: 1.0000001}
     - name: Kain_Rok3_2
       parentName: Kain_Rok3_1
@@ -987,7 +955,7 @@ ModelImporter:
     - name: Kain_Rok8_1
       parentName: Kain_Rok8_0
       position: {x: 0.0000000037252903, y: 0.2267439, z: -0.0000000018626451}
-      rotation: {x: -0.026301619, y: -0.052739006, z: 0.049612537, w: 0.9970283}
+      rotation: {x: -0.026301617, y: -0.052739006, z: 0.049612533, w: 0.9970283}
       scale: {x: 1, y: 1.0000001, z: 1.0000001}
     - name: Kain_Rok8_2
       parentName: Kain_Rok8_1

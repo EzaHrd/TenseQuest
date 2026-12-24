@@ -257,22 +257,6 @@ ModelImporter:
         value: {x: 0, y: 0, z: 0}
         length: 0
         modified: 0
-    - boneName: Kain_Rambut0_0
-      humanName: LeftEye
-      limit:
-        min: {x: 0, y: 0, z: 0}
-        max: {x: 0, y: 0, z: 0}
-        value: {x: 0, y: 0, z: 0}
-        length: 0
-        modified: 0
-    - boneName: Kain_Rambut2_0
-      humanName: RightEye
-      limit:
-        min: {x: 0, y: 0, z: 0}
-        max: {x: 0, y: 0, z: 0}
-        value: {x: 0, y: 0, z: 0}
-        length: 0
-        modified: 0
     - boneName: LeftThumbProximal
       humanName: Left Thumb Proximal
       limit:
@@ -369,14 +353,6 @@ ModelImporter:
         value: {x: 0, y: 0, z: 0}
         length: 0
         modified: 0
-    - boneName: Tegak_R
-      humanName: Right Little Proximal
-      limit:
-        min: {x: 0, y: 0, z: 0}
-        max: {x: 0, y: 0, z: 0}
-        value: {x: 0, y: 0, z: 0}
-        length: 0
-        modified: 0
     - boneName: UpperChest
       humanName: UpperChest
       limit:
@@ -404,7 +380,7 @@ ModelImporter:
     - name: Hips
       parentName: Rangka
       position: {x: 0, y: 0, z: 0.75015}
-      rotation: {x: -0.00000006181724, y: -0.70710695, z: -0.7071066, w: 0.000000061817246}
+      rotation: {x: 0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 1, y: 1, z: 1}
     - name: Spine
       parentName: Hips
@@ -584,7 +560,7 @@ ModelImporter:
     - name: LeftUpperLeg
       parentName: Hips
       position: {x: -0.063488, y: -0.046350002, z: 0}
-      rotation: {x: 0.9999794, y: 0.001868831, z: 0.0018688525, w: 0.0058492296}
+      rotation: {x: 0.9999794, y: 0.0018688309, z: 0.0018688525, w: 0.005849229}
       scale: {x: 1, y: 1, z: 1.0000001}
     - name: LeftLowerLeg
       parentName: LeftUpperLeg
@@ -604,7 +580,7 @@ ModelImporter:
     - name: RightUpperLeg
       parentName: Hips
       position: {x: 0.063488, y: -0.046350002, z: 0}
-      rotation: {x: 0.9999794, y: -0.001868831, z: -0.0018688525, w: 0.0058492296}
+      rotation: {x: 0.9999794, y: -0.0018688309, z: -0.0018688525, w: 0.005849229}
       scale: {x: 1, y: 1, z: 1.0000001}
     - name: RightLowerLeg
       parentName: RightUpperLeg

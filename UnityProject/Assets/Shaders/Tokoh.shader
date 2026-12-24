@@ -1,7 +1,7 @@
 Shader "TenseQuest/Tokoh"
 {
     // Tokoh 3D bergaya anime: bayangan dua nada, garis tepi tipis, kilau rambut dan logam, serta wajah dengan ekspresi.
-    // Warna titik = warna dasar (alfa = kain kostum), uv0 = letak wajah, uv1 = (kelas bahan, posisi sepanjang helai).
+    // Warna titik = warna dasar (alfa = kain kostum), uv0 = letak wajah, uv1 = (kelas bahan, posisi sepanjang helai), uv2 = lapis dalam (kaki).
     Properties
     {
         _Wajah ("Wajah", 2D) = "black" {}
@@ -28,7 +28,19 @@ Shader "TenseQuest/Tokoh"
         CBUFFER_START(UnityPerMaterial)
             half4 _WarnaKilat, _TepiLarut, _Kostum, _Rona, _Pijar; half _SelMata, _SelMulut, _Garis, _Kilat, _Larut, _Tembus, _KebalZona;
         CBUFFER_END
-        struct A { float4 p:POSITION; float3 n:NORMAL; half4 c:COLOR; float2 uv:TEXCOORD0; float2 k:TEXCOORD1; };
+        struct A { float4 p:POSITION; float3 n:NORMAL; half4 c:COLOR; float2 uv:TEXCOORD0; float2 k:TEXCOORD1; float dalam:TEXCOORD2; };
+
+        // Kaki berada di lapis dalam: kedalamannya digeser menjauh sedikit supaya tidak pernah menembus rok dan jubah di depannya.
+        float4 KlipLapis(float3 ws, float dalam)
+        {
+            float4 cs = TransformWorldToHClip(ws);
+            if (dalam > 0.001)
+            {
+                float4 c2 = TransformWorldToHClip(ws + normalize(ws - _WorldSpaceCameraPos) * (dalam * 0.075));
+                cs.z = c2.z / c2.w * cs.w;
+            }
+            return cs;
+        }
 
         half Larutkan(float3 os, float4 cs)
         {
@@ -66,7 +78,7 @@ Shader "TenseQuest/Tokoh"
             struct V { float4 cs:SV_POSITION; float3 ws:TEXCOORD0; half3 n:TEXCOORD1; half4 c:COLOR; float2 uv:TEXCOORD2; float2 k:TEXCOORD3; float3 os:TEXCOORD4; half fog:TEXCOORD5; };
             V vert(A i)
             {
-                V o; o.ws = TransformObjectToWorld(i.p.xyz); o.cs = TransformWorldToHClip(o.ws); o.n = TransformObjectToWorldNormal(i.n);
+                V o; o.ws = TransformObjectToWorld(i.p.xyz); o.cs = KlipLapis(o.ws, i.dalam); o.n = TransformObjectToWorldNormal(i.n);
                 o.c = Dasar(i.c); o.uv = i.uv; o.k = i.k; o.os = i.p.xyz; o.fog = ComputeFogFactor(o.cs.z); return o;
             }
             half4 Sel(float2 uv, float4 kotak, float2 asal, float2 besar)
@@ -162,7 +174,7 @@ Shader "TenseQuest/Tokoh"
                 float jauh = distance(ws, _WorldSpaceCameraPos);
                 half muka = step(0.2, i.k.x) * step(i.k.x, 0.4) * step(0.5, i.k.y);
                 ws += n * (_Garis * 0.001 * clamp(jauh * 0.30, 0.6, 5.0)) * (muka > 0.5 ? 0.55 : 1.0);
-                o.cs = TransformWorldToHClip(ws); o.os = i.p.xyz; o.fog = ComputeFogFactor(o.cs.z);
+                o.cs = KlipLapis(ws, i.dalam); o.os = i.p.xyz; o.fog = ComputeFogFactor(o.cs.z);
                 half3 b = Kostum(SRGBToLinear(i.c.rgb), i.c.a) * _Rona.rgb;
                 o.c = half4(b * b * 0.35 + b * half3(0.13, 0.09, 0.11), 1); return o;
             }
@@ -206,7 +218,7 @@ Shader "TenseQuest/Tokoh"
             #pragma vertex vert
             #pragma fragment frag
             struct V { float4 cs:SV_POSITION; float3 os:TEXCOORD0; };
-            V vert(A i) { V o; o.cs = TransformObjectToHClip(i.p.xyz); o.os = i.p.xyz; return o; }
+            V vert(A i) { V o; o.cs = KlipLapis(TransformObjectToWorld(i.p.xyz), i.dalam); o.os = i.p.xyz; return o; }
             half4 frag(V i) : SV_Target { Larutkan(i.os, i.cs); return 0; }
             ENDHLSL
         }
@@ -218,7 +230,7 @@ Shader "TenseQuest/Tokoh"
             #pragma vertex vert
             #pragma fragment frag
             struct V { float4 cs:SV_POSITION; float3 os:TEXCOORD0; half3 n:TEXCOORD1; };
-            V vert(A i) { V o; o.cs = TransformObjectToHClip(i.p.xyz); o.os = i.p.xyz; o.n = TransformObjectToWorldNormal(i.n); return o; }
+            V vert(A i) { V o; o.cs = KlipLapis(TransformObjectToWorld(i.p.xyz), i.dalam); o.os = i.p.xyz; o.n = TransformObjectToWorldNormal(i.n); return o; }
             half4 frag(V i) : SV_Target { Larutkan(i.os, i.cs); return half4(NormalizeNormalPerPixel(i.n), 0); }
             ENDHLSL
         }

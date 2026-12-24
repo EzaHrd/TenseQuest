@@ -51,7 +51,8 @@ namespace TenseQuest.View
         }
 
         // Tokoh tidak dimatikan, hanya disembunyikan, supaya gerakan dan kainnya tidak terputus.
-        private void RonaTokoh() => Tokoh.Rona = tampak ? warna : Color.clear;
+        // Ronanya dilembutkan supaya wajah tokoh yang membeku tetap terbaca.
+        private void RonaTokoh() => Tokoh.Rona = tampak ? Color.Lerp(new Color(1f, 1f, 1f, warna.a), warna, 0.65f) : Color.clear;
 
         public bool Tampak
         {

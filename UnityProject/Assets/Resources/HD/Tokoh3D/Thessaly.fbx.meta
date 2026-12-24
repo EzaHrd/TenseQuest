@@ -257,30 +257,6 @@ ModelImporter:
         value: {x: 0, y: 0, z: 0}
         length: 0
         modified: 0
-    - boneName: Kain_SampingL_1
-      humanName: LeftEye
-      limit:
-        min: {x: 0, y: 0, z: 0}
-        max: {x: 0, y: 0, z: 0}
-        value: {x: 0, y: 0, z: 0}
-        length: 0
-        modified: 0
-    - boneName: Kain_SampingR_1
-      humanName: RightEye
-      limit:
-        min: {x: 0, y: 0, z: 0}
-        max: {x: 0, y: 0, z: 0}
-        value: {x: 0, y: 0, z: 0}
-        length: 0
-        modified: 0
-    - boneName: Kain_Poni_0
-      humanName: Jaw
-      limit:
-        min: {x: 0, y: 0, z: 0}
-        max: {x: 0, y: 0, z: 0}
-        value: {x: 0, y: 0, z: 0}
-        length: 0
-        modified: 0
     - boneName: LeftThumbProximal
       humanName: Left Thumb Proximal
       limit:
@@ -399,7 +375,7 @@ ModelImporter:
     - name: Hips
       parentName: Rangka
       position: {x: 0, y: 0, z: 0.7626}
-      rotation: {x: -0.00000006181724, y: -0.70710695, z: -0.7071066, w: 0.000000061817246}
+      rotation: {x: 0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 1, y: 1, z: 1}
     - name: Spine
       parentName: Hips
@@ -469,7 +445,7 @@ ModelImporter:
     - name: LeftShoulder
       parentName: UpperChest
       position: {x: -0.028, y: 0.097069696, z: -0.001574507}
-      rotation: {x: -0.47383422, y: 0.49333116, z: 0.50581956, w: 0.5255969}
+      rotation: {x: -0.47383422, y: 0.49333122, z: 0.50581956, w: 0.525597}
       scale: {x: 0.99999994, y: 1, z: 1}
     - name: LeftUpperArm
       parentName: LeftShoulder
@@ -519,7 +495,7 @@ ModelImporter:
     - name: RightShoulder
       parentName: UpperChest
       position: {x: 0.028, y: 0.097069696, z: -0.001574507}
-      rotation: {x: -0.47383422, y: -0.49333116, z: -0.50581956, w: 0.5255969}
+      rotation: {x: -0.47383422, y: -0.49333122, z: -0.50581956, w: 0.525597}
       scale: {x: 0.99999994, y: 1, z: 1}
     - name: RightUpperArm
       parentName: RightShoulder

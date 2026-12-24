@@ -257,30 +257,6 @@ ModelImporter:
         value: {x: 0, y: 0, z: 0}
         length: 0
         modified: 0
-    - boneName: Kain_SampingL_1
-      humanName: LeftEye
-      limit:
-        min: {x: 0, y: 0, z: 0}
-        max: {x: 0, y: 0, z: 0}
-        value: {x: 0, y: 0, z: 0}
-        length: 0
-        modified: 0
-    - boneName: Kain_SampingR_1
-      humanName: RightEye
-      limit:
-        min: {x: 0, y: 0, z: 0}
-        max: {x: 0, y: 0, z: 0}
-        value: {x: 0, y: 0, z: 0}
-        length: 0
-        modified: 0
-    - boneName: Kain_Poni_0
-      humanName: Jaw
-      limit:
-        min: {x: 0, y: 0, z: 0}
-        max: {x: 0, y: 0, z: 0}
-        value: {x: 0, y: 0, z: 0}
-        length: 0
-        modified: 0
     - boneName: LeftThumbProximal
       humanName: Left Thumb Proximal
       limit:
@@ -399,7 +375,7 @@ ModelImporter:
     - name: Hips
       parentName: Rangka
       position: {x: 0, y: 0, z: 0.7557}
-      rotation: {x: -0.00000006181724, y: -0.70710695, z: -0.7071066, w: 0.000000061817246}
+      rotation: {x: 0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 1, y: 1, z: 1}
     - name: Spine
       parentName: Hips
@@ -679,7 +655,7 @@ ModelImporter:
     - name: Kain_Rok3_2
       parentName: Kain_Rok3_1
       position: {x: 0.000000014901161, y: 0.25496396, z: -0.0000000037252903}
-      rotation: {x: -0.0044935937, y: 0.009080819, z: -0.008961647, w: 0.9999085}
+      rotation: {x: -0.0044935932, y: 0.009080819, z: -0.008961646, w: 0.9999085}
       scale: {x: 1, y: 1.0000001, z: 1}
     - name: Kain_Rok3_ujung
       parentName: Kain_Rok3_2
@@ -759,7 +735,7 @@ ModelImporter:
     - name: Kain_Rok7_2
       parentName: Kain_Rok7_1
       position: {x: -0.000000014901161, y: 0.25496396, z: -0.0000000037252903}
-      rotation: {x: -0.0044935937, y: -0.009080819, z: 0.008961647, w: 0.9999085}
+      rotation: {x: -0.0044935932, y: -0.009080819, z: 0.008961646, w: 0.9999085}
       scale: {x: 1, y: 1.0000001, z: 1}
     - name: Kain_Rok7_ujung
       parentName: Kain_Rok7_2

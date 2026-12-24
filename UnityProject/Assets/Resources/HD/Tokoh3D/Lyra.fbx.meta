@@ -257,30 +257,6 @@ ModelImporter:
         value: {x: 0, y: 0, z: 0}
         length: 0
         modified: 0
-    - boneName: Kain_SampingL_1
-      humanName: LeftEye
-      limit:
-        min: {x: 0, y: 0, z: 0}
-        max: {x: 0, y: 0, z: 0}
-        value: {x: 0, y: 0, z: 0}
-        length: 0
-        modified: 0
-    - boneName: Kain_SampingR_1
-      humanName: RightEye
-      limit:
-        min: {x: 0, y: 0, z: 0}
-        max: {x: 0, y: 0, z: 0}
-        value: {x: 0, y: 0, z: 0}
-        length: 0
-        modified: 0
-    - boneName: Kain_Poni_0
-      humanName: Jaw
-      limit:
-        min: {x: 0, y: 0, z: 0}
-        max: {x: 0, y: 0, z: 0}
-        value: {x: 0, y: 0, z: 0}
-        length: 0
-        modified: 0
     - boneName: LeftThumbProximal
       humanName: Left Thumb Proximal
       limit:
@@ -377,14 +353,6 @@ ModelImporter:
         value: {x: 0, y: 0, z: 0}
         length: 0
         modified: 0
-    - boneName: Tegak_R
-      humanName: Right Little Proximal
-      limit:
-        min: {x: 0, y: 0, z: 0}
-        max: {x: 0, y: 0, z: 0}
-        value: {x: 0, y: 0, z: 0}
-        length: 0
-        modified: 0
     - boneName: UpperChest
       humanName: UpperChest
       limit:
@@ -412,7 +380,7 @@ ModelImporter:
     - name: Hips
       parentName: Rangka
       position: {x: 0, y: 0, z: 0.8757}
-      rotation: {x: -0.00000006181724, y: -0.70710695, z: -0.7071066, w: 0.000000061817246}
+      rotation: {x: 0.7071068, y: 0, z: -0, w: 0.7071067}
       scale: {x: 1, y: 1, z: 1}
     - name: Spine
       parentName: Hips
@@ -772,7 +740,7 @@ ModelImporter:
     - name: LeftLowerLeg
       parentName: LeftUpperLeg
       position: {x: 0.0000000044428816, y: 0.40202188, z: -2.764864e-10}
-      rotation: {x: 0.028767163, y: 0.0012023937, z: -0.0011017851, w: 0.9995848}
+      rotation: {x: 0.028767161, y: 0.0012023937, z: -0.001101785, w: 0.9995848}
       scale: {x: 0.99999994, y: 1, z: 0.99999994}
     - name: LeftFoot
       parentName: LeftLowerLeg
@@ -792,7 +760,7 @@ ModelImporter:
     - name: RightLowerLeg
       parentName: RightUpperLeg
       position: {x: -0.0000000044428816, y: 0.40202188, z: -2.764864e-10}
-      rotation: {x: 0.028767163, y: -0.0012023937, z: 0.0011017851, w: 0.9995848}
+      rotation: {x: 0.028767161, y: -0.0012023937, z: 0.001101785, w: 0.9995848}
       scale: {x: 0.99999994, y: 1, z: 0.99999994}
     - name: RightFoot
       parentName: RightLowerLeg
@@ -872,7 +840,7 @@ ModelImporter:
     - name: Kain_Dalam3_1
       parentName: Kain_Dalam3_0
       position: {x: 9.313226e-10, y: 0.31062007, z: 0.000000008381903}
-      rotation: {x: -0.0041473946, y: 0.0018530131, z: -0.0016076452, w: 0.9999884}
+      rotation: {x: -0.004147394, y: 0.0018530131, z: -0.0016076451, w: 0.9999884}
       scale: {x: 1, y: 1, z: 1}
     - name: Kain_Dalam3_2
       parentName: Kain_Dalam3_1
@@ -912,7 +880,7 @@ ModelImporter:
     - name: Kain_Dalam5_1
       parentName: Kain_Dalam5_0
       position: {x: -9.313226e-10, y: 0.31062007, z: 0.000000008381903}
-      rotation: {x: -0.0041473946, y: -0.0018530131, z: 0.0016076452, w: 0.9999884}
+      rotation: {x: -0.004147394, y: -0.0018530131, z: 0.0016076451, w: 0.9999884}
       scale: {x: 1, y: 1, z: 1}
     - name: Kain_Dalam5_2
       parentName: Kain_Dalam5_1
@@ -1102,7 +1070,7 @@ ModelImporter:
     - name: Kain_Mantel4_3
       parentName: Kain_Mantel4_2
       position: {x: 0.0000000018626451, y: 0.1899307, z: -0.000000030733645}
-      rotation: {x: 0.008169062, y: 0.006141601, z: -0.0088199675, w: 0.99990886}
+      rotation: {x: 0.0081690615, y: 0.006141601, z: -0.008819967, w: 0.99990886}
       scale: {x: 0.99999994, y: 1, z: 1}
     - name: Kain_Mantel4_4
       parentName: Kain_Mantel4_3
@@ -1162,7 +1130,7 @@ ModelImporter:
     - name: Kain_Mantel6_3
       parentName: Kain_Mantel6_2
       position: {x: -0.0000000018626451, y: 0.1899307, z: -0.000000030733645}
-      rotation: {x: 0.008169062, y: -0.006141601, z: 0.0088199675, w: 0.99990886}
+      rotation: {x: 0.0081690615, y: -0.006141601, z: 0.008819967, w: 0.99990886}
       scale: {x: 0.99999994, y: 1, z: 1}
     - name: Kain_Mantel6_4
       parentName: Kain_Mantel6_3

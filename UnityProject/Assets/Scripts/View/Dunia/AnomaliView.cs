@@ -59,24 +59,23 @@ namespace TenseQuest.View
             switch (id)
             {
                 case "PRESENT_M1": // lonceng, roda gigi, jam
-                    Latar("Objek/Gantungan", -3.4f);
-                    Tambah(0, new Bandul("Objek/Lonceng", 1.3f, true), -3.4f, 2.85f);
-                    Tambah(1, new RodaGigi(2), 2.5f, 1.1f);
-                    Tambah(2, new JamBesar(), -0.2f, 2.6f, 0.4f);
+                    Latar("Objek/Gantungan", -3.5f, -1.9f);
+                    Tambah(0, new Bandul("Objek/Lonceng", 1.3f, true), -3.5f, 2.85f, -1.9f);
+                    Tambah(1, new RodaGigi(2), 2f, 1.1f, -2.2f);
+                    Tambah(2, new JamBesar(), -0.6f, 2.6f, -2.1f);
                     break;
-                case "PRESENT_M2": // air mancur, merpati, penari
-                    Latar("Prop/Present_AirMancur", 0f, 0f, 1.15f);
-                    Tambah(0, new Pancuran(44, 1.6f, 1.7f, "Tetes", air), 0f, 2.9f);
-                    Tambah(1, new Rombongan(new[] { "Satwa/Merpati", "Satwa/Merpati", "Satwa/Merpati", "Satwa/Merpati", "Satwa/Merpati" }, 0.7f, null, true), -4f, 0f, -1f);
-                    Tambah(2, new Rombongan(new[] { "Tokoh/Petani", "Tokoh/Present_Clara", "Tokoh/Anak" }, 1.2f), 4.4f, 0f, -0.8f);
+                case "PRESENT_M2": // air mancur kota yang sudah ada di pelataran, merpati, penari
+                    Tambah(0, new Pancuran(44, 1.6f, 1.7f, "Tetes", air), -2f, 2.55f, -0.9f);
+                    Tambah(1, new Rombongan(new[] { "Satwa/Merpati", "Satwa/Merpati", "Satwa/Merpati", "Satwa/Merpati", "Satwa/Merpati" }, 0.7f, null, true), -2.4f, 0f, -3.1f);
+                    Tambah(2, new Rombongan(new[] { "Tokoh/Petani", "Tokoh/Present_Clara", "Tokoh/Anak" }, 1.2f), 1.2f, 0f, -2.6f);
                     break;
                 case "PRESENT_M3": // adonan jadi roti, oven, pembeli
-                    Latar("Prop/Oven", -2.6f, 0.4f, 1.1f);
-                    Latar("Prop/Present_Bangku", 0.9f, -0.1f, 1.2f);
-                    Tambah(0, new Jadi("Objek/Adonan", "Objek/Roti", 3, 0.75f), 0.9f, 0.9f, -0.15f);
-                    Tambah(1, new Cuaca(P(1.2f, 2.4f), P(0f, 1.4f), new Color(0.2f, 0.18f, 0.22f, 0.8f), "Asap", true), -2.6f, 3.2f, 0.6f);
-                    Tambah(1, new Nyala(api, 5f, true, P(0f, 0f)), -2.6f, 1.05f, -0.9f);
-                    Tambah(2, new Rombongan(new[] { "Tokoh/Anak", "Tokoh/Petani" }, 1.2f, "Idle_Talking_Loop"), 4.2f, 0f, -0.4f);
+                    Latar("Prop/Oven", 4.8f, 0.5f, 1.1f);
+                    Latar("Prop/Present_Bangku", 0.6f, -3.1f, 1.2f);
+                    Tambah(0, new Jadi("Objek/Adonan", "Objek/Roti", 3, 0.75f), 0.6f, 0.9f, -3.15f);
+                    Tambah(1, new Cuaca(P(1.2f, 2.4f), P(0f, 1.4f), new Color(0.2f, 0.18f, 0.22f, 0.8f), "Asap", true), 4.8f, 3.2f, 0.7f);
+                    Tambah(1, new Nyala(api, 5f, true, P(0f, 0f)), 4.8f, 1.05f, -0.8f);
+                    Tambah(2, new Rombongan(new[] { "Tokoh/Anak", "Tokoh/Petani" }, 1.2f, "Idle_Talking_Loop"), -2f, 0f, -3f);
                     break;
                 case "PRESENT_M4": // jam stasiun, roda, kereta uap
                     Tambah(0, new JamBesar(), -4.6f, 2.8f, -0.6f);
