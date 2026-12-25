@@ -28,6 +28,23 @@ namespace TenseQuest.Tests
             Assert.AreEqual(1366, b.ResolusiDipilih.Lebar);
         }
 
+        [Test]
+        public void Guncangan_BisaDikurangiLaluDimatikan_DanTersimpan()
+        {
+            var m = new PengaturanGameModel();
+            Assert.AreEqual(1f, m.KuatGuncangan);
+            m.GerakBerikut();
+            Assert.IsTrue(m.KurangiGerak);
+            Assert.Greater(m.KuatGuncangan, 0f);
+            m.GerakBerikut();
+            Assert.AreEqual(0f, m.KuatGuncangan);
+            var b = new PengaturanGameModel();
+            b.Muat(m.Serialisasi());
+            Assert.AreEqual(2, b.TingkatGerak);
+            b.GerakBerikut();
+            Assert.IsFalse(b.KurangiGerak);
+        }
+
         [TestCase("")]
         [TestCase("sampah")]
         [TestCase("teks=Ngawur;res=999;bahasa=7;layar")]

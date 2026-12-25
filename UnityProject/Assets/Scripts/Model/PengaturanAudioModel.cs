@@ -80,7 +80,18 @@ namespace TenseQuest.Model
         MalakorSerang,
         VegaSerang,
         ParadoxSerang,
-        BossGeram
+        BossGeram,
+        Tebas,
+        TebasKuat,
+        PedangKena,
+        IsiDaya,
+        LedakDaya,
+        LaserTembak,
+        BatuHantam,
+        JarumTancap,
+        LubangHitam,
+        BossLenyap,
+        GantiSenjata
     }
 
     // Musik latar. Nama enum = nama file di Resources/Audio/Musik.

@@ -95,10 +95,10 @@ namespace TenseQuest.View
             cahaya = CahayaDunia.Buat(transform, idDunia, pemain.transform, petaView.TitikLampu);
             RumputView.Buat(transform, peta, pemain.transform);
             SihirView.Buat(transform, pemain);
-            EfekDunia.Buat(transform, idDunia, pemain.transform, petaView.Pohon);
+            EfekDunia.Buat(transform, idDunia, pemain.transform, petaView.Pohon, petaView.Semak);
             BendaLepas.Buat(transform, peta);
             SuaraAlam.Buat(transform, idDunia, pemain.transform);
-            pemain.Tembak = () => Tembak();
+            pemain.Tembak = Tembak;
 
             BuatUi();
             BuatMisi();
@@ -260,7 +260,7 @@ namespace TenseQuest.View
             {
                 MisiDuniaView m = misi[i];
                 Vector2 pos = AlatDunia.V(peta.Tantangan[i]);
-                AlatDunia.Model(transform, "Prop/Present_Penunjuk", AlatDunia.D(pos));
+                AlatDunia.Padat(transform, "Prop/Present_Penunjuk", AlatDunia.D(pos));
                 SpriteRenderer tanda = AlatDunia.Gambar(transform, "Tanda", "UI/Ikon_Bintang", AlatDunia.D(pos, 3.1f), true, 1.6f);
                 tanda.gameObject.AddComponent<NaikTurun>().Target = tanda.transform;
                 Action warnai = () => tanda.color = SesiGame.Kampanye.Tantangan.Contains(m.Data.IdMisi) ? Color.white : new Color(0.35f, 0.38f, 0.5f);
@@ -272,7 +272,7 @@ namespace TenseQuest.View
         private void BuatTeleport(TitikTeleport t)
         {
             Vector2 pos = AlatDunia.V(t.Posisi);
-            AlatDunia.Model(transform, "Objek/Teleport", AlatDunia.D(pos));
+            AlatDunia.Padat(transform, "Objek/Teleport", AlatDunia.D(pos));
             SpriteRenderer lingkar = AlatDunia.Pendar(transform, "Efek/LingkaranSihir", AlatDunia.D(pos, 0.05f), warna * 0.8f, 3.4f, true);
             lingkar.gameObject.AddComponent<Berputar>().Laju = 14f;
             AlatDunia.Lampu(transform, AlatDunia.D(pos, 1.4f) + new Vector3(0f, 0f, -0.8f), warna, 6f, 2f);
@@ -336,7 +336,7 @@ namespace TenseQuest.View
         {
             Vector2 a = AlatDunia.V(peta.Altar);
             Vector2 tengah = a + new Vector2(0f, peta.DalamAltar);
-            AlatDunia.Model(transform, "Prop/Altar", AlatDunia.D(tengah), 0f, 1.25f);
+            AlatDunia.Padat(transform, "Prop/Altar", AlatDunia.D(tengah), 0f, 1.25f);
             Vector3 puncak = AlatDunia.D(tengah, 3.6f);
             kristalAltar = new GameObject("KristalAltar");
             kristalAltar.transform.SetParent(transform, false);
@@ -472,11 +472,13 @@ namespace TenseQuest.View
         }
 
         // Sihir biasa untuk menjelajah: menembak makhluk glitch, balon kata, dan balok teka-teki.
-        private void Tembak()
+        private void Tembak(int kuat)
         {
             Suara.Sfx(JenisSfx.MantraCast);
             string jejak = SesiGame.Kampanye.Jejak;
-            SihirView.Lepas(pemain.Dada + pemain.Bidik * 0.55f, pemain.Bidik, false, JejakMantra.Warna(jejak, 0), 22f, jejak);
+            Vector3 dari = pemain.TitikTembak;
+            Sasaran s = Sasaran.Cari(dari, pemain.Bidik, 19f, 25f);
+            SihirView.Lepas(dari, s != null ? s.Pusat - dari : pemain.Bidik, false, JejakMantra.Warna(jejak, 0), 22f, jejak, kuat);
         }
 
         // Lintasan mantra kalimat dari pemain ke objek; parabola seperti bola dilempar.
@@ -617,6 +619,7 @@ namespace TenseQuest.View
             }
 
             Titik2 dekat = panel || sibuk ? null : Terdekat();
+            hud.AturSenjata(pemain.Senjata, pemain.SisaLedakan);
             hud.Perbarui(pemain.Posisi, dekat?.Label(), dekat != null ? AlatDunia.D(dekat.Posisi(), dekat.TinggiLabel) : Vector3.zero, TujuanSementara ?? targetTujuan);
             if (panel)
             {

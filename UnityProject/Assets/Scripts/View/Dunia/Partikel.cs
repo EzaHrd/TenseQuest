@@ -38,7 +38,7 @@ namespace TenseQuest.View
             public readonly List<int> T = new List<int>();
         }
 
-        private static readonly string[] Nama = { "Pendar", "Bintang", "Cincin", "Asap", "Serpih", "Daun", "Tetes", "Nada" };
+        private static readonly string[] Nama = { "Pendar", "Bintang", "Cincin", "Asap", "Serpih", "Daun", "Tetes", "Nada", "Goresan", "Kilat", "KilatBesar", "Pecik", "Petir", "PetirBulat", "Pusar", "Semburan", "AsapTebal", "Tanah" };
         private static Partikel aktif;
         private readonly Butir[] butir = new Butir[Jumlah];
         private readonly Kelompok[] kelompok = new Kelompok[Nama.Length];
@@ -51,7 +51,7 @@ namespace TenseQuest.View
             aktif = go.AddComponent<Partikel>();
             for (int i = 0; i < Nama.Length; i++)
             {
-                bool cahaya = Nama[i] == "Pendar" || Nama[i] == "Bintang" || Nama[i] == "Cincin" || Nama[i] == "Serpih";
+                bool cahaya = Nama[i] == "Pendar" || Nama[i] == "Bintang" || Nama[i] == "Cincin" || Nama[i] == "Serpih" || i >= 8 && i < 16;
                 var k = new Kelompok { Mesh = new Mesh { name = Nama[i] }, Bahan = new Material(AsetHD.Bahan(cahaya ? "EfekTambah" : "EfekBiasa")) };
                 k.Mesh.MarkDynamic();
                 k.Mesh.indexFormat = IndexFormat.UInt32;
@@ -59,6 +59,8 @@ namespace TenseQuest.View
                 aktif.kelompok[i] = k;
             }
         }
+
+        private const int RupaGoresan = 8;
 
         private static int Rupa(string nama)
         {
@@ -161,6 +163,15 @@ namespace TenseQuest.View
                 Vector3 x = b.Rebah ? Vector3.right : kanan, y = b.Rebah ? Vector3.forward : atas;
                 float cs = Mathf.Cos(b.Putar) * s, sn = Mathf.Sin(b.Putar) * s;
                 Vector3 ax = x * cs + y * sn, ay = y * cs - x * sn;
+                if (b.Rupa == RupaGoresan)
+                {
+                    // Percikan memanjang searah lajunya, makin cepat makin panjang.
+                    float v0 = b.Laju.magnitude;
+                    Vector3 l = v0 > 0.01f ? b.Laju / v0 : Vector3.up;
+                    ax = Vector3.Cross(l, b.Posisi - kam.transform.position).normalized * (s * 0.42f);
+                    ay = l * (s * 0.9f + v0 * 0.035f);
+                }
+
                 Kelompok k = kelompok[b.Rupa];
                 int v = k.V.Count;
                 k.V.Add(b.Posisi - ax - ay);

@@ -59,7 +59,7 @@ namespace TenseQuest.View
             tombolTeks = Baris(rt, "Kecepatan teks dialog", ref y, () => { SesiGame.Pengaturan.KecepatanBerikut(); Terapkan(); });
             tombolBahasa = Baris(rt, "Bahasa dialog bawaan", ref y, () => { SesiGame.Pengaturan.GantiBahasa(); Terapkan(); });
 
-            tombolGerak = Baris(rt, "Guncangan dan kilatan", ref y, () => { SesiGame.Pengaturan.KurangiGerak = !SesiGame.Pengaturan.KurangiGerak; Terapkan(); });
+            tombolGerak = Baris(rt, "Guncangan dan kilatan", ref y, () => { SesiGame.Pengaturan.GerakBerikut(); Terapkan(); });
 
             tombolGrafis = Baris(rt, "Mutu gambar", ref y, () => { SesiGame.Pengaturan.GrafisRingan = !SesiGame.Pengaturan.GrafisRingan; Terapkan(); });
             tombolTetikus = Baris(rt, "Kepekaan tetikus", ref y, () => { SesiGame.Pengaturan.KepekaanBerikut(); Terapkan(); });
@@ -97,7 +97,7 @@ namespace TenseQuest.View
             UiKode.UbahLabel(tombolLayar, p.LayarPenuh ? "Layar Penuh" : "Jendela");
             UiKode.UbahLabel(tombolResolusi, p.ResolusiDipilih.ToString());
             UiKode.UbahLabel(tombolTeks, p.Teks.ToString());
-            UiKode.UbahLabel(tombolGerak, p.KurangiGerak ? "Dikurangi" : "Penuh");
+            UiKode.UbahLabel(tombolGerak, p.NamaTingkatGerak);
             UiKode.UbahLabel(tombolGrafis, p.GrafisRingan ? "Ringan" : "Tinggi");
             UiKode.UbahLabel(tombolTetikus, Mathf.RoundToInt(p.KepekaanTetikus * 100f) + "%");
             UiKode.UbahLabel(tombolBahasa, p.DialogBahasaIndonesia ? "Indonesia" : "English");

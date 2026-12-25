@@ -137,6 +137,7 @@ namespace TenseQuest.Model
             "Model 3D tokoh, makhluk, bangunan, dan benda: dibuat tim di Blender",
             "Gerakan dasar tokoh: Universal Animation Library oleh Quaternius (CC0)",
             "Tekstur bahan: ambientCG (CC0)",
+            "Tekstur dasar efek pertarungan: Particle Pack oleh Kenney (CC0)",
             "Musik: karangan tim dengan instrumen VSCO 2 CE dari Versilian Studios (CC0)",
             "Efek suara: rekaman rubberduck, TinyWorlds, qubodup, dan kawan-kawan di OpenGameArt (CC0)",
             "Suara tokoh: Kokoro-82M oleh hexgrad (Apache 2.0)",

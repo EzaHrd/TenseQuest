@@ -194,6 +194,7 @@ namespace TenseQuest.View
 
         protected override void Siapkan()
         {
+            Pemain.Pakai(JenisSenjata.Tongkat); // sasarannya jauh atau tinggi
             jalur.Clear();
             jalur.Add(Q(0f, 0f));
             foreach (Titik t in Data.Jalur) jalur.Add(AlatDunia.V(t));
@@ -304,6 +305,7 @@ namespace TenseQuest.View
 
         protected override void Siapkan()
         {
+            Pemain.Pakai(JenisSenjata.Tongkat); // sasarannya jauh atau tinggi
             obor.Clear();
             ke = 0;
             dibaca = false;

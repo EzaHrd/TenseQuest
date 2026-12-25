@@ -14,6 +14,9 @@ namespace TenseQuest.View
         public virtual bool Bisa => isActiveAndEnabled;
         public abstract void Kena(Vector3 arah, Vector3 titik);
 
+        // kuat: 1 = sihir biasa, 2 ke atas = pedang, tusukan, dan jurus.
+        public virtual void KenaKuat(Vector3 arah, Vector3 titik, int kuat) => Kena(arah, titik);
+
         protected virtual void OnEnable() => Semua.Add(this);
         protected virtual void OnDisable() => Semua.Remove(this);
 
@@ -55,6 +58,7 @@ namespace TenseQuest.View
             public string Jejak;
             public Color Warna;
             public int N;
+            public int Kuat;
         }
 
         private static SihirView aktif;
@@ -69,7 +73,7 @@ namespace TenseQuest.View
             aktif.pemain = pemain;
         }
 
-        public static void Lepas(Vector3 dari, Vector3 arah, bool lawan, Color warna, float laju = 21f, string jejak = null)
+        public static void Lepas(Vector3 dari, Vector3 arah, bool lawan, Color warna, float laju = 21f, string jejak = null, int kuat = 1)
         {
             if (aktif == null) return;
             Peluru p = aktif.semua.Find(x => x.Sisa <= 0f) ?? aktif.Baru();
@@ -79,6 +83,8 @@ namespace TenseQuest.View
             p.Laju = laju;
             p.Sisa = lawan ? 2.6f : 0.95f;
             p.Lawan = lawan;
+            p.Kuat = kuat;
+            p.T.localScale = Vector3.one * (kuat > 1 ? 1.9f : 1f);
             p.Jejak = jejak;
             p.Warna = warna;
             p.Kunci = lawan ? null : Sasaran.Cari(dari, arah, 18f, 12f);
@@ -128,6 +134,7 @@ namespace TenseQuest.View
                 p.T.position = b;
                 p.Inti.transform.Rotate(0f, 0f, 720f * dt);
                 p.Cincin.transform.localScale = Vector3.one * (1.5f / AsetHD.Gambar("Efek/Pendar").bounds.size.x * (1f + 0.15f * Mathf.Sin(Time.time * 40f)));
+                Partikel.Pancar(b, p.Arah * 1.5f, 0f, 0.2f, p.Warna, "Goresan", p.Kuat > 1 ? 1.5f : 0.8f, 0.2f);
                 for (int i = 0; i < 2; i++)
                 {
                     Color c = p.Jejak != null ? JejakMantra.Warna(p.Jejak, p.N++) : p.Warna;
@@ -144,8 +151,8 @@ namespace TenseQuest.View
                     {
                         if (!s.Bisa || (Terdekat(a, b, s.Pusat) - s.Pusat).sqrMagnitude > s.Jari * s.Jari) continue;
                         habis = kena = true;
-                        s.Kena(p.Arah, b);
-                        KameraDunia.Aktif?.Getar(0.09f);
+                        s.KenaKuat(p.Arah, b, p.Kuat);
+                        KameraDunia.Aktif?.Getar(0.07f + 0.05f * p.Kuat);
                         break;
                     }
                 }
@@ -155,8 +162,7 @@ namespace TenseQuest.View
                 p.T.gameObject.SetActive(false);
                 if (kena)
                 {
-                    Partikel.Ledak(b, 14, p.Warna, 4.5f, 5f, 0.5f);
-                    Partikel.Gelombang(b, p.Warna, 0.9f, 0.3f);
+                    EfekTempur.Kena(b, p.Arah, p.Warna, p.Kuat > 1 ? 1.25f : 0.7f);
                 }
             }
         }
