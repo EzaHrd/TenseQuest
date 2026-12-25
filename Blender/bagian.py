@@ -406,7 +406,7 @@ def pinus(b, p, t=6.4, r=1.6, warna=None, warna2=None, batang='#5d4433'):
     V, N, U, C, F, G = [], [], [], [], [], []
     for i in range(tingkat):
         f = i / (tingkat - 1)
-        z = t * (0.2 + 0.74 * f)
+        z = t * (0.38 + 0.56 * f)  # cabang terbawah di atas kepala pemain
         R = r * (1 - f) ** 0.85 + 0.24
         n = int(12 - 5 * f) if b.rinci else 6
         for j in range(n):

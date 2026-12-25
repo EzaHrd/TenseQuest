@@ -115,7 +115,7 @@ namespace TenseQuest.Model
             float w = Lebar(kunci), d = Dalam(kunci), cw = w * 0.92f, cd = d * 0.92f;
             string nama = kunci.Substring(kunci.IndexOf('_') + 1);
             if (nama.StartsWith("Pohon") || nama == "Pinus") cw = cd = 0.9f;
-            else if (nama == "Jamur" || nama == "Surat" || nama == "Kebun" || nama == "Semak" || nama == "Bunga") cw = cd = 0f;
+            else if (nama == "Kebun" || nama == "Bunga" || nama == "Semak" && !kunci.Contains("Future")) cw = cd = 0f; // Semak masa depan berupa bak tanaman yang padat
 
             return new Penempatan
             {

@@ -116,6 +116,13 @@ namespace TenseQuest.View
             else if (keadaan == Keadaan.Santai) Ganti(Keadaan.Kejar);
         }
 
+        public override void KenaKuat(Vector3 arah, Vector3 titik, int kuat)
+        {
+            nyawa -= kuat - 1;
+            Kena(arah, titik);
+            laju = Vector2.ClampMagnitude(laju + AlatDunia.Datar(arah).normalized * (kuat * 1.6f), 9f);
+        }
+
         private JenisSfx Bunyi(JenisSfx lendir, JenisSfx ngengat, JenisSfx weker) => jenis == JenisMakhluk.Lendir ? lendir : jenis == JenisMakhluk.Ngengat ? ngengat : weker;
 
         // Musik pertarungan masuk selama ada makhluk yang memburu pemain.

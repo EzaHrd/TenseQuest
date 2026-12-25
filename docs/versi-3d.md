@@ -12,6 +12,9 @@ Acuan tampilan, kontrol, fisika, dan suara sejak Desember 2026. Aturan belajar d
 | Kamera | Di belakang pemain, diputar tetikus. Bidikan sihir membantu otomatis |
 | Cahaya | Present: siang dan malam berputar. Past: senja. Future: malam neon. Lost: matahari bergerak mundur |
 | Fisika | Kain dan rambut, badan dan kaki, makhluk dan boss, benda yang bisa didorong, pohon, air, daun, dan angin |
+| Senjata | Pedang untuk jarak dekat (lebih kuat) dan tongkat jam untuk jarak jauh. Klik beruntun memainkan tiga gerakan, tahan klik memakai Ledakan Waktu |
+| Tabrakan | Semua benda padat menahan pemain. Semak bisa diterobos, tetapi bergoyang dan memperlambat. Rumput, bunga, dan jamur kecil bebas dilewati |
+| Duel | Aturan *Move & Change* tetap. Tiap jawaban dimainkan sebagai adegan: pemain menebas atau menembak, boss berpindah tempat dan membalas |
 | Suara | Musik per dunia dengan lapisan pertarungan, langkah menurut permukaan, suara alam dari arahnya, dan semua tokoh berbicara |
 | Kecepatan | Target 60 fps. Mode **Ringan** di Pengaturan untuk komputer dengan kartu grafis bawaan |
 
@@ -21,14 +24,25 @@ Acuan tampilan, kontrol, fisika, dan suara sejak Desember 2026. Aturan belajar d
 | :--- | :--- |
 | WASD, Shift | Jalan, lari |
 | Tetikus | Memutar kamera |
-| J / klik kiri | Tembak sihir |
+| J / klik kiri | Menyerang dengan senjata yang dipegang |
+| Tahan J / klik kiri 1 detik | Ledakan Waktu (jeda 6 detik) |
+| Q, atau 1 dan 2 | Ganti pedang dan tongkat jam |
 | Ctrl, Spasi | Berguling, melompat |
 | E | Bicara, periksa, lanjut |
 | R | Mendengar lagi ucapan tokoh |
 | Tab, M, Esc | Codex, peta, jeda |
 | F5 | Kembali ke menu |
 
-Penunjuk tetikus muncul sendiri saat ada pilihan yang harus diklik.
+Penunjuk tetikus muncul sendiri saat ada pilihan yang harus diklik. Guncangan layar bisa dikurangi atau dimatikan di Pengaturan.
+
+## Jurus boss
+
+| Boss | Jurus biasa | Jurus besar (fase 2 ke atas) |
+| :--- | :--- | :--- |
+| Lyra (Present) | Hujan jarum jam, roda gigi | Jam raksasa jatuh |
+| Malakor (Past) | Badai pasir, batu puing | Kolom runtuh |
+| Vega (Future) | Drone laser, sapuan laser | Sinar orbit |
+| Paradox (Lost) | Hujan kristal, lubang hitam | Lubang hitam besar dengan petir |
 
 ## Susunan
 
@@ -49,13 +63,13 @@ Membuat ulang gambar: masuk Play Mode di scene `Dunia`, lalu panggil `DuniaView.
 - Kode uji hanya ada di Editor dan Development Build.
 - `TenseQuest.exe -ujiCepat <folder> [-ujiMutu ringan]` mengukur kecepatan gambar di keempat dunia. Tambahkan `-force-device-index 1` untuk memakai kartu grafis kedua. Tutup Unity Editor dulu, karena ia ikut memakai kartu grafis.
 
-## Hasil uji (24 Desember 2026)
+## Hasil uji (25 Desember 2026)
 
 | Uji | Hasil |
 | :--- | :--- |
-| EditMode | 274 lulus, 0 gagal |
-| Kampanye otomatis di `.exe` (1920 x 1080) | Tamat: 16 misi, 4 boss, rapor, dan save terbaca kembali |
-| Expo otomatis di `.exe` (1366 x 768) | Tamat, `F5` kembali ke menu |
+| EditMode | 275 lulus, 0 gagal |
+| Kampanye otomatis di `.exe` (jendela 1280 x 720) | Tamat: 16 misi, 4 boss, rapor, dan save terbaca kembali |
+| Expo otomatis di `.exe` (jendela 1280 x 720) | Tamat |
 | 12 zona di tiap dunia | 48 dari 48 menang |
 | Kalimat yang diucapkan selama permainan otomatis | Semua punya rekaman |
 
@@ -63,8 +77,8 @@ Kecepatan di `.exe`, 1920 x 1080, laptop pengembang (Ryzen 7 8845HS), rata-rata 
 
 | Kartu grafis dan mutu | Present | Past | Future | Lost |
 | :--- | ---: | ---: | ---: | ---: |
-| RTX 3050 6GB, Tinggi | 91 | 89 | 114 | 94 |
-| Radeon 780M bawaan, Ringan | 83 | 147 | 109 | 77 |
-| Radeon 780M bawaan, Tinggi | 34 | 72 | 71 | 37 |
+| RTX 3050 6GB, Tinggi | 109 | 88 | 105 | 96 |
+| Radeon 780M bawaan, Ringan | 148 | 154 | 164 | 128 |
+| Radeon 780M bawaan, Tinggi (sebelum pembaruan pertarungan) | 34 | 72 | 71 | 37 |
 
 Belum diuji: PC lain, siswa sungguhan, keseimbangan tingkat sulit oleh manusia, dan mutu suara dengan telinga manusia. Pemain otomatis hanya membuktikan game tidak macet.

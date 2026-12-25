@@ -89,12 +89,22 @@ namespace TenseQuest.View
 
         public void Getar(float kuat)
         {
-            if (SesiGame.Pengaturan != null && SesiGame.Pengaturan.KurangiGerak) kuat *= 0.25f;
+            if (SesiGame.Pengaturan != null) kuat *= SesiGame.Pengaturan.KuatGuncangan;
             getar = Mathf.Max(getar, kuat);
         }
 
         // Hentakan searah serangan, kembali dengan pegas teredam.
-        public void Hentak(Vector3 arah) => lajuPegas += arah;
+        public void Hentak(Vector3 arah) => lajuPegas += arah * (SesiGame.Pengaturan != null ? SesiGame.Pengaturan.KuatGuncangan : 1f);
+
+        private float sorot, sorotTuju, sisaSorot;
+
+        // Mendekat sebentar dengan menyempitkan lensa, untuk jurus dan pukulan penting.
+        public void Sorot(float derajat, float lama)
+        {
+            if (SesiGame.Pengaturan != null && SesiGame.Pengaturan.KurangiGerak) return;
+            sorotTuju = derajat;
+            sisaSorot = lama;
+        }
 
         public void Lompat()
         {
@@ -183,6 +193,9 @@ namespace TenseQuest.View
             float h = Mathf.Min(dt, 0.033f);
             lajuPegas += (-190f * pegas - 20f * lajuPegas) * h;
             pegas += lajuPegas * h;
+            sisaSorot -= dt;
+            sorot = Mathf.Lerp(sorot, sisaSorot > 0f ? sorotTuju : 0f, 1f - Mathf.Exp(-(sisaSorot > 0f ? 14f : 5f) * dt));
+            kamera.fieldOfView = SudutPandang - sorot;
             Terapkan(dt);
         }
 

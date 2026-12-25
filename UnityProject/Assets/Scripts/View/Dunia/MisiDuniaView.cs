@@ -68,7 +68,7 @@ namespace TenseQuest.View
             {
                 int n = i;
                 Vector2 p = AlatDunia.V(situs.Petunjuk[i]);
-                AlatDunia.Model(induk, "Objek/Penunjuk", AlatDunia.D(p));
+                AlatDunia.Padat(induk, "Objek/Penunjuk", AlatDunia.D(p));
                 tandaPetunjuk[i] = Tanda(induk, "UI/Ikon_Tanya", AlatDunia.D(p, 2f));
                 tandaPetunjuk[i].gameObject.AddComponent<NaikTurun>().Target = tandaPetunjuk[i].transform;
                 tandaPetunjuk[i].enabled = Aktif && !sudahSelesai;

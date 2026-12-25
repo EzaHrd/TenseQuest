@@ -423,12 +423,13 @@ namespace TenseQuest.Model
             }
         }
 
-        // Lost Timeline: pulau dan jam melayang di celah kosong. Tidak bertabrakan karena tidak bisa didatangi.
+        // Lost Timeline: pulau melayang di celah kosong, berjarak supaya tidak saling menembus. Tidak bertabrakan karena tidak bisa didatangi.
         private void TaruhPulauMelayang()
         {
+            var sudah = new List<(int X, int Y)>();
             for (int x = PetaDunia.X0 + 6; x < -PetaDunia.X0 - 6; x += 5)
             {
-                for (int y = PetaDunia.Y0 + 6; y < -PetaDunia.Y0 - 6; y += 5)
+                for (int y = -PetaDunia.Y0 - 7; y >= PetaDunia.Y0 + 6; y -= 5)
                 {
                     int kosong = 0;
                     for (int dx = -2; dx <= 2; dx++)
@@ -436,9 +437,10 @@ namespace TenseQuest.Model
                         for (int dy = -1; dy <= 4; dy++) if (peta.AirMenghalangi(x + dx, y + dy)) kosong++;
                     }
 
-                    if (kosong < 30 || AcakSatu() > 0.55) continue;
-                    double r = AcakSatu();
-                    Penempatan p = KatalogDekor.Buat(r < 0.35 ? "Bangunan/Lost_Pulau" : r < 0.7 ? "Prop/Lost_Jam" : "Prop/Lost_Pilar", x, y);
+                    if (kosong < 30 || AcakSatu() > 0.7) continue;
+                    if (sudah.Exists(q => (q.X - x) * (q.X - x) + (q.Y - y) * (q.Y - y) < 100)) continue;
+                    sudah.Add((x, y));
+                    Penempatan p = KatalogDekor.Buat("Bangunan/Lost_Pulau", x, y);
                     p.LebarTabrak = p.TinggiTabrak = 0f;
                     Pasang(p);
                 }

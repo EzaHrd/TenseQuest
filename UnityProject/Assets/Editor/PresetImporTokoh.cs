@@ -163,7 +163,7 @@ namespace TenseQuest.EditorTools
             foreach (ModelImporterClipAnimation k in klip)
             {
                 k.name = k.takeName.Contains("|") ? k.takeName.Substring(k.takeName.LastIndexOf('|') + 1) : k.takeName;
-                k.loopTime = k.name.Contains("_Loop");
+                k.loopTime = k.name.Contains("_Loop") || k.name == "Sword_Idle";
                 k.loopPose = k.loopTime;
                 k.lockRootRotation = k.lockRootHeightY = k.lockRootPositionXZ = true;
                 k.keepOriginalOrientation = k.keepOriginalPositionY = k.keepOriginalPositionXZ = true;

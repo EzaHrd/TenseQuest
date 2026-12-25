@@ -1,4 +1,4 @@
-# Resep efek suara dan suara alam. Pakai: TQ_BAHAN=<folder rekaman CC0> python efek.py <folder Resources/Audio>
+# Resep efek suara dan suara alam. Pakai: TQ_BAHAN=<folder rekaman CC0> python efek.py <folder Resources/Audio> [tempur = hanya suara pertarungan]
 import os, sys
 import numpy as np
 from alat import *
@@ -122,12 +122,32 @@ def buat_sfx():
     varian('Kucing', nada(m(O3 + 'cute_05.ogg'), 5), nada(m(O3 + 'cute_01.ogg'), 7), rms=0.11)
     varian('RoboAnjing', campur((nada(m(O3 + 'barking_01.ogg'), 4), 0, 0.8), (nada(m(SCI + 'retro_beep_03.ogg'), 2)[:int(0.25 * SR)], 0, 0.25)), campur((nada(m(O3 + 'barking_01.ogg'), 6), 0, 0.8), (nada(m(SCI + 'retro_beep_03.ogg'), 5)[:int(0.25 * SR)], 0, 0.25)), rms=0.12)
     # Boss: raungan khas tiap wizard untuk serangan dan saat terkena.
-    hantu = lambda i: m(f'alam/hantu/isi/**/qubodup-GhostMoan0{i}.wav')
     varian('LyraSerang', gema(campur((petik('glock', [91, 86, 83, 79, 74], 0.05, 0.7), 0, 0.8), (desau(0.9, 700, 3200, 101), 0, 0.9), (nada(m(SIHIR + '3/a.ogg'), -3), 0.1, 0.8)), 1.4, 0.3)[:int(2.4 * SR)], rms=0.18)
     varian('MalakorSerang', gema(campur((nada(m(RPG + 'creature_roar_02.ogg'), -3), 0, 1), (nada(m(O3 + 'troll_02.ogg'), -5), 0.05, 0.7), (dentam(42, 1.0, 0.35), 0.1, 0.8)), 1.6, 0.3)[:int(2.6 * SR)], rms=0.19)
     varian('VegaSerang', gema(campur((sapu(70, 900, 0.7, 'gergaji', 2.2) * np.linspace(0.1, 0.5, int(0.7 * SR)), 0, 0.6), (nada(m(SCI + 'rocket_01.ogg'), 2)[:int(1.2 * SR)], 0.3, 0.8), (nada(m(SCI + 'retro_laser_01.ogg'), -5), 0.62, 0.7)), 1.2, 0.25)[:int(2.4 * SR)], rms=0.18)
     varian('ParadoxSerang', gema(campur((nada(m(RPG + 'creature_monster_03.ogg'), -2), 0, 0.9), (nada(m(RPG + 'creature_monster_03.ogg'), -9)[::-1], 0, 0.6), (hantu(5)[:int(1.4 * SR)], 0.1, 0.6), (nada(lonceng, -12), 0.2, 0.5)), 1.8, 0.35)[:int(2.8 * SR)], rms=0.18)
     varian('BossGeram', gema(campur((nada(hantu(1)[:int(1.8 * SR)], -4), 0, 0.9), (dentam(45, 1.2, 0.5), 0, 0.8)), 1.6, 0.3)[:int(2.8 * SR)], rms=0.17)
+
+
+def hantu(i):
+    return muat(f'alam/hantu/isi/**/qubodup-GhostMoan0{i}.wav')
+
+
+def buat_tempur():
+    """Pedang, tongkat jam, jurus kuat, dan jurus khas keempat boss."""
+    m = muat
+    varian('Tebas', *[campur((nada(m(AYUN + f'{i}.wav'), g), 0, 1.0), (desau(0.28, 1400, 5200, 300 + i), 0, 0.5), (nada(m(RPG + f'blade_0{1 + i % 3}.ogg'), 3)[:int(0.4 * SR)], 0.02, 0.22)) for i, g in ((1, 1), (4, 2), (7, 0), (9, 3))], rms=0.14)
+    varian('TebasKuat', *[campur((nada(m(AYUN + f'{i}.wav'), -4), 0, 1.0), (desau(0.45, 500, 4200, 320 + i), 0, 0.8), (nada(m(RPG + 'blade_02.ogg'), -1)[:int(0.6 * SR)], 0.03, 0.4), (dentam(80, 0.4, 0.1), 0.05, 0.5)) for i in (2, 6)], rms=0.17)
+    varian('PedangKena', *[campur((m(O4 + f'metal_hit_0{i}.ogg')[:int(0.5 * SR)], 0, 0.45), (m(O4 + f'hit_0{j}.ogg'), 0, 0.8), (dentam(85, 0.3, 0.08), 0, 0.9), (kilau(0.2, 330 + i), 0.02, 0.35)) for i, j in ((1, 2), (3, 6), (5, 7))], rms=0.18)
+    detak = campur(*[(nada(m(O2 + 'wood_hit_09.ogg'), 7 + i), 0.9 * (1 - 0.86 ** i) / (1 - 0.86 ** 8), 0.35 + 0.08 * i) for i in range(8)])
+    varian('IsiDaya', campur((sapu(120, 620, 1.0, 'sinus', 1.6) * np.linspace(0.05, 0.6, int(1.0 * SR)), 0, 0.7), (desau(1.0, 300, 4200, 341), 0, 0.7), (detak, 0, 0.8)), rms=0.13)
+    varian('LedakDaya', gema(campur((dentam(48, 0.9, 0.28), 0, 1.0), (m(SCI + 'explosion_01.ogg')[:int(1.4 * SR)], 0, 0.6), (petik('glock', [79, 86, 91, 98], 0.03, 0.9), 0.02, 0.6), (desau(0.8, 4200, 300, 351), 0, 0.7)), 1.3, 0.25)[:int(2.4 * SR)], rms=0.20)
+    varian('LaserTembak', *[campur((nada(m(SCI + f'retro_laser_0{i}.ogg'), -3), 0, 0.7), (sapu(1500, 260, 0.35, 'gergaji', 0.5) * np.linspace(0.35, 0.0, int(0.35 * SR)), 0, 0.5), (dentam(70, 0.3, 0.09), 0, 0.6)) for i in (1, 2)], rms=0.15)
+    varian('BatuHantam', *[campur((m(O4 + f'rock_breaking_0{i}.ogg'), 0, 1.0), (dentam(52, 0.6, 0.18), 0, 1.0)) for i in (1, 2, 3)], rms=0.19)
+    varian('JarumTancap', *[campur((desau(0.16, 5200, 900, 360 + i), 0, 0.6), (nada(m(O4 + f'metal_hit_0{i}.ogg'), 4)[:int(0.6 * SR)], 0.1, 0.7), (dentam(95, 0.25, 0.07), 0.1, 0.7)) for i in (2, 4, 6)], rms=0.16)
+    varian('LubangHitam', gema(campur((hantu(2)[:int(1.8 * SR)][::-1], 0, 0.8), (sapu(260, 38, 1.8, 'sinus', 0.7) * np.linspace(0.2, 0.9, int(1.8 * SR)), 0, 0.9), (desau(1.8, 3200, 160, 371), 0, 0.6)), 1.4, 0.3)[:int(2.8 * SR)], rms=0.18)
+    varian('BossLenyap', *[campur((desau(0.4, 4200, 500, 380 + i), 0, 0.8), (nada(m(SCI + f'teleport_0{i}.ogg'), 2)[:int(0.7 * SR)], 0, 0.5), (kilau(0.3, 390 + i), 0.05, 0.4)) for i in (1, 2)], rms=0.13)
+    varian('GantiSenjata', campur((nada(m(RPG + 'blade_01.ogg'), 2)[:int(0.5 * SR)], 0, 0.6), (petik('glock', [86, 91], 0.05, 0.4), 0.03, 0.6), (desau(0.25, 900, 4000, 398), 0, 0.5)), rms=0.12)
 
 
 def putar(pola, detik, awal=0.0):
@@ -173,13 +193,15 @@ def buat_ambien():
 
 if __name__ == '__main__':
     tuju = sys.argv[1]
-    buat_sfx()
+    hanya_tempur = len(sys.argv) > 2 and sys.argv[2] == 'tempur'
+    buat_tempur()
+    if not hanya_tempur: buat_sfx()
     for k, (x, rms) in SFX.items():
         x = pudar(np.asarray(x), 0, min(0.05, len(x) / SR * 0.2))
         x = x[:int(2.95 * SR)]
         x = ratakan(x / (np.abs(x).max() + 1e-9) * 0.6, rms)
         if k.split('_')[0] == k or True: tulis_wav(os.path.join(tuju, 'Sfx', k + '.wav'), x)
-    buat_ambien()
+    if not hanya_tempur: buat_ambien()
     for k, (x, rms) in AMBIEN.items():
         x = np.asarray(x)
         x = x[:, 0] if x.shape[1] == 1 else x

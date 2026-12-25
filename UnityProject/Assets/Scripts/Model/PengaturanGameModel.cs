@@ -48,7 +48,12 @@ namespace TenseQuest.Model
         public KecepatanTeks Teks { get; set; } = KecepatanTeks.Normal;
         public BahasaDialog Bahasa { get; set; } = BahasaDialog.Indonesia;
 
-        public bool KurangiGerak { get; set; } // guncangan kamera dan kilatan dikurangi
+        // Guncangan kamera dan kilatan: 0 = penuh, 1 = dikurangi, 2 = mati.
+        public int TingkatGerak { get; private set; }
+        public bool KurangiGerak => TingkatGerak > 0;
+        public float KuatGuncangan => TingkatGerak == 0 ? 1f : TingkatGerak == 1 ? 0.25f : 0f;
+        public string NamaTingkatGerak => TingkatGerak == 0 ? "Penuh" : TingkatGerak == 1 ? "Dikurangi" : "Mati";
+        public void GerakBerikut() => TingkatGerak = (TingkatGerak + 1) % 3;
 
         public bool GrafisRingan { get; set; } // untuk komputer tanpa kartu grafis terpisah
 
@@ -91,7 +96,7 @@ namespace TenseQuest.Model
                 "res=" + IndeksResolusi.ToString(CultureInfo.InvariantCulture),
                 "teks=" + Teks,
                 "bahasa=" + Bahasa,
-                "gerak=" + (KurangiGerak ? "1" : "0"),
+                "gerak=" + TingkatGerak.ToString(CultureInfo.InvariantCulture),
                 "grafis=" + (GrafisRingan ? "ringan" : "tinggi"),
                 "tetikus=" + IndeksKepekaan.ToString(CultureInfo.InvariantCulture));
 
@@ -117,7 +122,7 @@ namespace TenseQuest.Model
                         LayarPenuh = nilai != "0";
                         break;
                     case "gerak":
-                        KurangiGerak = nilai == "1";
+                        TingkatGerak = nilai == "2" ? 2 : nilai == "1" ? 1 : 0;
                         break;
                     case "grafis":
                         GrafisRingan = nilai == "ringan";

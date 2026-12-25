@@ -165,7 +165,9 @@ namespace TenseQuest.View
         private IEnumerator AnimSalah(int sisa, string teks)
         {
             combo.text = string.Empty;
+            papanInduk.gameObject.SetActive(false);
             yield return arena.SerangPemain(sisa);
+            papanInduk.gameObject.SetActive(true);
             if (teks != null) Pesan(teks, UiKode.Emas);
         }
 
@@ -187,7 +189,9 @@ namespace TenseQuest.View
             Suara.Musik(PemetaanSuara.MusikDuel(idDunia, f));
             combo.text = string.Empty;
             TMP_Text t = UiKode.TeksJudul(Akar, "FASE " + f, new Vector2(0, 180), new Vector2(1500, 180), warna, 2.4f);
+            papanInduk.gameObject.SetActive(false);
             yield return arena.FaseBaru(f);
+            papanInduk.gameObject.SetActive(true);
             UnityEngine.Object.Destroy(t.gameObject);
         }
 

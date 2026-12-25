@@ -291,3 +291,91 @@ def _(b):
         b.cincin((0, 0, z), 0.125, 0.016, 'Logam', EMAS, (0, 0, 0), 22, 6)
     for s in (-1, 1):
         b.tabung([(0.07 * s, 0, 1.70), (0.26 * s, 0, 1.74), (0.34 * s, 0, 1.90), (0.26 * s, 0, 2.0), (0.20 * s, 0, 1.92)], [0.024, 0.022, 0.018, 0.012], 'Logam', BESI, 7, 18)
+
+
+# -- senjata pemain: titik genggam di (0, 0, 0), ujungnya ke atas ------------------------
+BIRU = '#8fe6ff'
+
+
+@R('Pedang')
+def _(b):
+    """Pedang Detik: bilahnya berbentuk jarum menit, pelindung tangannya setengah roda gigi."""
+    bilah = [(-0.045, 0.13), (0.045, 0.13), (0.040, 0.58), (0.072, 0.70), (0.0, 1.05), (-0.072, 0.70), (-0.040, 0.58)]
+    b.lempeng(bilah, 0.026, 'Logam', '#dfe9f6', (0, -0.013, 0), bevel=0.011)
+    for y in (-0.0155, 0.0115):
+        b.lempeng([(-0.012, 0.16), (0.012, 0.16), (0.010, 0.60), (0.024, 0.70), (0.0, 0.90), (-0.024, 0.70), (-0.010, 0.60)], 0.004, 'Pijar', BIRU, (0, y, 0), bevel=0)
+    b.gir((0, 0, 0.105), 0.088, 12, 0.05, 'Logam', EMAS, jari=4, tinggi_gigi=0.018, dalam=0.70)
+    b.silinder((0, 0.034, 0.105), 0.050, 0.050, 0.068, 'Halus', GADING, 22, (90, 0, 0), bevel=0.006)
+    for y in (-0.035, 0.035):
+        b.cincin((0, y, 0.105), 0.050, 0.008, 'Logam', EMAS2, (90, 0, 0), 22, 6)
+    for s in (-1, 1):
+        b.balok((0, 0.037 * s, 0.105), (0.0, 0.037 * s, 0.140), 0.006, 'Logam', '#2f3f78', bevel=0)
+        b.balok((0, 0.037 * s, 0.105), (0.022, 0.037 * s, 0.095), 0.006, 'Logam', '#2f3f78', bevel=0)
+        b.tabung([(0.07 * s, 0, 0.10), (0.13 * s, 0, 0.105), (0.165 * s, 0, 0.145)], [0.020, 0.016, 0.006], 'Logam', EMAS, 8, 9)
+    b.silinder((0, 0, -0.095), 0.018, 0.020, 0.165, 'Kayu', '#3a4f9a', 12, bevel=0.003)
+    for i in range(5):
+        b.cincin((0, 0, -0.075 + i * 0.032), 0.020, 0.0045, 'Logam', EMAS2, (10, 0, 0), 14, 5)
+    b.bubut((0, 0, -0.095), [(0, -0.052), (0.020, -0.040), (0.030, -0.018), (0.020, 0.0), (0, 0.004)], 'Logam', EMAS, 14)
+    b.bola((0, 0, -0.150), 0.012, 'Pijar', BIRU, 10, 6)
+
+
+@R('TongkatJam')
+def _(b):
+    """Tongkat sihir berkepala jam; jarumnya bercahaya."""
+    b.tabung([(0, 0, -0.62), (0.006, 0, -0.2), (-0.004, 0, 0.3), (0, 0, 0.70)], [0.017, 0.021, 0.021, 0.024], 'Kayu', '#6b4330', 10, 16)
+    b.bubut((0, 0, -0.62), [(0, -0.07), (0.016, -0.045), (0.026, -0.01), (0.026, 0.05), (0.020, 0.06), (0, 0.06)], 'Logam', EMAS, 12)
+    for z in (-0.12, 0.13, 0.52):
+        b.cincin((0, 0, z), 0.024, 0.008, 'Logam', EMAS, (0, 0, 0), 14, 6)
+    for i in range(6):
+        b.cincin((0, 0, -0.085 + i * 0.035), 0.0225, 0.005, 'Kain', '#3a4f9a', (8, 0, 0), 12, 5)
+    b.bubut((0, 0, 0.66), [(0, 0), (0.030, 0.0), (0.046, 0.035), (0.030, 0.07), (0, 0.075)], 'Logam', EMAS, 14)
+    for s in (-1, 1):
+        b.tabung([(0.02 * s, 0, 0.70), (0.15 * s, 0, 0.72), (0.225 * s, 0, 0.86), (0.215 * s, 0, 1.01), (0.15 * s, 0, 1.11)], [0.016, 0.019, 0.017, 0.012, 0.004], 'Logam', EMAS, 8, 18)
+    r, z = 0.150, 0.90
+    b.silinder((0, 0.022, z), r, r, 0.044, 'Halus', GADING, 32, (90, 0, 0), bevel=0.008)
+    b.gir((0, 0, z), r * 1.15, 16, 0.034, 'Logam', EMAS2, jari=0, tinggi_gigi=0.022, dalam=0.86)
+    for y in (-0.024, 0.024):
+        b.cincin((0, y, z), r, 0.013, 'Logam', EMAS, (90, 0, 0), 32, 7)
+    for s in (-1, 1):
+        for i in range(12):
+            a = math.radians(30 * i)
+            k = 0.030 if i % 3 == 0 else 0.018
+            b.balok((math.sin(a) * r * 0.86, 0.025 * s, z + math.cos(a) * r * 0.86), (math.sin(a) * (r * 0.86 - k), 0.025 * s, z + math.cos(a) * (r * 0.86 - k)), 0.007, 'Logam', '#3a2c30', bevel=0)
+        b.balok((0, 0.029 * s, z), (0, 0.029 * s, z + r * 0.70), 0.012, 'Pijar', BIRU, bevel=0)
+        b.balok((0, 0.029 * s, z), (r * 0.42, 0.029 * s, z - r * 0.18), 0.014, 'Pijar', BIRU, bevel=0)
+        b.bola((0, 0.029 * s, z), 0.016, 'Logam', EMAS, 10, 6)
+    b.bubut((0, 0, z + r * 1.12), [(0, 0), (0.026, 0.045), (0.032, 0.08), (0.022, 0.12), (0, 0.19)], 'Pijar', BIRU, 6, segi=True)
+
+
+# -- benda serangan boss -----------------------------------------------------------------
+@R('Drone')
+def _(b):
+    """Pesawat jaga kecil dari Future; matanya di depan (-Y)."""
+    b.bola((0, 0, 0), (0.30, 0.28, 0.23), 'Halus', '#e9f2fb', 24, 14)
+    b.cincin((0, 0, 0), 0.315, 0.030, 'Logam', '#42587a', (0, 0, 0), 30, 8)
+    b.silinder((0, -0.21, 0.01), 0.135, 0.125, 0.09, 'Logam', '#26344e', 24, (90, 0, 0), bevel=0.02)
+    b.silinder((0, -0.29, 0.01), 0.085, 0.080, 0.02, 'Pijar', '#ff5a7a', 22, (90, 0, 0), bevel=0.006)
+    for i in range(3):
+        a = math.radians(90 + 120 * i)
+        x, y = math.cos(a) * 0.46, math.sin(a) * 0.46
+        b.balok((math.cos(a) * 0.27, math.sin(a) * 0.27, 0.03), (x, y, 0.08), 0.05, 'Logam', '#42587a', bevel=0.012)
+        b.silinder((x, y, 0.04), 0.115, 0.115, 0.05, 'Logam', '#26344e', 18, bevel=0.012)
+        b.silinder((x, y, 0.030), 0.085, 0.085, 0.012, 'Pijar', '#58e6ff', 18, bevel=0.003)
+    b.tabung([(0, 0.02, 0.21), (0, 0.05, 0.36)], [0.012, 0.007], 'Logam', '#42587a', 6)
+    b.bola((0, 0.05, 0.37), 0.022, 'Pijar', '#ff5a7a', 10, 6)
+
+
+@R('Reruntuhan')
+def _(b):
+    """Bongkahan tembok kuno yang dilempar Malakor."""
+    b.kotak((0, 0, 0), (0.62, 0.50, 0.42), 'Batu', '#c9ae88', (8, 12, 5), 0.07, goyang=0.05)
+    b.kotak((0.20, 0.04, 0.24), (0.36, 0.40, 0.24), 'Batu', '#b89a72', (-10, 18, 30), 0.06, goyang=0.04)
+    b.kotak((-0.24, -0.06, -0.14), (0.30, 0.36, 0.28), 'Batu', '#d4bd98', (14, -8, 22), 0.05, goyang=0.04)
+    b.kotak((0.02, -0.26, 0.04), (0.26, 0.03, 0.20), 'Pijar', '#ffb14a', (8, 12, 5), 0.01)
+
+
+@R('Serpihan')
+def _(b):
+    """Pecahan kristal runcing dari Lost Timeline."""
+    b.bubut((0, 0, 0), [(0, -0.22), (0.10, -0.06), (0.12, 0.10), (0.07, 0.34), (0, 0.72)], 'Kristal', '#e9d8ff', 6, segi=True)
+    b.bubut((0.10, 0.02, -0.04), [(0, -0.12), (0.05, -0.02), (0.05, 0.08), (0, 0.30)], 'Kristal', '#d6b8ff', 5, (0, 24, 0), segi=True)

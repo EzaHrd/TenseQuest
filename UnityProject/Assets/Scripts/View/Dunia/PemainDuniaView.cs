@@ -6,9 +6,10 @@ using UnityEngine.InputSystem;
 
 namespace TenseQuest.View
 {
-    // Pemain 3D: WASD atau panah (mengikuti arah kamera), Shift lari, Spasi lompat, Ctrl atau klik kanan berguling, J atau klik kiri menembak sihir.
+    // Pemain 3D: WASD atau panah (mengikuti arah kamera), Shift lari, Spasi lompat, Ctrl atau klik kanan berguling,
+    // J atau klik kiri menyerang (tahan untuk Ledakan Waktu), Q atau 1/2 mengganti senjata. Bagian bertarungnya ada di PemainTempur.
     // Gerak memakai percepatan, lompat memakai v^2 = 2 g h, badan condong mengikuti percepatan. Pemain tidak bisa mati, hanya terpental.
-    internal class PemainDuniaView : MonoBehaviour
+    internal partial class PemainDuniaView : MonoBehaviour
     {
         private const float LajuJalan = 4.4f;
         private const float LajuLari = 7.6f;
@@ -28,14 +29,13 @@ namespace TenseQuest.View
         private Vector2 condong, lajuCondong;
         private Vector3 lajuTadi;
         private float hadap, hadapTuju;
-        private float sisaGuling, jedaGuling, sisaSihir, jedaSihir, sisaTerpental, kebal, toleransi, tekanLompat, gepeng, kilat, lamaDiam;
+        private float sisaGuling, jedaGuling, sisaSihir, sisaTerpental, kebal, toleransi, tekanLompat, gepeng, kilat, lamaDiam;
         private Vector2 arahGuling;
         private bool dikunci;
         private bool diUdara;
-        private bool selingTembak;
         private string pose;
 
-        public Action Tembak;            // diisi DuniaView: melepas sihir ke arah Bidik
+        public Action<int> Tembak;       // diisi DuniaView: melepas sihir ke arah Bidik dengan kekuatan tertentu
         public Action Terkena;
         public Vector3 Bidik { get; private set; } = Vector3.back;
         public float PengaliLaju { get; set; } = 1f;
@@ -60,6 +60,7 @@ namespace TenseQuest.View
             p.tokoh.Langkah = p.Jejak;
             KakiFisika.Pasang(p.tokoh, () => p.diUdara || p.sisaGuling > 0f || p.sisaTerpental > 0f ? 0f : 1f);
             p.GantiKostum(SesiGame.Kampanye.Kostum);
+            p.SiapkanSenjata();
             return p;
         }
 
@@ -125,6 +126,9 @@ namespace TenseQuest.View
             Bidik = (ke - Dada).normalized;
             Palingkan(AlatDunia.Datar(Bidik));
             sisaSihir = 0.7f;
+            sisaPaksa = 1.1f;
+            if (Senjata != JenisSenjata.Tongkat) Pakai(JenisSenjata.Tongkat, false);
+            jejakTongkat.Nyala(0.4f);
             tokoh.Atas("Spell_Simple_Shoot", 1.05f, 0.75f);
         }
 
@@ -132,6 +136,7 @@ namespace TenseQuest.View
         public bool Serang(Vector3 dari, float kuat = 9f)
         {
             if (Kebal || sisaTerpental > 0f) return false;
+            BatalSerang();
             Vector3 d = transform.position - dari;
             d.y = 0f;
             d = d.sqrMagnitude < 0.01f ? Vector3.back : d.normalized;
@@ -173,7 +178,8 @@ namespace TenseQuest.View
             Keyboard k = Keyboard.current;
             Mouse m = Mouse.current;
             arah = Vector2.zero;
-            bool lari = false, lompat = false, tahanLompat = false, guling = false, tembak = false, denganTikus = false;
+            bool lari = false, lompat = false, tahanLompat = false, guling = false, tekan = false, tahan = false, tukar = false;
+            int pilih = -1;
             if (!dikunci && k != null && sisaTerpental <= 0f)
             {
                 if (k.aKey.isPressed || k.leftArrowKey.isPressed) arah.x -= 1f;
@@ -187,12 +193,13 @@ namespace TenseQuest.View
                 tahanLompat = k.spaceKey.isPressed;
                 bool tikus = m != null && !DiAtasUi && !k.altKey.isPressed;
                 guling = k.ctrlKey.wasPressedThisFrame || k.kKey.wasPressedThisFrame || tikus && m.rightButton.wasPressedThisFrame;
-                denganTikus = tikus && m.leftButton.isPressed;
-                tembak = k.jKey.isPressed || denganTikus;
+                tekan = k.jKey.wasPressedThisFrame || tikus && m.leftButton.wasPressedThisFrame;
+                tahan = k.jKey.isPressed || tikus && m.leftButton.isPressed;
+                tukar = k.qKey.wasPressedThisFrame;
+                pilih = k.digit1Key.wasPressedThisFrame ? 0 : k.digit2Key.wasPressedThisFrame ? 1 : -1;
             }
 
             sisaSihir -= dt;
-            jedaSihir -= dt;
             jedaGuling -= dt;
             sisaTerpental -= dt;
             kebal -= dt;
@@ -201,6 +208,7 @@ namespace TenseQuest.View
 
             if (guling && sisaGuling <= 0f && jedaGuling <= 0f)
             {
+                BatalSerang();
                 arahGuling = Bergerak ? arah.normalized : ArahHadap();
                 sisaGuling = LamaGuling;
                 jedaGuling = 0.66f;
@@ -211,19 +219,8 @@ namespace TenseQuest.View
                 Partikel.Debu(transform.position, 10, new Color(1f, 0.97f, 0.9f, 0.55f), 2f);
             }
 
-            if (tembak && jedaSihir <= 0f && sisaGuling <= 0f && Tembak != null)
-            {
-                jedaSihir = 0.27f;
-                sisaSihir = 0.55f;
-                Bidik = CariBidik();
-                if (!Bergerak) Palingkan(AlatDunia.Datar(Bidik));
-                dorongan -= Bidik * 1.1f;
-                selingTembak = !selingTembak;
-                tokoh.Atas("Spell_Simple_Shoot", 2.1f, 0.42f, selingTembak ? 0.08f : 0.16f);
-                Tembak();
-            }
-
-            Gerak(dt, lari, tahanLompat);
+            Tempur(dt, tekan, tahan, tukar, pilih);
+            if (!adegan) Gerak(dt, lari, tahanLompat);
             Animasi(dt);
         }
 
@@ -239,9 +236,12 @@ namespace TenseQuest.View
 
         private static Vector3 AlatDuniaArah(Vector2 d) => new Vector3(d.x, 0f, d.y);
 
+        // Langkah tertahan selama ayunan pedang dan saat mengumpulkan daya.
+        private float HambatSerang => isi > 0f ? 0.3f : sisaAyun > 0f && senjataAyun == JenisSenjata.Pedang ? 0.22f : sisaAyun > 0f ? 0.75f : 1f;
+
         private void Gerak(float dt, bool lari, bool tahanLompat)
         {
-            Vector2 tuju = arah * ((lari ? LajuLari : LajuJalan) * PengaliLaju);
+            Vector2 tuju = arah * ((lari ? LajuLari : LajuJalan) * PengaliLaju * (diUdara ? 1f : EfekDunia.Hambatan) * HambatSerang);
             if (sisaGuling > 0f)
             {
                 sisaGuling -= dt;
@@ -382,11 +382,11 @@ namespace TenseQuest.View
 
         private void Animasi(float dt)
         {
-            Vector3 v = new Vector3(cc.velocity.x, 0f, cc.velocity.z);
+            Vector3 v = new Vector3(lajuBadan.x, 0f, lajuBadan.z);
             float cepat = v.magnitude;
             sisaDorong -= dt;
             tokoh.Bicara = Suara.Pembicara == NaskahSuara.Pemain;
-            if (Bergerak && sisaGuling <= 0f) Palingkan(arah);
+            if (Bergerak && sisaGuling <= 0f && !(sisaAyun > 0f && senjataAyun == JenisSenjata.Pedang)) Palingkan(arah);
             hadap = Mathf.LerpAngle(hadap, hadapTuju, 1f - Mathf.Exp(-(Bergerak ? 13f : 10f) * dt));
 
             if (pose == "Sorak") tokoh.Gerak("Dance_Loop");
@@ -399,6 +399,9 @@ namespace TenseQuest.View
                 else if (cepat < 5.9f) tokoh.Gerak("Jog_Fwd_Loop", Mathf.Clamp(cepat / Tokoh3D.LajuJog, 0.6f, 1.5f), 0.16f);
                 else tokoh.Gerak("Sprint_Loop", Mathf.Clamp(cepat / Tokoh3D.LajuSprint, 0.8f, 1.5f), 0.18f);
             }
+            else if (isi > 0f) tokoh.Gerak("Spell_Simple_Idle_Loop", 1.3f, 0.12f);
+            else if (!dikunci && sisaSiaga > 0f && Senjata == JenisSenjata.Pedang || TanganPenuh && Senjata == JenisSenjata.Pedang) tokoh.Gerak("Sword_Idle", 1f, 0.2f);
+            else if (TanganPenuh) tokoh.Gerak("Spell_Simple_Idle_Loop", 1f, 0.2f);
             else tokoh.Gerak("Idle_Loop", 1f, 0.2f);
 
             // Badan condong ke arah percepatan: pegas teredam, sudut = atan(a / g).
@@ -503,6 +506,14 @@ namespace TenseQuest.View
         private static Jeda aktif;
         private float sisa;
         private float semula = 1f;
+
+        // Gerak lambat sinematik, misalnya pada pukulan terakhir duel.
+        public static void Lambat(float skala, float detik)
+        {
+            if (SesiGame.Pengaturan.KurangiGerak) return;
+            Henti(detik);
+            Time.timeScale = skala * aktif.semula;
+        }
 
         public static void Henti(float detik)
         {

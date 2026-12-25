@@ -127,7 +127,7 @@ namespace TenseQuest.View
             if (tempur && !petunjukTempur)
             {
                 petunjukTempur = true;
-                hud.Toast("Makhluk glitch! [J] atau klik untuk sihir, [Ctrl] berguling, [Spasi] melompat.", 6f);
+                hud.Toast("Makhluk glitch! Klik untuk menyerang, tahan klik untuk Ledakan Waktu, [Q] ganti senjata, [Ctrl] berguling.", 6f);
             }
 
             // Makhluk baru muncul jauh dari pandangan, sehingga dunia tidak pernah kosong dari tantangan.

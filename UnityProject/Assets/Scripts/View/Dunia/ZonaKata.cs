@@ -218,6 +218,7 @@ namespace TenseQuest.View
 
         protected override void Siapkan()
         {
+            Pemain.Pakai(JenisSenjata.Tongkat); // sasarannya jauh atau tinggi
             bentuk = KalimatKilat.BentukDunia(Dunia.IdDunia);
             Dunia.Hud.Toast(Petunjuk, 6f);
             balon.Clear();

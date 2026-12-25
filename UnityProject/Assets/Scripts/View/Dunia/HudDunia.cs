@@ -71,7 +71,8 @@ namespace TenseQuest.View
 
             petunjukTombol = UiKode.Jangkar(UiKode.Panel(akar, "Tombol", new Vector2(0, 42), new Vector2(1300, 54), "PanelTipis"), 0.5f, 0f);
             petunjukTombol.raycastTarget = false;
-            UiKode.Teks(petunjukTombol.transform, "Isi", "[E] Periksa    [J] Sihir    [Spasi] Lompat    [Ctrl] Guling    [Shift] Lari    [Tab] Codex    [M] Peta", 24f, Vector2.zero, new Vector2(1270, 44), FontStyles.Normal, UiKode.Redup);
+            teksTombol = UiKode.Teks(petunjukTombol.transform, "Isi", string.Empty, 24f, Vector2.zero, new Vector2(1270, 44), FontStyles.Normal, UiKode.Redup);
+            AturSenjata(JenisSenjata.Pedang);
 
             strip = UiKode.Jangkar(UiKode.Panel(akar, "Tantangan", new Vector2(0, 111), new Vector2(1410, 192), "PanelSihir"), 0.5f, 0f);
             strip.raycastTarget = false;
@@ -98,6 +99,19 @@ namespace TenseQuest.View
             toast = UiKode.Teks(latarToast.transform, "Isi", string.Empty, UiKode.Kecil, Vector2.zero, new Vector2(1140, 72), FontStyles.Bold, UiKode.Emas);
             latarToast.gameObject.AddComponent<Muncul>();
             latarToast.gameObject.SetActive(false);
+        }
+
+        private TMP_Text teksTombol;
+        private JenisSenjata? petunjukSenjata;
+        private int petunjukLedakan;
+
+        // Petunjuk tombol mengikuti senjata yang sedang dipakai.
+        public void AturSenjata(JenisSenjata s, int sisaLedakan = 0)
+        {
+            if (petunjukSenjata == s && petunjukLedakan == sisaLedakan) return;
+            petunjukSenjata = s;
+            petunjukLedakan = sisaLedakan;
+            teksTombol.text = $"[E] Periksa    <color=#7fe3ff>[J] {(s == JenisSenjata.Pedang ? "Pedang" : "Tongkat")}{(sisaLedakan > 0 ? $", Ledakan {sisaLedakan} dtk" : ", tahan: Ledakan")}</color>    [Q] {(s == JenisSenjata.Pedang ? "Tongkat" : "Pedang")}    [Ctrl] Guling    [Shift] Lari    [Tab] Codex    [M] Peta";
         }
 
         // Papan tantangan zona. bagian < 0 berarti tanpa batas waktu.

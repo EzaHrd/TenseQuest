@@ -7,7 +7,8 @@ import bpy
 
 PILIH = """A_TPose Idle_Loop Walk_Loop Walk_Formal_Loop Jog_Fwd_Loop Sprint_Loop Jump_Start Jump_Loop Jump_Land Roll Spell_Simple_Enter Spell_Simple_Idle_Loop Spell_Simple_Shoot
 Dance_Loop Hit_Chest Hit_Head Death01 Idle_Talking_Loop Interact Fixing_Kneeling Push_Loop Idle_Torch_Loop Sitting_Idle_Loop Hit_Knockback LayToIdle OverhandThrow Idle_FoldArms_Loop
-Idle_No_Loop Yes Farm_Harvest Farm_Watering TreeChopping_Loop Walk_Carry_Loop Idle_Lantern_Loop Idle_Rail_Call Consume""".split()
+Idle_No_Loop Yes Farm_Harvest Farm_Watering TreeChopping_Loop Walk_Carry_Loop Idle_Lantern_Loop Idle_Rail_Call Consume
+Sword_Idle Sword_Regular_A Sword_Regular_B Sword_Regular_C Punch_Cross Melee_Hook""".split()
 
 a = sys.argv[sys.argv.index('--') + 1:]
 bpy.ops.wm.read_factory_settings(use_empty=True)

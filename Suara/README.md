@@ -4,7 +4,7 @@ Semua suara di `UnityProject/Assets/Resources/Audio/` dibuat dari skrip di folde
 
 | Skrip | Hasil |
 | :--- | :--- |
-| `efek.py` | 121 efek (`Sfx/`) dan 10 suara alam (`Ambien/`), diracik dari rekaman CC0 dan gelombang buatan |
+| `efek.py` | 144 efek (`Sfx/`) dan 10 suara alam (`Ambien/`), diracik dari rekaman CC0 dan gelombang buatan |
 | `musik.py` | 17 lagu (`Musik/`) karangan tim, dimainkan dengan contoh instrumen orkestra VSCO 2 CE |
 | `periksa_musik.py` | Memeriksa partitur: hitungan bar dan nada yang bertabrakan dengan akor |
 | `bicara.py` | 365 ucapan tokoh (`Bicara/`) dari `naskah.tsv`, dibuat di komputer sendiri dengan Kokoro-82M |
@@ -14,6 +14,7 @@ Semua suara di `UnityProject/Assets/Resources/Audio/` dibuat dari skrip di folde
 1. Pasang Python dengan `numpy scipy soundfile kokoro-onnx`.
 2. Unduh bahan pada tabel di bawah ke satu folder, lalu arahkan variabel `TQ_BAHAN` ke folder itu.
 3. Jalankan, misalnya: `python efek.py ../UnityProject/Assets/Resources/Audio`.
+   Tambahkan `tempur` di akhir `efek.py` untuk membuat suara pertarungan saja.
 
 Kalau kalimat di game berubah: di Unity pilih **TenseQuest > Suara > Tulis naskah**, lalu jalankan
 `python bicara.py ../UnityProject/Assets/Resources/Audio/Bicara`. Hanya kalimat baru yang direkam, dan skrip menyebut rekaman yang tidak dipakai lagi.
