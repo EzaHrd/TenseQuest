@@ -216,6 +216,24 @@ namespace TenseQuest.EditorTools
             Baru(FolderBenda, "Api", "TenseQuest/Api").SetTexture("_Derau", derau);
         }
 
+        // Sabit tebasan, jejak senjata, laser, dinding kejut, pusaran, dan lingkaran jam.
+        public static void BuatTempur()
+        {
+            Texture derau = T("Assets/Resources/HD/Efek/Derau.png");
+            string[] n = { "TebasSabit", "TebasPita", "TebasSinar", "TebasDinding", "TebasPusaran", "TebasInti" };
+            for (int i = 0; i < n.Length; i++)
+            {
+                Material m = Baru(FolderUmum, n[i], "TenseQuest/Tebasan");
+                m.SetTexture("_Derau", derau);
+                m.SetFloat("_Gaya", i);
+                m.SetColor("_Inti", new Color(1.9f, 1.9f, 1.9f, 1f));
+                if (i == 5) m.SetColor("_Warna", new Color(0.015f, 0f, 0.03f, 1f));
+                if (i == 5) m.SetFloat("_Padat", 1f);
+            }
+
+            Baru(FolderUmum, "LingkaranJam", "TenseQuest/LingkaranJam");
+        }
+
         public static Material Umum(string nama) => AssetDatabase.LoadAssetAtPath<Material>(FolderUmum + nama + ".mat");
 
         [MenuItem("TenseQuest/HD/1 Material")]
@@ -251,6 +269,7 @@ namespace TenseQuest.EditorTools
             Baru(FolderUmum, "KostumUI", "TenseQuest/KostumUI");
             Material perisai = Baru(FolderUmum, "Perisai", "TenseQuest/Perisai");
             perisai.SetTexture("_Derau", derau);
+            BuatTempur();
 
             foreach (string n in new[] { "Batu", "Kayu", "Emas", "Besi", "Putih", "Merah", "Biru", "Kristal", "Pijar" })
             {
