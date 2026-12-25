@@ -47,7 +47,7 @@ namespace TenseQuest.View
 
         private readonly List<int> ikut = new List<int>();
 
-        private void Latar(string path, float x, float z = 0f, float skala = 1f) => AlatDunia.Model(transform, path, new Vector3(x, 0f, z), 0f, skala);
+        private void Latar(string path, float x, float z = 0f, float skala = 1f) => AlatDunia.Padat(transform, path, new Vector3(x, 0f, z), 0f, skala);
 
         private static Vector3 P(float x, float y, float z = 0f) => new Vector3(x, y, z);
 

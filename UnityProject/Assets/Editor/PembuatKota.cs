@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text;
 using TenseQuest.Model;
+using TenseQuest.View;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -32,7 +33,7 @@ namespace TenseQuest.EditorTools
             return Vector3.zero;
         }
 
-        // Bangunan dan perabot kota diganti model Blender di letak dan arah yang sama. Tabrakan aslinya tetap dipakai.
+        // Bangunan dan perabot kota diganti model Blender di letak dan arah yang sama. Tabrakannya mengikuti bentuk model baru.
         private static string Pengganti(string nama, int urut)
         {
             if (nama.StartsWith("GrandChronosAcademy")) return "Kota/Akademi";
@@ -58,6 +59,9 @@ namespace TenseQuest.EditorTools
             var go = (GameObject)PrefabUtility.InstantiatePrefab(asal, induk);
             go.transform.SetPositionAndRotation(p, Quaternion.Euler(0f, putar, 0f));
             go.transform.localScale = Vector3.one * skala;
+            go.name = kunci;
+            BentukTabrak.Pasang(go);
+            go.name = kunci.Substring(kunci.LastIndexOf('/') + 1);
             return go;
         }
 
@@ -110,11 +114,12 @@ namespace TenseQuest.EditorTools
                     }
 
                     foreach (Light l in akar.GetComponentsInChildren<Light>(true)) if (!SudahDiganti(l.transform)) lampu.Add(l.transform.position + Pindahan(l.transform));
+                    if (akar.name == "Altar_Kristal") continue; // altarnya dibangun ulang oleh DuniaView, sisa taman air mancur lama hanya akan menembus altar baru
                     foreach (MeshRenderer r in akar.GetComponentsInChildren<MeshRenderer>(true))
                     {
                         if (SudahDiganti(r.transform)) continue;
                         var f = r.GetComponent<MeshFilter>();
-                        if (f == null || f.sharedMesh == null || r.GetComponent<TMPro.TMP_Text>() != null || r.name == "Waterfall_Cascade" || r.name.Contains("TimeCrystal") || r.name == "FountainStoneBasin" || r.name == "FountainWaterPool") continue; // altarnya dibangun ulang oleh DuniaView
+                        if (f == null || f.sharedMesh == null || r.GetComponent<TMPro.TMP_Text>() != null || r.name == "Waterfall_Cascade") continue;
                         for (int i = 0; i < f.sharedMesh.subMeshCount; i++)
                         {
                             Material asal = r.sharedMaterials[Mathf.Min(i, r.sharedMaterials.Length - 1)];
@@ -125,12 +130,12 @@ namespace TenseQuest.EditorTools
                             string k = m.name + (besar ? "_luas" : $"_{Mathf.FloorToInt(c.x / 28f)}_{Mathf.FloorToInt(c.z / 28f)}");
                             if (!kelompok.TryGetValue(k, out List<CombineInstance> isi)) kelompok[k] = isi = new List<CombineInstance>();
                             bahan[k] = m;
-                            isi.Add(new CombineInstance { mesh = Putihkan(f.sharedMesh), subMeshIndex = i, transform = Matrix4x4.Translate(pindah + Vector3.up * (r.name.StartsWith("Cobble") ? 0.025f : 0f)) * // jalan batu sedikit di atas tanah supaya tidak berkedip
+                            isi.Add(new CombineInstance { mesh = Putihkan(Lengkapi(r.name, f.sharedMesh)), subMeshIndex = i, transform = Matrix4x4.Translate(pindah + Vector3.up * (r.name.StartsWith("Cobble") ? 0.025f : 0f)) * // jalan batu sedikit di atas tanah supaya tidak berkedip
                                  r.transform.localToWorldMatrix });
                         }
                     }
 
-                    foreach (Collider c in akar.GetComponentsInChildren<Collider>(true)) if (!c.isTrigger && (c is MeshCollider || Mathf.Max(c.bounds.size.x, c.bounds.size.z) < 70f)) SalinTabrakan(c, hasil.transform); // tanpa pagar tak terlihat di batas kota lama
+                    foreach (Collider c in akar.GetComponentsInChildren<Collider>(true)) if (!c.isTrigger && !SudahDiganti(c.transform) && (c is MeshCollider || Mathf.Max(c.bounds.size.x, c.bounds.size.z) < 70f)) SalinTabrakan(c, hasil.transform); // tanpa pagar tak terlihat di batas kota lama
                 }
             }
             finally
@@ -168,16 +173,14 @@ namespace TenseQuest.EditorTools
 
             string[] rupa = KatalogDekor.Untuk("PRESENT").Pohon;
             int n = 0;
+            PetaDunia peta = PembangkitPeta.Bangun("PRESENT");
             for (int i = 0; i < pohon.Count; i++)
             {
-                Vector3 p = pohon[i];
+                Vector3 p = MenepiDariJalan(pohon[i], peta);
+                if (p.x > 27f && p.x < 29f && p.z > 15.6f && p.z < 20.6f) p.z = 14.4f; // tempatnya sekarang dilewati tembok teras
                 bool tepi = Mathf.Abs(p.x) > 45f || Mathf.Abs(p.z) > 35f;
                 if (tepi && i % 5 < 2) continue; // pagar pohon di tepi dibuka supaya kota menyambung ke alam
                 GameObject go = Pasang(rupa[i * 7 % rupa.Length], hasil.transform, p - Vector3.up * 0.05f, i * 73 % 360, 0.72f + i * 31 % 17 / 60f);
-                var c = go.AddComponent<CapsuleCollider>();
-                c.radius = 0.45f;
-                c.height = 5f;
-                c.center = Vector3.up * 2f;
                 n++;
             }
 
@@ -192,6 +195,27 @@ namespace TenseQuest.EditorTools
             Object.DestroyImmediate(hasil);
             AssetDatabase.SaveAssets();
             return $"{kelompok.Count} bagian, {n} pohon, {lampu.Count} lampu";
+        }
+
+        // Jalan keluar kota dulu melewati beberapa batang pohon; pohonnya digeser ke tepi jalan terdekat.
+        private static Vector3 MenepiDariJalan(Vector3 p, PetaDunia peta)
+        {
+            bool Bebas(Vector3 q)
+            {
+                for (int x = -1; x <= 1; x++) for (int z = -1; z <= 1; z++) if (peta.TileDi(Mathf.FloorToInt(q.x) + x, Mathf.FloorToInt(q.z) + z) != JenisTile.Dasar) return false;
+                return true;
+            }
+
+            for (float r = 0f; r <= 5f; r += 0.5f)
+            {
+                for (int a = 0; a < 12; a++)
+                {
+                    Vector3 q = p + Quaternion.Euler(0f, a * 30f, 0f) * Vector3.forward * r;
+                    if (Bebas(q)) return q;
+                }
+            }
+
+            return p;
         }
 
         private static readonly Dictionary<Mesh, Mesh> putih = new Dictionary<Mesh, Mesh>();
@@ -262,7 +286,10 @@ namespace TenseQuest.EditorTools
             go.transform.localScale = c.transform.lossyScale;
             UnityEditorInternal.ComponentUtility.CopyComponent(c);
             UnityEditorInternal.ComponentUtility.PasteComponentAsNew(go);
+            if (go.TryGetComponent(out MeshCollider m)) m.sharedMesh = Lengkapi(c.name, m.sharedMesh);
         }
+
+        private static Mesh Lengkapi(string nama, Mesh m) => nama == "MeadowGround_Main" ? PelengkapKota.Tanah(m, FolderMesh) : nama == "StoneWallsAndStairs_3D" ? PelengkapKota.Dinding(m, FolderMesh) : m;
 
         // ---------- Pengukuran petak yang bisa dilewati ----------
         // Simulasi jalan kaki dari altar: turun dengan sinar, langkah paling tinggi 0,45 m, dan badan harus muat.
@@ -315,7 +342,7 @@ namespace TenseQuest.EditorTools
                 sb.Append("            \"");
                 for (int x = 0; x < w; x++)
                 {
-                    float jumlah = 0f;
+                    float jumlah = 0f, terendah = 99f, tertinggi = -99f;
                     int n = 0;
                     for (int a = 0; a < bagi; a++)
                     {
@@ -324,11 +351,13 @@ namespace TenseQuest.EditorTools
                             float t = tinggi[x * bagi + a, y * bagi + b];
                             if (float.IsNaN(t)) continue;
                             jumlah += t;
+                            terendah = Mathf.Min(terendah, t);
+                            tertinggi = Mathf.Max(tertinggi, t);
                             n++;
                         }
                     }
 
-                    if (n < bagi * bagi) { sb.Append('.'); continue; }
+                    if (n < bagi * bagi || tertinggi - terendah > 0.7f) { sb.Append('.'); continue; }
                     bisa++;
                     maks = Mathf.Max(maks, jumlah / n);
                     sb.Append((char)('0' + Mathf.Clamp(Mathf.RoundToInt(jumlah / n / 0.1f), 0, 42)));

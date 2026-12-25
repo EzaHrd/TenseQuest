@@ -22,6 +22,7 @@ namespace TenseQuest.View
             public Vector2 Sudut, Laju; // derajat, derajat per detik
             public float Tajuk;         // tinggi tajuk (meter)
             public bool Diam = true;
+            public float Semak;         // jari-jari semak yang bisa ditembus (0 = pohon)
         }
 
         private static EfekDunia aktif;
@@ -34,7 +35,10 @@ namespace TenseQuest.View
         private string dunia;
         private float hitungDekat, hitungDaun, hitungKunang;
 
-        public static void Buat(Transform induk, string idDunia, Transform pemain, IEnumerable<Transform> pohonDunia)
+        // 1 = bebas, lebih kecil = pemain sedang menerobos semak.
+        public static float Hambatan { get; private set; } = 1f;
+
+        public static void Buat(Transform induk, string idDunia, Transform pemain, IEnumerable<Transform> pohonDunia, IEnumerable<Transform> semakDunia)
         {
             var go = new GameObject("EfekDunia");
             go.transform.SetParent(induk, false);
@@ -60,6 +64,8 @@ namespace TenseQuest.View
                 var l = t.GetComponent<LODGroup>();
                 aktif.pohon.Add(new Pohon { T = t, Awal = t.rotation, Tajuk = l != null ? l.size * t.lossyScale.y * 0.62f : 3.5f });
             }
+
+            foreach (Transform t in semakDunia) aktif.pohon.Add(new Pohon { T = t, Awal = t.rotation, Tajuk = 1.1f * t.lossyScale.y, Semak = 0.95f * t.lossyScale.x });
         }
 
         // Tempat api (A), pancuran (P), atau air terjun (T) terdekat, untuk suaranya.
@@ -145,6 +151,7 @@ namespace TenseQuest.View
                 s.Hitung = Semburkan(s) * hemat;
             }
 
+            TerobosSemak(dt);
             for (int i = goyang.Count - 1; i >= 0; i--)
             {
                 Pohon q = goyang[i];
@@ -174,6 +181,41 @@ namespace TenseQuest.View
 
             hitungKunang -= dt;
             if (hitungKunang <= 0f) Kunang(hemat);
+        }
+
+        private Vector3 pemainTadi;
+        private float hitungGemerisik;
+
+        // Semak tersibak ke arah jalan pemain, daunnya berguguran, dan langkah pemain melambat.
+        private void TerobosSemak(float dt)
+        {
+            Vector3 p = pemain.position, v = dt > 0f ? (p - pemainTadi) / dt : Vector3.zero;
+            pemainTadi = p;
+            v.y = 0f;
+            float tuju = 1f;
+            hitungGemerisik -= dt;
+            foreach (Pohon q in pohonDekat)
+            {
+                if (q.Semak <= 0f || q.T == null) continue;
+                Vector3 d = p - q.T.position;
+                if (d.y > 1.1f || d.y < -1f || d.x * d.x + d.z * d.z > q.Semak * q.Semak) continue;
+                tuju = 0.55f;
+                if (v.sqrMagnitude < 0.5f) continue;
+                q.Laju += Vector2.ClampMagnitude(new Vector2(v.x, v.z), 8f) * (95f * dt);
+                q.Laju = Vector2.ClampMagnitude(q.Laju, 130f);
+                if (q.Diam)
+                {
+                    q.Diam = false;
+                    goyang.Add(q);
+                }
+
+                if (hitungGemerisik > 0f) continue;
+                hitungGemerisik = 0.24f;
+                Daun(q);
+                Suara.Di(JenisSfx.LangkahRumput, p, 1f, 14f);
+            }
+
+            Hambatan = Mathf.MoveTowards(Hambatan, tuju, dt * 5f);
         }
 
         private static Vector3 Angin()
@@ -215,7 +257,7 @@ namespace TenseQuest.View
         private void Daun(Pohon p)
         {
             if (p.T == null) return;
-            Vector2 r = Random.insideUnitCircle * 1.5f;
+            Vector2 r = Random.insideUnitCircle * (p.Semak > 0f ? p.Semak * 0.8f : 1.5f);
             Vector3 q = p.T.position + new Vector3(r.x, p.Tajuk * Random.Range(0.55f, 0.85f), r.y), angin = Angin();
             Color w = dunia == "PAST" ? Color.Lerp(new Color(0.9f, 0.55f, 0.16f), new Color(0.95f, 0.78f, 0.3f), Random.value) : dunia == "LOST" ? Color.Lerp(new Color(0.95f, 0.6f, 0.88f), new Color(0.75f, 0.6f, 1f), Random.value) :
                 dunia == "FUTURE" ? new Color(0.4f, 0.95f, 0.8f, 0.9f) : Color.Lerp(new Color(0.45f, 0.7f, 0.25f), new Color(0.75f, 0.85f, 0.4f), Random.value);
@@ -239,6 +281,7 @@ namespace TenseQuest.View
 
         private void OnDestroy()
         {
+            Hambatan = 1f;
             if (aktif == this) aktif = null;
         }
     }

@@ -19,6 +19,7 @@ namespace TenseQuest.View
 
         public IReadOnlyList<Vector3> TitikLampu => lampu;
         public List<Transform> Pohon { get; } = new List<Transform>();
+        public List<Transform> Semak { get; } = new List<Transform>(); // bisa ditembus, tetapi memperlambat dan bergoyang
 
         public static PetaView Buat(Transform induk, PetaDunia peta)
         {
@@ -273,6 +274,8 @@ namespace TenseQuest.View
                 AturLapis(go.transform, t < 1.9f ? LapisKecil : bangunan ? 0 : LapisSedang);
                 if (p.Kunci.Contains("Pohon") || p.Kunci.Contains("Pinus")) Pohon.Add(go.transform);
                 if (melayang) go.AddComponent<Mengapung>().Fase = acak % 100;
+                else if (BentukTabrak.BisaDitembus(p.Kunci.Substring(p.Kunci.LastIndexOf('/') + 1))) Semak.Add(go.transform);
+                else BentukTabrak.Pasang(go);
                 Transform titikLampu = go.transform.Find("Lampu");
                 if (titikLampu != null) lampu.Add(titikLampu.position);
             }
@@ -288,20 +291,6 @@ namespace TenseQuest.View
         // ---------- Tabrakan ----------
         private void BuatTabrakan()
         {
-            tabrakan = new GameObject("Tabrakan").transform;
-            tabrakan.SetParent(transform, false);
-            foreach (Penempatan p in peta.Dekor)
-            {
-                if (p.LebarTabrak <= 0f) continue;
-                bool pohon = p.LebarTabrak < 1f;
-                float d = pohon ? 0.6f : p.TinggiTabrak, w = pohon ? 0.6f : p.LebarTabrak, t = Mathf.Max(0.9f, KatalogDekor.Tinggi(p.Kunci));
-                float py = pohon ? p.Y + 0.3f : p.Y + KatalogDekor.Dalam(p.Kunci) / 2f;
-                Kotak(new Vector3(p.X, AlatDunia.Tanah(new Vector2(p.X, py)) + t / 2f - 0.5f, py), new Vector3(w, t + 1f, d));
-            }
-
-            foreach (SitusMisi m in peta.Misi) Kotak(new Vector3(m.Pusat.X, AlatDunia.Tanah(AlatDunia.V(m.Pusat)) + 1f, m.Pusat.Y + 1.4f), new Vector3(3.2f, 2.4f, 1.4f));
-            if (peta.IdDunia != "PRESENT") Kotak(new Vector3(peta.Altar.X, 1f, peta.Altar.Y + 0.8f), new Vector3(3.2f, 2.4f, 1.6f));
-
             tabrakan = new GameObject("Batas") { layer = LapisBatas }.transform;
             tabrakan.SetParent(transform, false);
 
@@ -429,7 +418,7 @@ namespace TenseQuest.View
         }
     }
 
-    // Pulau dan jam yang melayang naik turun di Lost Timeline.
+    // Pulau yang melayang naik turun di Lost Timeline.
     internal class Mengapung : MonoBehaviour
     {
         public float Fase;

@@ -106,7 +106,7 @@ namespace TenseQuest.View
             for (int i = 0; i < jumlah; i++)
             {
                 float a = Mathf.Lerp(awal, akhir, jumlah == 1 ? 0.5f : i / (jumlah - 1f)) * Mathf.Deg2Rad;
-                AlatDunia.Model(induk, kunci, P(Mathf.Cos(a) * rx, Mathf.Sin(a) * ry), i * 57f % 40f - 20f, skala);
+                AlatDunia.Padat(induk, kunci, P(Mathf.Cos(a) * rx, Mathf.Sin(a) * ry), i * 57f % 40f - 20f, skala);
             }
         }
 

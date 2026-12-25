@@ -113,6 +113,7 @@ namespace TenseQuest.View
         {
             Transform t = induk != null ? induk : Akar;
             GameObject go = AlatDunia.Benda(t, path, lokal, skala, terang);
+            if (path.StartsWith("Bangunan/") || path.StartsWith("Prop/")) BentukTabrak.Pasang(go);
             if (go.GetComponent<Tokoh3D>() != null) go.transform.localRotation = Quaternion.Euler(0f, 180f, 0f);
             return Daftarkan(go);
         }

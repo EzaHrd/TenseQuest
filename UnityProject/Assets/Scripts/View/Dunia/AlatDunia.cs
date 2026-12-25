@@ -82,6 +82,14 @@ namespace TenseQuest.View
             return go;
         }
 
+        // Model yang menahan pemain.
+        public static GameObject Padat(Transform induk, string kunci, Vector3 posisi, float putar = 0f, float skala = 1f)
+        {
+            GameObject go = Model(induk, kunci, posisi, putar, skala);
+            BentukTabrak.Pasang(go);
+            return go;
+        }
+
         // Semua isi dunia dibuat lewat sini: "Tokoh/" dan "Boss/" menjadi tokoh, "Satwa/" menjadi hewan,
         // "Bangunan/", "Prop/", dan "Objek/" menjadi model, sisanya gambar datar.
         public static GameObject Benda(Transform induk, string path, Vector3 posisi, float skala = 1f, bool terang = false)

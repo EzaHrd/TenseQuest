@@ -13,7 +13,7 @@ namespace TenseQuest.EditorTools
 {
     // Membaca berkas .benda buatan Blender/cetak.py: dua tingkat rincian, bagian yang berputar, dan titik lampu/asap.
     // Hasilnya langsung menjadi GameObject, jadi tidak perlu prefab terpisah.
-    [ScriptedImporter(6, "benda")]
+    [ScriptedImporter(7, "benda")]
     public class ImporterBenda : ScriptedImporter
     {
         [Serializable] private class Bagian { public string bahan; public int nv; public int ni; }
@@ -92,6 +92,7 @@ namespace TenseQuest.EditorTools
                 batas.Encapsulate(b);
             }
 
+            BuatBentukTabrak(akar, kepala.lod[kepala.lod.Length - 1].bagian);
             foreach (Titik t in kepala.titik)
             {
                 var g = new GameObject(t.nama);
@@ -112,6 +113,48 @@ namespace TenseQuest.EditorTools
             });
             g0.RecalculateBounds();
             ctx.SetMainObject(akar);
+        }
+
+        // Bentuk padat diambil dari tingkat "Jauh" tanpa bagian lunak dan tanpa bagian yang tidak terjangkau pemain.
+        private void BuatBentukTabrak(GameObject akar, Bagian[] bagian)
+        {
+            Transform jauh = akar.transform.Find("Jauh") ?? akar.transform.Find("Rinci");
+            if (jauh == null) return;
+            Mesh asal = jauh.GetComponent<MeshFilter>().sharedMesh;
+            bool pohon = akar.name.Contains("Pohon");
+            Vector3[] v = asal.vertices;
+            var baru = new Dictionary<int, int>();
+            var titik = new List<Vector3>();
+            var segitiga = new List<int>();
+            for (int k = 0; k < bagian.Length; k++)
+            {
+                string b = bagian[k].bahan;
+                if (b == "Daun" || b == "Pinus" || b == "Air" || b == "Api") continue;
+                int[] t = asal.GetTriangles(k);
+                for (int i = 0; i < t.Length; i += 3)
+                {
+                    float bawah = Mathf.Min(v[t[i]].y, Mathf.Min(v[t[i + 1]].y, v[t[i + 2]].y));
+                    if (bawah > (pohon ? 1.5f : 5f)) continue;
+                    for (int j = 0; j < 3; j++)
+                    {
+                        if (!baru.TryGetValue(t[i + j], out int n))
+                        {
+                            baru[t[i + j]] = n = titik.Count;
+                            titik.Add(v[t[i + j]]);
+                        }
+
+                        segitiga.Add(n);
+                    }
+                }
+            }
+
+            if (segitiga.Count == 0) return;
+            var m = new Mesh { name = "Tabrak" };
+            m.SetVertices(titik);
+            m.SetTriangles(segitiga, 0);
+            m.RecalculateBounds();
+            ctx.AddObjectToAsset("mesh_Tabrak", m);
+            akar.AddComponent<BentukTabrak>().Bentuk = m;
         }
 
         private Renderer Buat(Transform induk, string nama, Vector3 pusat, Bagian[] bagian)
