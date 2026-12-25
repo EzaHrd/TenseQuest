@@ -37,6 +37,7 @@ namespace TenseQuest.View
             if (m < 0 || f < 0 || m + 1 >= arg.Length || f + 1 >= arg.Length) return;
             Application.runInBackground = true;
             InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
+            if (Keyboard.current != null) InputSystem.EnableDevice(Keyboard.current); // jendela yang dibuka di belakang sudah terlanjur mematikannya
             if (System.Enum.TryParse(arg[m + 1], out ModePermainan mode)) Mulai(mode, arg[f + 1]);
         }
 
