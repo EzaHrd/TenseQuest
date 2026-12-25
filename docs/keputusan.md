@@ -13,6 +13,8 @@ Bagian ini **menggantikan** bagian 1 sampai 3 di bawah bila isinya berbeda. Rinc
 3. **Pre/Post-Test diganti rapor** yang dihitung dari jawaban selama bermain.
 4. **Yang tidak berubah:** cerita Chronos Core, urutan misi, isi soal, aturan duel *Move & Change*, bantuan tanpa hukuman, Mode Expo, arsitektur MVP, dan data CSV.
 5. **Semua tokoh bersuara** dalam bahasa Inggris, dibuat tanpa internet, supaya pemain ikut belajar pengucapan.
+6. **Pertarungan:** pemain membawa pedang dan tongkat jam. Duel tetap *Move & Change*, tetapi tiap jawaban dimainkan sebagai adegan serangan dan tiap boss punya jurus khas. Efek bergaya anime memakai tekstur dasar CC0.
+7. **Tabrakan:** semua benda padat menahan pemain, sedangkan semak bisa diterobos sambil memperlambat langkah.
 
 ---
 
