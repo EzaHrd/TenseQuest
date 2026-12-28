@@ -36,7 +36,7 @@ Shader "TenseQuest/Kaca"
                 // Pantulan langit miring yang bergeser saat kamera bergerak, ciri khas kaca bergambar.
                 float g = frac((i.ws.x + i.ws.z) * 0.22 + i.ws.y * (0.32 + _Alir) + _TQ_Angin.w * _Alir * 1.2 + dot(v.xz, float2(0.6, 0.4)));
                 half kilat = smoothstep(0.0, 0.05, g) * (1 - smoothstep(0.16, 0.2, g)) + 0.5 * smoothstep(0.26, 0.28, g) * (1 - smoothstep(0.31, 0.33, g));
-                half3 c = i.c * l + _TQ_AmbienAtas.rgb * fr;
+                half3 c = i.c * l + PantulLangitTQ(reflect(-v, n), 0.05) * (0.10 + fr * 0.9);
                 c += (kilat * 0.35) * (l + 0.2);
                 half3 h = normalize(v + _MainLightPosition.xyz);
                 half sp = pow(saturate(dot(n, h)), 120) * b0;

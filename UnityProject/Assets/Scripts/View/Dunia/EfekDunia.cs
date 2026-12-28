@@ -33,7 +33,7 @@ namespace TenseQuest.View
         private readonly List<Pohon> goyang = new List<Pohon>();
         private Transform pemain;
         private string dunia;
-        private float hitungDekat, hitungDaun, hitungKunang;
+        private float hitungDekat, hitungDaun, hitungKunang, hitungDebu;
 
         // 1 = bebas, lebih kecil = pemain sedang menerobos semak.
         public static float Hambatan { get; private set; } = 1f;
@@ -181,6 +181,8 @@ namespace TenseQuest.View
 
             hitungKunang -= dt;
             if (hitungKunang <= 0f) Kunang(hemat);
+            hitungDebu -= dt;
+            if (hitungDebu <= 0f) Melayang(hemat);
         }
 
         private Vector3 pemainTadi;
@@ -265,6 +267,35 @@ namespace TenseQuest.View
             w = new Color(w.r * gelap, w.g * gelap, w.b * gelap, 0.95f);
             // Daun ringan: hambatan udara besar, jadi cepat mencapai laju jatuh tetap sekitar 0,9 m/dtk.
             Partikel.Pancar(q, new Vector3(angin.x, -0.4f, angin.z) + Random.insideUnitSphere * 0.5f, 1.4f, Random.Range(3f, 4.6f), w, "Daun", Random.Range(0.16f, 0.26f), 0.16f, p.T.position.y + 0.04f, 1.5f, Random.Range(-3.5f, 3.5f));
+        }
+
+        // Isi udara khas tiap dunia: serbuk bunga di Present, debu dan bara di Past, titik data di Future, serpih waktu di Lost.
+        private void Melayang(float hemat)
+        {
+            hitungDebu = 0.11f * hemat;
+            float malam = CahayaDunia.Aktif != null ? CahayaDunia.Aktif.Malam : 0f;
+            Vector3 angin = Angin(), p = AlatDunia.D(AlatDunia.Datar(pemain.position) + Random.insideUnitCircle * 13f, Random.Range(0.4f, 4f));
+            Vector3 acak = Random.insideUnitSphere * 0.25f;
+            switch (dunia)
+            {
+                case "PAST":
+                    Partikel.Pancar(p, angin * 0.7f + acak, -0.02f, Random.Range(3f, 5f), new Color(1f, 0.82f, 0.5f, 0.34f), "Pendar", Random.Range(0.05f, 0.1f), 0.05f);
+                    if (Random.value < 0.22f) Partikel.Pancar(p, angin + Vector3.up * Random.Range(0.5f, 1.1f) + acak, -0.1f, Random.Range(1.8f, 3f), new Color(1f, 0.45f, 0.14f, 0.95f), "Pendar", 0.09f, 0.02f, float.NaN, 0.3f);
+                    break;
+                case "FUTURE":
+                    // Titik data naik lurus, sebagian disertai garis pendek.
+                    Color data = Random.value < 0.3f ? new Color(1f, 0.45f, 0.85f, 0.8f) : new Color(0.4f, 0.92f, 1f, 0.8f);
+                    Partikel.Pancar(p, Vector3.up * Random.Range(0.35f, 0.9f), 0f, Random.Range(2f, 3.4f), data, Random.value < 0.35f ? "Goresan" : "Pendar", Random.Range(0.06f, 0.11f), 0.05f);
+                    break;
+                case "LOST":
+                    // Serpih waktu berputar pelan dan sesekali melayang mundur melawan angin.
+                    Partikel.Pancar(p, angin * -0.35f + Vector3.up * Random.Range(-0.1f, 0.3f) + acak, 0f, Random.Range(3f, 5f), Color.Lerp(new Color(0.8f, 0.68f, 1f, 0.6f), new Color(1f, 0.75f, 0.92f, 0.6f), Random.value), "Serpih", Random.Range(0.1f, 0.2f), 0.06f, float.NaN, 0f, Random.Range(-1.4f, 1.4f));
+                    break;
+                default:
+                    if (malam > 0.6f) return; // malam hari digantikan kunang-kunang
+                    Partikel.Pancar(p, angin * 0.45f + acak + Vector3.up * 0.05f, 0.01f, Random.Range(3.5f, 5.5f), new Color(1f, 0.97f, 0.8f, 0.42f), "Pendar", Random.Range(0.05f, 0.1f), 0.05f);
+                    break;
+            }
         }
 
         // Titik cahaya yang melayang rendah pada malam hari; debu mimpi di Lost Timeline selalu ada.

@@ -31,6 +31,7 @@ Material:
     m_Floats:
     - _Asal: 5
     - _Geser: 0.12
+    - _Lunak: 0
     - _Tuju: 10
     - _ZTes: 8
     m_Colors:

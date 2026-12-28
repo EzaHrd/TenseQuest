@@ -24,31 +24,39 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BaseMap:
-        m_Texture: {fileID: 2800000, guid: 448dfbdae0917464fbc05c8a3da69d13, type: 3}
-        m_Scale: {x: 0.5, y: 0.5}
+        m_Texture: {fileID: 2800000, guid: 8bd78508f6e70cd47bb6c804c0ffb924, type: 3}
+        m_Scale: {x: 0.4, y: 0.4}
         m_Offset: {x: 0, y: 0}
     - _BumpMap:
-        m_Texture: {fileID: 2800000, guid: 67c6e8b0c3a37844393c5a7254b0e3d5, type: 3}
+        m_Texture: {fileID: 2800000, guid: 0d5fee66096829349bfb0612b71de64b, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _EmisiMap:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _SifatMap:
+        m_Texture: {fileID: 2800000, guid: b1c7252ca4042fc4a906e551ed3776f6, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _BumpScale: 0.8
+    - _BumpScale: 1
     - _Cull: 2
     - _Cutoff: 0.4
     - _Detail: 1
     - _EmisiMalam: 0
     - _EmisiWarna: 0
+    - _Genang: 0
     - _Goyang: 0
+    - _Kasar: 1
     - _Kilap: 0.05
+    - _Logam: 0
     - _PakaiAlfa: 0
     - _Pantul: 0
     - _Pudar: 0
     - _Tembus: 1
+    - _TembusCahaya: 0
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Emisi: {r: 0, g: 0, b: 0, a: 0}

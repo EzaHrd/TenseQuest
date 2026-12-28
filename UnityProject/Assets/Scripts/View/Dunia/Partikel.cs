@@ -56,6 +56,7 @@ namespace TenseQuest.View
                 k.Mesh.MarkDynamic();
                 k.Mesh.indexFormat = IndexFormat.UInt32;
                 k.Bahan.mainTexture = AsetHD.Gambar("Efek/" + Nama[i]).texture;
+                k.Bahan.SetFloat("_Lunak", Nama[i] == "Asap" || Nama[i] == "AsapTebal" ? 0.55f : 0f);
                 aktif.kelompok[i] = k;
             }
         }
@@ -98,6 +99,18 @@ namespace TenseQuest.View
                 string r = rupa ?? (i % 3 == 0 ? "Bintang" : i % 3 == 1 ? "Serpih" : "Pendar");
                 Pancar(posisi, a * (laju * Random.Range(0.35f, 1f)), gravitasi, umur * Random.Range(0.6f, 1.2f), Color.Lerp(warna, Color.white, Random.value * 0.45f), r,
                     ukuran * Random.Range(0.6f, 1.3f), -1f, posisi.y - 1.2f, 1.2f, Random.Range(-6f, 6f));
+            }
+        }
+
+        // Percikan logam panas: jatuh, memantul di tanah, lalu padam.
+        public static void Bara(Vector3 p, Vector3 arah, int jumlah, Color warna, float laju)
+        {
+            float tanah = Physics.Raycast(p + Vector3.up * 0.2f, Vector3.down, out RaycastHit h, 5f, ~0, QueryTriggerInteraction.Ignore) ? h.point.y + 0.03f : p.y - 1f;
+            if (MutuGambar.Ringan) jumlah /= 2;
+            for (int i = 0; i < jumlah; i++)
+            {
+                Vector3 d = (arah * 0.6f + Random.onUnitSphere + Vector3.up * 0.5f).normalized;
+                Pancar(p, d * (laju * Random.Range(0.4f, 1f)), 11f, Random.Range(0.55f, 1.15f), Color.Lerp(warna, new Color(1f, 0.86f, 0.6f), Random.Range(0.3f, 0.8f)), "Goresan", Random.Range(0.14f, 0.24f), 0.03f, tanah, 0.5f);
             }
         }
 

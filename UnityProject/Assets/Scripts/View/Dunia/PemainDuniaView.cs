@@ -211,6 +211,7 @@ namespace TenseQuest.View
                 BatalSerang();
                 arahGuling = Bergerak ? arah.normalized : ArahHadap();
                 sisaGuling = LamaGuling;
+                CahayaDunia.Kaburkan(0.45f, LamaGuling * 0.8f);
                 jedaGuling = 0.66f;
                 Palingkan(arahGuling);
                 hadap = hadapTuju;

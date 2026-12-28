@@ -12,9 +12,10 @@
 | Clockwork Town 2.5D | Julfikar | Milik proyek | - | `Assets/Models/ClockworkDiorama3D/`, `Assets/Scenes/DuniaPresent.unity` |
 | Model 3D tokoh, makhluk glitch, boss, hewan, bangunan, dan benda | Dibuat tim di Blender lewat resep di folder `Blender/` | Milik proyek | - | `Assets/Resources/HD/Tokoh3D/`, `Satwa/`, `Dekor/` |
 | Gerakan dasar tokoh: Universal Animation Library 1 dan 2 (versi Standard) | Quaternius | CC0 1.0 | https://quaternius.com | `Assets/Resources/HD/Tokoh3D/Gerak.fbx` |
-| Tekstur bahan (kayu, batu, plester, genteng, kain, logam, kulit, jerami) | ambientCG, disesuaikan tim | CC0 1.0 | https://ambientcg.com | `Assets/Art/Bahan/` |
+| Tekstur foto tanah, bahan bangunan, dan Clockwork Town | ambientCG, disesuaikan tim lewat `Tekstur/olah.py` (daftar ID di `Tekstur/README.md`) | CC0 1.0 | https://ambientcg.com | `Assets/Art/Tanah/`, `Assets/Art/Bahan/`, `Assets/Art/Kota/` |
+| Foto langit HDRI (7 langit) | Poly Haven, disesuaikan tim lewat `Tekstur/langit.py` (daftar nama di `Tekstur/README.md`) | CC0 1.0 | https://polyhaven.com | `Assets/Resources/HD/Langit/` |
 | Tekstur dasar efek pertarungan (kilat, petir, asap, pusaran, tanah, goresan) | Particle Pack oleh Kenney, warna dan bentuknya disesuaikan tim | CC0 1.0 | https://opengameart.org/content/particle-pack-80-sprites | `Assets/Resources/HD/Efek/` (Kilat, KilatBesar, Pecik, Petir, PetirBulat, Pusar, AsapTebal, Tanah, Semburan, Goresan) |
 | Potret, gambar judul, gambar dunia, dan peta | Difoto dari model 3D permainan lewat `DuniaView.Studio.cs` | Milik proyek | - | `Assets/Resources/HD/Potret/`, `Latar/`, `Peta/` |
-| Tekstur tanah, UI, efek, shader dunia | Dibuat tim dengan kode | Milik proyek | - | `Assets/Art/Tanah/`, `Assets/Resources/HD/UI`, `Assets/Resources/HD/Efek`, `Assets/Shaders/` |
+| Gambar UI, efek, shader dunia | Dibuat tim dengan kode | Milik proyek | - | `Assets/Resources/HD/UI`, `Assets/Resources/HD/Efek`, `Assets/Shaders/` |
 
 Daftar ini diperbarui setiap ada aset pihak ketiga baru.

@@ -15,14 +15,16 @@ namespace TenseQuest.View
 
         private struct Suasana
         {
-            public Color Surya, AmbienAtas, AmbienBawah, Kabut, Atas, Tengah, Ufuk, Awan, AwanGelap;
-            public float Kuat, Malam, Bintang;
+            public Color Surya, AmbienAtas, AmbienBawah, Kabut, Atas, Tengah, Ufuk;
+            public float Kuat, Malam, Bintang, Pantul, Arah;
+            public string Foto, FotoB;   // foto langit; FotoB dan Berganti hanya terisi saat dua waktu dipadukan
+            public float ArahB, Berganti;
 
             public static Suasana Campur(Suasana a, Suasana b, float t) => new Suasana
             {
                 Surya = Color.Lerp(a.Surya, b.Surya, t), AmbienAtas = Color.Lerp(a.AmbienAtas, b.AmbienAtas, t), AmbienBawah = Color.Lerp(a.AmbienBawah, b.AmbienBawah, t),
                 Kabut = Color.Lerp(a.Kabut, b.Kabut, t), Atas = Color.Lerp(a.Atas, b.Atas, t), Tengah = Color.Lerp(a.Tengah, b.Tengah, t), Ufuk = Color.Lerp(a.Ufuk, b.Ufuk, t),
-                Awan = Color.Lerp(a.Awan, b.Awan, t), AwanGelap = Color.Lerp(a.AwanGelap, b.AwanGelap, t),
+                Foto = a.Foto, FotoB = b.Foto, Arah = a.Arah, ArahB = b.Arah, Berganti = t, Pantul = Mathf.Lerp(a.Pantul, b.Pantul, t),
                 Kuat = Mathf.Lerp(a.Kuat, b.Kuat, t), Malam = Mathf.Lerp(a.Malam, b.Malam, t), Bintang = Mathf.Lerp(a.Bintang, b.Bintang, t)
             };
         }
@@ -40,6 +42,8 @@ namespace TenseQuest.View
         private Light surya;
         private Material langit;
         private ColorAdjustments warna;
+        private MotionBlur kabur;
+        private float kontras, jenuh, genang, sisaKabur, kuatKabur;
         private string dunia;
         private float jam = 0.36f; // 0 = tengah malam, 0,5 = tengah hari
         private float hitungLampu;
@@ -87,6 +91,7 @@ namespace TenseQuest.View
             }
 
             c.langit = new Material(AsetHD.Bahan("Langit_" + idDunia));
+            LangitFoto.Lupakan();
             RenderSettings.skybox = c.langit;
             RenderSettings.fog = true;
             RenderSettings.fogMode = FogMode.Linear;
@@ -107,35 +112,109 @@ namespace TenseQuest.View
             v.priority = 50f;
             var p = ScriptableObject.CreateInstance<VolumeProfile>();
             v.profile = p;
+            Rias r = Riasan(dunia);
+            jenuh = r.Jenuh;
+            genang = r.Genang;
             var bloom = p.Add<Bloom>();
-            bloom.intensity.Override(dunia == "FUTURE" ? 0.85f : 0.55f);
-            bloom.threshold.Override(1.02f);
-            bloom.scatter.Override(0.62f);
+            bloom.intensity.Override(r.Pendar);
+            bloom.threshold.Override(1.05f);
+            bloom.scatter.Override(0.66f);
+            bloom.tint.Override(r.WarnaPendar);
+            bloom.highQualityFiltering.Override(!MutuGambar.Ringan);
             p.Add<Tonemapping>().mode.Override(TonemappingMode.Neutral);
+
+            // Riasan warna khas tiap dunia. Teks dan panel digambar setelahnya, jadi tidak ikut berubah.
             warna = p.Add<ColorAdjustments>();
-            warna.contrast.Override(9f);
+            kontras = r.Kontras;
+            warna.contrast.Override(kontras);
             warna.saturation.Override(0f);
             warna.postExposure.Override(0.12f);
+            var putih = p.Add<WhiteBalance>();
+            putih.temperature.Override(r.Hangat);
+            putih.tint.Override(r.Rona);
+            var belah = p.Add<SplitToning>();
+            belah.shadows.Override(r.Teduh);
+            belah.highlights.Override(r.Terang);
+            belah.balance.Override(r.Imbang);
+
             var vin = p.Add<Vignette>();
             vin.intensity.Override(0.2f);
             vin.smoothness.Override(0.55f);
             vin.color.Override(new Color(0.05f, 0.03f, 0.12f));
+            if (MutuGambar.Ringan) return;
+
             var dof = p.Add<DepthOfField>();
-            dof.mode.Override(MutuGambar.Ringan ? DepthOfFieldMode.Off : DepthOfFieldMode.Gaussian);
+            dof.mode.Override(DepthOfFieldMode.Gaussian);
             dof.gaussianStart.Override(48f);
             dof.gaussianEnd.Override(135f);
             dof.gaussianMaxRadius.Override(1f);
+            kabur = p.Add<MotionBlur>();
+            kabur.mode.Override(MotionBlurMode.CameraAndObjects);
+            kabur.quality.Override(MotionBlurQuality.Medium);
+            kabur.clamp.Override(0.045f);
+            kabur.intensity.Override(0f);
+#if URP_SCREEN_SPACE_REFLECTION
+            var pantul = p.Add<ScreenSpaceReflectionVolumeSettings>();
+            pantul.mode.Override(ScreenSpaceReflectionVolumeSettings.ReflectionMode.OpaquesOnly);
+            pantul.resolution.Override(ScreenSpaceReflectionVolumeSettings.Resolution.Half);
+            pantul.upscalingMethod.Override(ScreenSpaceReflectionVolumeSettings.UpscalingMethod.Bilateral);
+            pantul.marchingMethod.Override(ScreenSpaceReflectionVolumeSettings.MarchingMethod.Hierarchical);
+            pantul.roughnessFilter.Override(ScreenSpaceReflectionVolumeSettings.RoughReflectionsQuality.GaussianBlur);
+            pantul.maxRayLength.Override(45f);
+            pantul.maxRaySteps.Override(56);
+            pantul.objectThickness.Override(0.02f);
+            pantul.minimumSmoothness.Override(0.38f);
+            pantul.smoothnessFadeStart.Override(0.55f);
+            pantul.clampReflectedColor.Override(true); // lampu yang sangat terang tidak berkedip di pantulan
+            pantul.maxColorValue.Override(4f);
+            pantul.reflectSky.Override(false);         // langit diambil dari foto HDRI
+#endif
+        }
+
+        private struct Rias
+        {
+            public float Pendar, Kontras, Jenuh, Hangat, Rona, Imbang, Genang;
+            public Color WarnaPendar, Teduh, Terang;
+        }
+
+        private static Rias Riasan(string id)
+        {
+            switch (id)
+            {
+                case "PAST": return new Rias { Pendar = 0.6f, WarnaPendar = C("#ffdcae"), Kontras = 10f, Jenuh = 0f, Genang = 0.62f, Hangat = 4f, Rona = 2f, Teduh = C("#6f6a86"), Terang = C("#a08a5c"), Imbang = 10f };
+                case "FUTURE": return new Rias { Pendar = 0.9f, WarnaPendar = C("#d8e4ff"), Kontras = 12f, Jenuh = 2f, Genang = 0.72f, Hangat = -2f, Rona = 7f, Teduh = C("#66709c"), Terang = C("#ab7a98"), Imbang = -5f };
+                case "LOST": return new Rias { Pendar = 0.72f, WarnaPendar = C("#f4dcff"), Kontras = 9f, Jenuh = 0f, Genang = 0f, Hangat = 2f, Rona = 3f, Teduh = C("#6e66a0"), Terang = C("#a48aa0"), Imbang = 0f };
+                default: return new Rias { Pendar = 0.55f, WarnaPendar = C("#fff2dc"), Kontras = 11f, Jenuh = 12f, Genang = 0.66f, Hangat = 4f, Rona = -1f, Teduh = C("#76808c"), Terang = C("#8c867a"), Imbang = 0f };
+            }
+        }
+
+        // Blur gerak hanya menyala saat gerakan cepat: menghindar, tebasan, Ledakan Waktu, dan jurus boss.
+        public static void Kaburkan(float kuat, float lama)
+        {
+            if (Aktif == null || Aktif.kabur == null) return;
+            Aktif.kuatKabur = Mathf.Max(Aktif.kuatKabur, kuat);
+            Aktif.sisaKabur = Mathf.Max(Aktif.sisaKabur, lama);
+        }
+
+        private void AturKabur()
+        {
+            if (kabur == null) return;
+            sisaKabur -= Time.unscaledDeltaTime;
+            bool boleh = sisaKabur > 0f && !PanelDunia.AdaTerbuka && !(SesiGame.Pengaturan != null && SesiGame.Pengaturan.KurangiGerak);
+            float tuju = boleh ? kuatKabur : 0f;
+            if (sisaKabur <= 0f) kuatKabur = 0f;
+            kabur.intensity.Override(Mathf.MoveTowards(kabur.intensity.value, tuju, Time.unscaledDeltaTime * (tuju > 0f ? 8f : 3.5f)));
         }
 
         private static Color C(string h) => UiKode.Warna(h);
 
-        private static readonly Suasana Siang = new Suasana { Surya = C("#fff0d2"), Kuat = 1.5f, AmbienAtas = C("#93acd6"), AmbienBawah = C("#7a7a66"), Kabut = C("#bcd9ec"), Atas = C("#3f86d6"), Tengah = C("#8cc4ee"), Ufuk = C("#e3eef0"), Awan = C("#ffffff"), AwanGelap = C("#b7c6e2") };
-        private static readonly Suasana Senja = new Suasana { Surya = C("#ff9d5c"), Kuat = 1.35f, AmbienAtas = C("#8a83b8"), AmbienBawah = C("#7b5f58"), Kabut = C("#e8b193"), Atas = C("#4a5aa8"), Tengah = C("#d58fa0"), Ufuk = C("#ffc08a"), Awan = C("#ffd9b8"), AwanGelap = C("#9a6f98"), Malam = 0.55f, Bintang = 0.15f };
-        private static readonly Suasana MalamHari = new Suasana { Surya = C("#8fa9e8"), Kuat = 0.62f, AmbienAtas = C("#4a5a96"), AmbienBawah = C("#34385c"), Kabut = C("#2c3a6b"), Atas = C("#0e1640"), Tengah = C("#26356f"), Ufuk = C("#4a5590"), Awan = C("#5d6ba6"), AwanGelap = C("#28315f"), Malam = 1f, Bintang = 1f };
-        private static readonly Suasana Fajar = new Suasana { Surya = C("#ffc7a0"), Kuat = 1.15f, AmbienAtas = C("#8f98cc"), AmbienBawah = C("#77697a"), Kabut = C("#e3c2cf"), Atas = C("#5a80c8"), Tengah = C("#c2b0da"), Ufuk = C("#ffd6bd"), Awan = C("#ffe9df"), AwanGelap = C("#a99bc6"), Malam = 0.45f, Bintang = 0.1f };
-        private static readonly Suasana Purba = new Suasana { Surya = C("#ffa65e"), Kuat = 1.65f, AmbienAtas = C("#8d7da6"), AmbienBawah = C("#7a5a48"), Kabut = C("#dba27c"), Atas = C("#5b5c96"), Tengah = C("#c98a86"), Ufuk = C("#ffc78c"), Awan = C("#ffd2a6"), AwanGelap = C("#8a6380"), Malam = 0.6f, Bintang = 0.1f };
-        private static readonly Suasana Neon = new Suasana { Surya = C("#92aef5"), Kuat = 0.75f, AmbienAtas = C("#56689f"), AmbienBawah = C("#3b4674"), Kabut = C("#2a3f78"), Atas = C("#0b1238"), Tengah = C("#24377c"), Ufuk = C("#6a62b0"), Awan = C("#6a7cc4"), AwanGelap = C("#2a3268"), Malam = 1f, Bintang = 0.9f };
-        private static readonly Suasana Mimpi = new Suasana { Surya = C("#f3d0ff"), Kuat = 1.2f, AmbienAtas = C("#8a86cf"), AmbienBawah = C("#6a5a94"), Kabut = C("#8d7fc4"), Atas = C("#231d5c"), Tengah = C("#6f5fb4"), Ufuk = C("#f0b8d4"), Awan = C("#e6c6f2"), AwanGelap = C("#6a5ba6"), Malam = 0.7f, Bintang = 0.85f };
+        private static readonly Suasana Siang = new Suasana { Foto = "Siang", Arah = 180f, Pantul = 1f, Surya = C("#fff0d2"), Kuat = 1.7f, AmbienAtas = C("#93acd6"), AmbienBawah = C("#7a7a66"), Kabut = C("#bcd9ec"), Atas = C("#3f86d6"), Tengah = C("#8cc4ee"), Ufuk = C("#e3eef0") };
+        private static readonly Suasana Senja = new Suasana { Foto = "Senja", Arah = -51f + 180f, Pantul = 1f, Surya = C("#ff9d5c"), Kuat = 1.35f, AmbienAtas = C("#8a83b8"), AmbienBawah = C("#7b5f58"), Kabut = C("#e8b193"), Atas = C("#4a5aa8"), Tengah = C("#d58fa0"), Ufuk = C("#ffc08a"), Malam = 0.55f, Bintang = 0.15f };
+        private static readonly Suasana MalamHari = new Suasana { Foto = "Malam", Arah = 180f, Pantul = 1.1f, Surya = C("#8fa9e8"), Kuat = 0.62f, AmbienAtas = C("#4a5a96"), AmbienBawah = C("#34385c"), Kabut = C("#2c3a6b"), Atas = C("#0e1640"), Tengah = C("#26356f"), Ufuk = C("#4a5590"), Malam = 1f, Bintang = 1f };
+        private static readonly Suasana Fajar = new Suasana { Foto = "Fajar", Arah = 50f + 180f, Pantul = 1f, Surya = C("#ffc7a0"), Kuat = 1.15f, AmbienAtas = C("#8f98cc"), AmbienBawah = C("#77697a"), Kabut = C("#e3c2cf"), Atas = C("#5a80c8"), Tengah = C("#c2b0da"), Ufuk = C("#ffd6bd"), Malam = 0.45f, Bintang = 0.1f };
+        private static readonly Suasana Purba = new Suasana { Foto = "Purba", Arah = 0f, Pantul = 1f, Surya = C("#ffb878"), Kuat = 2.05f, AmbienAtas = C("#a596b8"), AmbienBawah = C("#8c705c"), Kabut = C("#e6b98e"), Atas = C("#5b5c96"), Tengah = C("#c98a86"), Ufuk = C("#ffc78c"), Malam = 0.6f, Bintang = 0.1f };
+        private static readonly Suasana Neon = new Suasana { Foto = "Neon", Arah = 0f, Pantul = 1.3f, Surya = C("#a9b8f0"), Kuat = 0.85f, AmbienAtas = C("#6a72a4"), AmbienBawah = C("#544a78"), Kabut = C("#2a3f78"), Atas = C("#0b1238"), Tengah = C("#24377c"), Ufuk = C("#6a62b0"), Malam = 1f, Bintang = 0.9f };
+        private static readonly Suasana Mimpi = new Suasana { Foto = "Mimpi", Arah = 0f, Pantul = 1f, Surya = C("#f3d0ff"), Kuat = 1.2f, AmbienAtas = C("#9a98cc"), AmbienBawah = C("#7a6c94"), Kabut = C("#8d7fc4"), Atas = C("#231d5c"), Tengah = C("#6f5fb4"), Ufuk = C("#f0b8d4"), Malam = 0.7f, Bintang = 0.85f };
 
         // Hembusan yang sama dengan HembusTQ di shader, supaya kain, daun, dan rumput bergerak bersamaan.
         public static float Hembusan(Vector3 p)
@@ -207,15 +286,19 @@ namespace TenseQuest.View
             RenderSettings.fogColor = s.Kabut;
             RenderSettings.fogStartDistance = dunia == "LOST" ? 34f : 44f;
             RenderSettings.fogEndDistance = dunia == "LOST" ? 150f : 235f;
-            langit.SetColor("_Atas", s.Atas);
-            langit.SetColor("_Tengah", s.Tengah);
-            langit.SetColor("_Bawah", s.Ufuk);
-            langit.SetColor("_Awan", new Color(s.Awan.r, s.Awan.g, s.Awan.b, 0.85f));
-            langit.SetColor("_AwanGelap", s.AwanGelap);
-            langit.SetColor("_Surya", s.Surya * (s.Malam > 0.9f ? 1.3f : 3.2f));
+            // Di Present foto langit mengikuti jam; di dunia lain fotonya ikut berputar bersama mataharinya.
+            float ikut = dunia == "PRESENT" ? 0f : arah + 180f;
+            bool tinggiMutu = !MutuGambar.Ringan;
+            LangitFoto.Terapkan(langit, s.Foto, s.Arah + ikut, s.FotoB ?? s.Foto, (s.FotoB == null ? s.Arah : s.ArahB) + ikut, s.FotoB == null ? 0f : s.Berganti,
+                s.Pantul * cerah, tinggiMutu, tinggiMutu ? genang : 0f);
+            langit.SetColor("_Kabut", s.Kabut);
+            langit.SetColor("_Surya", s.Surya * (s.Malam > 0.9f ? 1.3f : 3.2f) * ganti);
             langit.SetFloat("_Bintang", s.Bintang);
-            langit.SetColor("_Nebula", dunia == "LOST" ? C("#c45fd0") : dunia == "FUTURE" ? C("#3a56c8") : Color.black);
-            if (warna != null) warna.saturation.Override(Mathf.Lerp(-10f, 14f, pulih));
+            langit.SetColor("_Nebula", dunia == "LOST" ? C("#7a3f8c") : dunia == "FUTURE" ? C("#2a3f9a") : Color.black);
+            if (warna == null) return;
+            // Dunia yang rusak pudar dan datar; makin pulih makin berwarna.
+            warna.saturation.Override(Mathf.Lerp(jenuh - 18f, jenuh, pulih));
+            warna.contrast.Override(Mathf.Lerp(kontras - 6f, kontras, pulih));
         }
 
         private void Update()
@@ -223,6 +306,7 @@ namespace TenseQuest.View
             if (dunia == "PRESENT") jam = Mathf.Repeat(jam + Time.deltaTime / LamaHari, 1f);
             pulih = Mathf.MoveTowards(pulih, Pulih, Time.deltaTime * 0.25f);
             Terapkan();
+            AturKabur();
             AturLampu();
         }
 

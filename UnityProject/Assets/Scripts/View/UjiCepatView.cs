@@ -65,11 +65,14 @@ namespace TenseQuest.View
     public partial class DuniaView
     {
         // Berputar satu keliling di titik awal, altar, keempat misi, dan beberapa zona.
+        // Titik awal diukur dua kali: selisihnya adalah sendatan saat benda pertama kali terlihat.
         public IEnumerator Ukur(string id, StringBuilder hasil)
         {
             var titik = new List<Titik> { peta.Mulai };
             foreach (SitusMisi m in peta.Misi) titik.Add(m.Npc);
             for (int i = 0; i < peta.Zona.Count; i += 3) titik.Add(peta.Zona[i].Masuk);
+            titik.Add(peta.Mulai);
+            var rinci = new StringBuilder();
             var semua = new List<float>();
             string terberat = string.Empty;
             float palingLama = 0f;
@@ -89,6 +92,8 @@ namespace TenseQuest.View
                     n++;
                 }
 
+                semua.Sort(semua.Count - n, n, null);
+                rinci.Append(string.Format(CultureInfo.InvariantCulture, " ({0:0}, {1:0}) {2:0}/{3:0}", t.X, t.Y, n / jumlah, 1f / semua[semua.Count - n + n / 2]));
                 if (jumlah / n <= palingLama) continue;
                 palingLama = jumlah / n;
                 terberat = $"({t.X:0}, {t.Y:0})";
@@ -99,6 +104,7 @@ namespace TenseQuest.View
             foreach (float d in semua) total += d;
             hasil.AppendLine(string.Format(CultureInfo.InvariantCulture, "{0}: rata-rata {1:0} fps, 1% terendah {2:0} fps, tempat terberat {3} {4:0} fps",
                 id, semua.Count / total, 1f / semua[(int)(semua.Count * 0.99f)], terberat, 1f / palingLama));
+            hasil.AppendLine("  per titik, rata-rata/tengah:" + rinci);
         }
     }
 }

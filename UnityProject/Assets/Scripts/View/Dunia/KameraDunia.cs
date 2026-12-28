@@ -89,6 +89,7 @@ namespace TenseQuest.View
 
         public void Getar(float kuat)
         {
+            if (kuat >= 0.2f) CahayaDunia.Kaburkan(Mathf.Min(0.6f, kuat * 1.5f), 0.2f); // pukulan besar dan jurus boss
             if (SesiGame.Pengaturan != null) kuat *= SesiGame.Pengaturan.KuatGuncangan;
             getar = Mathf.Max(getar, kuat);
         }

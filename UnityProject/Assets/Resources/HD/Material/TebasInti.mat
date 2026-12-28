@@ -36,7 +36,7 @@ Material:
     - _Padat: 1
     - _Pudar: 1
     m_Colors:
-    - _Inti: {r: 3, g: 3, b: 3, a: 1}
+    - _Inti: {r: 1.9, g: 1.9, b: 1.9, a: 1}
     - _Warna: {r: 0.015, g: 0, b: 0.03, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

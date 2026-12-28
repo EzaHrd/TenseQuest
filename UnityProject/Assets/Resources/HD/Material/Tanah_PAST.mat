@@ -27,43 +27,60 @@ Material:
         m_Texture: {fileID: 2800000, guid: 79793642d24c0d6459ed06db8d56e45e, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _NrmDasar:
+        m_Texture: {fileID: 2800000, guid: a0a73273a707fe1499a18bcd7cd7e3c8, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _NrmJalan:
-        m_Texture: {fileID: 2800000, guid: e4d21cc1bf854244b89fbe5ef2927542, type: 3}
+        m_Texture: {fileID: 2800000, guid: 79d0085684b782a4888329dad70fb811, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _NrmLantai:
-        m_Texture: {fileID: 2800000, guid: 148eedb281941bc41ab28bda183827f5, type: 3}
+        m_Texture: {fileID: 2800000, guid: f354309d296b71f4990aca43d9190889, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Petak:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _SftDasar:
+        m_Texture: {fileID: 2800000, guid: 6f09b0fccfc850d4fa7969e060968254, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SftJalan:
+        m_Texture: {fileID: 2800000, guid: 912d6df34ca85f94686b1f035299ecd3, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SftLantai:
+        m_Texture: {fileID: 2800000, guid: 12f4e460755f93a449bc24ae85b5cd8c, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _TexDasar:
-        m_Texture: {fileID: 2800000, guid: c8fa4bd33f578834cb9f70c8cdd19c5b, type: 3}
+        m_Texture: {fileID: 2800000, guid: 68075f80f5011bc45bbaf2159d4bd595, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _TexJalan:
-        m_Texture: {fileID: 2800000, guid: 79dd0a1bd990a9847874c72deef994ee, type: 3}
+        m_Texture: {fileID: 2800000, guid: 820139ca2bc54934b98c3038adce3fdf, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _TexLantai:
-        m_Texture: {fileID: 2800000, guid: 8554f5e96ace5ac439529cb9e0040910, type: 3}
+        m_Texture: {fileID: 2800000, guid: 98d81ef05f14d3d46917c0c509638c44, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _TexTebing:
-        m_Texture: {fileID: 2800000, guid: e54ade238666b584c82034ce64dec9f8, type: 3}
+        m_Texture: {fileID: 2800000, guid: b50f945d3b120274da7c63224cd0bc3c, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats: []
     m_Colors:
     - _Garis: {r: 0, g: 0, b: 0, a: 0}
-    - _Skala: {r: 0.22, g: 0.17, b: 0.2, a: 0.16}
-    - _WarnaDasar: {r: 0.7882353, g: 0.6901961, b: 0.41568628, a: 1}
-    - _WarnaDasar2: {r: 0.6431373, g: 0.58431375, b: 0.30980393, a: 1}
-    - _WarnaJalan: {r: 0.78039217, g: 0.627451, b: 0.4627451, a: 1}
-    - _WarnaLantai: {r: 0.84705883, g: 0.75686276, b: 0.6117647, a: 1}
-    - _WarnaTebing: {r: 0.7058824, g: 0.5568628, b: 0.40392157, a: 1}
+    - _Kasar: {r: 4, g: 1.1, b: 1.05, a: 1}
+    - _Skala: {r: 0.24, g: 0.22, b: 0.26, a: 0.16}
+    - _WarnaDasar: {r: 0.50222784, g: 0.43744147, b: 0.25603953, a: 1}
+    - _WarnaDasar2: {r: 0.406344, g: 0.36747214, b: 0.1860702, a: 1}
+    - _WarnaJalan: {r: 0.49704492, g: 0.39597818, b: 0.28713694, a: 1}
+    - _WarnaLantai: {r: 0.5671495, g: 0.5049414, b: 0.4048673, a: 1}
+    - _WarnaTebing: {r: 0.4304007, g: 0.33533445, b: 0.23776644, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

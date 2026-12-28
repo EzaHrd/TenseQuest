@@ -15,6 +15,8 @@ Bagian ini **menggantikan** bagian 1 sampai 3 di bawah bila isinya berbeda. Rinc
 5. **Semua tokoh bersuara** dalam bahasa Inggris, dibuat tanpa internet, supaya pemain ikut belajar pengucapan.
 6. **Pertarungan:** pemain membawa pedang dan tongkat jam. Duel tetap *Move & Change*, tetapi tiap jawaban dimainkan sebagai adegan serangan dan tiap boss punya jurus khas. Efek bergaya anime memakai tekstur dasar CC0.
 7. **Tabrakan:** semua benda padat menahan pemain, sedangkan semak bisa diterobos sambil memperlambat langkah.
+8. **Grafis:** dunia memakai foto bahan dan foto langit CC0, sedangkan tokoh, makhluk, dan boss tetap bergaya anime. Mutu **Tinggi** memakai semua efek, mutu **Ringan** hanya yang murah. Keduanya minimal 60 fps di laptop pengembang.
+9. **Clockwork Town** berubah rupa menjadi kota jam Eropa yang hangat. Letak bangunan dan jalan tidak berubah, dan berkas asli Julfikar tidak dihapus. **Menunggu persetujuan Julfikar**; perubahannya berada di commit terpisah supaya bisa ditolak tanpa mengganggu yang lain.
 
 ---
 
