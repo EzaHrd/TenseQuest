@@ -74,7 +74,7 @@ Penunjuk tetikus muncul sendiri saat ada pilihan yang harus diklik. Guncangan la
 | `Assets/Scripts/View/Dunia/` | Pemain, kamera, tokoh, makhluk, cahaya, fisika, dan panel |
 | `Assets/Studio/` | Benda khusus untuk foto gambar judul, tidak ikut ke dalam build |
 
-Membuat ulang gambar: masuk Play Mode di scene `Dunia`, lalu panggil `DuniaView.BuatPotret`, `BuatJudul`, atau `PotretPeta`.
+Membuat ulang gambar: masuk Play Mode di scene `Dunia`, lalu panggil `DuniaView.BuatPotret`, `BuatJudul`, atau `PotretPeta`. Gambar pembuka tiap dunia (`HD/Latar/`) adalah tangkapan layar alun-alunnya tanpa pemain dan tanpa panel. Ulangi keduanya bila rupa dunia berubah.
 
 ## Uji otomatis
 
