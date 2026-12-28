@@ -37,7 +37,7 @@ Jika ada hal yang belum jelas di dokumen, diskusikan dan sepakati bersama antara
 - Folder `Library/`, `Temp/`, `Logs/`, `Obj/`, `Build/`, `Builds/`, `UserSettings/` tidak boleh di-commit.
 - Gunakan **TextMeshPro (`TMP_Text`)** bawaan paket `com.unity.ugui` untuk teks UI yang tajam di semua resolusi (`1920×1080` maupun `1366×768`).
 - Jangan dua orang mengedit file `.unity` (scene) atau `.prefab` yang sama secara bersamaan; pisahkan UI menjadi prefab mandiri.
-- Model 3D dibuat lewat resep di `Blender/`, suara lewat skrip di `Suara/`. Ubah resepnya lalu cetak ulang, jangan mengedit hasilnya dengan tangan.
+- Model 3D dibuat lewat resep di `Blender/`, suara lewat skrip di `Suara/`, tekstur foto dan langit lewat skrip di `Tekstur/`. Ubah resepnya lalu cetak ulang, jangan mengedit hasilnya dengan tangan.
 - Kalimat Inggris yang diucapkan tokoh harus punya rekaman. Setelah mengubah kalimat, ikuti langkah di `Suara/README.md`.
 - Aset pihak ketiga hanya boleh yang lisensinya jelas, dan wajib dicatat di `docs/credits.md` serta daftar Kredit di dalam game.
 - Soal contoh sementara wajib diawali label `[DUMMY]` dan diganti sebelum rilis.
