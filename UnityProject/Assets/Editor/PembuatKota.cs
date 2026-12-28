@@ -191,6 +191,7 @@ namespace TenseQuest.EditorTools
                 l.position = p;
             }
 
+            BahanKota.Pasang(hasil);
             PrefabUtility.SaveAsPrefabAsset(hasil, PrefabKota);
             Object.DestroyImmediate(hasil);
             AssetDatabase.SaveAssets();

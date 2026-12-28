@@ -71,6 +71,8 @@ namespace TenseQuest.EditorTools
             return m;
         }
 
+        internal static Material BahanFoto(string nama, Color warna, string foto, float skala, float kasar, float logam = 0f) => Benda(nama, warna, kasar, logam, foto, skala);
+
         // Memasang foto bahan beserta arah permukaan dan sifatnya. Foto dinetralkan di kelabu tengah, jadi _BaseColor tetap menjadi warna akhir.
         private static void Foto(Material m, string foto, float skala = 1f, float normal = 1f)
         {
@@ -83,7 +85,7 @@ namespace TenseQuest.EditorTools
         }
 
         // Meredupkan dalam ruang linear.
-        private static Color Redup(Color c, float f)
+        internal static Color Redup(Color c, float f)
         {
             Color l = c.linear * f;
             l.a = 1f;
@@ -146,6 +148,8 @@ namespace TenseQuest.EditorTools
         // Menyalin material kota Julfikar (URP/Lit) ke shader dunia.
         public static Material DariKota(Material a)
         {
+            Material khusus = BahanKota.Buat(a.name);
+            if (khusus != null) return khusus;
             string nama = a.name.Replace("Mat3D_", "Kota_");
             switch (a.name)
             {

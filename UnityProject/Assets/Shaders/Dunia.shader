@@ -10,6 +10,7 @@ Shader "TenseQuest/Dunia"
         _Kasar ("Kasar", Range(0,2)) = 0.85
         _Logam ("Logam", Range(0,1)) = 0
         _TembusCahaya ("Tembus Cahaya", Range(0,1)) = 0
+        _WarnaTitik ("Pakai Warna Titik", Range(0,1)) = 1
         _Genang ("Bisa Tergenang", Range(0,1)) = 0
         _Cutoff ("Batas Alfa", Range(0,1)) = 0.4
         [HDR] _Emisi ("Emisi", Color) = (0,0,0,0)
@@ -44,7 +45,7 @@ Shader "TenseQuest/Dunia"
         TEXTURE2D(_SifatMap);
         CBUFFER_START(UnityPerMaterial)
             float4 _BaseMap_ST; half4 _BaseColor; half _BumpScale; half _Cutoff; half4 _Emisi; half _EmisiMalam;
-            half _Goyang; half _Kasar; half _Tembus; half4 _Salju; half4 _Rona; half _Pudar; half _PakaiAlfa; half _Cull; half _Detail; half _EmisiWarna; half _Pantul; half _Logam; half _TembusCahaya; half _Genang;
+            half _Goyang; half _Kasar; half _Tembus; half4 _Salju; half4 _Rona; half _Pudar; half _PakaiAlfa; half _Cull; half _Detail; half _EmisiWarna; half _Pantul; half _Logam; half _TembusCahaya; half _Genang; half _WarnaTitik;
         CBUFFER_END
         struct A { float4 p:POSITION; float3 n:NORMAL; float4 t:TANGENT; float2 uv:TEXCOORD0; half4 c:COLOR; float4 b:TEXCOORD1; UNITY_VERTEX_INPUT_INSTANCE_ID };
         // b (UV1) hanya diisi mesh .benda: x = kelenturan titik itu dalam 0,255 m, z = 1 sebagai penanda
@@ -99,7 +100,7 @@ Shader "TenseQuest/Dunia"
                 UNITY_SETUP_INSTANCE_ID(i);
                 Potong(i.uv, i.cs, i.ws.y, true);
                 half3 alb = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, i.uv).rgb * (1 + _Detail);
-                alb = lerp(alb, dot(alb, half3(0.35, 0.5, 0.15)).xxx * 2.0, _Pudar) * _BaseColor.rgb * i.c.rgb;
+                alb = lerp(alb, dot(alb, half3(0.35, 0.5, 0.15)).xxx * 2.0, _Pudar) * _BaseColor.rgb * lerp(1, i.c.rgb, _WarnaTitik);
                 half3 n = normalize(i.n);
                 #ifndef _CUTOUT
                 half3 tn = UnpackNormalScale(SAMPLE_TEXTURE2D(_BumpMap, sampler_BumpMap, i.uv), _BumpScale);
