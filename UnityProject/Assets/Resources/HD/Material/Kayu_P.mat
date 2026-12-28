@@ -24,15 +24,19 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BaseMap:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: 45b1de06759f1c74ebe516bd635dd570, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BumpMap:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: f8a77a83f54968d46ae96da107c60a56, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _EmisiMap:
         m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SifatMap:
+        m_Texture: {fileID: 2800000, guid: 47f4fd3f89f855c4f928ce4200054664, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
@@ -40,15 +44,18 @@ Material:
     - _BumpScale: 1
     - _Cull: 2
     - _Cutoff: 0.4
-    - _Detail: 0
+    - _Detail: 1
     - _EmisiMalam: 0
     - _EmisiWarna: 0
+    - _Genang: 0
     - _Goyang: 0
-    - _Kilap: 0.05
+    - _Kasar: 1
+    - _Logam: 0
     - _PakaiAlfa: 0
     - _Pantul: 0
     - _Pudar: 0
     - _Tembus: 1
+    - _TembusCahaya: 0
     m_Colors:
     - _BaseColor: {r: 0.4862745, g: 0.32156864, b: 0.21176471, a: 1}
     - _Emisi: {r: 0, g: 0, b: 0, a: 0}

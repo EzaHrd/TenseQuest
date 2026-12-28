@@ -124,6 +124,7 @@ namespace TenseQuest.View
         public static void Sabit(Vector3 pusat, Vector3 arah, float miring, bool kiri, float jari, Color warna, float lama = 0.30f)
         {
             sabit ??= BuatSabit();
+            CahayaDunia.Kaburkan(0.38f, 0.14f);
             EfekTempur e = Baru("Sabit", sabit, "TebasSabit", Terang(warna, 1.25f), lama);
             e.transform.SetPositionAndRotation(pusat, Quaternion.LookRotation(arah) * Quaternion.Euler(-20f, 0f, miring));
             float x = kiri ? -1f : 1f;
@@ -142,6 +143,7 @@ namespace TenseQuest.View
         // Tusukan: sinar pendek yang melesat dengan cincin udara.
         public static void Tusuk(Vector3 dari, Vector3 arah, float panjang, Color warna)
         {
+            CahayaDunia.Kaburkan(0.45f, 0.16f);
             Sinar(dari, dari + arah * panjang, 0.75f, warna, 0.24f, 0.25f);
             for (int i = 0; i < 3; i++) Cincin(dari + arah * (panjang * (0.35f + 0.28f * i)), arah, 0.55f + 0.28f * (2 - i), warna, 0.24f + 0.05f * i);
             for (int i = 0; i < 16; i++)
@@ -235,6 +237,8 @@ namespace TenseQuest.View
                 Partikel.Pancar(p, d * Random.Range(5f, 13f) * Mathf.Sqrt(besar), 7f, Random.Range(0.18f, 0.42f), Color.Lerp(warna, Color.white, Random.value * 0.7f), "Goresan", 0.42f * besar, 0.08f, float.NaN, 3.4f);
             }
 
+            Partikel.Bara(p, arah, Mathf.RoundToInt(10 * besar), warna, 6.5f * Mathf.Sqrt(besar));
+            Partikel.Pancar(p + arah * 0.2f, arah * 1.2f + Vector3.up * 0.4f, -0.3f, 0.55f, new Color(0.96f, 0.93f, 0.9f, 0.16f), "Asap", 0.5f * besar, 1.7f * besar, float.NaN, 2.5f, 0.8f);
             for (int i = 0; i < 5; i++) Partikel.Pancar(p, Random.insideUnitSphere * 3f + Vector3.up, 6f, 0.6f, warna, "Bintang", 0.3f * besar, 0f, float.NaN, 1.5f, 5f);
             Kilau(p, warna, 6f * besar, 5f * besar, 0.2f);
         }
@@ -273,6 +277,8 @@ namespace TenseQuest.View
             Partikel.Gelombang(kaki, warna, jari * 1.15f, 0.5f);
             Retak(kaki, jari * 0.42f, warna);
             Vector3 p = kaki + Vector3.up;
+            Partikel.Bara(p, Vector3.up, 26, warna, 9f);
+            CahayaDunia.Kaburkan(0.6f, 0.35f);
             Partikel.Pancar(p, Vector3.zero, 0f, 0.2f, Color.white, "KilatBesar", jari * 0.45f, jari * 0.95f);
             for (int i = 0; i < 34; i++)
             {

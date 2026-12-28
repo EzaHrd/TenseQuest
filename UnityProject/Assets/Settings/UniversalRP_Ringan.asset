@@ -17,7 +17,7 @@ MonoBehaviour:
   m_RendererType: 1
   m_RendererData: {fileID: 0}
   m_RendererDataList:
-  - {fileID: 11400000, guid: 424799608f7334c24bf367e4bbfa7f9a, type: 2}
+  - {fileID: 11400000, guid: 7f24ac7ea77009c428138b275ff61ffb, type: 2}
   - {fileID: 11400000, guid: e6f4d56b184ec1e40955ea4fb8180d87, type: 2}
   m_DefaultRendererIndex: 0
   m_RequireDepthTexture: 0
@@ -59,7 +59,7 @@ MonoBehaviour:
   m_ShadowCascadeCount: 1
   m_Cascade2Split: 0.25
   m_Cascade3Split: {x: 0.14, y: 0.4}
-  m_Cascade4Split: {x: 0.067, y: 0.2, z: 0.467}
+  m_Cascade4Split: {x: 0.07, y: 0.2, z: 0.47}
   m_CascadeBorder: 0.1
   m_ShadowDepthBias: 1
   m_ShadowNormalBias: 1

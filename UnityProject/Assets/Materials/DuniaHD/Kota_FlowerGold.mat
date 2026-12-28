@@ -35,6 +35,10 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _SifatMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
     - _BumpScale: 1
@@ -43,12 +47,16 @@ Material:
     - _Detail: 0
     - _EmisiMalam: 0
     - _EmisiWarna: 0
+    - _Genang: 0
     - _Goyang: 0
+    - _Kasar: 0.85
     - _Kilap: 0.06
+    - _Logam: 0
     - _PakaiAlfa: 0
     - _Pantul: 0
     - _Pudar: 0
     - _Tembus: 1
+    - _TembusCahaya: 0
     m_Colors:
     - _BaseColor: {r: 1.0976, g: 0.896, b: 0.31359997, a: 1.12}
     - _Emisi: {r: 0, g: 0, b: 0, a: 0}

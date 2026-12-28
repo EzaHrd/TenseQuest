@@ -2,6 +2,7 @@
 #define TQ_DUNIA_BERSAMA
 #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/SampleScreenSpaceReflection.hlsl"
 
 // Nilai global yang diatur CahayaDunia setiap frame.
 float4 _TQ_Pemain;      // xyz = dada pemain, w = 1 bila lubang pandang aktif
@@ -13,6 +14,10 @@ float4 _TQ_AmbienAtas, _TQ_AmbienBawah;
 float4 _TQ_LangitAtas, _TQ_LangitUfuk; // warna langit saat ini, dipakai pantulan air
 float4 _TQ_AwanSet;     // x = skala, y = laju, z = kuat bayangan awan (0 = mati)
 TEXTURE2D(_TQ_AwanTex);
+float4 _TQ_AmbienX, _TQ_AmbienZ;       // cahaya sekitar dari foto langit: seberapa lebih terang sisi timur dan utara
+float4 _TQ_PantulSet;   // x = kuat pantulan langit, y = campuran ke foto kedua, z = 1 mutu Tinggi, w = banyak genangan
+float4 _TQ_PantulPutar; // xy = cos dan sin putaran foto pertama, zw = foto kedua
+TEXTURECUBE(_TQ_PantulA); TEXTURECUBE(_TQ_PantulB);
 
 // Bayangan awan yang melintas di tanah, bangunan, dan tokoh.
 half BayangAwan(float3 ws)
@@ -99,7 +104,100 @@ half3 GantiKostum(half3 c, half4 k)
     return lerp(c, baru, m);
 }
 
-half3 AmbienTQ(half3 n) { return lerp(_TQ_AmbienBawah.rgb, _TQ_AmbienAtas.rgb, n.y * 0.5h + 0.5h); }
+half3 AmbienTQ(half3 n)
+{
+    return lerp(_TQ_AmbienBawah.rgb, _TQ_AmbienAtas.rgb, n.y * 0.5h + 0.5h) * max(0.35h, 1 + _TQ_AmbienX.rgb * n.x + _TQ_AmbienZ.rgb * n.z);
+}
+
+// Pantulan foto langit; makin kasar permukaannya makin buram.
+half3 PantulLangitTQ(half3 r, half kasar)
+{
+    half m = kasar * (1.7h - 0.7h * kasar) * 6;
+    half3 c = SAMPLE_TEXTURECUBE_LOD(_TQ_PantulA, sampler_LinearClamp, half3(r.x * _TQ_PantulPutar.x - r.z * _TQ_PantulPutar.y, r.y, r.x * _TQ_PantulPutar.y + r.z * _TQ_PantulPutar.x), m).rgb;
+    if (_TQ_PantulSet.y > 0.004)
+        c = lerp(c, SAMPLE_TEXTURECUBE_LOD(_TQ_PantulB, sampler_LinearClamp, half3(r.x * _TQ_PantulPutar.z - r.z * _TQ_PantulPutar.w, r.y, r.x * _TQ_PantulPutar.w + r.z * _TQ_PantulPutar.z), m).rgb, _TQ_PantulSet.y);
+    return c * _TQ_PantulSet.x;
+}
+
+// Pantulan benda di layar bila ada, selebihnya langit.
+half3 PantulTQ(float4 cs, float3 ws, half3 r, half kasar)
+{
+    half3 c = PantulLangitTQ(r, kasar);
+    half4 l = GetScreenSpaceReflection(GetNormalizedScreenSpaceUV(cs), ws, kasar);
+    return lerp(c, l.rgb, l.a);
+}
+
+// Genangan di permukaan datar: mengisi celah yang rendah dulu. Nilai 0..1; tepi = tanah basah di sekelilingnya.
+half GenangTQ(float3 ws, half datar, half tinggi, out half basah)
+{
+    basah = 0;
+    if (_TQ_PantulSet.w < 0.01 || datar < 0.9) return 0;
+    // Dua lapis derau yang diputar supaya letaknya tidak berulang di sepanjang jalan.
+    float2 p = ws.xz, q = float2(p.x * 0.8 + p.y * 0.6, p.y * 0.8 - p.x * 0.6);
+    half a = SAMPLE_TEXTURE2D_LOD(_TQ_AwanTex, sampler_LinearRepeat, p * 0.031 + 0.37, 0).b, b = SAMPLE_TEXTURE2D_LOD(_TQ_AwanTex, sampler_LinearRepeat, q * 0.019 + float2(0.11, 0.62), 0).b;
+    half c = SAMPLE_TEXTURE2D_LOD(_TQ_AwanTex, sampler_LinearRepeat, p * 0.131, 0).r;
+    half n = a * 0.45 + b * 0.4 + c * 0.15 + (0.5 - tinggi) * 0.05, batas = lerp(0.75, 0.505, _TQ_PantulSet.w);
+    basah = smoothstep(batas - 0.05, batas, n);
+    return smoothstep(batas, batas + 0.022, n) * smoothstep(0.93, 0.985, datar);
+}
+
+// Semua yang menentukan rupa satu titik permukaan.
+struct BidangTQ
+{
+    half3 alb, n;
+    half kasar;    // 0 cermin .. 1 kesat
+    half logam;    // 1 = pantulan memakai warna bahan
+    half pantul;   // pantulan tambahan untuk kaca dan kristal
+    half ao;       // teduh celah
+    half bungkus;  // cahaya yang membungkus ke sisi teduh
+    half tembus;   // cahaya matahari yang menembus dari belakang (daun, kain, kristal)
+};
+
+half KilauTQ(half3 n, half3 v, half3 l, half kasar)
+{
+    float a = max(kasar * kasar, 0.02), a2 = a * a;
+    float3 h = SafeNormalize(float3(l) + float3(v));
+    float nh = saturate(dot(n, h)), lh = saturate(dot(l, h)), d = nh * nh * (a2 - 1) + 1.00001;
+    return min(a2 / (d * d * max(0.1, lh * lh) * (a * 4 + 2)), 24);
+}
+
+half3 SinarTQ(float4 cs, float3 ws, half3 v, BidangTQ b, out half bayang)
+{
+    Light m = GetMainLight(TransformWorldToShadowCoord(ws));
+    half aoLangsung = 1;
+    #if defined(_SCREEN_SPACE_OCCLUSION)
+    AmbientOcclusionFactor o = GetScreenSpaceAmbientOcclusion(GetNormalizedScreenSpaceUV(cs));
+    b.ao = min(b.ao, o.indirectAmbientOcclusion); aoLangsung = o.directAmbientOcclusion;
+    #endif
+    bayang = m.shadowAttenuation;
+    m.color *= BayangAwan(ws);
+    half3 alb = b.alb * (1 - b.logam), f0 = lerp(0.04h, b.alb, b.logam) + b.pantul * 0.45h;
+    half s = saturate((dot(b.n, m.direction) + b.bungkus) / (1.0h + b.bungkus));
+    half3 surya = m.color * (m.shadowAttenuation * aoLangsung);
+    half3 c = alb * (AmbienTQ(b.n) * b.ao + surya * (s * lerp(1.0h, b.ao, 0.35h)));
+    c += surya * f0 * (KilauTQ(b.n, v, m.direction, b.kasar) * saturate(dot(b.n, m.direction)));
+    if (b.tembus > 0.001)
+    {
+        half t = pow(saturate(-dot(v, normalize(m.direction + b.n * 0.3h))), 5) * 1.5h + saturate(-dot(b.n, m.direction)) * 0.3h;
+        c += b.alb * m.color * (t * b.tembus * lerp(0.35h, 1.0h, m.shadowAttenuation) * b.ao);
+    }
+    #ifdef _ADDITIONAL_LIGHTS
+    uint jml = GetAdditionalLightsCount();
+    for (uint i = 0u; i < jml; ++i)
+    {
+        Light a = GetAdditionalLight(i, ws);
+        half3 w = a.color * a.distanceAttenuation;
+        c += alb * w * (lerp(1.0h, b.ao, 0.6h) * saturate((dot(b.n, a.direction) + 0.45h) / 1.45h));
+        if (_TQ_PantulSet.z > 0.5 && b.kasar < 0.75) c += w * f0 * (KilauTQ(b.n, v, a.direction, max(b.kasar, 0.12h)) * saturate(dot(b.n, a.direction)));
+    }
+    #endif
+    // Pantulan lingkungan. Celah yang teduh tidak ikut memantulkan langit.
+    half miring = pow(1 - saturate(dot(b.n, v)), 4), halus = 1 - b.kasar;
+    half3 kuat = lerp(f0, max(f0, halus), miring) / (b.kasar * b.kasar * b.kasar * b.kasar + 1);
+    c += PantulTQ(cs, ws, reflect(-v, b.n), b.kasar) * kuat * lerp(b.ao * b.ao, 1, halus * 0.3h);
+    c += alb * surya * (miring * 0.10h);
+    return c;
+}
 
 // ao = teduh celah yang dipanggang di Blender: penuh pada cahaya langit, sebagian pada cahaya langsung.
 half3 CahayaAoTQ(float3 ws, half3 n, half bungkus, half ao, out half bayang)

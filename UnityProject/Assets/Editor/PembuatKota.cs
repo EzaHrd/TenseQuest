@@ -396,7 +396,8 @@ namespace TenseQuest.EditorTools
             bahan.SetFloat("_Cull", 0f);
             bahan.SetFloat("_Goyang", 1f);
             bahan.SetFloat("_Tembus", 0f);
-            bahan.SetFloat("_Kilap", 0f);
+            bahan.SetFloat("_Kasar", 0.8f);
+            bahan.SetFloat("_TembusCahaya", 0.7f);
             bahan.enableInstancing = true;
             EditorUtility.SetDirty(bahan);
             for (int d = 0; d < 4; d++)

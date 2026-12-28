@@ -13,30 +13,15 @@ namespace TenseQuest.EditorTools
         private void OnPreprocessTexture()
         {
             var imp = (TextureImporter)assetImporter;
-            if (assetPath.StartsWith("Assets/Art/Bahan/"))
+            if (assetPath.StartsWith("Assets/Art/Bahan/") || assetPath.StartsWith("Assets/Art/Tanah/") || assetPath.StartsWith("Assets/Art/Kota/"))
             {
-                bool normal = assetPath.Contains("_Normal"), daun = assetPath.Contains("Daun") || assetPath.Contains("Pinus");
-                imp.textureType = normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
-                imp.sRGBTexture = false; // kelabu tengah berarti warna titik tidak berubah
-                imp.wrapMode = daun ? TextureWrapMode.Clamp : TextureWrapMode.Repeat;
-                imp.filterMode = FilterMode.Trilinear;
-                imp.mipmapEnabled = true;
-                imp.anisoLevel = 4;
-                imp.alphaIsTransparency = daun;
-                imp.mipMapsPreserveCoverage = daun;
-                imp.alphaTestReferenceValue = 0.4f;
-                imp.textureCompression = TextureImporterCompression.CompressedHQ;
+                AturBahan(imp);
                 return;
             }
 
-            if (assetPath.StartsWith("Assets/Art/Tanah/"))
+            if (assetPath.StartsWith(Folder + "Langit/"))
             {
-                imp.textureType = assetPath.Contains("_Normal") ? TextureImporterType.NormalMap : TextureImporterType.Default;
-                imp.wrapMode = TextureWrapMode.Repeat;
-                imp.filterMode = FilterMode.Trilinear;
-                imp.textureCompression = TextureImporterCompression.CompressedHQ;
-                imp.mipmapEnabled = true;
-                imp.anisoLevel = 6;
+                AturLangit(imp);
                 return;
             }
 
@@ -73,6 +58,46 @@ namespace TenseQuest.EditorTools
             atur.spriteMeshType = SpriteMeshType.FullRect;
             atur.spriteGenerateFallbackPhysicsShape = false;
             atur.spriteBorder = kelompok == "UI" ? Batas(nama) : Vector4.zero;
+            imp.SetTextureSettings(atur);
+        }
+
+        // Foto bahan: warna (X), arah permukaan (X_Normal), dan sifat (X_Sifat: R kasar, G teduh celah, B tinggi).
+        private void AturBahan(TextureImporter imp)
+        {
+            bool normal = assetPath.Contains("_Normal"), daun = assetPath.Contains("Daun") || assetPath.Contains("Pinus");
+            imp.textureType = normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
+            imp.sRGBTexture = !daun && !normal && !assetPath.Contains("_Sifat");
+            imp.wrapMode = daun ? TextureWrapMode.Clamp : TextureWrapMode.Repeat;
+            imp.filterMode = FilterMode.Trilinear;
+            imp.mipmapEnabled = true;
+            imp.anisoLevel = assetPath.StartsWith("Assets/Art/Bahan/") ? 4 : 8;
+            imp.alphaIsTransparency = daun;
+            imp.mipMapsPreserveCoverage = daun;
+            imp.alphaTestReferenceValue = 0.4f;
+            imp.maxTextureSize = 2048;
+            imp.textureCompression = TextureImporterCompression.CompressedHQ;
+        }
+
+        // Langit_X = foto HDRI yang terlihat, Pantul_X = bola kecil yang sudah diburamkan bertingkat untuk pantulan.
+        private void AturLangit(TextureImporter imp)
+        {
+            bool pantul = Path.GetFileName(assetPath).StartsWith("Pantul_");
+            imp.textureType = TextureImporterType.Default;
+            imp.sRGBTexture = false;
+            imp.npotScale = pantul ? TextureImporterNPOTScale.ToNearest : TextureImporterNPOTScale.None;
+            imp.filterMode = pantul ? FilterMode.Trilinear : FilterMode.Bilinear;
+            imp.mipmapEnabled = pantul;
+            imp.wrapModeU = TextureWrapMode.Repeat;
+            imp.wrapModeV = TextureWrapMode.Clamp;
+            imp.maxTextureSize = pantul ? 256 : 4096;
+            imp.textureCompression = TextureImporterCompression.CompressedHQ;
+            if (!pantul) return;
+            var atur = new TextureImporterSettings();
+            imp.ReadTextureSettings(atur);
+            atur.textureShape = TextureImporterShape.TextureCube;
+            atur.generateCubemap = TextureImporterGenerateCubemap.Cylindrical;
+            atur.cubemapConvolution = TextureImporterCubemapConvolution.Specular;
+            atur.seamlessCubemap = true;
             imp.SetTextureSettings(atur);
         }
 

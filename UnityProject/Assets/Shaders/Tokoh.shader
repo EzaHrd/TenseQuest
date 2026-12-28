@@ -149,6 +149,9 @@ Shader "TenseQuest/Tokoh"
                 }
                 half sisi = pow(1 - saturate(dot(n, v)), 4);
                 c += (alb * 0.65 + 0.10) * smoothstep(0.28, 0.62, sisi) * (m1.color * (0.35 + 0.5 * terang) + sekitar * 0.35) * (1 - mata) * 0.55;
+                // Matahari di belakang tokoh menembus tepi rambut dan kain.
+                half belakang = pow(saturate(-dot(v, m1.direction)), 3) * smoothstep(0.12, 0.55, sisi) * max(rambut, i.c.a);
+                c += (alb * 1.3 + 0.06) * m1.color * (belakang * bay * (1 - mata));
                 c = lerp(c, alb * 2.2, nyala);
                 c = lerp(WarnaZona(c, i.ws), c, _KebalZona);
                 c += _Pijar.rgb * (0.35 + sisi);
@@ -232,6 +235,28 @@ Shader "TenseQuest/Tokoh"
             struct V { float4 cs:SV_POSITION; float3 os:TEXCOORD0; half3 n:TEXCOORD1; };
             V vert(A i) { V o; o.cs = KlipLapis(TransformObjectToWorld(i.p.xyz), i.dalam); o.os = i.p.xyz; o.n = TransformObjectToWorldNormal(i.n); return o; }
             half4 frag(V i) : SV_Target { Larutkan(i.os, i.cs); return half4(NormalizeNormalPerPixel(i.n), 0); }
+            ENDHLSL
+        }
+        Pass
+        {
+            // Gerak tiap titik antarbingkai, supaya blur gerak tidak mengaburkan tokoh yang dikejar kamera.
+            Name "MotionVectors"
+            Tags { "LightMode"="MotionVectors" }
+            ColorMask RG
+            HLSLPROGRAM
+            #pragma vertex vert
+            #pragma fragment frag
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/MotionVectorsCommon.hlsl"
+            struct B { float4 p:POSITION; float dalam:TEXCOORD2; float3 lama:TEXCOORD4; };
+            struct V { float4 cs:SV_POSITION; float3 os:TEXCOORD0; float4 kini:TEXCOORD1; float4 dulu:TEXCOORD2; };
+            V vert(B i)
+            {
+                V o; float3 ws = TransformObjectToWorld(i.p.xyz); o.cs = KlipLapis(ws, i.dalam); o.os = i.p.xyz;
+                o.kini = mul(_NonJitteredViewProjMatrix, float4(ws, 1));
+                o.dulu = mul(_PrevViewProjMatrix, mul(UNITY_PREV_MATRIX_M, unity_MotionVectorsParams.x == 1 ? float4(i.lama, 1) : i.p));
+                return o;
+            }
+            float4 frag(V i) : SV_Target { Larutkan(i.os, i.cs); return float4(CalcNdcMotionVectorFromCsPositions(i.kini, i.dulu), 0, 0); }
             ENDHLSL
         }
     }

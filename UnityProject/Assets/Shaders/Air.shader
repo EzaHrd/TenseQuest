@@ -23,6 +23,7 @@ Shader "TenseQuest/Air"
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
             #pragma multi_compile _ _ADDITIONAL_LIGHTS
             #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
+            #pragma multi_compile_fragment _ _SCREEN_SPACE_REFLECTION
             #pragma multi_compile_fog
             #include "DuniaBersama.hlsl"
             TEXTURE2D(_Tepi); SAMPLER(sampler_Tepi); TEXTURE2D(_Derau); SAMPLER(sampler_Derau);
@@ -48,8 +49,9 @@ Shader "TenseQuest/Air"
                 half fr = pow(1 - saturate(dot(n, v)), 3);
                 half3 c = alb * l; 
                 // Pantulan langit: makin miring pandangan, makin seperti cermin.
-                half3 r = reflect(-v, n); half3 langit = lerp(_TQ_LangitUfuk.rgb, _TQ_LangitAtas.rgb, saturate(r.y * 1.5));
-                c = lerp(c, langit, saturate(0.12 + fr * 0.75));
+                half3 nr = normalize(half3(n.x * 0.35, 1, n.z * 0.35)); // riak untuk pantulan lebih tenang daripada riak untuk kilau
+                half3 r = reflect(-v, nr); r.y = abs(r.y);
+                c = lerp(c, PantulTQ(i.cs + float4(n.xz * 26, 0, 0), i.ws, r, 0.08), saturate(0.10 + fr * 0.80));
                 half3 h = normalize(v + _MainLightPosition.xyz);
                 c += _MainLightColor.rgb * (pow(saturate(dot(n, h)), 220) * 3.0 * b0);
                 half pola = a.g * b.g, tepi = 1 - smoothstep(0.05, 0.5, jarak), dekat = saturate(1.6 - length(i.ws - _WorldSpaceCameraPos) * 0.028);
@@ -74,6 +76,18 @@ Shader "TenseQuest/Air"
             #include "DuniaBersama.hlsl"
             float4 vert(float4 p:POSITION) : SV_POSITION { return TransformObjectToHClip(p.xyz); }
             half4 frag(float4 p:SV_POSITION) : SV_Target { return p.z; }
+            ENDHLSL
+        }
+        Pass
+        {
+            Name "DepthNormals"
+            Tags { "LightMode"="DepthNormals" }
+            HLSLPROGRAM
+            #pragma vertex vert
+            #pragma fragment frag
+            #include "DuniaBersama.hlsl"
+            float4 vert(float4 p:POSITION) : SV_POSITION { return TransformObjectToHClip(p.xyz); }
+            half4 frag() : SV_Target { return half4(0, 1, 0, 0.92); }
             ENDHLSL
         }
     }
